@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f1117">
+    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
+    <title>MathAcs</title>
+    <link rel="icon" type="image/svg+xml" href="assets/mathacs.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MathAcs">
+    <script>
+        // Aplica o tema antes da renderização para evitar "piscar".
+        (function () {
+            var theme = "dark";
+            try {
+                theme = localStorage.getItem("mathacs-theme") ||
+                    (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+            } catch (e) { /* armazenamento indisponível */ }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="hub/hub.css?v=1.000">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.000">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar" aria-label="Menu de ferramentas">
+            <a class="brand" href="#" data-home>
+                <span class="brand-icon" data-logo></span>
+                <span class="brand-text">Math<strong>Acs</strong></span>
+            </a>
+
+            <nav class="game-list home-nav" aria-label="Início">
+                <a class="game-link nav-link" href="#" data-home data-page="home" title="Início">
+                    <span class="game-link-icon" data-icon="home"></span>
+                    <span class="game-link-title">Início</span>
+                </a>
+            </nav>
+
+            <p class="sidebar-label">Ferramentas</p>
+            <nav class="game-list" id="tool-list" aria-label="Ferramentas de cálculo"></nav>
+
+            <p class="sidebar-label">Geral</p>
+            <nav class="game-list" aria-label="Geral">
+                <a class="game-link nav-link" href="#tutorial" data-page="tutorial" title="Tutorial de Matemática">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial de Matemática</span>
+                </a>
+                <a class="game-link nav-link support-link" href="#apoie" data-page="apoie" title="Nos apoie">
+                    <span class="game-link-icon" data-icon="heart"></span>
+                    <span class="game-link-title">Nos apoie</span>
+                </a>
+                <a class="game-link nav-link" href="#sobre" data-page="sobre" title="Sobre">
+                    <span class="game-link-icon" data-icon="info"></span>
+                    <span class="game-link-title">Sobre</span>
+                </a>
+            </nav>
+
+            <p class="sidebar-label">Outros apps</p>
+            <nav class="game-list" aria-label="Outros apps">
+                <a class="game-link nav-link pcf-link" href="https://antoninocs1.github.io/SSena/" target="_blank" rel="noopener" title="SSena - Loterias e Probabilidades">
+                    <span class="game-link-icon"><img src="assets/ssena.svg" alt="" width="22" height="22"></span>
+                    <span class="game-link-title">SSena</span>
+                    <span class="game-link-ext" data-icon="external"></span>
+                </a>
+                <a class="game-link nav-link pcf-link" href="https://antoninocs1.github.io/pcf/" target="_blank" rel="noopener" title="PCF - Planejamento para Controle Pessoal">
+                    <span class="game-link-icon"><img src="assets/logo-pcf.png" alt="" width="22" height="22"></span>
+                    <span class="game-link-title">PCF</span>
+                    <span class="game-link-ext" data-icon="external"></span>
+                </a>
+                <a class="game-link nav-link pcf-link" href="https://antoninocs1.github.io/DinoGames/" target="_blank" rel="noopener" title="DinoGames - coleção de jogos">
+                    <span class="game-link-icon"><img src="assets/dino.svg" alt="" width="22" height="22"></span>
+                    <span class="game-link-title">DinoGames</span>
+                    <span class="game-link-ext" data-icon="external"></span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="social" aria-label="Redes sociais">
+                    <a class="social-link" href="https://github.com/antoninocs1" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><span data-icon="github"></span></a>
+                    <a class="social-link" href="https://instagram.com/promoverobem" target="_blank" rel="noopener noreferrer" title="Instagram @promoverobem" aria-label="Instagram"><span data-icon="instagram"></span></a>
+                    <a class="social-link" href="https://promoverobem.blogspot.com/" target="_blank" rel="noopener noreferrer" title="Blog" aria-label="Blog"><span data-icon="globe"></span></a>
+                    <a class="social-link" href="mailto:antoninocs@yahoo.com.br" title="E-mail: antoninocs@yahoo.com.br" aria-label="E-mail"><span data-icon="mail"></span></a>
+                </div>
+                <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Recolher menu" title="Recolher menu">
+                    <span aria-hidden="true">«</span>
+                </button>
+            </div>
+            <span class="app-version" id="app-version" title="Versão do MathAcs"></span>
+        </aside>
+
+        <div class="backdrop" id="backdrop" hidden></div>
+
+        <main class="main">
+            <header class="topbar">
+                <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+                <h1 class="topbar-title" id="topbar-title">Início</h1>
+                <div class="topbar-tools">
+                    <button class="icon-btn install-btn" id="btn-install" type="button" title="Instalar o MathAcs como app" aria-label="Instalar app" hidden>
+                        <span data-icon="download"></span><span class="install-label">Instalar</span>
+                    </button>
+                    <button class="icon-btn" id="btn-refresh-cache" type="button" title="Limpar cookies/cache e carregar versão atual" aria-label="Limpar cookies e cache e carregar a versão atual">
+                        <span data-icon="refresh"></span>
+                    </button>
+                    <button class="icon-btn theme-toggle" id="btn-theme" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+                        <span class="theme-icon-sun" data-icon="sun"></span>
+                        <span class="theme-icon-moon" data-icon="moon"></span>
+                    </button>
+                    <button class="icon-btn glow-toggle-button" id="btn-glow" type="button" title="Ativar efeito lanterna" aria-label="Alternar efeito lanterna" aria-pressed="false">
+                        <span data-icon="flashlight"></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ==================== Início ==================== -->
+            <section class="home page" id="home">
+                <div class="home-hero">
+                    <span class="home-logo" data-logo></span>
+                    <h2>Bem-vindo ao MathAcs</h2>
+                    <p>Calculadora científica, equações, sistemas lineares, interpolação, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
+                    <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
+                    <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
+                </div>
+                <div class="cards" id="cards"></div>
+                <div class="cards cards-extra">
+                    <a class="card" href="#tutorial" style="--accent:#8b5cf6">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Matemática</span>
+                        <span class="card-desc">Equações, Bhaskara, sistemas lineares (Gauss e método prático), interpolação de Newton, bases numéricas e unidades — teoria, fórmulas e exercícios.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                </div>
+
+                <div class="home-extras">
+                    <a class="glow-btn pcf-btn" href="https://antoninocs1.github.io/SSena/" target="_blank" rel="noopener">
+                        <img src="assets/ssena.svg" alt="" width="40" height="40">
+                        <span class="pcf-btn-text">
+                            <small>Use também</small>
+                            <strong>SSena - Loterias e Probabilidades</strong>
+                            <span>Gerador de cartões e calculadora de probabilidades</span>
+                        </span>
+                        <span class="pcf-btn-go" data-icon="external"></span>
+                    </a>
+                    <a class="glow-btn pcf-btn" href="https://antoninocs1.github.io/pcf/" target="_blank" rel="noopener">
+                        <img src="assets/logo-pcf.png" alt="" width="40" height="40">
+                        <span class="pcf-btn-text">
+                            <small>Use também</small>
+                            <strong>PCF - Planejamento para Controle Pessoal</strong>
+                            <span>Controle financeiro pessoal e muito mais</span>
+                        </span>
+                        <span class="pcf-btn-go" data-icon="external"></span>
+                    </a>
+                    <a class="glow-btn pcf-btn" href="https://antoninocs1.github.io/DinoGames/" target="_blank" rel="noopener">
+                        <img src="assets/dino.svg" alt="" width="40" height="40">
+                        <span class="pcf-btn-text">
+                            <small>Divirta-se</small>
+                            <strong>DinoGames</strong>
+                            <span>Coleção de jogos clássicos no navegador</span>
+                        </span>
+                        <span class="pcf-btn-go" data-icon="external"></span>
+                    </a>
+
+                    <div class="install-box" id="install-box">
+                        <button type="button" class="glow-btn pwa-install-btn" id="home-install">
+                            <span data-icon="download"></span> Instalar
+                        </button>
+                        <small class="pwa-install-hint">Instale o MathAcs no celular ou computador e use como um aplicativo — funciona sem internet.</small>
+                    </div>
+
+                    <p class="visit-counter" id="visit-counter" hidden><span data-icon="eye"></span> <span id="visit-count-label"></span></p>
+                </div>
+            </section>
+
+            <!-- ==================== Calculadora científica ==================== -->
+            <section class="page" id="page-calculadora" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Calculadora</span>
+                    <h2>Calculadora científica</h2>
+                    <p class="lead">Digite a expressão inteira (com parênteses) ou use as teclas. O resultado aparece enquanto você digita; <kbd>Enter</kbd> confirma e guarda no histórico.</p>
+
+                    <div class="sci-wrap">
+                        <div class="sci">
+                            <div class="sci-display">
+                                <div class="sci-flags">
+                                    <button type="button" class="sci-flag" id="sci-ang" title="Unidade dos ângulos (sen, cos, tg)">DEG</button>
+                                    <span class="sci-flag" id="sci-mem" hidden>M</span>
+                                    <span class="sci-flag-dim" id="sci-ans"></span>
+                                </div>
+                                <input type="text" id="sci-expr" class="sci-expr" autocomplete="off" spellcheck="false" inputmode="text" aria-label="Expressão" placeholder="0">
+                                <output class="sci-result" id="sci-result" aria-live="polite">0</output>
+                            </div>
+                            <div class="sci-keys" id="sci-keys"></div>
+                        </div>
+                        <aside class="sci-hist">
+                            <div class="sci-hist-head">
+                                <h3>Histórico</h3>
+                                <button type="button" class="btn-ghost" id="sci-hist-clear">Limpar</button>
+                            </div>
+                            <ol id="sci-hist"></ol>
+                            <p class="calc-note">Toque num item para usar de novo. Teclado: <kbd>^</kbd> potência, <kbd>!</kbd> fatorial, <kbd>Esc</kbd> limpa, vírgula ou ponto como decimal, <kbd>;</kbd> separa argumentos — ex.: <code>raiz(3; 27)</code>, <code>log(2; 8)</code>.</p>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Operações ==================== -->
+            <section class="page" id="page-operacoes" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Operações</span>
+                    <h2>Operações com dois números</h2>
+                    <p class="lead">Informe <strong>a</strong> e <strong>b</strong> e veja todas as operações de uma vez: as do n7 (soma, potência, “% de”, raiz, div e mod) e mais MDC, MMC, logaritmo, porcentagens e médias.</p>
+                    <div class="calc-grid">
+                        <label>a <input type="text" id="op-a" value="12" inputmode="decimal"></label>
+                        <label>b <input type="text" id="op-b" value="8" inputmode="decimal"></label>
+                        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="op-troca">⇄ Trocar a e b</button></label>
+                    </div>
+                    <div class="calc-out" id="op-out"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Equação do 2º grau ==================== -->
+            <section class="page" id="page-equacao" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Equações</span>
+                    <h2>Equação do 2º grau</h2>
+                    <p class="lead">Resolva <strong>ax² + bx + c = 0</strong> pelos coeficientes, monte a equação a partir das raízes ou resolva uma <strong>biquadrada</strong> ax⁴ + bx² + c = 0. Mostra Δ, raízes (reais ou complexas), soma, produto, vértice, forma fatorada e o gráfico.</p>
+                    <div class="seg" role="tablist" id="eq-modo">
+                        <button type="button" data-modo="coef" role="tab">Pelos coeficientes a, b, c</button>
+                        <button type="button" data-modo="raizes" role="tab">Pelas raízes x′ e x″</button>
+                        <button type="button" data-modo="biq" role="tab">Biquadrada</button>
+                    </div>
+                    <div class="formula eq-formula" id="eq-formula"></div>
+                    <div class="calc-grid" id="eq-coef">
+                        <label>a <input type="text" id="eq-a" value="1" inputmode="decimal"></label>
+                        <label>b <input type="text" id="eq-b" value="-5" inputmode="decimal"></label>
+                        <label>c <input type="text" id="eq-c" value="6" inputmode="decimal"></label>
+                    </div>
+                    <div class="calc-grid" id="eq-raiz" hidden>
+                        <label>a (abertura) <input type="text" id="eq-ra" value="1" inputmode="decimal"></label>
+                        <label>x′ <input type="text" id="eq-r1" value="2" inputmode="decimal"></label>
+                        <label>x″ <input type="text" id="eq-r2" value="3" inputmode="decimal"></label>
+                    </div>
+                    <div class="calc-out" id="eq-out"></div>
+                    <div class="plot-box" id="eq-graf"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Sistemas lineares ==================== -->
+            <section class="page" id="page-sistemas" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Sistemas lineares</span>
+                    <h2>Equações lineares (sistemas)</h2>
+                    <p class="lead">Escolha o número de incógnitas e preencha os coeficientes e o termo independente (T.I.). As contas são feitas com <strong>frações exatas</strong>, então o resultado não tem erro de arredondamento. Aceita decimais (1,5) e frações (2/3).</p>
+                    <div class="calc-grid">
+                        <label>Número de incógnitas
+                            <select id="sl-n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+                        </label>
+                        <label>Método (passo a passo)
+                            <select id="sl-metodo">
+                                <option value="pratico">Método prático</option>
+                                <option value="gauss">Gauss (multiplicadores)</option>
+                                <option value="jordan">Gauss-Jordan</option>
+                                <option value="cramer">Regra de Cramer</option>
+                            </select>
+                        </label>
+                        <label>Exemplos
+                            <select id="sl-exemplo">
+                                <option value="">Escolha…</option>
+                                <option value="4">Exemplo com 4 incógnitas</option>
+                                <option value="3">Exemplo com 3 incógnitas</option>
+                                <option value="2">Exemplo com 2 incógnitas</option>
+                                <option value="spi">Infinitas soluções (SPI)</option>
+                                <option value="si">Sem solução (SI)</option>
+                                <option value="aleatorio">🎲 Aleatório com solução inteira</option>
+                            </select>
+                        </label>
+                        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="sl-limpar">Limpar tabela</button></label>
+                    </div>
+                    <div class="mat-wrap"><table class="mat-input" id="sl-grid"></table></div>
+                    <div class="calc-out" id="sl-out"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Interpolação ==================== -->
+            <section class="page" id="page-interpolacao" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Interpolação</span>
+                    <h2>Interpolação polinomial (Newton)</h2>
+                    <p class="lead">Informe os pontos (x, y) conhecidos e os valores de x que quer estimar. O MathAcs monta a tabela de <strong>diferenças divididas</strong>, o polinômio interpolador de Newton, a forma expandida e o gráfico.</p>
+                    <div class="formula small-formula">P(x) = a₀ + a₁(x − x₁) + a₂(x − x₁)(x − x₂) + … + aₙ(x − x₁)(x − x₂)…(x − xₙ)</div>
+                    <div class="calc-grid">
+                        <label>Quantidade de pontos
+                            <select id="ip-n"></select>
+                        </label>
+                        <label>Interpolar em x = <input type="text" id="ip-x" value="1,6" title="Vários valores separados por ponto e vírgula: 1,6; 2,1"></label>
+                        <label>Casas decimais
+                            <select id="ip-casas"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>15</option><option>20</option></select>
+                        </label>
+                        <label>Exemplos
+                            <select id="ip-exemplo">
+                                <option value="">Escolha…</option>
+                                <option value="planilha">Planilha (P(1,6))</option>
+                                <option value="quadrado">y = x² (3 pontos)</option>
+                                <option value="seno">sen(x) em graus</option>
+                                <option value="runge">Runge: 1/(1 + 25x²)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="mat-wrap"><table class="mat-input" id="ip-grid"></table></div>
+                    <div class="calc-out" id="ip-out"></div>
+                    <div class="plot-box" id="ip-graf"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Bases numéricas ==================== -->
+            <section class="page" id="page-bases" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Bases numéricas</span>
+                    <h2>Decimal, hexadecimal, octal e binário</h2>
+                    <p class="lead">Digite em qualquer campo: os outros mudam na hora. Aceita números negativos, parte fracionária (ex.: <code>1010,101</code> em binário) e números de qualquer tamanho.</p>
+                    <div class="base-grid">
+                        <label class="base-field"><span>Decimal <small>(base 10)</small></span><input type="text" id="b-dec" data-base="10" value="2006" spellcheck="false" autocomplete="off"></label>
+                        <label class="base-field"><span>Hexadecimal <small>(base 16)</small></span><input type="text" id="b-hex" data-base="16" spellcheck="false" autocomplete="off"></label>
+                        <label class="base-field"><span>Octal <small>(base 8)</small></span><input type="text" id="b-oct" data-base="8" spellcheck="false" autocomplete="off"></label>
+                        <label class="base-field"><span>Binário <small>(base 2)</small></span><input type="text" id="b-bin" data-base="2" spellcheck="false" autocomplete="off"></label>
+                        <label class="base-field"><span>Outra base <select id="b-base"></select></span><input type="text" id="b-n" data-base="custom" spellcheck="false" autocomplete="off"></label>
+                    </div>
+                    <div class="calc-out" id="b-erro"></div>
+
+                    <section class="calc-box">
+                        <h3>Bits (inteiros)</h3>
+                        <div class="calc-grid">
+                            <label>Tamanho
+                                <select id="b-bits"><option value="8">8 bits (byte)</option><option value="16" selected>16 bits</option><option value="32">32 bits</option><option value="64">64 bits</option></select>
+                            </label>
+                            <label class="check"><input type="checkbox" id="b-sinal" checked> Com sinal (complemento de 2)</label>
+                        </div>
+                        <div id="b-bitview"></div>
+                        <p class="calc-note">Toque num bit para ligar ou desligar.</p>
+                    </section>
+
+                    <section class="calc-box">
+                        <h3>Passo a passo</h3>
+                        <div class="calc-grid">
+                            <label>Mostrar a conversão para
+                                <select id="b-passo"><option value="2">Binário</option><option value="8">Octal</option><option value="16" selected>Hexadecimal</option><option value="10">Decimal (de binário)</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-out" id="b-passos"></div>
+                    </section>
+
+                    <section class="calc-box">
+                        <h3>Operações bit a bit e aritmética</h3>
+                        <div class="calc-grid">
+                            <label>Base dos valores
+                                <select id="bo-base"><option value="10">Decimal</option><option value="16" selected>Hexadecimal</option><option value="8">Octal</option><option value="2">Binário</option></select>
+                            </label>
+                            <label>A <input type="text" id="bo-a" value="F0" spellcheck="false"></label>
+                            <label>B <input type="text" id="bo-b" value="3C" spellcheck="false"></label>
+                            <label>Deslocar (n bits) <input type="number" id="bo-n" value="2" min="0" max="256"></label>
+                        </div>
+                        <div class="calc-out" id="bo-out"></div>
+                    </section>
+                </div>
+            </section>
+
+            <!-- ==================== Conversões ==================== -->
+            <section class="page" id="page-conversoes" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Conversões</span>
+                    <h2>Conversões de unidades</h2>
+                    <p class="lead">Temperatura (as 5 escalas do n7: Celsius, Fahrenheit, Kelvin, Rankine e Réaumur) e mais comprimento, área, volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados.</p>
+                    <div class="calc-grid">
+                        <label>Grandeza <select id="cv-cat"></select></label>
+                        <label>Valor <input type="text" id="cv-valor" value="100" inputmode="decimal"></label>
+                        <label>Unidade <select id="cv-unid"></select></label>
+                        <label>Casas decimais <select id="cv-casas"><option>2</option><option>4</option><option selected>6</option><option>10</option></select></label>
+                    </div>
+                    <div class="calc-out" id="cv-out"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Tutorial ==================== -->
+            <section class="page tutorial" id="page-tutorial" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Matemática do MathAcs</h2>
+                    <p class="lead">Cada capítulo traz o <strong>conceito</strong>, o <strong>desenvolvimento teórico</strong>, as <strong>fórmulas</strong>, um <strong>exemplo</strong> e <strong>onde usar no MathAcs</strong>. No fim há exercícios resolvidos.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial" data-ir="tut-operacoes">1. Potência, raiz, logaritmo, MDC e MMC</a>
+                        <a href="#tutorial" data-ir="tut-primeiro">2. Equação do 1º grau</a>
+                        <a href="#tutorial" data-ir="tut-segundo">3. Equação do 2º grau (Bhaskara)</a>
+                        <a href="#tutorial" data-ir="tut-biq">4. Equação biquadrada</a>
+                        <a href="#tutorial" data-ir="tut-sistemas">5. Sistemas lineares</a>
+                        <a href="#tutorial" data-ir="tut-pratico">6. Escalonamento: Gauss e o método prático</a>
+                        <a href="#tutorial" data-ir="tut-cramer">7. Determinante e regra de Cramer</a>
+                        <a href="#tutorial" data-ir="tut-interp">8. Interpolação polinomial de Newton</a>
+                        <a href="#tutorial" data-ir="tut-bases">9. Sistemas de numeração</a>
+                        <a href="#tutorial" data-ir="tut-bits">10. Complemento de 2 e operações bit a bit</a>
+                        <a href="#tutorial" data-ir="tut-unidades">11. Conversão de unidades e temperatura</a>
+                        <a href="#tutorial" data-ir="tut-algoritmos">12. Algoritmos usados no aplicativo</a>
+                        <a href="#tutorial" data-ir="tut-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="tut-operacoes">
+                        <h3>1. Potência, raiz, logaritmo, MDC e MMC</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Potência</strong> aⁿ é a multiplicação de <em>n</em> fatores iguais a <em>a</em>. A <strong>raiz</strong> de índice <em>n</em> é a operação inversa da potência e o <strong>logaritmo</strong> é o expoente: log<sub>a</sub> b = x quer dizer aˣ = b.</p>
+                        <h4>Desenvolvimento teórico</h4>
+                        <p>Das propriedades aᵐ·aⁿ = aᵐ⁺ⁿ e (aᵐ)ⁿ = aᵐⁿ vêm a⁰ = 1, a⁻ⁿ = 1/aⁿ e a<sup>1/n</sup> = ⁿ√a. Por isso qualquer raiz pode ser escrita como potência, e qualquer potência pode ser calculada com logaritmos: aᵇ = e<sup>b·ln a</sup> — a mesma fórmula do n7 em Delphi (<code>Exp(Ln(a)*b)</code>). A <strong>mudança de base</strong> permite calcular qualquer logaritmo com ln ou log.</p>
+                        <p>O <strong>MDC</strong> (máximo divisor comum) sai do <strong>algoritmo de Euclides</strong>: mdc(a, b) = mdc(b, a mod b), até o resto ser zero. O <strong>MMC</strong> vem do MDC: mmc(a, b) = |a·b| / mdc(a, b). A <strong>divisão inteira</strong> dá o quociente q e o resto r com a = b·q + r.</p>
+                        <div class="tut-formula">aᵇ = e<sup>b·ln a</sup> &nbsp;|&nbsp; ⁿ√b = b<sup>1/n</sup> &nbsp;|&nbsp; log<sub>a</sub> b = ln b / ln a &nbsp;|&nbsp; mdc(a, b) = mdc(b, a mod b) &nbsp;|&nbsp; mmc = |a·b| / mdc</div>
+                        <h4>Exemplo</h4>
+                        <p>mdc(84, 36): 84 = 36·2 + 12; 36 = 12·3 + 0 → mdc = 12 e mmc = 84·36/12 = 252. log₂ 1024 = ln 1024 / ln 2 = 10. ³√27 = 27<sup>1/3</sup> = 3.</p>
+                        <h4>Porcentagem</h4>
+                        <p>“a% de b” = a·b/100 (a operação do n7). “a é quantos % de b” = a/b·100. A <strong>variação percentual</strong> de a para b é (b − a)/a·100.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Página <a href="#operacoes">Operações</a> (todas as contas com a e b de uma vez, com o passo a passo do MDC) e a <a href="#calculadora">Calculadora</a> (<code>raiz(n; x)</code>, <code>log(a; b)</code>, <code>mdc(a; b)</code>, <code>mmc(a; b)</code>).</p>
+                    </article>
+
+                    <article class="tut" id="tut-primeiro">
+                        <h3>2. Equação do 1º grau</h3>
+                        <h4>Conceito</h4>
+                        <p>É toda equação que pode ser escrita como <strong>ax + b = 0</strong>, com a ≠ 0. Tem sempre uma única raiz.</p>
+                        <h4>Desenvolvimento teórico</h4>
+                        <p>Somando −b aos dois lados e dividindo por a (a ≠ 0) isola-se x. Se a = 0: com b = 0 qualquer x serve (infinitas soluções); com b ≠ 0 não há solução. O gráfico de y = ax + b é uma reta de inclinação a, que corta o eixo x na raiz.</p>
+                        <div class="tut-formula">ax + b = 0 &nbsp;⇒&nbsp; x = −b/a</div>
+                        <h4>No MathAcs</h4>
+                        <p>Na <a href="#equacao">Equação do 2º grau</a>, com a = 0 a equação bx + c = 0 é resolvida como do 1º grau (x = −c/b), como no n7.</p>
+                    </article>
+
+                    <article class="tut" id="tut-segundo">
+                        <h3>3. Equação do 2º grau (fórmula de Bhaskara)</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>ax² + bx + c = 0</strong>, com a, b, c reais e a ≠ 0. É <em>incompleta</em> quando b = 0 (ax² + c = 0), c = 0 (ax² + bx = 0) ou b = c = 0 (ax² = 0).</p>
+                        <h4>Desenvolvimento teórico (completando o quadrado)</h4>
+                        <p>Dividindo por a: x² + (b/a)x = −c/a. Somando (b/2a)² dos dois lados o lado esquerdo vira um quadrado perfeito: (x + b/2a)² = (b² − 4ac)/4a². Extraindo a raiz chega-se à fórmula. O radicando <strong>Δ = b² − 4ac</strong> é o <strong>discriminante</strong>:</p>
+                        <ul>
+                            <li>Δ &gt; 0: duas raízes reais diferentes;</li>
+                            <li>Δ = 0: duas raízes reais iguais (raiz dupla);</li>
+                            <li>Δ &lt; 0: nenhuma raiz real — há duas raízes <strong>complexas conjugadas</strong> x = −b/2a ± i·√(−Δ)/2a.</li>
+                        </ul>
+                        <div class="tut-formula">Δ = b² − 4ac &nbsp;|&nbsp; x = (−b ± √Δ) / (2a) &nbsp;|&nbsp; S = x′ + x″ = −b/a &nbsp;|&nbsp; P = x′·x″ = c/a</div>
+                        <h4>Composição e forma fatorada</h4>
+                        <p>Conhecidas as raízes, a equação é <strong>x² − Sx + P = 0</strong> (com a = 1), ou em geral <strong>a(x − x′)(x − x″) = 0</strong>, que desenvolvida dá ax² − a(x′ + x″)x + a·x′·x″.</p>
+                        <h4>Vértice e gráfico</h4>
+                        <p>O gráfico de y = ax² + bx + c é uma parábola, com a concavidade para cima se a &gt; 0 e para baixo se a &lt; 0. O vértice é o ponto de mínimo (ou máximo): <strong>xᵥ = −b/2a</strong> e <strong>yᵥ = −Δ/4a</strong>. A parábola corta o eixo y em c.</p>
+                        <h4>Exemplo</h4>
+                        <p>x² − 5x + 6 = 0: Δ = 25 − 24 = 1; x = (5 ± 1)/2 → x′ = 2 e x″ = 3. S = 5, P = 6, vértice (2,5; −0,25), forma fatorada (x − 2)(x − 3).</p>
+                        <h4>No MathAcs</h4>
+                        <p>A página <a href="#equacao">Equação do 2º grau</a> traz os dois modos do n7 (pelos coeficientes e pelas raízes). Uma correção em relação ao programa em Delphi: lá as raízes eram calculadas como <code>(-b - sqrt(Delta))/2*a</code>, o que divide por 2 e <em>multiplica</em> por a — só dá certo quando a = 1. Aqui o cálculo é (−b ± √Δ)/(2a). Também foram acrescentados as raízes complexas, a forma fatorada, a concavidade e o gráfico.</p>
+                    </article>
+
+                    <article class="tut" id="tut-biq">
+                        <h3>4. Equação biquadrada</h3>
+                        <h4>Conceito</h4>
+                        <p>É a equação do 4º grau <strong>ax⁴ + bx² + c = 0</strong>, sem os termos de grau ímpar.</p>
+                        <h4>Desenvolvimento teórico</h4>
+                        <p>Com a troca de variável <strong>y = x²</strong> ela vira a equação do 2º grau ay² + by + c = 0. Para cada raiz y ≥ 0 obtêm-se as raízes x = ±√y; uma raiz y negativa não dá raiz real. Por isso a biquadrada tem 0, 1, 2, 3 ou 4 raízes reais distintas.</p>
+                        <div class="tut-formula">ax⁴ + bx² + c = 0 &nbsp;→&nbsp; y = x² &nbsp;→&nbsp; ay² + by + c = 0 &nbsp;→&nbsp; x = ±√y′, ±√y″</div>
+                        <h4>Exemplo</h4>
+                        <p>x⁴ − 5x² + 4 = 0 → y² − 5y + 4 = 0 → y = 1 ou y = 4 → x = ±1 e x = ±2.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Biquadrada</strong> da <a href="#equacao">Equação do 2º grau</a>.</p>
+                    </article>
+
+                    <article class="tut" id="tut-sistemas">
+                        <h3>5. Sistemas lineares</h3>
+                        <h4>Conceito</h4>
+                        <p>Um sistema linear é um conjunto de equações do 1º grau com as mesmas incógnitas x₁, x₂, …, xₙ. Na forma matricial, <strong>A·x = b</strong>: A é a matriz dos coeficientes e b a coluna dos <strong>termos independentes</strong> (T.I.). A matriz [A | b] é a <strong>matriz aumentada</strong>.</p>
+                        <h4>Classificação</h4>
+                        <ul>
+                            <li><strong>SPD</strong> — possível e determinado: uma única solução (det A ≠ 0);</li>
+                            <li><strong>SPI</strong> — possível e indeterminado: infinitas soluções (posto de A = posto de [A | b] &lt; n);</li>
+                            <li><strong>SI</strong> — impossível: nenhuma solução (posto de A &lt; posto de [A | b]).</li>
+                        </ul>
+                        <p>Essa é a regra de <strong>Rouché–Capelli</strong>: o <em>posto</em> é o número de linhas não nulas depois do escalonamento.</p>
+                        <h4>Verificação</h4>
+                        <p>Substituindo a solução em cada equação o lado esquerdo tem de dar o T.I. No MathAcs essa verificação (V/F) é feita com frações exatas, então um “V” é garantido.</p>
+                    </article>
+
+                    <article class="tut" id="tut-pratico">
+                        <h3>6. Escalonamento: Gauss e o método prático</h3>
+                        <h4>Conceito</h4>
+                        <p>Escalonar é usar <strong>operações elementares</strong> nas linhas (trocar duas linhas, multiplicar uma linha por um número ≠ 0, somar a uma linha um múltiplo de outra) até a matriz ficar <strong>triangular</strong>. Essas operações não mudam as soluções.</p>
+                        <h4>Gauss com multiplicadores</h4>
+                        <p>Na etapa k o elemento aₖₖ é o <strong>pivô</strong>. Para cada linha i abaixo, calcula-se o multiplicador <strong>Mᵢₖ = −aᵢₖ/aₖₖ</strong> e faz-se <strong>Lᵢ ← Lᵢ + Mᵢₖ·Lₖ</strong>, zerando a coluna k. Se o pivô for 0, troca-se com uma linha de baixo que tenha elemento não nulo. No fim resolve-se de baixo para cima (<strong>substituição regressiva</strong>): xₙ = bₙ/aₙₙ, depois xₙ₋₁, e assim por diante.</p>
+                        <div class="tut-formula">Mᵢₖ = −aᵢₖ / aₖₖ &nbsp;|&nbsp; Lᵢ ← Lᵢ + Mᵢₖ·Lₖ &nbsp;|&nbsp; xᵢ = (bᵢ − Σⱼ₌ᵢ₊₁ⁿ aᵢⱼ·xⱼ) / aᵢᵢ</div>
+                        <h4>Método prático (multiplicação em cruz)</h4>
+                        <p>Em vez de dividir pelo pivô, multiplica-se em cruz: <strong>Lᵢ ← aₖₖ·Lᵢ − aᵢₖ·Lₖ</strong>. Cada novo elemento é um “determinante 2×2” (aₖₖ·aᵢⱼ − aₖⱼ·aᵢₖ). Com coeficientes inteiros, todas as contas ficam inteiras — sem frações no caminho, por isso é prático à mão.</p>
+                        <h4>Gauss-Jordan</h4>
+                        <p>Continua o escalonamento também <em>acima</em> do pivô e divide cada linha pelo seu pivô, até A virar a matriz identidade: a coluna do T.I. passa a ser a própria solução.</p>
+                        <h4>Exemplo (3 incógnitas)</h4>
+                        <p>x + y + z = 1; x − y − z = 1; 2x + 3y − 4z = 9. M₂₁ = −1, M₃₁ = −2: L₂ = (0, −2, −2 | 0), L₃ = (0, 1, −6 | 7). M₃₂ = 1/2: L₃ = (0, 0, −7 | 7) → z = −1, y = 1, x = 1.</p>
+                        <h4>No MathAcs</h4>
+                        <p>A página <a href="#sistemas">Sistemas lineares</a> resolve de 2 a 8 incógnitas e mostra cada matriz intermediária com a operação feita, no método escolhido.</p>
+                    </article>
+
+                    <article class="tut" id="tut-cramer">
+                        <h3>7. Determinante e regra de Cramer</h3>
+                        <h4>Conceito</h4>
+                        <p>O <strong>determinante</strong> é um número associado a uma matriz quadrada que diz se ela é invertível (det ≠ 0). Para 2×2: det = a₁₁a₂₂ − a₁₂a₂₁.</p>
+                        <h4>Desenvolvimento teórico</h4>
+                        <p>Trocar duas linhas troca o sinal do determinante; somar a uma linha um múltiplo de outra não o altera. Logo, depois do escalonamento de Gauss, det A = (−1)<sup>trocas</sup> × produto dos pivôs. A <strong>regra de Cramer</strong> dá cada incógnita como uma razão de determinantes: Aᵢ é a matriz A com a coluna i trocada pelos T.I.</p>
+                        <div class="tut-formula">xᵢ = det Aᵢ / det A &nbsp;&nbsp;(det A ≠ 0)</div>
+                        <h4>No MathAcs</h4>
+                        <p>O determinante aparece sempre no resultado dos <a href="#sistemas">Sistemas lineares</a>; o método “Regra de Cramer” mostra cada det Aᵢ.</p>
+                    </article>
+
+                    <article class="tut" id="tut-interp">
+                        <h3>8. Interpolação polinomial de Newton</h3>
+                        <h4>Conceito</h4>
+                        <p>Interpolar é estimar valores <em>entre</em> pontos conhecidos de uma tabela (x₁, y₁), …, (xₙ, yₙ). Por n pontos com x distintos passa <strong>um único polinômio</strong> de grau ≤ n − 1, o polinômio interpolador.</p>
+                        <h4>Desenvolvimento teórico: diferenças divididas</h4>
+                        <p>Newton escreve o polinômio numa forma em que cada termo novo não altera os anteriores:</p>
+                        <div class="tut-formula">P(x) = a₀ + a₁(x − x₁) + a₂(x − x₁)(x − x₂) + … + aₙ₋₁(x − x₁)…(x − xₙ₋₁)</div>
+                        <p>Os coeficientes são as <strong>diferenças divididas</strong>: a ordem 0 é o próprio y; cada ordem seguinte é a diferença entre dois valores vizinhos da ordem anterior, dividida pela distância entre os x das pontas:</p>
+                        <div class="tut-formula">f[xᵢ] = yᵢ &nbsp;|&nbsp; f[xᵢ, …, xᵢ₊ₖ] = (f[xᵢ₊₁, …, xᵢ₊ₖ] − f[xᵢ, …, xᵢ₊ₖ₋₁]) / (xᵢ₊ₖ − xᵢ) &nbsp;|&nbsp; aₖ = f[x₁, …, xₖ₊₁]</div>
+                        <p>Os aₖ são a diagonal de cima da tabela (ORD1, ORD2, … da planilha). Acrescentar um ponto só acrescenta um termo. A forma de <strong>Lagrange</strong>, P(x) = Σ yᵢ·Πⱼ≠ᵢ (x − xⱼ)/(xᵢ − xⱼ), dá o mesmo polinômio e serve de conferência.</p>
+                        <h4>Erro e cuidados</h4>
+                        <p>Se os dados vêm de uma função f suave, o erro é f(x) − P(x) = f⁽ⁿ⁾(ξ)/n! · (x − x₁)…(x − xₙ). Ele cresce fora do intervalo dos dados (<strong>extrapolação</strong>) e, com muitos pontos igualmente espaçados, o polinômio pode oscilar nas pontas (<strong>fenômeno de Runge</strong>). Prefira poucos pontos próximos do x procurado.</p>
+                        <h4>Exemplo (planilha)</h4>
+                        <p>Pontos (1,5; 88,39), (1,75; 65,3), (2; 50), (2,25; 39,5), (2,5; 32). Coeficientes: a₀ = 88,39, a₁ = −92,36, a₂ = 62,32, a₃ ≈ −31,8933, a₄ ≈ 12,6933. Interpolando em x = 1,6: P(1,6) = 88,39 − 9,236 − 0,9348 − 0,19136 − 0,049504 ≈ <strong>77,9783</strong>.</p>
+                        <h4>No MathAcs</h4>
+                        <p>A página <a href="#interpolacao">Interpolação</a> aceita de 2 a 15 pontos (a planilha ia até 6), vários valores de x de uma vez, mostra a tabela de diferenças divididas, o polinômio nas formas de Newton e expandida, o gráfico e a conferência por Lagrange. As contas são exatas (frações); o arredondamento só vale para mostrar os números.</p>
+                    </article>
+
+                    <article class="tut" id="tut-bases">
+                        <h3>9. Sistemas de numeração</h3>
+                        <h4>Conceito</h4>
+                        <p>Num sistema <strong>posicional</strong> de base b, cada algarismo vale o seu valor vezes uma potência de b conforme a posição. Base 10 (decimal) usa 0–9; base 2 (binário) usa 0 e 1; base 8 (octal) 0–7; base 16 (hexadecimal) 0–9 e A–F (A = 10, …, F = 15).</p>
+                        <div class="tut-formula">(dₙ…d₁d₀,d₋₁d₋₂…)ᵦ = Σ dᵢ·bⁱ</div>
+                        <h4>Conversões</h4>
+                        <ul>
+                            <li><strong>Base b → decimal:</strong> soma dos algarismos vezes as potências (ou pelo esquema de Horner: ((d₃·b + d₂)·b + d₁)·b + d₀).</li>
+                            <li><strong>Decimal → base b (parte inteira):</strong> <strong>divisões sucessivas</strong> por b; os restos, lidos de baixo para cima, são os algarismos.</li>
+                            <li><strong>Decimal → base b (parte fracionária):</strong> <strong>multiplicações sucessivas</strong> por b; as partes inteiras, lidas de cima para baixo, são os algarismos. Ex.: 0,1 em binário é a dízima 0,0001100110011…</li>
+                            <li><strong>Binário ↔ hexadecimal/octal:</strong> como 16 = 2⁴ e 8 = 2³, basta agrupar os bits de 4 em 4 (hex) ou de 3 em 3 (octal) a partir da vírgula.</li>
+                        </ul>
+                        <h4>Exemplo</h4>
+                        <p>2006 ÷ 16 = 125 resto 6; 125 ÷ 16 = 7 resto 13 (D); 7 ÷ 16 = 0 resto 7 → 2006 = 7D6₁₆ = 0111 1101 0110₂ = 3726₈.</p>
+                        <h4>No MathAcs</h4>
+                        <p>A página <a href="#bases">Bases numéricas</a> converte entre decimal, hexadecimal, octal, binário e qualquer base de 2 a 36, com o passo a passo das divisões ou da soma das potências — a conversão Decimal/Hexadecimal/Binário que o n7 tinha, agora também com octal, frações e números de qualquer tamanho.</p>
+                    </article>
+
+                    <article class="tut" id="tut-bits">
+                        <h3>10. Complemento de 2 e operações bit a bit</h3>
+                        <h4>Conceito</h4>
+                        <p>Computadores guardam inteiros com um número fixo de bits. No <strong>complemento de 2</strong>, o bit mais à esquerda tem peso negativo (−2ⁿ⁻¹): com 8 bits os valores vão de −128 a 127.</p>
+                        <h4>Desenvolvimento teórico</h4>
+                        <p>Para obter −x: inverta todos os bits de x e some 1 (equivale a 2ⁿ − x). Assim a soma comum de binários já funciona para negativos. Operações bit a bit: <strong>AND</strong> (1 só se os dois forem 1), <strong>OR</strong> (1 se algum for 1), <strong>XOR</strong> (1 se forem diferentes), <strong>NOT</strong> (inverte), deslocamento à esquerda (×2ⁿ) e à direita (÷2ⁿ inteiro).</p>
+                        <div class="tut-formula">−x = NOT x + 1 = 2ⁿ − x &nbsp;|&nbsp; x &lt;&lt; n = x·2ⁿ &nbsp;|&nbsp; x &gt;&gt; n = ⌊x / 2ⁿ⌋</div>
+                        <h4>Exemplo</h4>
+                        <p>−5 em 8 bits: 5 = 00000101 → NOT = 11111010 → +1 = 11111011 (FB₁₆). F0₁₆ AND 3C₁₆ = 30₁₆; F0 OR 3C = FC; F0 XOR 3C = CC.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Na página <a href="#bases">Bases numéricas</a>: o quadro de bits (8, 16, 32 ou 64, com ou sem sinal) e as operações bit a bit.</p>
+                    </article>
+
+                    <article class="tut" id="tut-unidades">
+                        <h3>11. Conversão de unidades e temperatura</h3>
+                        <h4>Conceito</h4>
+                        <p>Converter é multiplicar pelo <strong>fator de conversão</strong> (uma fração igual a 1, como 1000 m / 1 km). O MathAcs leva o valor para a unidade-base do SI e dela para todas as outras.</p>
+                        <h4>Temperatura</h4>
+                        <p>As escalas de temperatura têm zeros diferentes, então não basta multiplicar: é uma relação <em>afim</em>. Pelos pontos de fusão e ebulição da água (0 °C e 100 °C = 32 °F e 212 °F = 0 °Ré e 80 °Ré) chega-se a:</p>
+                        <div class="tut-formula">C/5 = (F − 32)/9 = (K − 273,15)/5 = (Ra − 491,67)/9 = Ré/4</div>
+                        <p>Kelvin e Rankine são escalas absolutas (começam no zero absoluto). Observação: o símbolo do kelvin é só <strong>K</strong>, sem o grau (o n7 mostrava “°K”).</p>
+                        <h4>Exemplo</h4>
+                        <p>100 °C = 212 °F = 373,15 K = 671,67 °Ra = 80 °Ré. 1 alqueire baiano = 96.800 m² = 9,68 ha.</p>
+                        <h4>No MathAcs</h4>
+                        <p>A página <a href="#conversoes">Conversões</a> mostra o valor em todas as unidades da grandeza escolhida.</p>
+                    </article>
+
+                    <article class="tut" id="tut-algoritmos">
+                        <h3>12. Algoritmos usados no aplicativo</h3>
+                        <ul>
+                            <li><strong>Análise sintática recursiva (calculadora):</strong> a expressão é lida por uma gramática com níveis de precedência — soma/subtração, multiplicação/divisão, sinal, potência (associativa à direita: 2^3^2 = 2⁹) e sufixos (!, %, ², ³). Não usa <code>eval</code>.</li>
+                            <li><strong>Frações exatas com BigInt:</strong> sistemas, interpolação e bases trabalham com frações p/q de inteiros de tamanho ilimitado, simplificadas pelo MDC (Euclides). Por isso 1/3 + 1/6 dá exatamente 1/2 e a verificação do sistema é exata.</li>
+                            <li><strong>Escalonamento exato:</strong> Gauss, Gauss-Jordan, método prático (fração livre) e Cramer, com troca de linhas quando o pivô é zero e o posto para classificar SPD/SPI/SI.</li>
+                            <li><strong>Diferenças divididas:</strong> tabela triangular em O(n²); o polinômio expandido sai multiplicando os fatores (x − xᵢ) um a um; a avaliação usa o esquema de Horner.</li>
+                            <li><strong>Mudança de base:</strong> divisões sucessivas com BigInt (inteiros de qualquer tamanho) e multiplicações sucessivas para a parte fracionária, com detecção de dízima.</li>
+                            <li><strong>Gráficos:</strong> a função é amostrada em 400 pontos e desenhada em SVG, com escala automática e grade em passos “redondos” (1, 2 ou 5 × 10ⁿ).</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="tut-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <details><summary>1. Resolva 2x² − 8x + 6 = 0.</summary><p>Δ = 64 − 48 = 16; x = (8 ± 4)/4 → x′ = 1 e x″ = 3. Repare: com a fórmula do n7 (…/2*a) daria (8 ± 4)/2·2 = 6 e 12, que estão errados.</p></details>
+                        <details><summary>2. Monte a equação cujas raízes são −1 e 4.</summary><p>S = 3 e P = −4 → x² − 3x − 4 = 0.</p></details>
+                        <details><summary>3. Resolva x² + 2x + 5 = 0.</summary><p>Δ = 4 − 20 = −16 &lt; 0: sem raízes reais; raízes complexas x = −1 ± 2i.</p></details>
+                        <details><summary>4. Resolva 2x + y = 3 e x − 2y = 4.</summary><p>Método prático: L₂ ← 2·L₂ − 1·L₁ = (0, −5 | 5) → y = −1; 2x − 1 = 3 → x = 2.</p></details>
+                        <details><summary>5. Converta 0,625 para binário.</summary><p>0,625·2 = 1,25 → 1; 0,25·2 = 0,5 → 0; 0,5·2 = 1,0 → 1. Resultado 0,101₂.</p></details>
+                        <details><summary>6. Qual a temperatura em que Celsius e Fahrenheit coincidem?</summary><p>C = F: C/5 = (C − 32)/9 → 9C = 5C − 160 → C = −40. Ou seja, −40 °C = −40 °F.</p></details>
+                        <details><summary>7. Pela tabela (0; 1), (1; 3), (2; 7), estime y em x = 1,5.</summary><p>a₀ = 1; f[x₁,x₂] = 2, f[x₂,x₃] = 4; a₂ = (4 − 2)/(2 − 0) = 1. P(x) = 1 + 2x + x(x − 1) = x² + x + 1 → P(1,5) = 4,75.</p></details>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== Sobre ==================== -->
+            <section class="page about" id="page-sobre" hidden>
+                <div class="page-inner">
+                    <span class="about-logo" data-logo></span>
+                    <span class="badge">Sobre</span>
+                    <h2>Sobre o MathAcs</h2>
+                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
+                    <p>
+                        O MathAcs reúne a parte matemática do programa <strong>n7</strong>, escrito em Delphi (versão 1.50, 21/03/2006, Salvador-BA):
+                        a calculadora, as operações com dois números, a equação do 2º grau pelos coeficientes e pelas raízes,
+                        a conversão de temperaturas e a conversão Decimal/Hexadecimal/Binário. A ela juntou-se a planilha
+                        de <strong>Interpolação</strong> por diferenças divididas, e uma ferramenta completa de sistemas de equações lineares.
+                    </p>
+                    <p>
+                        Novidades da versão web: expressões completas com parênteses e histórico, raízes complexas e gráfico da parábola,
+                        equação biquadrada, sistemas de até 8 incógnitas com frações exatas, Gauss-Jordan e Cramer, interpolação com até
+                        15 pontos e gráfico, octal e qualquer base de 2 a 36, complemento de 2, operações bit a bit e muitas outras unidades.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat"><span class="stat-number" id="stat-tools">7</span><span class="stat-label">Ferramentas</span></div>
+                        <div class="stat"><span class="stat-number">100%</span><span class="stat-label">Gratuito</span></div>
+                        <div class="stat"><span class="stat-number">📱💻</span><span class="stat-label">Celular e PC</span></div>
+                    </div>
+
+                    <h3>Autoria</h3>
+                    <p><strong>Antonino Costa da Silva</strong> · Salvador-BA</p>
+
+                    <h3>Aviso</h3>
+                    <p>
+                        Os resultados são calculados com cuidado, mas confira sempre valores usados em trabalhos, projetos ou provas.
+                        Os campos que você preenche ficam salvos só neste navegador.
+                    </p>
+
+                    <h3>Instale como app</h3>
+                    <p>
+                        O MathAcs funciona offline e pode ser instalado no celular ou no computador.
+                        No Android/Chrome use o botão <strong>Instalar</strong> no topo (ou o menu do navegador → “Instalar app”).
+                        No iPhone/iPad, abra no Safari, toque em <strong>Compartilhar</strong> e depois em
+                        <strong>Adicionar à Tela de Início</strong>.
+                    </p>
+
+                    <h3>Contato e redes sociais</h3>
+                    <div class="contacts">
+                        <a class="contact-btn" href="mailto:antoninocs@yahoo.com.br"><span data-icon="mail"></span> antoninocs@yahoo.com.br</a>
+                        <a class="contact-btn" href="https://github.com/antoninocs1/MathAcs" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span> GitHub</a>
+                        <a class="contact-btn" href="https://promoverobem.blogspot.com/" target="_blank" rel="noopener noreferrer"><span data-icon="globe"></span> Blog</a>
+                        <a class="contact-btn" href="https://instagram.com/promoverobem" target="_blank" rel="noopener noreferrer"><span data-icon="instagram"></span> @promoverobem</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Nos apoie ==================== -->
+            <section class="page support" id="page-apoie" hidden>
+                <div class="page-inner">
+                    <div class="support-kicker"><span data-icon="heart"></span> Nos apoie</div>
+                    <h2>Apoie o MathAcs</h2>
+                    <p class="lead">Ajude-nos a manter o MathAcs gratuito e em constante evolução.</p>
+
+                    <div class="support-pix-card">
+                        <div class="support-pix-brand">
+                            <span class="support-pix-mark">PIX</span>
+                            <span>Doação via PIX</span>
+                        </div>
+                        <div class="support-pix-info">
+                            <span>Chave PIX</span>
+                            <strong id="support-pix-key">71988177989</strong>
+                        </div>
+                        <div class="support-pix-info">
+                            <span>Beneficiário</span>
+                            <strong>Antonino Costa da Silva</strong>
+                        </div>
+                        <button type="button" class="btn-primary" id="support-copy-pix">
+                            <span data-icon="copy"></span> Copiar chave PIX
+                        </button>
+                    </div>
+
+                    <p class="support-thanks" id="support-copy-feedback" aria-live="polite">Obrigado pelo seu apoio!</p>
+
+                    <section class="support-why">
+                        <h3>Por que doar?</h3>
+                        <ul>
+                            <li>Manter o MathAcs gratuito para todos</li>
+                            <li>Financiar novas ferramentas e melhorias</li>
+                            <li>Sustentar os custos de hospedagem</li>
+                            <li>Ajudar a dedicar mais tempo ao desenvolvimento</li>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="install-modal" hidden>
+        <div class="modal pwa-modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
+            <h3 id="install-title">📲 Instalar o MathAcs</h3>
+            <p>Instale o MathAcs para abri-lo como um aplicativo, direto da tela inicial — funciona até sem internet.</p>
+            <ol class="pwa-steps" id="install-steps"></ol>
+            <p class="pwa-note" id="install-note"></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-primary" id="install-ok">Entendi</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="update-toast" id="update-toast" role="status" hidden>
+        <span>Nova versão do MathAcs disponível.</span>
+        <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
+    </div>
+
+    <script src="hub/icons.js?v=1.000"></script>
+    <script src="hub/numeros.js?v=1.000"></script>
+    <script src="hub/hub.js?v=1.000"></script>
+    <script src="hub/calculadora.js?v=1.000"></script>
+    <script src="hub/operacoes.js?v=1.000"></script>
+    <script src="hub/equacao.js?v=1.000"></script>
+    <script src="hub/sistemas.js?v=1.000"></script>
+    <script src="hub/interpolacao.js?v=1.000"></script>
+    <script src="hub/bases.js?v=1.000"></script>
+    <script src="hub/conversoes.js?v=1.000"></script>
+</body>
+</html>

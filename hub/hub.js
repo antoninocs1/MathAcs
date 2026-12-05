@@ -1,0 +1,390 @@
+(() => {
+    const icons = window.MATHACS_ICONS || {};
+
+    const $ = (id) => document.getElementById(id);
+    const root = document.documentElement;
+    const app = document.querySelector(".app");
+    const backdrop = $("backdrop");
+    const title = $("topbar-title");
+    const menuToggle = $("menu-toggle");
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    // Ferramentas do menu e dos cartões da tela inicial.
+    // "Nome (complemento)" vira o nome com o complemento embaixo, em letra menor, no menu.
+    const TOOLS = [
+        { id: "calculadora", title: "Calculadora (científica)", icon: "calc", color: "#3b82f6",
+            desc: "Expressões com parênteses, potências, raízes, logaritmos, trigonometria, fatorial, memória e histórico." },
+        { id: "operacoes", title: "Operações (a e b)", icon: "ops", color: "#14b8a6",
+            desc: "Todas as contas com dois números de uma vez: potência, raiz, % de, div, mod, MDC, MMC, log e médias." },
+        { id: "equacao", title: "Equação do 2º grau", icon: "parabola", color: "#f59e0b",
+            desc: "Bhaskara pelos coeficientes ou pelas raízes, raízes complexas, vértice, forma fatorada, biquadrada e gráfico." },
+        { id: "sistemas", title: "Sistemas lineares", icon: "sistema", color: "#8b5cf6",
+            desc: "De 2 a 8 incógnitas com frações exatas: método prático, Gauss, Gauss-Jordan e Cramer, com verificação." },
+        { id: "interpolacao", title: "Interpolação (Newton)", icon: "interp", color: "#ec4899",
+            desc: "Diferenças divididas, polinômio interpolador de Newton e expandido, vários valores de x e gráfico." },
+        { id: "bases", title: "Bases numéricas", icon: "binario", color: "#22c55e",
+            desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2 e operações bit a bit." },
+        { id: "conversoes", title: "Conversões (de unidades)", icon: "regua", color: "#ef4444",
+            desc: "Temperatura (°C, °F, K, °Ra, °Ré), comprimento, área, volume, massa, tempo, velocidade, pressão, energia e mais." },
+    ];
+
+    const PAGES = {
+        home: { el: $("home"), title: "Início" },
+        tutorial: { el: $("page-tutorial"), title: "Tutorial de Matemática" },
+        sobre: { el: $("page-sobre"), title: "Sobre" },
+        apoie: { el: $("page-apoie"), title: "Nos apoie" },
+    };
+    TOOLS.forEach((t) => (PAGES[t.id] = { el: $(`page-${t.id}`), title: t.title.replace(/\s*\(.+\)$/, ""), tool: t }));
+
+    // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
+    // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
+    const APP_VERSION = "1.000";
+    $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
+
+    const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
+    const THEME_KEY = "mathacs-theme";
+    const GLOW_KEY = "mathacs-glow";
+    const PIX_KEY = "71988177989";
+    const mobileQuery = window.matchMedia("(max-width: 860px)");
+
+    const storage = {
+        get(key) {
+            try { return localStorage.getItem(key); } catch { return null; }
+        },
+        set(key, value) {
+            try { localStorage.setItem(key, value); } catch { /* indisponível */ }
+        },
+    };
+
+    const escapeHtml = (text) =>
+        String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    // ---------- Ícones ----------
+
+    const renderIcons = (scope = document) => {
+        scope.querySelectorAll("[data-icon]").forEach((el) => {
+            const icon = icons[el.dataset.icon];
+            if (icon && !el.firstElementChild) el.innerHTML = icon;
+        });
+        scope.querySelectorAll("[data-logo]").forEach((el) => {
+            if (!el.firstElementChild) el.innerHTML = window.MATHACS_LOGO || "";
+        });
+    };
+
+    // ---------- Menu e cartões ----------
+
+    const menuTitle = (text) => {
+        const m = /^(.+?)\s*\((.+)\)$/.exec(text);
+        return m ? `${escapeHtml(m[1])}<small>${escapeHtml(m[2])}</small>` : escapeHtml(text);
+    };
+
+    const renderMenu = () => {
+        $("tool-list").innerHTML = TOOLS.map((t) => `
+            <a class="game-link" href="#${t.id}" data-page="${t.id}" style="--accent:${t.color}" title="${escapeHtml(t.title)}">
+                <span class="game-link-icon game-icon" aria-hidden="true">${icons[t.icon] || ""}</span>
+                <span class="game-link-title">${menuTitle(t.title)}</span>
+            </a>`).join("");
+
+        $("cards").innerHTML = TOOLS.map((t) => `
+            <a class="card" href="#${t.id}" style="--accent:${t.color}">
+                <span class="card-icon game-icon" aria-hidden="true">${icons[t.icon] || ""}</span>
+                <span class="card-title">${escapeHtml(t.title.replace(/\s*\(.+\)$/, ""))}</span>
+                <span class="card-desc">${escapeHtml(t.desc)}</span>
+                <span class="card-play">Abrir ▶</span>
+            </a>`).join("");
+
+        $("stat-tools").textContent = String(TOOLS.length);
+    };
+
+    // ---------- Navegação ----------
+
+    const openPage = (name) => {
+        const page = PAGES[name];
+        Object.entries(PAGES).forEach(([key, p]) => (p.el.hidden = key !== name));
+        title.textContent = page.title;
+        document.title = name === "home" ? "MathAcs" : `${page.title} · MathAcs`;
+        page.el.scrollTop = 0;
+        // Cada página tem a cor da sua ferramenta no destaque (--accent).
+        if (page.tool) page.el.style.setProperty("--accent", page.tool.color);
+        document.dispatchEvent(new CustomEvent("mathacs-pagina", { detail: name }));
+    };
+
+    const updateActiveLinks = (activeKey) => {
+        document.querySelectorAll(".sidebar .game-link").forEach((link) => {
+            const active = link.dataset.page === activeKey;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+        });
+    };
+
+    const route = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        const page = PAGES[id] ? id : "home";
+        openPage(page);
+        updateActiveLinks(page);
+        closeMobileMenu();
+    };
+
+    // Índices (data-ir): rolam até a seção sem trocar o endereço.
+    document.addEventListener("click", (event) => {
+        const link = event.target.closest("[data-ir]");
+        if (!link) return;
+        event.preventDefault();
+        $(link.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // ---------- Menu lateral ----------
+
+    const setCollapsed = (collapsed) => {
+        app.classList.toggle("collapsed", collapsed);
+        storage.set(COLLAPSED_KEY, collapsed ? "1" : "0");
+    };
+
+    const openMobileMenu = () => {
+        app.classList.add("menu-open");
+        backdrop.hidden = false;
+        menuToggle.setAttribute("aria-expanded", "true");
+    };
+
+    const closeMobileMenu = () => {
+        app.classList.remove("menu-open");
+        backdrop.hidden = true;
+        menuToggle.setAttribute("aria-expanded", "false");
+    };
+
+    $("sidebar-collapse").addEventListener("click", () => setCollapsed(!app.classList.contains("collapsed")));
+    menuToggle.addEventListener("click", () => {
+        if (mobileQuery.matches) {
+            app.classList.contains("menu-open") ? closeMobileMenu() : openMobileMenu();
+        } else {
+            setCollapsed(!app.classList.contains("collapsed"));
+        }
+    });
+    backdrop.addEventListener("click", closeMobileMenu);
+    mobileQuery.addEventListener("change", closeMobileMenu);
+
+    document.querySelectorAll("[data-home]").forEach((link) =>
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            history.pushState(null, "", location.pathname);
+            route();
+        })
+    );
+
+    // ---------- Tema claro/escuro ----------
+
+    const applyTheme = (theme) => {
+        root.setAttribute("data-theme", theme);
+        themeMeta?.setAttribute("content", theme === "light" ? "#f4f6fb" : "#0f1117");
+        const btn = $("btn-theme");
+        const label = theme === "light" ? "Mudar para tema escuro" : "Mudar para tema claro";
+        btn.title = label;
+        btn.setAttribute("aria-label", label);
+    };
+
+    $("btn-theme").addEventListener("click", () => {
+        const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        storage.set(THEME_KEY, next);
+        applyTheme(next);
+    });
+
+    window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (event) => {
+        if (!storage.get(THEME_KEY)) applyTheme(event.matches ? "light" : "dark");
+    });
+
+    // ---------- Efeito lanterna ----------
+
+    const glowBtn = $("btn-glow");
+
+    const getLight = () => {
+        let light = $("mathacs-luz");
+        if (!light) {
+            light = document.createElement("div");
+            light.id = "mathacs-luz";
+            light.className = "mathacs-luz";
+            light.setAttribute("aria-hidden", "true");
+            document.body.appendChild(light);
+        }
+        return light;
+    };
+
+    const onGlowMove = (event) => {
+        const light = getLight();
+        light.style.setProperty("--glow-x", `${event.clientX}px`);
+        light.style.setProperty("--glow-y", `${event.clientY}px`);
+        light.style.opacity = "1";
+    };
+
+    const hideGlow = () => {
+        const light = $("mathacs-luz");
+        if (light) light.style.opacity = "0";
+    };
+
+    const setGlow = (enabled) => {
+        glowBtn.setAttribute("aria-pressed", String(enabled));
+        glowBtn.title = enabled ? "Desativar efeito lanterna" : "Ativar efeito lanterna";
+        storage.set(GLOW_KEY, enabled ? "1" : "0");
+        if (enabled) {
+            document.addEventListener("mousemove", onGlowMove, { passive: true });
+            root.addEventListener("mouseleave", hideGlow);
+        } else {
+            document.removeEventListener("mousemove", onGlowMove);
+            root.removeEventListener("mouseleave", hideGlow);
+            $("mathacs-luz")?.remove();
+        }
+    };
+
+    glowBtn.addEventListener("click", () => setGlow(glowBtn.getAttribute("aria-pressed") !== "true"));
+
+    // ---------- Nos apoie ----------
+
+    $("support-copy-pix").addEventListener("click", async () => {
+        const feedback = $("support-copy-feedback");
+        try {
+            await navigator.clipboard.writeText(PIX_KEY);
+            feedback.textContent = "Chave PIX copiada. Obrigado pelo seu apoio!";
+        } catch {
+            feedback.textContent = `Chave PIX: ${PIX_KEY}`;
+        }
+        feedback.classList.add("show");
+    });
+
+    // ---------- Limpar cookies/cache e carregar a versão atual ----------
+    const clearCacheAndReload = async () => {
+        if (!confirm("Limpar cookies/cache deste navegador e recarregar a versão atual?\n(Os campos preenchidos continuam salvos.)")) return;
+        try {
+            document.cookie.split(";").forEach((cookie) => {
+                const name = cookie.split("=")[0].trim();
+                if (name) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+            });
+            if (window.caches) {
+                const keys = await caches.keys();
+                await Promise.all(keys.map((key) => caches.delete(key)));
+            }
+            if ("serviceWorker" in navigator) {
+                const regs = await navigator.serviceWorker.getRegistrations();
+                await Promise.all(regs.map((reg) => reg.unregister()));
+            }
+        } catch (err) {
+            console.warn("[MathAcs] Falha ao limpar cache/cookies:", err);
+        } finally {
+            const url = new URL(window.location.href);
+            url.searchParams.set("refresh", Date.now().toString());
+            window.location.replace(url.toString());
+        }
+    };
+    $("btn-refresh-cache").addEventListener("click", clearCacheAndReload);
+
+    if (new URLSearchParams(location.search).has("refresh")) {
+        const url = new URL(location.href);
+        url.searchParams.delete("refresh");
+        history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    }
+
+    // ---------- Aviso de nova versão ----------
+    const updateToast = $("update-toast");
+    $("btn-update").addEventListener("click", () => window.location.reload());
+
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+            if (hadController) updateToast.hidden = false;
+        });
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("sw.js").then((reg) => {
+                document.addEventListener("visibilitychange", () => {
+                    if (!document.hidden) reg.update().catch(() => {});
+                });
+            }).catch(() => { /* sem modo offline */ });
+        });
+    }
+
+    // ---------- Instalar como app ----------
+    const installBtns = [$("btn-install"), $("home-install")];
+    const installBox = $("install-box");
+    const installModal = $("install-modal");
+    let installPrompt = null;
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+    const syncInstall = () => {
+        const hide = isStandalone();
+        installBtns.forEach((btn) => (btn.hidden = hide));
+        installBox.hidden = hide;
+    };
+
+    const showInstallSteps = () => {
+        $("install-steps").innerHTML = isIos
+            ? `<li>Toque no botão <strong>Compartilhar</strong> <span aria-hidden="true">⎋</span> do Safari.</li>
+               <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
+               <li>Confirme em <strong>Adicionar</strong>.</li>`
+            : `<li>Abra o menu do navegador (<strong>⋮</strong> ou <strong>…</strong>).</li>
+               <li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+               <li>Confirme a instalação.</li>`;
+        $("install-note").textContent = isIos ? "" : "Se a opção não aparecer, use o Chrome, Edge ou Samsung Internet com o site aberto em HTTPS.";
+        installModal.hidden = false;
+        $("install-ok").focus();
+    };
+    const closeInstallSteps = () => (installModal.hidden = true);
+    $("install-ok").addEventListener("click", closeInstallSteps);
+    installModal.addEventListener("click", (event) => event.target === installModal && closeInstallSteps());
+    document.addEventListener("keydown", (event) => event.key === "Escape" && !installModal.hidden && closeInstallSteps());
+
+    const install = async () => {
+        if (!installPrompt) {
+            showInstallSteps();
+            return;
+        }
+        const prompt = installPrompt;
+        installPrompt = null;
+        prompt.prompt();
+        await prompt.userChoice.catch(() => null);
+        syncInstall();
+    };
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        syncInstall();
+    });
+    window.addEventListener("appinstalled", () => {
+        installPrompt = null;
+        syncInstall();
+    });
+    installBtns.forEach((btn) => btn.addEventListener("click", install));
+    window.matchMedia("(display-mode: standalone)").addEventListener?.("change", syncInstall);
+    syncInstall();
+
+    // ---------- Contador de acessos (Abacus, sem cadastro) ----------
+    const countVisit = async () => {
+        if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+        try {
+            const res = await fetch("https://abacus.jasoncameron.dev/hit/mathacs-app/visits", { cache: "no-store" });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const count = Number((await res.json()).value) || 1;
+            $("visit-count-label").textContent = count === 1 ? "1 acesso registrado" : `${count.toLocaleString("pt-BR")} acessos registrados`;
+            $("visit-counter").hidden = false;
+        } catch (err) {
+            console.warn("[MathAcs] Contador de acessos indisponível:", err.message);
+        }
+    };
+
+    // ---------- Letreiro (lembrança do n7 em Delphi) ----------
+    $("ticker-text").textContent = `Programa MathAcs · Versão ${APP_VERSION} · Salvador-BA · Bons cálculos! ·`;
+
+    // ---------- Inicialização ----------
+
+    renderMenu();
+    renderIcons();
+    applyTheme(root.getAttribute("data-theme") || "dark");
+    setGlow(storage.get(GLOW_KEY) === "1");
+    setCollapsed(storage.get(COLLAPSED_KEY) === "1");
+    window.addEventListener("hashchange", route);
+    window.addEventListener("popstate", route);
+    // As ferramentas carregam depois deste arquivo: abre a página quando todas estiverem prontas.
+    window.addEventListener("DOMContentLoaded", route);
+    countVisit();
+})();

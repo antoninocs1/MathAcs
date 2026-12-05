@@ -1,0 +1,12 @@
+{
+  "name": "mathacs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MathAcs - calculadora científica, equações, sistemas lineares, interpolação, bases numéricas e conversões em JavaScript/HTML/CSS.",
+  "scripts": {
+    "start": "node server.js",
+    "versao": "node scripts/bump-version.js",
+    "icones": "python scripts/gen-icons.py"
+    
+  }
+}
