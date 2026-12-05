@@ -22,6 +22,14 @@
             desc: "De 2 a 8 incógnitas com frações exatas: método prático, Gauss, Gauss-Jordan e Cramer, com verificação." },
         { id: "interpolacao", title: "Interpolação (Newton)", icon: "interp", color: "#ec4899",
             desc: "Diferenças divididas, polinômio interpolador de Newton e expandido, vários valores de x e gráfico." },
+        { id: "estatistica", title: "Estatística (descritiva)", icon: "barras", color: "#06b6d4",
+            desc: "Distribuição de frequências (Sturges), histograma, médias, mediana, moda, quartis, desvio padrão, CV, assimetria e curtose." },
+        { id: "correlacao", title: "Correlação (e regressão)", icon: "dispersao", color: "#6366f1",
+            desc: "Coeficiente de Pearson r, r², reta de regressão por mínimos quadrados, previsões e gráfico de dispersão." },
+        { id: "probabilidade", title: "Probabilidade", icon: "dado", color: "#f97316",
+            desc: "Distribuição normal com a área no gráfico, garantia e lucro esperado, binomial, Poisson e análise combinatória." },
+        { id: "financeira", title: "Matemática (financeira)", page: "Matemática financeira", icon: "moedas", color: "#eab308",
+            desc: "Juros simples e compostos, taxas equivalentes e reais, descontos, prestações, Price e SAC, VPL e TIR." },
         { id: "bases", title: "Bases numéricas", icon: "binario", color: "#22c55e",
             desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2 e operações bit a bit." },
         { id: "conversoes", title: "Conversões (de unidades)", icon: "regua", color: "#ef4444",
@@ -31,14 +39,16 @@
     const PAGES = {
         home: { el: $("home"), title: "Início" },
         tutorial: { el: $("page-tutorial"), title: "Tutorial de Matemática" },
+        "tutorial-estatistica": { el: $("page-tutorial-estatistica"), title: "Tutorial de Estatística" },
+        "tutorial-financeira": { el: $("page-tutorial-financeira"), title: "Tutorial de Matemática Financeira" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
         apoie: { el: $("page-apoie"), title: "Nos apoie" },
     };
-    TOOLS.forEach((t) => (PAGES[t.id] = { el: $(`page-${t.id}`), title: t.title.replace(/\s*\(.+\)$/, ""), tool: t }));
+    TOOLS.forEach((t) => (PAGES[t.id] = { el: $(`page-${t.id}`), title: t.page || t.title.replace(/\s*\(.+\)$/, ""), tool: t }));
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.000";
+    const APP_VERSION = "1.001";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -88,7 +98,7 @@
         $("cards").innerHTML = TOOLS.map((t) => `
             <a class="card" href="#${t.id}" style="--accent:${t.color}">
                 <span class="card-icon game-icon" aria-hidden="true">${icons[t.icon] || ""}</span>
-                <span class="card-title">${escapeHtml(t.title.replace(/\s*\(.+\)$/, ""))}</span>
+                <span class="card-title">${escapeHtml(t.page || t.title.replace(/\s*\(.+\)$/, ""))}</span>
                 <span class="card-desc">${escapeHtml(t.desc)}</span>
                 <span class="card-play">Abrir ▶</span>
             </a>`).join("");

@@ -218,7 +218,6 @@ input.bad {
     margin: 18px 0 6px;
     padding: 16px;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
     border-radius: var(--radius);
     background: color-mix(in srgb, var(--accent) 6%, var(--bg-elev));
     font: 700 1.2rem Georgia, "Times New Roman", serif;
@@ -439,7 +438,7 @@ details.passos ol {
     fill: none;
     stroke-width: 2.6;
     stroke-linejoin: round;
-    stroke: var(--accent) !important;
+    stroke: var(--accent);
 }
 
 .pl-point {
@@ -1052,8 +1051,8 @@ span.sci-flag {
 .tut-formula {
     margin: 10px 0;
     padding: 10px 14px;
-    border-left: 4px solid var(--brand);
-    border-radius: 0 8px 8px 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
     background: color-mix(in srgb, var(--brand) 9%, transparent);
     font: 600 1rem Georgia, "Times New Roman", serif;
     font-variant-numeric: lining-nums;
@@ -1074,6 +1073,153 @@ span.sci-flag {
 
 .tut details p {
     margin-top: 6px;
+}
+
+/* ---------- Estatística, probabilidade e financeira ---------- */
+
+.calc-area {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    padding: 10px 12px;
+    font: 0.95rem/1.5 ui-monospace, Consolas, monospace;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.calc-area:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.calc-area.bad {
+    border-color: #f87171;
+    background: color-mix(in srgb, #f87171 10%, var(--bg-elev));
+}
+
+.area-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+}
+
+.area-duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.area-duo .area-label {
+    display: block;
+}
+
+.btn-mini {
+    padding: 4px 10px;
+    font-size: 0.78rem;
+}
+
+.prob-table td.nowrap,
+.nowrap {
+    white-space: nowrap;
+}
+
+.prob-table tr.modal-row td {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.prob-table tr.tot td {
+    border-top: 2px solid var(--border);
+}
+
+.freq-table td,
+.freq-table th {
+    text-align: right;
+}
+
+.freq-table td:nth-child(2),
+.freq-table th:nth-child(2) {
+    text-align: left;
+}
+
+.rol {
+    line-height: 1.8;
+    font-variant-numeric: tabular-nums;
+}
+
+.plot-cap {
+    margin: 0 0 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.leg::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 3px;
+    margin: 0 4px 3px 8px;
+    border-radius: 2px;
+    vertical-align: middle;
+}
+
+.leg-a::before {
+    background: #eab308;
+}
+
+.leg-b::before {
+    background: #3b82f6;
+}
+
+.pl-bar {
+    fill: color-mix(in srgb, var(--accent) 45%, transparent);
+    stroke: var(--accent);
+    stroke-width: 1;
+}
+
+.pl-bar.hl {
+    fill: var(--accent);
+}
+
+.pl-bar-v {
+    font-size: 10px;
+}
+
+.pl-poly {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.pl-poly-pt {
+    fill: var(--text);
+}
+
+.pl-area {
+    fill: color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.pl-mark {
+    stroke: var(--text-dim);
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+}
+
+.pl-z {
+    font-size: 10px;
+    opacity: 0.75;
 }
 
 /* ---------- Responsivo ---------- */

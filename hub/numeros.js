@@ -190,7 +190,7 @@
                 d += `${pen ? "L" : "M"}${sx(x).toFixed(1)} ${sy(y).toFixed(1)}`;
                 pen = true;
             });
-            g += `<path class="pl-curve" d="${d}" style="stroke:${fns[k].color || "var(--brand)"}"/>`;
+            g += `<path class="pl-curve" d="${d}"${fns[k].color ? ` style="stroke:${fns[k].color}"` : ""}/>`;
         });
         points.forEach((p) => {
             if (!Number.isFinite(p.y)) return;

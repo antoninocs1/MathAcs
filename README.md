@@ -1,12 +1,12 @@
 # ➕ MathAcs — Matemática e Conversões
 
-Calculadora científica, equação do 2º grau, sistemas lineares, interpolação, bases numéricas e conversões
-de unidades, feito com **JavaScript, HTML e CSS puros**, sem frameworks e sem instalação. Reúne a parte
+Calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade,
+matemática financeira, bases numéricas e conversões de unidades, feito com **JavaScript, HTML e CSS puros**, sem frameworks e sem instalação. Reúne a parte
 matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e a interpolação por
-diferenças divididas, com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
+diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.000**
+**Versão 1.001**
 
 ## Ferramentas
 
@@ -17,10 +17,14 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Equação do 2º grau | Pelos coeficientes ou pelas raízes, Δ, raízes exatas/irracionais/complexas, soma e produto, vértice, formas canônica e fatorada, biquadrada e gráfico |
 | Sistemas lineares | 2 a 8 incógnitas com frações exatas; método prático, Gauss, Gauss-Jordan e Cramer com passo a passo; SPD/SPI/SI, determinante e verificação |
 | Interpolação (Newton) | 2 a 15 pontos, tabela de diferenças divididas, polinômio de Newton e expandido, vários x, conferência por Lagrange e gráfico |
+| Estatística descritiva | Dados brutos ou tabela pronta: rol, distribuição de frequências (Sturges, por classes ou por valores), histograma e polígono, médias (aritmética, geométrica, harmônica), mediana, moda (Czuber), quartis, variâncias e desvios (amostral e populacional), DAM, CV, assimetria, curtose, regra empírica, IC 95%, Cp/Cpk e comparação de grupos pelo CV |
+| Correlação e regressão | Pearson r, r², teste t, retas y(x) e x(y) por mínimos quadrados, previsão, tabela de somas e gráfico de dispersão |
+| Probabilidade | Normal (P(X < a), > a, entre, inversa, intervalo central) com a área no gráfico, garantia e lucro esperado, binomial, Poisson e análise combinatória exata (BigInt) |
+| Matemática financeira | Juros simples e compostos (qualquer incógnita), taxas equivalente/proporcional/nominal/real, descontos, prestações (PMT, PV, FV, n, taxa), Price e SAC, VPL, TIR e payback |
 | Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo e operações bit a bit |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
-Mais: **Tutorial de Matemática** (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
+Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade e de Matemática Financeira (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
 e **Outros apps** (SSena, PCF e DinoGames).
 
 ## Do n7 em Delphi para a web
@@ -68,6 +72,10 @@ hub/operacoes.js       # operações com a e b
 hub/equacao.js         # equação do 2º grau e biquadrada
 hub/sistemas.js        # sistemas lineares
 hub/interpolacao.js    # interpolação de Newton
+hub/estatistica.js     # estatística descritiva e funções estatísticas comuns (normal, t, histograma)
+hub/correlacao.js      # correlação e regressão linear
+hub/probabilidade.js   # normal, garantia, binomial, Poisson e combinatória
+hub/financeira.js      # matemática financeira
 hub/bases.js           # bases numéricas e bits
 hub/conversoes.js      # conversões de unidades
 assets/                # logo, ícones do PWA e logos dos outros apps

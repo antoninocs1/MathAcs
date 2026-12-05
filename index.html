@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f1117">
-    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
+    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
     <title>MathAcs</title>
     <link rel="icon" type="image/svg+xml" href="assets/mathacs.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.000">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.000">
+    <link rel="stylesheet" href="hub/hub.css?v=1.001">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.001">
 </head>
 <body>
     <div class="app">
@@ -49,7 +49,15 @@
             <nav class="game-list" aria-label="Geral">
                 <a class="game-link nav-link" href="#tutorial" data-page="tutorial" title="Tutorial de Matemática">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial de Matemática</span>
+                    <span class="game-link-title">Tutorial<small>de Matemática</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-estatistica" data-page="tutorial-estatistica" title="Tutorial de Estatística e Probabilidade">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>de Estatística</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-financeira" data-page="tutorial-financeira" title="Tutorial de Matemática Financeira">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>de Mat. Financeira</small></span>
                 </a>
                 <a class="game-link nav-link support-link" href="#apoie" data-page="apoie" title="Nos apoie">
                     <span class="game-link-icon" data-icon="heart"></span>
@@ -122,7 +130,7 @@
                 <div class="home-hero">
                     <span class="home-logo" data-logo></span>
                     <h2>Bem-vindo ao MathAcs</h2>
-                    <p>Calculadora científica, equações, sistemas lineares, interpolação, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
+                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                     <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
                 </div>
@@ -132,6 +140,18 @@
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Matemática</span>
                         <span class="card-desc">Equações, Bhaskara, sistemas lineares (Gauss e método prático), interpolação de Newton, bases numéricas e unidades — teoria, fórmulas e exercícios.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-estatistica" style="--accent:#06b6d4">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Estatística</span>
+                        <span class="card-desc">Frequências, médias, dispersão, assimetria, correlação e regressão, combinatória, binomial, Poisson e distribuição normal — com exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-financeira" style="--accent:#eab308">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Matemática Financeira</span>
+                        <span class="card-desc">Juros simples e compostos, taxas, descontos, prestações, Price e SAC, VPL e TIR — teoria, fórmulas e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
                 </div>
@@ -385,6 +405,366 @@
                 </div>
             </section>
 
+            <!-- ==================== Estatística descritiva ==================== -->
+            <section class="page" id="page-estatistica" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Estatística</span>
+                    <h2>Estatística descritiva</h2>
+                    <p class="lead">Cole ou digite os dados: o MathAcs monta o <strong>rol</strong>, a <strong>distribuição de frequências</strong> (regra de Sturges), o histograma e calcula médias, mediana, moda, quartis, variância, desvio padrão, coeficiente de variação, assimetria e curtose.</p>
+                    <div class="seg" role="tablist" id="es-modo">
+                        <button type="button" data-modo="brutos" role="tab">Dados brutos</button>
+                        <button type="button" data-modo="tabela" role="tab">Tabela de frequências</button>
+                        <button type="button" data-modo="cv" role="tab">Comparar dispersão (CV)</button>
+                    </div>
+
+                    <div id="es-brutos">
+                        <div class="calc-grid">
+                            <label>Exemplos
+                                <select id="es-exemplo">
+                                    <option value="">Escolha…</option>
+                                    <option value="ex1">48 amostras (valores decimais)</option>
+                                    <option value="ex2">60 valores inteiros de 0 a 8</option>
+                                    <option value="ex3">26 valores de 11 a 17</option>
+                                    <option value="tracao">Resistência à tração de 100 peças (KSI)</option>
+                                    <option value="ex6">30 valores de 2 a 57</option>
+                                    <option value="energia">Consumo de energia em 12 meses (kWh)</option>
+                                    <option value="prova">153 medições de tração (com especificação)</option>
+                                </select>
+                            </label>
+                            <label>Distribuição
+                                <select id="es-tipo">
+                                    <option value="auto">Automática</option>
+                                    <option value="classes">Por classes (intervalos)</option>
+                                    <option value="valores">Por valores</option>
+                                </select>
+                            </label>
+                            <label>Intervalo das classes
+                                <select id="es-fecha">
+                                    <option value="esq" title="Inclui o limite inferior e exclui o superior">l |— L</option>
+                                    <option value="dir" title="Exclui o limite inferior e inclui o superior">l —| L</option>
+                                </select>
+                            </label>
+                            <label>Nº de classes k <input type="text" id="es-k" inputmode="numeric" placeholder="Sturges"></label>
+                            <label>Amplitude h <input type="text" id="es-h" inputmode="decimal" placeholder="automática"></label>
+                            <label>1ª classe começa em <input type="text" id="es-ini" inputmode="decimal" placeholder="automático"></label>
+                            <label>LIE (especificação) <input type="text" id="es-lie" inputmode="decimal" placeholder="opcional"></label>
+                            <label>LSE (especificação) <input type="text" id="es-lse" inputmode="decimal" placeholder="opcional"></label>
+                            <label>Casas decimais
+                                <select id="es-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select>
+                            </label>
+                        </div>
+                        <label class="area-label" for="es-dados">Dados <button type="button" class="btn-ghost btn-mini" id="es-limpar">Limpar</button></label>
+                        <textarea id="es-dados" class="calc-area" rows="5" spellcheck="false" placeholder="Ex.: 12 15,5 9 21 …"></textarea>
+                        <p class="calc-note">Separe os valores por espaço, ponto e vírgula ou quebra de linha; a vírgula é o separador decimal. Dá para colar uma coluna ou um bloco de células do Excel. Campos em branco usam o cálculo automático.</p>
+                        <div class="calc-out" id="es-out"></div>
+                    </div>
+
+                    <div id="es-tabela" hidden>
+                        <div class="calc-grid">
+                            <label>Tipo de tabela
+                                <select id="et-tipo"><option value="classes">Classes</option><option value="valores">Valores (xi)</option></select>
+                            </label>
+                            <label>Número de linhas <select id="et-n"></select></label>
+                            <label>Intervalo das classes
+                                <select id="et-fecha">
+                                    <option value="esq" title="Inclui o limite inferior e exclui o superior">l |— L</option>
+                                    <option value="dir" title="Exclui o limite inferior e inclui o superior">l —| L</option>
+                                </select>
+                            </label>
+                            <label>Exemplos
+                                <select id="et-exemplo">
+                                    <option value="">Escolha…</option>
+                                    <option value="lotes">Áreas de 400 lotes (m²)</option>
+                                    <option value="salarios">Salários de 100 funcionários</option>
+                                    <option value="valores">Valores de 0 a 8 (por valores)</option>
+                                </select>
+                            </label>
+                            <label>Consultar valor x <input type="text" id="et-x" inputmode="decimal" placeholder="ex.: 750"></label>
+                            <label>Percentil (%) <input type="text" id="et-p" inputmode="decimal" placeholder="ex.: 90"></label>
+                            <label>Casas decimais
+                                <select id="et-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option></select>
+                            </label>
+                        </div>
+                        <div class="mat-wrap"><table class="mat-input" id="et-grid"></table></div>
+                        <div class="calc-out" id="et-out"></div>
+                    </div>
+
+                    <div id="es-cv" hidden>
+                        <div class="calc-grid">
+                            <label>Número de grupos <select id="ec-n"></select></label>
+                        </div>
+                        <div class="mat-wrap"><table class="mat-input" id="ec-grid"></table></div>
+                        <div class="calc-out" id="ec-out"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Correlação e regressão ==================== -->
+            <section class="page" id="page-correlacao" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Correlação</span>
+                    <h2>Correlação e regressão linear</h2>
+                    <p class="lead">Informe os pares (x, y): o MathAcs calcula o <strong>coeficiente de correlação de Pearson</strong> (r), o r², a <strong>reta de regressão</strong> pelos mínimos quadrados, faz previsões e desenha o gráfico de dispersão.</p>
+                    <div class="calc-grid">
+                        <label>Exemplos
+                            <select id="co-exemplo">
+                                <option value="">Escolha…</option>
+                                <option value="massa">Massa muscular × idade (18 pessoas)</option>
+                                <option value="estudo">Nota × horas de estudo</option>
+                                <option value="temperatura">Vendas de sorvete × temperatura</option>
+                            </select>
+                        </label>
+                        <label>Nome de x <input type="text" id="co-nx" value="x"></label>
+                        <label>Nome de y <input type="text" id="co-ny" value="y"></label>
+                        <label>Prever y para x = <input type="text" id="co-prev" inputmode="decimal"></label>
+                        <label>Casas decimais
+                            <select id="co-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option></select>
+                        </label>
+                        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="co-troca">⇄ Trocar x e y</button></label>
+                    </div>
+                    <div class="area-duo">
+                        <label class="area-label">Valores de x (variável independente)<textarea id="co-x" class="calc-area" rows="4" spellcheck="false"></textarea></label>
+                        <label class="area-label">Valores de y (variável dependente)<textarea id="co-y" class="calc-area" rows="4" spellcheck="false"></textarea></label>
+                    </div>
+                    <p class="calc-note">O 1º x forma par com o 1º y, o 2º com o 2º, e assim por diante. Separe por espaço, ponto e vírgula ou quebra de linha (dá para colar colunas do Excel).</p>
+                    <div class="calc-out" id="co-out"></div>
+                    <div class="plot-box" id="co-graf"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Probabilidade ==================== -->
+            <section class="page" id="page-probabilidade" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Probabilidade</span>
+                    <h2>Probabilidade</h2>
+                    <p class="lead">Distribuição <strong>normal</strong> (probabilidades e valor para um percentual), <strong>garantia e lucro esperado</strong>, distribuições <strong>binomial</strong> e de <strong>Poisson</strong> e <strong>análise combinatória</strong>.</p>
+                    <div class="seg" role="tablist" id="pb-modo">
+                        <button type="button" data-modo="normal" role="tab">Normal</button>
+                        <button type="button" data-modo="garantia" role="tab">Garantia e lucro esperado</button>
+                        <button type="button" data-modo="binomial" role="tab">Binomial e Poisson</button>
+                        <button type="button" data-modo="contagem" role="tab">Análise combinatória</button>
+                    </div>
+
+                    <div id="pb-normal">
+                        <div class="calc-grid">
+                            <label>Exemplos
+                                <select id="nm-exemplo">
+                                    <option value="">Escolha…</option>
+                                    <option value="lig1">Ligações (μ 8 min, σ 2): menos de 5 min</option>
+                                    <option value="lig2">Ligações: mais de 9,5 min</option>
+                                    <option value="lig3">Ligações: entre 7 e 10 min</option>
+                                    <option value="lig4">Ligações: duração de 75% delas</option>
+                                    <option value="qi">QI (μ 100, σ 15): 95% central</option>
+                                </select>
+                            </label>
+                            <label>Média μ <input type="text" id="nm-mu" value="8" inputmode="decimal"></label>
+                            <label>Desvio padrão σ <input type="text" id="nm-s" value="2" inputmode="decimal"></label>
+                            <label>Calcular
+                                <select id="nm-tipo">
+                                    <option value="menor">P(X &lt; a)</option>
+                                    <option value="maior">P(X &gt; a)</option>
+                                    <option value="entre">P(a &lt; X &lt; b)</option>
+                                    <option value="fora">P(X &lt; a ou X &gt; b)</option>
+                                    <option value="inversa">Valor x com p% abaixo</option>
+                                    <option value="inversa-sup">Valor x com p% acima</option>
+                                    <option value="central">Intervalo central com p%</option>
+                                </select>
+                            </label>
+                            <label id="nm-a-lab"><span id="nm-a-txt">a</span> <input type="text" id="nm-a" value="5" inputmode="decimal"></label>
+                            <label id="nm-b-lab" hidden>b (limite superior) <input type="text" id="nm-b" value="10" inputmode="decimal"></label>
+                            <label id="nm-p-lab" hidden>Probabilidade p (%) <input type="text" id="nm-p" value="75" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-out" id="nm-out"></div>
+                        <div class="plot-box" id="nm-graf"></div>
+                    </div>
+
+                    <div id="pb-garantia" hidden>
+                        <p class="calc-note">A vida útil de cada produto segue a distribuição normal. Quem falha antes do fim da garantia é trocado e dá prejuízo; os demais dão lucro.</p>
+                        <div class="calc-grid">
+                            <label>Número de produtos <select id="ga-n"></select></label>
+                            <label>Máx. de trocas desejado (%) <input type="text" id="ga-max" inputmode="decimal" value="1"></label>
+                        </div>
+                        <div class="mat-wrap"><table class="mat-input" id="ga-grid"></table></div>
+                        <div class="calc-out" id="ga-out"></div>
+                    </div>
+
+                    <div id="pb-binomial" hidden>
+                        <div class="calc-grid">
+                            <label>Distribuição
+                                <select id="bi-dist"><option value="binomial">Binomial (n tentativas)</option><option value="poisson">Poisson (ocorrências)</option></select>
+                            </label>
+                            <label id="bi-n-lab">Tentativas n <input type="text" id="bi-n" value="10" inputmode="numeric"></label>
+                            <label id="bi-p-lab">Probabilidade de sucesso p <input type="text" id="bi-p" value="0,5" inputmode="decimal"></label>
+                            <label id="bi-l-lab" hidden>Média λ <input type="text" id="bi-l" value="3" inputmode="decimal"></label>
+                            <label>Calcular
+                                <select id="bi-tipo">
+                                    <option value="igual">P(X = k)</option>
+                                    <option value="ate">P(X ≤ k)</option>
+                                    <option value="menor">P(X &lt; k)</option>
+                                    <option value="pelo">P(X ≥ k)</option>
+                                    <option value="maior">P(X &gt; k)</option>
+                                    <option value="entre">P(k ≤ X ≤ k₂)</option>
+                                </select>
+                            </label>
+                            <label>k <input type="text" id="bi-k" value="5" inputmode="numeric"></label>
+                            <label id="bi-k2-lab" hidden>k₂ <input type="text" id="bi-k2" value="7" inputmode="numeric"></label>
+                        </div>
+                        <div class="calc-out" id="bi-out"></div>
+                        <div class="plot-box" id="bi-graf"></div>
+                    </div>
+
+                    <div id="pb-contagem" hidden>
+                        <div class="calc-grid">
+                            <label>n (total de elementos) <input type="text" id="ct-n" value="10" inputmode="numeric"></label>
+                            <label>p (elementos escolhidos) <input type="text" id="ct-p" value="3" inputmode="numeric"></label>
+                            <label>Etapas (princípio multiplicativo) <input type="text" id="ct-etapas" value="26; 25; 10; 10; 10; 10" title="Quantidade de opções de cada etapa, separadas por ponto e vírgula"></label>
+                            <label>Repetições (permutação) <input type="text" id="ct-reps" value="3; 2" title="Ex.: ARARA tem A repetido 3 vezes e R 2 vezes: 3; 2"></label>
+                        </div>
+                        <div class="calc-out" id="ct-out"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Matemática financeira ==================== -->
+            <section class="page" id="page-financeira" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Financeira</span>
+                    <h2>Matemática financeira</h2>
+                    <p class="lead">Juros simples e compostos (calcula o que faltar), conversão de taxas, descontos, prestações e financiamentos, tabelas <strong>Price</strong> e <strong>SAC</strong> e análise de investimentos (<strong>VPL</strong> e <strong>TIR</strong>). Taxas em %; ano comercial de 360 dias.</p>
+                    <div class="seg" role="tablist" id="fi-modo">
+                        <button type="button" data-modo="simples" role="tab">Juros simples</button>
+                        <button type="button" data-modo="compostos" role="tab">Juros compostos</button>
+                        <button type="button" data-modo="taxas" role="tab">Taxas</button>
+                        <button type="button" data-modo="desconto" role="tab">Descontos</button>
+                        <button type="button" data-modo="series" role="tab">Prestações</button>
+                        <button type="button" data-modo="amortizacao" role="tab">Price e SAC</button>
+                        <button type="button" data-modo="fluxo" role="tab">VPL e TIR</button>
+                    </div>
+
+                    <div id="fi-simples">
+                        <div class="formula small-formula">J = C·i·n &nbsp;|&nbsp; M = C·(1 + i·n)</div>
+                        <div class="calc-grid">
+                            <label>Calcular
+                                <select id="js-calc"><option value="m">Montante M</option><option value="c">Capital C</option><option value="i">Taxa i</option><option value="n">Prazo n</option></select>
+                            </label>
+                            <label id="js-c-lab">Capital C (R$) <input type="text" id="js-c" value="1000" inputmode="decimal"></label>
+                            <label id="js-m-lab">Montante M (R$) <input type="text" id="js-m" value="1300" inputmode="decimal"></label>
+                            <label id="js-i-lab">Taxa i (%) <input type="text" id="js-i" value="2" inputmode="decimal"></label>
+                            <label>Período da taxa <select id="js-iu" data-periodo="mes"></select></label>
+                            <label id="js-n-lab">Prazo n <input type="text" id="js-n" value="12" inputmode="decimal"></label>
+                            <label>Unidade do prazo <select id="js-nu" data-periodo="mes" data-plural="1"></select></label>
+                        </div>
+                        <div class="calc-out" id="js-out"></div>
+                        <div class="plot-box" id="js-graf"></div>
+                    </div>
+
+                    <div id="fi-compostos" hidden>
+                        <div class="formula small-formula">M = C·(1 + i)ⁿ &nbsp;|&nbsp; J = M − C</div>
+                        <div class="calc-grid">
+                            <label>Calcular
+                                <select id="jc-calc"><option value="m">Montante M</option><option value="c">Capital C (valor presente)</option><option value="i">Taxa i</option><option value="n">Prazo n</option></select>
+                            </label>
+                            <label id="jc-c-lab">Capital C (R$) <input type="text" id="jc-c" value="1000" inputmode="decimal"></label>
+                            <label id="jc-m-lab">Montante M (R$) <input type="text" id="jc-m" value="2000" inputmode="decimal"></label>
+                            <label id="jc-i-lab">Taxa i (%) <input type="text" id="jc-i" value="2" inputmode="decimal"></label>
+                            <label>Período da taxa <select id="jc-iu" data-periodo="mes"></select></label>
+                            <label id="jc-n-lab">Prazo n <input type="text" id="jc-n" value="12" inputmode="decimal"></label>
+                            <label>Unidade do prazo <select id="jc-nu" data-periodo="mes" data-plural="1"></select></label>
+                        </div>
+                        <div class="calc-out" id="jc-out"></div>
+                        <div class="plot-box" id="jc-graf"></div>
+                    </div>
+
+                    <div id="fi-taxas" hidden>
+                        <section class="calc-box">
+                            <h3>Taxa equivalente e proporcional</h3>
+                            <div class="calc-grid">
+                                <label>Taxa (%) <input type="text" id="tx-i" value="1" inputmode="decimal"></label>
+                                <label>De <select id="tx-de" data-periodo="mes"></select></label>
+                                <label>Para <select id="tx-para" data-periodo="ano"></select></label>
+                            </div>
+                            <div class="calc-out" id="tx-out1"></div>
+                        </section>
+                        <section class="calc-box">
+                            <h3>Taxa nominal → taxa efetiva</h3>
+                            <div class="calc-grid">
+                                <label>Taxa nominal (%) <input type="text" id="tx-nom" value="12" inputmode="decimal"></label>
+                                <label>Período da taxa <select id="tx-nomu" data-periodo="ano"></select></label>
+                                <label>Capitalização <select id="tx-cap" data-periodo="mes"></select></label>
+                            </div>
+                            <div class="calc-out" id="tx-out2"></div>
+                        </section>
+                        <section class="calc-box">
+                            <h3>Taxa real (descontando a inflação)</h3>
+                            <div class="calc-grid">
+                                <label>Taxa aparente (%) <input type="text" id="tx-ap" value="12" inputmode="decimal"></label>
+                                <label>Inflação no período (%) <input type="text" id="tx-inf" value="4,5" inputmode="decimal"></label>
+                            </div>
+                            <div class="calc-out" id="tx-out3"></div>
+                        </section>
+                    </div>
+
+                    <div id="fi-desconto" hidden>
+                        <div class="calc-grid">
+                            <label>Valor nominal N (R$) <input type="text" id="dc-n" value="10000" inputmode="decimal"></label>
+                            <label>Taxa de desconto (%) <input type="text" id="dc-i" value="3" inputmode="decimal"></label>
+                            <label>Período da taxa <select id="dc-iu" data-periodo="mes"></select></label>
+                            <label>Prazo até o vencimento <input type="text" id="dc-p" value="4" inputmode="decimal"></label>
+                            <label>Unidade do prazo <select id="dc-nu" data-periodo="mes" data-plural="1"></select></label>
+                        </div>
+                        <div class="calc-out" id="dc-out"></div>
+                    </div>
+
+                    <div id="fi-series" hidden>
+                        <div class="formula small-formula">PV = PMT·[1 − (1 + i)⁻ⁿ] ÷ i &nbsp;|&nbsp; FV = PMT·[(1 + i)ⁿ − 1] ÷ i</div>
+                        <div class="calc-grid">
+                            <label>Calcular
+                                <select id="se-calc">
+                                    <option value="pmt">Prestação (do valor financiado)</option>
+                                    <option value="pv">Valor à vista / financiado</option>
+                                    <option value="fv">Valor futuro de depósitos</option>
+                                    <option value="dep">Depósito para juntar um valor</option>
+                                    <option value="n">Número de prestações</option>
+                                    <option value="i">Taxa de juros embutida</option>
+                                </select>
+                            </label>
+                            <label>Tipo
+                                <select id="se-tipo"><option value="post">Sem entrada (0 + n)</option><option value="ant">Com entrada (1 + n)</option></select>
+                            </label>
+                            <label id="se-pv-lab">Valor presente PV (R$) <input type="text" id="se-pv" value="5000" inputmode="decimal"></label>
+                            <label id="se-pmt-lab">Prestação PMT (R$) <input type="text" id="se-pmt" value="500" inputmode="decimal"></label>
+                            <label id="se-fv-lab">Valor futuro FV (R$) <input type="text" id="se-fv" value="10000" inputmode="decimal"></label>
+                            <label id="se-i-lab">Taxa por período (%) <input type="text" id="se-i" value="2" inputmode="decimal"></label>
+                            <label id="se-n-lab">Número de períodos n <input type="text" id="se-n" value="12" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-out" id="se-out"></div>
+                    </div>
+
+                    <div id="fi-amortizacao" hidden>
+                        <div class="calc-grid">
+                            <label>Valor financiado (R$) <input type="text" id="am-pv" value="100000" inputmode="decimal"></label>
+                            <label>Taxa por período (%) <input type="text" id="am-i" value="1" inputmode="decimal"></label>
+                            <label>Número de parcelas <input type="text" id="am-n" value="12" inputmode="numeric"></label>
+                            <label>Sistema
+                                <select id="am-sist"><option value="ambos">Comparar Price e SAC</option><option value="price">Tabela Price</option><option value="sac">SAC</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-out" id="am-out"></div>
+                        <div class="plot-box" id="am-graf"></div>
+                    </div>
+
+                    <div id="fi-fluxo" hidden>
+                        <div class="calc-grid">
+                            <label>Taxa mínima de atratividade TMA (%) <input type="text" id="fc-tma" value="10" inputmode="decimal"></label>
+                        </div>
+                        <label class="area-label" for="fc-cf">Fluxo de caixa: CF₀ (investimento, negativo); CF₁; CF₂; …</label>
+                        <textarea id="fc-cf" class="calc-area" rows="2" spellcheck="false">-10000; 3000; 4000; 4000; 3000</textarea>
+                        <div class="calc-out" id="fc-out"></div>
+                        <div class="plot-box" id="fc-graf"></div>
+                    </div>
+                </div>
+            </section>
+
             <!-- ==================== Tutorial ==================== -->
             <section class="page tutorial" id="page-tutorial" hidden>
                 <div class="page-inner wide">
@@ -601,18 +981,413 @@
                 </div>
             </section>
 
+            <!-- ==================== Tutorial de Estatística ==================== -->
+            <section class="page tutorial" id="page-tutorial-estatistica" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Estatística e Probabilidade</h2>
+                    <p class="lead">Cada capítulo traz o <strong>conceito</strong>, as <strong>fórmulas</strong>, um <strong>exemplo resolvido</strong> e <strong>onde usar no MathAcs</strong>. No fim há exercícios resolvidos.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-estatistica" data-ir="te-conceitos">1. Conceitos básicos</a>
+                        <a href="#tutorial-estatistica" data-ir="te-frequencias">2. Distribuição de frequências</a>
+                        <a href="#tutorial-estatistica" data-ir="te-posicao">3. Medidas de posição</a>
+                        <a href="#tutorial-estatistica" data-ir="te-dispersao">4. Medidas de dispersão</a>
+                        <a href="#tutorial-estatistica" data-ir="te-forma">5. Assimetria e curtose</a>
+                        <a href="#tutorial-estatistica" data-ir="te-intervalos">6. Intervalos, erro amostral e capacidade</a>
+                        <a href="#tutorial-estatistica" data-ir="te-correlacao">7. Correlação e regressão linear</a>
+                        <a href="#tutorial-estatistica" data-ir="te-contagem">8. Análise combinatória</a>
+                        <a href="#tutorial-estatistica" data-ir="te-probabilidade">9. Probabilidade, binomial e Poisson</a>
+                        <a href="#tutorial-estatistica" data-ir="te-normal">10. Distribuição normal</a>
+                        <a href="#tutorial-estatistica" data-ir="te-algoritmos">11. Como o MathAcs calcula</a>
+                        <a href="#tutorial-estatistica" data-ir="te-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="te-conceitos">
+                        <h3>1. Conceitos básicos</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Estatística</strong> é a ciência de coletar, organizar, resumir e interpretar dados. A <strong>população</strong> é o conjunto de todos os elementos que interessam (todas as peças fabricadas); a <strong>amostra</strong> é a parte observada (100 peças sorteadas). A estatística <em>descritiva</em> resume os dados; a <em>inferencial</em> usa a amostra para tirar conclusões sobre a população.</p>
+                        <h4>Tipos de variável</h4>
+                        <ul>
+                            <li><strong>Qualitativa</strong>: categorias (cor, sexo, faixa de renda).</li>
+                            <li><strong>Quantitativa discreta</strong>: contagens, valores inteiros (nº de filhos, nº de defeitos).</li>
+                            <li><strong>Quantitativa contínua</strong>: medições, qualquer valor num intervalo (peso, tempo, resistência).</li>
+                        </ul>
+                        <h4>Dados brutos e rol</h4>
+                        <p><strong>Dados brutos</strong> são os valores na ordem em que foram coletados. O <strong>rol</strong> é a mesma lista em ordem crescente — o primeiro passo para achar mínimo, máximo, mediana e quartis.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Em <a href="#estatistica">Estatística</a>, aba <strong>Dados brutos</strong>: cole os valores e abra “Rol” no fim do resultado.</p>
+                    </article>
+
+                    <article class="tut" id="te-frequencias">
+                        <h3>2. Distribuição de frequências</h3>
+                        <h4>Conceito</h4>
+                        <p>Com muitos dados, agrupa-se em uma tabela que diz quantas vezes cada valor (ou faixa de valores) aparece. Se a variável é discreta e tem poucos valores diferentes — na prática, amplitude total menor que 15 — faz-se a distribuição <strong>por valores</strong>; caso contrário, <strong>por classes</strong> (intervalos).</p>
+                        <h4>Montando as classes</h4>
+                        <ul>
+                            <li><strong>Amplitude total</strong>: AT = x<sub>máx</sub> − x<sub>mín</sub>.</li>
+                            <li><strong>Número de classes</strong> pela regra de <strong>Sturges</strong>: k = 1 + 3,32·log N (arredondado).</li>
+                            <li><strong>Amplitude de cada classe</strong>: h = AT ÷ k (arredondado). Se as classes não alcançarem o máximo, acrescenta-se uma classe.</li>
+                            <li><strong>Notação</strong>: l |— L inclui o limite inferior e exclui o superior (padrão do IBGE); l —| L faz o contrário (é como conta a função FREQÜÊNCIA do Excel).</li>
+                        </ul>
+                        <div class="tut-formula">k = 1 + 3,32·log N &nbsp;|&nbsp; h = AT ÷ k &nbsp;|&nbsp; xi = (l + L) ÷ 2 &nbsp;|&nbsp; fr = fi ÷ N &nbsp;|&nbsp; Fac = f₁ + f₂ + … + fi</div>
+                        <h4>Colunas da tabela</h4>
+                        <p><strong>fi</strong> = frequência absoluta; <strong>fr</strong> = frequência relativa (em %); <strong>Fac</strong> = frequência acumulada; <strong>xi</strong> = ponto médio, que representa a classe nos cálculos. As colunas xi·fi, log xi·fi, fi/xi, (xi − x̄)²·fi e |xi − x̄|·fi servem para as médias e desvios com dados agrupados.</p>
+                        <h4>Gráficos</h4>
+                        <p>O <strong>histograma</strong> tem uma barra por classe, encostadas, com altura fi. O <strong>polígono de frequências</strong> liga os pontos médios do topo das barras, fechando no eixo antes da primeira e depois da última classe. A <strong>ogiva</strong> é o gráfico da Fac e serve para estimar quantos dados ficam abaixo de um valor.</p>
+                        <h4>Exemplo</h4>
+                        <p>48 amostras de 3,4 a 25,5: AT = 22,1; k = 1 + 3,32·log 48 = 6,58 ≈ 7; h = 22,1 ÷ 7 = 3,16 ≈ 3. Começando em 3, sete classes de 3 vão só até 24, então é preciso uma 8ª classe (24 a 27) para conter o 25,5. A 1ª classe (3 —| 6) tem 23 valores: 47,9% do total.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#estatistica">Estatística</a> → <strong>Dados brutos</strong> monta a tabela sozinha (você pode fixar k, h e o início). Para uma tabela que já vem pronta (como “áreas de 400 lotes”), use a aba <strong>Tabela de frequências</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="te-posicao">
+                        <h3>3. Medidas de posição (tendência central e separatrizes)</h3>
+                        <h4>Médias</h4>
+                        <div class="tut-formula">Aritmética x̄ = Σx ÷ N &nbsp;|&nbsp; Ponderada x̄ = Σxi·fi ÷ Σfi &nbsp;|&nbsp; Geométrica = ⁿ√(x₁·x₂·…·xₙ) = 10<sup>Σ log x ÷ N</sup> &nbsp;|&nbsp; Harmônica = N ÷ Σ(1/x)</div>
+                        <p>Para valores positivos vale sempre <strong>harmônica ≤ geométrica ≤ aritmética</strong> (iguais só quando todos os valores são iguais). A geométrica é a média certa para taxas de crescimento; a harmônica, para médias de velocidades ou preços médios com o mesmo gasto.</p>
+                        <h4>Mediana e moda</h4>
+                        <p>A <strong>mediana</strong> (Md) é o valor do meio do rol: com N ímpar, o termo (N + 1)/2; com N par, a média dos dois centrais. Não é afetada por valores extremos. A <strong>moda</strong> (Mo) é o valor mais frequente; pode não existir (amodal) ou haver várias.</p>
+                        <h4>Dados agrupados em classes</h4>
+                        <div class="tut-formula">Md = l + [(N/2 − Fant) ÷ fmd]·h &nbsp;|&nbsp; Mo (Czuber) = l + [Δ₁ ÷ (Δ₁ + Δ₂)]·h &nbsp;|&nbsp; Qk = l + [(k·N/4 − Fant) ÷ f]·h</div>
+                        <p>l = limite inferior da classe que contém a posição, Fant = Fac da classe anterior, f = frequência da classe, Δ₁ e Δ₂ = diferença entre a fi da classe modal e a da anterior e a da seguinte. A <strong>moda bruta</strong> é simplesmente o ponto médio da classe com maior frequência.</p>
+                        <h4>Quartis e percentis</h4>
+                        <p>Q1, Q2 (= mediana) e Q3 dividem o rol em 4 partes iguais; os percentis, em 100. O MathAcs usa o mesmo método do QUARTIL/PERCENTIL do Excel: a posição é (N − 1)·p, interpolando entre os vizinhos.</p>
+                        <h4>Exemplo</h4>
+                        <p>Nas 48 amostras: x̄ = 397,8 ÷ 48 = 8,2875; Md = 6,4; Mo = 3,6 (aparece 4 vezes); média geométrica 7,1524 e harmônica 6,2932. Pela tabela (pontos médios) a média dá 399 ÷ 48 = 8,3125 — um pouco diferente, porque cada valor foi trocado pelo centro da sua classe.</p>
+                    </article>
+
+                    <article class="tut" id="te-dispersao">
+                        <h3>4. Medidas de dispersão</h3>
+                        <h4>Conceito</h4>
+                        <p>Duas turmas podem ter a mesma média e dispersões bem diferentes. As medidas de dispersão dizem quanto os dados se espalham em torno da média.</p>
+                        <div class="tut-formula">DAM = Σ|x − x̄| ÷ N &nbsp;|&nbsp; σ² = Σ(x − x̄)² ÷ N &nbsp;|&nbsp; s² = Σ(x − x̄)² ÷ (N − 1) &nbsp;|&nbsp; s = √s² &nbsp;|&nbsp; CV = s ÷ x̄ × 100%</div>
+                        <ul>
+                            <li><strong>Amplitude total</strong>: só usa os extremos — rápida, mas grosseira.</li>
+                            <li><strong>Desvio absoluto médio</strong> (DAM): média das distâncias à média.</li>
+                            <li><strong>Variância</strong>: média dos quadrados dos desvios. Divide por N para a população (σ²) e por N − 1 para a amostra (s²) — a divisão por N − 1 corrige a tendência da amostra de subestimar a dispersão (correção de Bessel). No Excel: DESVPAD.P e DESVPAD.A.</li>
+                            <li><strong>Desvio padrão</strong>: raiz da variância, na mesma unidade dos dados.</li>
+                            <li><strong>Coeficiente de variação</strong>: dispersão relativa, sem unidade. Até 15% = baixa dispersão (homogêneo); 15% a 30% = média; acima de 30% = alta (heterogêneo).</li>
+                        </ul>
+                        <h4>Para que serve o CV</h4>
+                        <p>Comparar a variação de grupos com médias diferentes ou unidades diferentes. O grupo de menor CV é o mais homogêneo — representa menor variabilidade, menor risco e maior precisão.</p>
+                        <h4>Exemplo</h4>
+                        <p>Peças A, B e C com médias 150, 200 e 300 e desvios 40, 50 e 60: CV<sub>A</sub> = 26,67%, CV<sub>B</sub> = 25%, CV<sub>C</sub> = 20%. Apesar de ter o maior desvio, C é o mais homogêneo; A tem a maior dispersão relativa.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Dados brutos (todas as medidas) e a aba <strong>Comparar dispersão (CV)</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="te-forma">
+                        <h3>5. Assimetria e curtose</h3>
+                        <h4>Assimetria</h4>
+                        <p>Numa distribuição <strong>simétrica</strong>, média = mediana = moda. Com cauda longa à direita (<strong>assimetria positiva</strong>), a média é puxada para cima: Mo &lt; Md &lt; x̄. Com cauda à esquerda (<strong>negativa</strong>), x̄ &lt; Md &lt; Mo.</p>
+                        <div class="tut-formula">Pearson: As = (x̄ − Mo) ÷ s &nbsp;ou&nbsp; As = 3(x̄ − Md) ÷ s &nbsp;|&nbsp; |As| &lt; 0,15 simétrica; 0,15 a 1 moderada; &gt; 1 forte</div>
+                        <p>O Excel (DISTORÇÃO) usa o 3º momento padronizado: n ÷ [(n − 1)(n − 2)] · Σ[(x − x̄)/s]³.</p>
+                        <h4>Curtose</h4>
+                        <p>Mede o “achatamento” em relação à curva normal. O coeficiente percentílico é</p>
+                        <div class="tut-formula">K = (Q3 − Q1) ÷ [2(P90 − P10)] &nbsp;|&nbsp; K = 0,263 mesocúrtica &nbsp;|&nbsp; K &gt; 0,263 platicúrtica (achatada) &nbsp;|&nbsp; K &lt; 0,263 leptocúrtica (alongada)</div>
+                        <p>O Excel (CURT) dá o <em>excesso</em> de curtose: 0 para a normal, positivo para leptocúrtica, negativo para platicúrtica.</p>
+                        <h4>Exemplo</h4>
+                        <p>Nas 48 amostras: 3(8,2875 − 6,4) ÷ 4,8953 = 1,16 → assimetria positiva forte (muitos valores pequenos e poucos grandes, até 25,5). K = (10,9 − 4,875) ÷ [2(13,92 − 3,67)] = 0,294 → platicúrtica.</p>
+                    </article>
+
+                    <article class="tut" id="te-intervalos">
+                        <h3>6. Intervalos, erro amostral e capacidade do processo</h3>
+                        <h4>Regra empírica</h4>
+                        <p>Se os dados são aproximadamente normais, cerca de <strong>68%</strong> ficam em x̄ ± 1s, <strong>95%</strong> em x̄ ± 2s e <strong>99,7%</strong> em x̄ ± 3s. O MathAcs mostra quantos dos seus dados caem em cada faixa.</p>
+                        <h4>Erro padrão e intervalo de confiança</h4>
+                        <div class="tut-formula">Erro padrão = s ÷ √N &nbsp;|&nbsp; IC 95% para a média = x̄ ± t<sub>0,975; N−1</sub> · s ÷ √N</div>
+                        <p>O erro padrão mede quanto a média da amostra varia de uma amostra para outra (é o “erro amostral”). Quanto maior a amostra, menor ele fica. Para N grande, t ≈ 1,96 (normal).</p>
+                        <h4>Capacidade do processo</h4>
+                        <p>Com os limites de especificação inferior (LIE) e superior (LSE):</p>
+                        <div class="tut-formula">Cp = (LSE − LIE) ÷ 6s &nbsp;|&nbsp; Cpk = mín(LSE − x̄; x̄ − LIE) ÷ 3s &nbsp;|&nbsp; Cpk ≥ 1,33 capaz; 1 a 1,33 no limite; &lt; 1 incapaz</div>
+                        <p>Cp compara a largura da especificação com a variação natural (6s); Cpk também considera se o processo está centrado.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Dados brutos: preencha LIE e LSE (opcionais) para ver Cp e Cpk. O exemplo “153 medições de tração” já vem com especificação 125 a 145.</p>
+                    </article>
+
+                    <article class="tut" id="te-correlacao">
+                        <h3>7. Correlação e regressão linear</h3>
+                        <h4>Conceito</h4>
+                        <p>A <strong>correlação</strong> mede se duas variáveis variam juntas em linha reta. O coeficiente de Pearson <strong>r</strong> vai de −1 a 1: perto de 1, as duas crescem juntas; perto de −1, uma cresce e a outra diminui; perto de 0, não há relação linear. Classificação usual: |r| &lt; 0,3 fraca; 0,3 a 0,7 moderada; ≥ 0,7 forte.</p>
+                        <div class="tut-formula">r = [nΣxy − Σx·Σy] ÷ √{[nΣx² − (Σx)²]·[nΣy² − (Σy)²]}</div>
+                        <h4>Regressão (mínimos quadrados)</h4>
+                        <p>A reta y = a·x + b que torna mínima a soma dos quadrados dos resíduos (y − ŷ) tem</p>
+                        <div class="tut-formula">a = [nΣxy − Σx·Σy] ÷ [nΣx² − (Σx)²] &nbsp;|&nbsp; b = ȳ − a·x̄ &nbsp;|&nbsp; r² = parte da variação de y explicada por x</div>
+                        <p><strong>Cuidado:</strong> a reta de y em função de x e a de x em função de y são diferentes (só coincidem se |r| = 1). Use como y a variável que se quer prever. Correlação também não prova causa e efeito, e prever fora da faixa dos dados (extrapolar) é arriscado.</p>
+                        <h4>Exemplo</h4>
+                        <p>Massa muscular (y) × idade (x) de 18 pessoas: r = −0,8367 — correlação forte negativa: os dados indicam que a massa muscular diminui com a idade. A reta é <strong>y = −1,0267x + 148,20</strong> (r² = 70%). A conta x = −0,6818y + 119,51 é a outra reta: dá a idade em função da massa muscular. Aos 60 anos, a massa prevista é −1,0267 × 60 + 148,20 ≈ 86,6.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#correlacao">Correlação</a>: mostra r, r², as duas retas, o teste de significância de r, a tabela Σx, Σy, Σxy, Σx², Σy² e o gráfico de dispersão.</p>
+                    </article>
+
+                    <article class="tut" id="te-contagem">
+                        <h3>8. Análise combinatória</h3>
+                        <h4>Princípio fundamental da contagem</h4>
+                        <p>Se uma escolha é feita em etapas, com n₁ opções na 1ª, n₂ na 2ª, …, o total de possibilidades é n₁ × n₂ × … Exemplo: placas com 2 letras diferentes e 4 algarismos = 26 × 25 × 10⁴ = <strong>6.500.000</strong>.</p>
+                        <h4>Fórmulas</h4>
+                        <div class="tut-formula">n! = n·(n − 1)·…·1 (0! = 1) &nbsp;|&nbsp; Pn = n! &nbsp;|&nbsp; A(n, p) = n! ÷ (n − p)! &nbsp;|&nbsp; C(n, p) = n! ÷ [p!(n − p)!]</div>
+                        <ul>
+                            <li><strong>Permutação</strong>: ordenar todos os n elementos.</li>
+                            <li><strong>Arranjo</strong>: escolher p elementos e a <strong>ordem importa</strong> (pódio, senha sem repetição).</li>
+                            <li><strong>Combinação</strong>: escolher p elementos e a <strong>ordem não importa</strong> (comissão, aposta).</li>
+                            <li><strong>Com repetição</strong>: arranjo nᵖ; combinação C(n + p − 1, p); permutação n! ÷ (a!·b!·…) quando há elementos repetidos (ARARA: 5! ÷ (3!·2!) = 10).</li>
+                        </ul>
+                        <h4>Exemplo</h4>
+                        <p>Comissão de 3 entre 10 pessoas: C(10, 3) = 10·9·8 ÷ (3·2·1) = 720 ÷ 6 = <strong>120</strong>. Se os 3 tivessem cargos diferentes (presidente, vice, secretário), seria A(10, 3) = 720.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#probabilidade">Probabilidade</a> → <strong>Análise combinatória</strong>, com números exatos de qualquer tamanho.</p>
+                    </article>
+
+                    <article class="tut" id="te-probabilidade">
+                        <h3>9. Probabilidade, binomial e Poisson</h3>
+                        <h4>Conceito</h4>
+                        <p>Com resultados igualmente prováveis, P(A) = casos favoráveis ÷ casos possíveis, entre 0 e 1. Numa tabela de frequências, a frequência relativa estima a probabilidade: se 160 de 500 famílias têm renda entre 13.000 e 19.999, P = 160/500 = 32%.</p>
+                        <div class="tut-formula">P(não A) = 1 − P(A) &nbsp;|&nbsp; P(A ou B) = P(A) + P(B) − P(A e B) &nbsp;|&nbsp; independentes: P(A e B) = P(A)·P(B)</div>
+                        <h4>Distribuição binomial</h4>
+                        <p>n tentativas independentes, cada uma com probabilidade p de sucesso (q = 1 − p). X = número de sucessos.</p>
+                        <div class="tut-formula">P(X = k) = C(n, k)·pᵏ·qⁿ⁻ᵏ &nbsp;|&nbsp; média = n·p &nbsp;|&nbsp; variância = n·p·q</div>
+                        <p>Exemplo: 10 questões de múltipla escolha com 5 alternativas, chutando todas: P(acertar exatamente 5) = C(10, 5)·0,2⁵·0,8⁵ = 252 × 0,00032 × 0,32768 ≈ 2,64%.</p>
+                        <h4>Distribuição de Poisson</h4>
+                        <p>Número de ocorrências num intervalo (chamadas por hora, defeitos por metro), com média λ.</p>
+                        <div class="tut-formula">P(X = k) = e<sup>−λ</sup>·λᵏ ÷ k! &nbsp;|&nbsp; média = variância = λ</div>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#probabilidade">Probabilidade</a> → <strong>Binomial e Poisson</strong>: P(X = k), ≤, ≥, entre, a tabela e o gráfico.</p>
+                    </article>
+
+                    <article class="tut" id="te-normal">
+                        <h3>10. Distribuição normal</h3>
+                        <h4>Conceito</h4>
+                        <p>A curva normal (de Gauss) tem forma de sino, é simétrica em torno da média μ e sua largura é dada pelo desvio padrão σ. Muitas medições (tempos, pesos, durabilidade) se comportam assim. A área sob a curva entre dois valores é a probabilidade de cair entre eles.</p>
+                        <h4>Escore z (padronização)</h4>
+                        <div class="tut-formula">z = (x − μ) ÷ σ &nbsp;|&nbsp; P(X &lt; x) = Φ(z) &nbsp;|&nbsp; P(X &gt; x) = 1 − Φ(z) &nbsp;|&nbsp; P(a &lt; X &lt; b) = Φ(z_b) − Φ(z_a) &nbsp;|&nbsp; inversa: x = μ + z·σ</div>
+                        <p>z diz a quantos desvios padrão x está da média. Φ(z) é a área à esquerda de z na normal padrão (média 0, desvio 1) — o valor das tabelas e do DIST.NORM(x; μ; σ; VERDADEIRO) do Excel. Com FALSO, o Excel dá a <em>altura</em> da curva (densidade), que não é uma probabilidade.</p>
+                        <h4>Exemplo: duração de ligações</h4>
+                        <p>Ligações com média de 8 min e desvio de 2 min.</p>
+                        <ul>
+                            <li>Menos de 5 min: z = (5 − 8)/2 = −1,5 → Φ(−1,5) = <strong>6,68%</strong>.</li>
+                            <li>Mais de 9,5 min: z = 0,75 → 1 − 0,7734 = <strong>22,66%</strong>.</li>
+                            <li>Entre 7 e 10 min: Φ(1) − Φ(−0,5) = 0,8413 − 0,3085 = <strong>53,28%</strong>.</li>
+                            <li>Duração que 75% das ligações não ultrapassam: z = 0,6745 → x = 8 + 0,6745 × 2 = <strong>9,35 min</strong>.</li>
+                        </ul>
+                        <h4>Aplicação: garantia e lucro esperado</h4>
+                        <p>Televisor A: vida média 10 anos, σ = 2; B: 11 anos, σ = 3; garantia de 6 anos. P(A falhar na garantia) = Φ(−2) = 2,28%; P(B) = Φ(−5/3) = 4,78%. Com lucro de 1.200 e prejuízo de 2.500 por troca em A, o lucro esperado é 0,9772 × 1.200 − 0,0228 × 2.500 = <strong>1.115,82</strong>; em B (lucro 2.100, prejuízo 7.000): 0,9522 × 2.100 − 0,0478 × 7.000 = <strong>1.665,11</strong>. Vale mais a pena vender B.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#probabilidade">Probabilidade</a> → <strong>Normal</strong> (com a área desenhada) e <strong>Garantia e lucro esperado</strong>, que também diz qual garantia mantém as trocas abaixo de um limite.</p>
+                    </article>
+
+                    <article class="tut" id="te-algoritmos">
+                        <h3>11. Como o MathAcs calcula</h3>
+                        <ul>
+                            <li><strong>Leitura dos dados</strong>: aceita vírgula ou ponto decimal, frações e colagem do Excel; calcula as casas decimais dos dados para arredondar a amplitude das classes.</li>
+                            <li><strong>Classes sem erro de arredondamento</strong>: os limites são calculados com números inteiros (dados multiplicados por 10, 100…), então um valor exatamente na fronteira sempre vai para a classe certa.</li>
+                            <li><strong>Normal</strong>: Φ(z) pela série de Marsaglia perto do centro e por fração contínua nas caudas (precisão de cerca de 15 algarismos); a inversa pelo algoritmo de Acklam refinado por um passo de Halley.</li>
+                            <li><strong>t de Student</strong>: pela função beta incompleta (frações contínuas); o valor crítico por bisseção.</li>
+                            <li><strong>Binomial e Poisson</strong>: em logaritmos (função log-gama), para não estourar com n grande.</li>
+                            <li><strong>Combinatória</strong>: inteiros de tamanho ilimitado (BigInt): 100! sai com todos os 158 algarismos.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="te-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <details><summary>1. Os dados de massa muscular × idade comprovam que a massa diminui com a idade?</summary><p>Sim: r = −0,84, correlação forte e negativa. A reta é y = −1,0267x + 148,20: cada ano a mais corresponde, em média, a 1,03 a menos de massa muscular. O teste t dá p-valor bem abaixo de 5%.</p></details>
+                        <details><summary>2. Tempo de ligações com μ = 8 e σ = 2: qual a probabilidade de durar menos de 5 min? Mais de 9,5? Entre 7 e 10? Qual duração 75% não ultrapassam?</summary><p>6,68%; 22,66%; 53,28%; 9,35 min (veja o capítulo 10).</p></details>
+                        <details><summary>3. Qual televisor dá mais lucro: A (μ 10, σ 2, lucro 1.200, prejuízo 2.500) ou B (μ 11, σ 3, lucro 2.100, prejuízo 7.000), com garantia de 6 anos?</summary><p>Trocas na garantia: A 2,28% e B 4,78%. Lucros esperados: A 1.115,82 e B 1.665,11. B, mesmo trocando mais.</p></details>
+                        <details><summary>4. Três tipos de peça têm médias 150, 200 e 300 e desvios 40, 50 e 60. Qual tem maior dispersão?</summary><p>CV: A = 40/150 = 26,67%; B = 25%; C = 20%. A tem a maior dispersão relativa; C é o mais homogêneo.</p></details>
+                        <details><summary>5. Quantas placas com 2 letras distintas seguidas de 4 algarismos existem?</summary><p>26 × 25 × 10 × 10 × 10 × 10 = 6.500.000.</p></details>
+                        <details><summary>6. Números de telefone de 6 e de 7 dígitos, com o 1º diferente de zero: quantos números a mais o 7º dígito permite?</summary><p>6 dígitos: 9 × 10⁵ = 900.000. 7 dígitos: 9 × 10⁶ = 9.000.000. Aumento: 8.100.000 números.</p></details>
+                        <details><summary>7. Uma prova tem 6 questões com 5 alternativas cada. De quantos modos pode ser respondida ao acaso?</summary><p>Cada questão tem 5 opções e as escolhas podem repetir: 5⁶ = 15.625. (6 × 5 × 4 × 3 × 2 = 720 seria o caso de não poder repetir a alternativa entre questões — não é o que acontece numa prova.)</p></details>
+                        <details><summary>8. De quantas formas escolher pelo menos 2 itens de um grupo de 7?</summary><p>C(7,2) + C(7,3) + … + C(7,7) = 21 + 35 + 35 + 21 + 7 + 1 = 120. Atalho: 2⁷ − C(7,0) − C(7,1) = 128 − 1 − 7 = 120.</p></details>
+                        <details><summary>9. Uma comissão de 3 membros será escolhida numa organização de 10. Quantas comissões são possíveis?</summary><p>C(10, 3) = 10! ÷ (7!·3!) = (10·9·8) ÷ (3·2) = 120.</p></details>
+                        <details><summary>10. Nas áreas de 400 lotes (300 |— 400 até 1100 |— 1200 m²), qual a área média, a classe modal e a % de lotes com menos de 800 m²?</summary><p>x̄ = Σxi·fi ÷ N = 285.600 ÷ 400 = 714 m². Classe modal: 600 |— 700 (78 lotes), moda de Czuber 666,7 m². Abaixo de 800: Fac = 264 → 66%. Mediana: 600 + (200 − 118)/78 × 100 = 705,9 m².</p></details>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== Tutorial de Matemática Financeira ==================== -->
+            <section class="page tutorial" id="page-tutorial-financeira" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Matemática Financeira</h2>
+                    <p class="lead">Do conceito de juros às tabelas de financiamento e à análise de investimentos — com fórmulas, exemplos resolvidos e onde usar cada cálculo no MathAcs.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-financeira" data-ir="tf-conceitos">1. Conceitos básicos</a>
+                        <a href="#tutorial-financeira" data-ir="tf-simples">2. Juros simples</a>
+                        <a href="#tutorial-financeira" data-ir="tf-compostos">3. Juros compostos</a>
+                        <a href="#tutorial-financeira" data-ir="tf-taxas">4. Taxas</a>
+                        <a href="#tutorial-financeira" data-ir="tf-desconto">5. Descontos</a>
+                        <a href="#tutorial-financeira" data-ir="tf-series">6. Séries de pagamentos</a>
+                        <a href="#tutorial-financeira" data-ir="tf-amortizacao">7. Sistemas de amortização</a>
+                        <a href="#tutorial-financeira" data-ir="tf-investimentos">8. VPL, TIR e payback</a>
+                        <a href="#tutorial-financeira" data-ir="tf-algoritmos">9. Como o MathAcs calcula</a>
+                        <a href="#tutorial-financeira" data-ir="tf-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="tf-conceitos">
+                        <h3>1. Conceitos básicos</h3>
+                        <h4>Conceito</h4>
+                        <p>A matemática financeira estuda o <strong>valor do dinheiro no tempo</strong>: R$ 100 hoje valem mais que R$ 100 daqui a um ano, porque podem render juros nesse período.</p>
+                        <ul>
+                            <li><strong>Capital (C ou PV)</strong>: o valor na data inicial (valor presente).</li>
+                            <li><strong>Juros (J)</strong>: a remuneração do capital.</li>
+                            <li><strong>Taxa (i)</strong>: juros por período, em % (2% a.m. = 0,02 por mês). Nas fórmulas, use sempre a forma decimal.</li>
+                            <li><strong>Prazo (n)</strong>: número de períodos, <strong>na mesma unidade da taxa</strong>.</li>
+                            <li><strong>Montante (M ou FV)</strong>: capital mais juros, M = C + J (valor futuro).</li>
+                        </ul>
+                        <p>No comércio e nos bancos usa-se o <strong>ano comercial</strong>: mês de 30 dias e ano de 360 dias. Siglas: a.d., a.m., a.b., a.t., a.s., a.a. (ao dia, mês, bimestre, trimestre, semestre, ano).</p>
+                        <h4>Diagrama de fluxo de caixa</h4>
+                        <p>Uma linha do tempo com as entradas (setas para cima) e saídas (setas para baixo) de dinheiro em cada data. Só se pode somar ou comparar valores que estejam na <strong>mesma data</strong> — para isso eles são “levados” para frente (capitalização) ou para trás (desconto) com a taxa de juros.</p>
+                    </article>
+
+                    <article class="tut" id="tf-simples">
+                        <h3>2. Juros simples</h3>
+                        <h4>Conceito</h4>
+                        <p>Os juros de cada período são calculados <strong>sempre sobre o capital inicial</strong>. O montante cresce em linha reta (progressão aritmética).</p>
+                        <div class="tut-formula">J = C·i·n &nbsp;|&nbsp; M = C·(1 + i·n) &nbsp;|&nbsp; C = M ÷ (1 + i·n) &nbsp;|&nbsp; i = (M/C − 1) ÷ n &nbsp;|&nbsp; n = (M/C − 1) ÷ i</div>
+                        <h4>Exemplo</h4>
+                        <p>R$ 1.000 a 2% a.m. por 12 meses: J = 1.000 × 0,02 × 12 = R$ 240; M = R$ 1.240. Com prazo em dias e taxa mensal, converta: 45 dias = 1,5 mês.</p>
+                        <h4>Onde aparece</h4>
+                        <p>Juros de mora de boletos, operações de curtíssimo prazo e descontos de duplicatas.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#financeira">Matemática financeira</a> → <strong>Juros simples</strong>: escolha o que calcular (montante, capital, taxa ou prazo) e as unidades da taxa e do prazo.</p>
+                    </article>
+
+                    <article class="tut" id="tf-compostos">
+                        <h3>3. Juros compostos</h3>
+                        <h4>Conceito</h4>
+                        <p>Os juros de cada período são somados ao capital e passam a render juros também — <strong>juros sobre juros</strong>. O montante cresce em progressão geométrica (curva exponencial). É o regime usado em aplicações, empréstimos e financiamentos.</p>
+                        <h4>Desenvolvimento</h4>
+                        <p>Após 1 período: C(1 + i). Após 2: C(1 + i)(1 + i) = C(1 + i)². Após n: C(1 + i)ⁿ. Isolando cada incógnita (com logaritmo para o prazo):</p>
+                        <div class="tut-formula">M = C·(1 + i)ⁿ &nbsp;|&nbsp; C = M ÷ (1 + i)ⁿ &nbsp;|&nbsp; i = (M/C)<sup>1/n</sup> − 1 &nbsp;|&nbsp; n = ln(M/C) ÷ ln(1 + i)</div>
+                        <h4>Exemplo</h4>
+                        <p>R$ 1.000 a 2% a.m. por 12 meses: M = 1.000 × 1,02¹² = 1.000 × 1,268242 = <strong>R$ 1.268,24</strong> (R$ 28,24 a mais que nos juros simples). Para dobrar o capital a 2% a.m.: n = ln 2 ÷ ln 1,02 ≈ 35 meses.</p>
+                        <h4>Simples × compostos</h4>
+                        <p>Para prazos menores que 1 período os juros simples rendem mais; para prazos maiores, os compostos. Em exatamente 1 período, são iguais.</p>
+                        <h4>No MathAcs</h4>
+                        <p><strong>Juros compostos</strong>: além do resultado, mostra a evolução período a período e o gráfico comparando com os juros simples.</p>
+                    </article>
+
+                    <article class="tut" id="tf-taxas">
+                        <h3>4. Taxas</h3>
+                        <h4>Proporcional (juros simples)</h4>
+                        <p>Basta multiplicar ou dividir pelo número de períodos: 2% a.m. é proporcional a 24% a.a.</p>
+                        <h4>Equivalente (juros compostos)</h4>
+                        <p>Duas taxas são equivalentes se produzem o mesmo montante no mesmo prazo:</p>
+                        <div class="tut-formula">(1 + i<sub>ano</sub>) = (1 + i<sub>mês</sub>)¹² &nbsp;|&nbsp; em geral: i<sub>q</sub> = (1 + i<sub>t</sub>)<sup>q/t</sup> − 1 (q e t em dias)</div>
+                        <p>1% a.m. equivale a 1,01¹² − 1 = <strong>12,68% a.a.</strong> (e não 12%).</p>
+                        <h4>Nominal × efetiva</h4>
+                        <p>Uma taxa <strong>nominal</strong> é dada num período mas capitalizada em outro, por exemplo “12% ao ano capitalizados mensalmente”. A taxa realmente aplicada é a proporcional ao período de capitalização (12% ÷ 12 = 1% a.m.); a <strong>efetiva</strong> anual é 1,01¹² − 1 = 12,68% a.a.</p>
+                        <h4>Taxa real (fórmula de Fisher)</h4>
+                        <div class="tut-formula">(1 + aparente) = (1 + real)·(1 + inflação) &nbsp;⇒&nbsp; real = (1 + aparente) ÷ (1 + inflação) − 1</div>
+                        <p>Uma aplicação que rendeu 12% num ano com inflação de 4,5% teve ganho real de 1,12 ÷ 1,045 − 1 = <strong>7,18%</strong> (não 7,5%).</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Taxas</strong>: equivalente e proporcional para todos os períodos, nominal → efetiva e taxa real.</p>
+                    </article>
+
+                    <article class="tut" id="tf-desconto">
+                        <h3>5. Descontos</h3>
+                        <h4>Conceito</h4>
+                        <p>Descontar é antecipar um valor futuro: um título de valor nominal <strong>N</strong> (valor de face, no vencimento) é resgatado antes por um valor atual <strong>A</strong> menor. O desconto é D = N − A.</p>
+                        <div class="tut-formula">Comercial simples (por fora): D = N·d·n, A = N·(1 − d·n) &nbsp;|&nbsp; Racional simples (por dentro): A = N ÷ (1 + i·n) &nbsp;|&nbsp; Racional composto: A = N ÷ (1 + i)ⁿ &nbsp;|&nbsp; Comercial composto: A = N·(1 − d)ⁿ</div>
+                        <p>O desconto <strong>comercial</strong> (bancário) é calculado sobre o valor nominal — por isso é maior que o racional, que é calculado sobre o valor atual. A taxa efetiva que o cliente paga num desconto comercial é i = (N/A − 1) ÷ n, maior que a taxa anunciada.</p>
+                        <h4>Exemplo</h4>
+                        <p>Duplicata de R$ 10.000, 4 meses antes do vencimento, a 3% a.m.: comercial D = 10.000 × 0,03 × 4 = R$ 1.200 → A = R$ 8.800; racional A = 10.000 ÷ 1,12 = R$ 8.928,57. A taxa efetiva do desconto comercial é (10.000/8.800 − 1) ÷ 4 = 3,41% a.m.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Descontos</strong>: as quatro modalidades lado a lado.</p>
+                    </article>
+
+                    <article class="tut" id="tf-series">
+                        <h3>6. Séries de pagamentos (prestações)</h3>
+                        <h4>Conceito</h4>
+                        <p>Uma sequência de pagamentos iguais (PMT) em períodos iguais. Na série <strong>postecipada</strong> (0 + n) a 1ª parcela é paga 1 período depois da compra; na <strong>antecipada</strong> (1 + n), no ato — como uma entrada igual às parcelas.</p>
+                        <h4>Desenvolvimento</h4>
+                        <p>O valor presente é a soma de cada parcela trazida para a data 0: PMT/(1 + i) + PMT/(1 + i)² + … + PMT/(1 + i)ⁿ. É a soma de uma progressão geométrica, que dá o fator a. Levando cada depósito para a data n, sai o fator s.</p>
+                        <div class="tut-formula">PV = PMT·[1 − (1 + i)⁻ⁿ] ÷ i &nbsp;|&nbsp; FV = PMT·[(1 + i)ⁿ − 1] ÷ i &nbsp;|&nbsp; n = −ln(1 − PV·i/PMT) ÷ ln(1 + i) &nbsp;|&nbsp; antecipada: multiplique PV e FV por (1 + i)</div>
+                        <h4>Exemplos</h4>
+                        <ul>
+                            <li>Financiar R$ 5.000 em 12 parcelas a 2% a.m.: PMT = 5.000 × 0,02 ÷ (1 − 1,02⁻¹²) = <strong>R$ 472,80</strong>. Total pago R$ 5.673,58; juros R$ 673,58.</li>
+                            <li>Depositar R$ 500 por mês durante 12 meses a 2% a.m.: FV = 500 × (1,02¹² − 1) ÷ 0,02 = <strong>R$ 6.706,04</strong>.</li>
+                            <li>A <strong>taxa embutida</strong> num parcelamento não tem fórmula fechada: é achada por tentativas até que o valor presente das parcelas iguale o preço à vista.</li>
+                        </ul>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Prestações</strong>: prestação, valor à vista, valor futuro, depósito necessário, número de parcelas e taxa, com ou sem entrada.</p>
+                    </article>
+
+                    <article class="tut" id="tf-amortizacao">
+                        <h3>7. Sistemas de amortização: Price e SAC</h3>
+                        <h4>Conceito</h4>
+                        <p>Cada prestação tem duas partes: os <strong>juros</strong> do período (taxa × saldo devedor) e a <strong>amortização</strong>, que reduz a dívida. Prestação = juros + amortização.</p>
+                        <h4>Tabela Price (sistema francês)</h4>
+                        <p>Prestações <strong>iguais</strong>, calculadas como na série postecipada. No começo a maior parte é juros; a amortização cresce com o tempo.</p>
+                        <div class="tut-formula">PMT = PV·i ÷ [1 − (1 + i)⁻ⁿ] &nbsp;|&nbsp; Jₖ = i·Saldoₖ₋₁ &nbsp;|&nbsp; Aₖ = PMT − Jₖ &nbsp;|&nbsp; Saldoₖ = Saldoₖ₋₁ − Aₖ</div>
+                        <h4>SAC (sistema de amortização constante)</h4>
+                        <p>Amortizações <strong>iguais</strong>: A = PV ÷ n. Os juros caem a cada mês, então as prestações diminuem (em progressão aritmética de razão A·i). Usado em financiamentos imobiliários.</p>
+                        <div class="tut-formula">A = PV ÷ n &nbsp;|&nbsp; Jₖ = i·Saldoₖ₋₁ &nbsp;|&nbsp; Pₖ = A + Jₖ &nbsp;|&nbsp; total de juros = i·PV·(n + 1) ÷ 2</div>
+                        <h4>Exemplo</h4>
+                        <p>R$ 100.000 em 12 meses a 1% a.m. Price: prestação fixa de R$ 8.884,88; juros totais R$ 6.618,55. SAC: amortização de R$ 8.333,33; 1ª prestação R$ 9.333,33, última R$ 8.416,67; juros totais R$ 6.500,00. O SAC paga menos juros porque o saldo cai mais rápido — em troca, as primeiras parcelas são maiores.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Price e SAC</strong>: as planilhas completas e o gráfico das prestações dos dois sistemas.</p>
+                    </article>
+
+                    <article class="tut" id="tf-investimentos">
+                        <h3>8. Análise de investimentos: VPL, TIR e payback</h3>
+                        <h4>Valor presente líquido (VPL)</h4>
+                        <p>Traz todos os fluxos para a data 0 com a <strong>taxa mínima de atratividade</strong> (TMA, o rendimento que se exige do dinheiro) e soma. VPL &gt; 0: o projeto rende mais que a TMA (aceitar); VPL &lt; 0: rejeitar.</p>
+                        <div class="tut-formula">VPL = Σ CFₜ ÷ (1 + TMA)ᵗ, t = 0, 1, …, n</div>
+                        <h4>Taxa interna de retorno (TIR)</h4>
+                        <p>É a taxa que torna o VPL igual a zero — a rentabilidade do próprio projeto. Se TIR &gt; TMA, o projeto é atraente. Com mais de uma troca de sinal no fluxo pode haver mais de uma TIR; nesse caso, decida pelo VPL.</p>
+                        <h4>Payback</h4>
+                        <p>Tempo até o acumulado dos fluxos ficar positivo. O <strong>payback descontado</strong> usa os valores presentes, então é sempre maior que o simples.</p>
+                        <h4>Exemplo</h4>
+                        <p>Investimento de R$ 10.000 com retornos de 3.000, 4.000, 4.000 e 3.000, TMA de 10%: VPL = 2.727,27 + 3.305,79 + 3.005,26 + 2.049,04 − 10.000 = <strong>R$ 1.087,36</strong>; TIR = <strong>14,90%</strong>; payback simples = 2,75 anos. Projeto viável.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>VPL e TIR</strong>: VPL, TIR, paybacks, índice de lucratividade, a tabela e o gráfico do VPL em função da taxa.</p>
+                    </article>
+
+                    <article class="tut" id="tf-algoritmos">
+                        <h3>9. Como o MathAcs calcula</h3>
+                        <ul>
+                            <li><strong>Unidades</strong>: taxa e prazo podem estar em unidades diferentes; o prazo é convertido para a unidade da taxa pelo ano comercial (mês = 30 dias, ano = 360 dias). Nos juros compostos, prazos fracionários usam a convenção exponencial (1 + i)ⁿ.</li>
+                            <li><strong>Taxa de uma série e TIR</strong>: não têm fórmula fechada; são achadas por <strong>bisseção</strong> (divide o intervalo ao meio 200 vezes), o que dá precisão total da máquina e nunca diverge.</li>
+                            <li><strong>Amortização</strong>: a última parcela zera o saldo exatamente, sem resíduo de arredondamento.</li>
+                            <li><strong>Gráficos</strong>: SVG desenhado no próprio navegador, sem bibliotecas.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="tf-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <details><summary>1. Qual o montante de R$ 2.500 aplicados a juros simples de 1,5% a.m. por 8 meses?</summary><p>M = 2.500 × (1 + 0,015 × 8) = 2.500 × 1,12 = R$ 2.800.</p></details>
+                        <details><summary>2. Quanto aplicar hoje, a 1% a.m. (compostos), para ter R$ 10.000 em 2 anos?</summary><p>C = 10.000 ÷ 1,01²⁴ = 10.000 ÷ 1,269735 = R$ 7.875,66.</p></details>
+                        <details><summary>3. Em quanto tempo um capital triplica a 3% a.m. (compostos)?</summary><p>n = ln 3 ÷ ln 1,03 = 1,0986 ÷ 0,02956 ≈ 37,2 meses.</p></details>
+                        <details><summary>4. Qual a taxa mensal equivalente a 26,82% ao ano?</summary><p>i = 1,2682<sup>1/12</sup> − 1 = 2% a.m.</p></details>
+                        <details><summary>5. Um produto custa R$ 1.200 à vista ou 1 + 5 parcelas de R$ 220. Qual a taxa de juros?</summary><p>Pagando a entrada, financiam-se 1.200 − 220 = 980 em 5 parcelas de 220: 220 × a(i, 5) = 980 → i ≈ 3,98% a.m. Na aba Prestações: “Taxa de juros embutida”, com entrada, PV = 1.200, PMT = 220 e n = 6.</p></details>
+                        <details><summary>6. Um título de R$ 5.000 é descontado 60 dias antes do vencimento a 2,5% a.m. (desconto comercial simples). Quanto se recebe?</summary><p>n = 2 meses: D = 5.000 × 0,025 × 2 = 250 → A = R$ 4.750.</p></details>
+                        <details><summary>7. Financiamento de R$ 50.000 em 10 parcelas a 1,5% a.m. Qual a 1ª prestação na Price e no SAC?</summary><p>Price: 50.000 × 0,015 ÷ (1 − 1,015⁻¹⁰) = R$ 5.421,71 (todas iguais). SAC: amortização 5.000 + juros 750 = R$ 5.750 na 1ª, caindo R$ 75 por mês.</p></details>
+                        <details><summary>8. Um investimento de R$ 20.000 rende R$ 6.000 por ano durante 5 anos. Vale a pena com TMA de 12% a.a.?</summary><p>VPL = −20.000 + 6.000 × [1 − 1,12⁻⁵] ÷ 0,12 = −20.000 + 6.000 × 3,6048 = R$ 1.628,66 &gt; 0 → sim. TIR ≈ 15,24% a.a., acima da TMA.</p></details>
+                    </article>
+                </div>
+            </section>
+
             <!-- ==================== Sobre ==================== -->
             <section class="page about" id="page-sobre" hidden>
                 <div class="page-inner">
                     <span class="about-logo" data-logo></span>
                     <span class="badge">Sobre</span>
                     <h2>Sobre o MathAcs</h2>
-                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
+                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
                     <p>
                         O MathAcs reúne a parte matemática do programa <strong>n7</strong>, escrito em Delphi (versão 1.50, 21/03/2006, Salvador-BA):
                         a calculadora, as operações com dois números, a equação do 2º grau pelos coeficientes e pelas raízes,
                         a conversão de temperaturas e a conversão Decimal/Hexadecimal/Binário. A ela juntou-se a planilha
                         de <strong>Interpolação</strong> por diferenças divididas, e uma ferramenta completa de sistemas de equações lineares.
+                    </p>
+                    <p>
+                        Dos exercícios de estatística feitos em planilha vieram a <strong>Estatística descritiva</strong> (distribuição de frequências,
+                        médias, dispersão, assimetria, curtose e capacidade do processo), a <strong>Correlação e regressão</strong> e a
+                        <strong>Probabilidade</strong> (distribuição normal, garantia e lucro esperado, binomial, Poisson e análise combinatória).
+                        Completa o conjunto a <strong>Matemática financeira</strong>: juros, taxas, descontos, prestações, Price, SAC, VPL e TIR.
+                        Cada área tem o seu tutorial.
                     </p>
                     <p>
                         Novidades da versão web: expressões completas com parênteses e histórico, raízes complexas e gráfico da parábola,
@@ -711,15 +1486,19 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.000"></script>
-    <script src="hub/numeros.js?v=1.000"></script>
-    <script src="hub/hub.js?v=1.000"></script>
-    <script src="hub/calculadora.js?v=1.000"></script>
-    <script src="hub/operacoes.js?v=1.000"></script>
-    <script src="hub/equacao.js?v=1.000"></script>
-    <script src="hub/sistemas.js?v=1.000"></script>
-    <script src="hub/interpolacao.js?v=1.000"></script>
-    <script src="hub/bases.js?v=1.000"></script>
-    <script src="hub/conversoes.js?v=1.000"></script>
+    <script src="hub/icons.js?v=1.001"></script>
+    <script src="hub/numeros.js?v=1.001"></script>
+    <script src="hub/hub.js?v=1.001"></script>
+    <script src="hub/calculadora.js?v=1.001"></script>
+    <script src="hub/operacoes.js?v=1.001"></script>
+    <script src="hub/equacao.js?v=1.001"></script>
+    <script src="hub/sistemas.js?v=1.001"></script>
+    <script src="hub/interpolacao.js?v=1.001"></script>
+    <script src="hub/estatistica.js?v=1.001"></script>
+    <script src="hub/correlacao.js?v=1.001"></script>
+    <script src="hub/probabilidade.js?v=1.001"></script>
+    <script src="hub/financeira.js?v=1.001"></script>
+    <script src="hub/bases.js?v=1.001"></script>
+    <script src="hub/conversoes.js?v=1.001"></script>
 </body>
 </html>
