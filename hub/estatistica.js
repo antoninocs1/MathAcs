@@ -26,7 +26,7 @@
         return { vals, ruins, dec };
     };
 
-    /** Quantil pelo mesmo método do QUARTIL / PERCENTIL do Excel (posição (n − 1)·p, interpolando). */
+    /** Quantil de ordem p: posição (n − 1)·p no rol (contando do 0), interpolando entre os vizinhos. */
     const quantil = (ord, p) => {
         const pos = (ord.length - 1) * p;
         const lo = Math.floor(pos);
@@ -402,7 +402,7 @@
         return `<div class="mat-wrap"><table class="prob-table freq-table"><thead><tr><th>i</th>${cab}<th>xi·fi</th><th>log xi·fi</th><th>fi / xi</th><th>(xi − x̄)²·fi</th><th>|xi − x̄|·fi</th></tr></thead>
             <tbody>${linhas}<tr class="tot"><td></td><td><strong>Total</strong></td><td class="res">${G.N}</td><td>100%</td><td></td><td></td>${G.discreto ? "" : "<td></td>"}
             <td class="res">${n(S.xf)}</td><td class="res">${n(S.logf)}</td><td class="res">${n(S.fx)}</td><td class="res">${n(S.d2)}</td><td class="res">${n(S.d1)}</td></tr></tbody></table></div>
-            <p class="calc-note">fr = fi ÷ N (frequência relativa) · Fac = frequência acumulada · ${G.discreto ? "" : `xi = (limite inferior + limite superior) ÷ 2 · Classe ${simbolo(fecha)}: ${fecha === "esq" ? "inclui o limite inferior e exclui o superior" : "exclui o limite inferior e inclui o superior (como a função FREQÜÊNCIA do Excel)"} · `}a linha destacada é a ${G.discreto ? "moda" : "classe modal"}.</p>`;
+            <p class="calc-note">fr = fi ÷ N (frequência relativa) · Fac = frequência acumulada · ${G.discreto ? "" : `xi = (limite inferior + limite superior) ÷ 2 · Classe ${simbolo(fecha)}: ${fecha === "esq" ? "inclui o limite inferior e exclui o superior" : "exclui o limite inferior e inclui o superior"} · `}a linha destacada é a ${G.discreto ? "moda" : "classe modal"}.</p>`;
     };
 
     const medidasAgrupadas = (G, c) => {
@@ -440,6 +440,76 @@
         return barras({ itens: G.L.map((r) => ({ a: r.li, b: r.Li, v: r.f, tit: `${M.fmtTxt(r.li)} a ${M.fmtTxt(r.Li)}: ${r.f}` })), poligono: true });
     };
 
+
+    // ----- Legendas: como cada índice é calculado -----
+    const LEG_BRUTOS = [
+        "Medidas de posição (dados brutos)",
+        ["Total de amostras N", "N = quantidade de valores", "tamanho da amostra"],
+        ["Soma", "Σx = x₁ + x₂ + … + x<sub>N</sub>", ""],
+        ["Mínimo e máximo", "menor e maior valor do rol", "rol = dados em ordem crescente"],
+        ["Média aritmética", "x̄ = Σx ÷ N", "centro de gravidade dos dados"],
+        ["Mediana", "N ímpar: termo de ordem (N + 1)/2 do rol · N par: média dos termos N/2 e N/2 + 1", "metade dos dados abaixo, metade acima"],
+        ["Moda", "valor que mais se repete", "amodal se nenhum se repete; multimodal se há empate"],
+        ["Média geométrica", "G = ⁿ√(x₁·x₂·…·x<sub>N</sub>) = 10<sup>Σ log x ÷ N</sup>", "só para valores positivos; média de taxas de crescimento"],
+        ["Média harmônica", "H = N ÷ Σ(1/x)", "só para valores positivos; H ≤ G ≤ x̄"],
+        ["Percentil P<sub>k</sub>", "posição (N − 1)·k/100 + 1 no rol; se cair entre dois termos, interpola: x<sub>i</sub> + fração·(x<sub>i+1</sub> − x<sub>i</sub>)", "k% dos dados ficam abaixo"],
+        ["Quartis", "Q1 = P<sub>25</sub> · Q2 = P<sub>50</sub> = mediana · Q3 = P<sub>75</sub>", "dividem o rol em 4 partes"],
+        ["Intervalo interquartil", "IQ = Q3 − Q1", "faixa dos 50% centrais"],
+        "Medidas de dispersão",
+        ["Amplitude total", "AT = x<sub>máx</sub> − x<sub>mín</sub>", ""],
+        ["Variância amostral", "s² = Σ(x − x̄)² ÷ (N − 1)", "para amostras (corrige a subestimação)"],
+        ["Desvio padrão amostral", "s = √s²", "na mesma unidade dos dados"],
+        ["Variância populacional", "σ² = Σ(x − x̄)² ÷ N", "quando os dados são a população inteira"],
+        ["Desvio padrão populacional", "σ = √σ²", ""],
+        ["Desvio absoluto médio", "DAM = Σ|x − x̄| ÷ N", "distância média até a média"],
+        ["Coeficiente de variação", "CV = s ÷ x̄ × 100%", "até 15%: baixa dispersão · 15% a 30%: média · acima de 30%: alta"],
+        ["Erro padrão da média", "EP = s ÷ √N", "quanto a média varia de uma amostra para outra"],
+        "Forma da distribuição",
+        ["Assimetria de Pearson", "As = 3(x̄ − Md) ÷ s", "|As| &lt; 0,15 simétrica · 0,15 a 1 moderada · &gt; 1 forte · sinal + cauda à direita"],
+        ["Coeficiente de assimetria (3º momento)", "g = N ÷ [(N − 1)(N − 2)] · Σ[(x − x̄) ÷ s]³", "0 na distribuição simétrica"],
+        ["Curtose percentílica", "K = (Q3 − Q1) ÷ [2(P<sub>90</sub> − P<sub>10</sub>)]", "0,263 mesocúrtica · maior: platicúrtica · menor: leptocúrtica"],
+        ["Excesso de curtose (4º momento)", "N(N + 1) ÷ [(N − 1)(N − 2)(N − 3)] · Σ[(x − x̄) ÷ s]⁴ − 3(N − 1)² ÷ [(N − 2)(N − 3)]", "0 na normal · &gt; 0 leptocúrtica · &lt; 0 platicúrtica"],
+        "Intervalos e capacidade",
+        ["Regra empírica", "x̄ ± 1s, x̄ ± 2s, x̄ ± 3s", "na normal contêm 68,27%, 95,45% e 99,73% dos dados"],
+        ["Intervalo de 95% de confiança", "x̄ ± t·s ÷ √N, com t da distribuição t de Student (N − 1 graus de liberdade, 97,5%)", "faixa provável da média da população"],
+        ["Capacidade potencial", "Cp = (LSE − LIE) ÷ 6s", "LIE e LSE = limites de especificação"],
+        ["Capacidade real", "Cpk = mín(LSE − x̄; x̄ − LIE) ÷ 3s", "≥ 1,33 capaz · 1 a 1,33 no limite · &lt; 1 não capaz"],
+    ];
+    const LEG_DIST = [
+        "Distribuição de frequências",
+        ["Número de classes (Sturges)", "k = 1 + 3,32·log N (arredondado)", ""],
+        ["Amplitude da classe", "h = AT ÷ k (arredondado; acrescenta classes se não alcançar o máximo)", ""],
+        ["Ponto médio", "xi = (l + L) ÷ 2", "l = limite inferior, L = limite superior; representa a classe"],
+        ["Frequência absoluta", "fi = quantidade de valores na classe (ou iguais ao valor)", ""],
+        ["Frequência relativa", "fr = fi ÷ N", "em %"],
+        ["Frequência acumulada", "Fac = f₁ + f₂ + … + fi", "quantos valores até a classe"],
+        ["Frequência relativa acumulada", "Fr acum. = Fac ÷ N", ""],
+        "Medidas com dados agrupados",
+        ["Média", "x̄ = Σ(xi·fi) ÷ N", ""],
+        ["Mediana (classes)", "Md = l + [(N/2 − Fant) ÷ fmd]·h", "l, fmd = limite inferior e frequência da classe da mediana; Fant = Fac da classe anterior"],
+        ["Moda bruta", "Mo = xi da classe de maior fi (classe modal)", ""],
+        ["Moda de Czuber", "Mo = l + [Δ₁ ÷ (Δ₁ + Δ₂)]·h", "Δ₁ = fi modal − fi anterior · Δ₂ = fi modal − fi seguinte"],
+        ["Média geométrica", "G = 10<sup>Σ(fi·log xi) ÷ N</sup>", ""],
+        ["Média harmônica", "H = N ÷ Σ(fi ÷ xi)", ""],
+        ["Variância", "σ² = Σ(xi − x̄)²·fi ÷ N · s² = Σ(xi − x̄)²·fi ÷ (N − 1)", "populacional e amostral"],
+        ["Desvio padrão", "σ = √σ² · s = √s²", ""],
+        ["Desvio absoluto médio", "DAM = Σ|xi − x̄|·fi ÷ N", ""],
+        ["Coeficiente de variação", "CV = s ÷ x̄ × 100%", ""],
+        ["Quartis e percentis (classes)", "P<sub>k</sub> = l + [(k·N/100 − Fant) ÷ f]·h · Q1 = P<sub>25</sub>, Q3 = P<sub>75</sub>", "l, f = da classe onde a Fac atinge k·N/100"],
+        ["Assimetria de Pearson", "As = 3(x̄ − Md) ÷ s", ""],
+        ["Curtose percentílica", "K = (Q3 − Q1) ÷ [2(P<sub>90</sub> − P<sub>10</sub>)]", "referência 0,263"],
+    ];
+    const LEG_CONSULTA = [
+        "Consulta",
+        ["Quantidade abaixo de x (ogiva)", "Fant + fi·(x − l) ÷ h, na classe que contém x", "supõe os valores espalhados por igual dentro da classe"],
+        ["Percentil de x", "P = (quantidade abaixo de x) ÷ N × 100", ""],
+    ];
+    const LEG_CV = [
+        ["Coeficiente de variação", "CV = s ÷ x̄ × 100%", "dispersão relativa à média, sem unidade"],
+        ["Classificação", "CV ≤ 15%: baixa · 15% &lt; CV ≤ 30%: média · CV &gt; 30%: alta", ""],
+        ["Comparação", "maior CV = maior dispersão relativa · menor CV = grupo mais homogêneo", "serve mesmo com médias ou unidades diferentes"],
+    ];
+
     // ----- Aba: dados brutos -----
     const renderBrutos = () => {
         const out = $("es-out");
@@ -466,7 +536,7 @@
             ${card("Moda Mo", modaTxt, D.modas.length ? `aparece ${D.maxF} vezes` : "nenhum valor se repete")}
             ${card("Média geométrica", fx(D.geo), Number.isFinite(D.geo) ? "ⁿ√(x₁·x₂·…·xₙ)" : "exige valores > 0")}
             ${card("Média harmônica", fx(D.harm), Number.isFinite(D.harm) ? "N ÷ Σ(1/x)" : "exige valores > 0")}
-            ${card("1º quartil Q1", fx(D.Q1), "25% dos dados abaixo")}
+            ${card("1º quartil Q1", fx(D.Q1), "25% dos dados abaixo dele")}
             ${card("3º quartil Q3", fx(D.Q3), "75% dos dados abaixo")}
             ${card("Intervalo interquartil", fx(D.Q3 - D.Q1), "Q3 − Q1")}
         </div>`;
@@ -474,9 +544,9 @@
         h += `<h4>Medidas de dispersão</h4><div class="res-cards">
             ${card("Amplitude total AT", fx(D.at), "máx − mín")}
             ${card("Variância amostral s²", fx(D.varA), "Σ(x − x̄)² ÷ (N − 1)")}
-            ${card("Desvio padrão amostral s", fx(D.s), "DESVPAD.A do Excel")}
+            ${card("Desvio padrão amostral s", fx(D.s), "√[Σ(x − x̄)² ÷ (N − 1)]")}
             ${card("Variância populacional σ²", fx(D.varP), "Σ(x − x̄)² ÷ N")}
-            ${card("Desvio padrão populacional σ", fx(D.sigma), "DESVPAD.P do Excel")}
+            ${card("Desvio padrão populacional σ", fx(D.sigma), "√[Σ(x − x̄)² ÷ N]")}
             ${card("Desvio absoluto médio (DAM)", fx(D.dam), "Σ|x − x̄| ÷ N")}
             ${card("Coeficiente de variação CV", fx(D.cv, 2) + "%", classeCV(D.cv))}
             ${card("Erro padrão da média", fx(D.ep), "s ÷ √N")}
@@ -484,9 +554,9 @@
 
         h += `<h4>Forma da distribuição</h4><div class="res-cards">
             ${card("Assimetria de Pearson 3(x̄ − Md) ÷ s", fx(D.pearson, 4), classeAssim(D.pearson))}
-            ${card("Coeficiente de assimetria (Excel DISTORÇÃO)", fx(D.skew, 4), Number.isFinite(D.skew) ? (D.skew > 0 ? "positivo: cauda à direita" : D.skew < 0 ? "negativo: cauda à esquerda" : "simétrica") : "")}
+            ${card("Coeficiente de assimetria (3º momento)", fx(D.skew, 4), Number.isFinite(D.skew) ? (D.skew > 0 ? "positivo: cauda à direita" : D.skew < 0 ? "negativo: cauda à esquerda" : "simétrica") : "")}
             ${card("Curtose percentílica K", fx(D.kPerc, 4), classeCurtPerc(D.kPerc) + " · referência 0,263")}
-            ${card("Excesso de curtose (Excel CURT)", fx(D.kurt, 4), Number.isFinite(D.kurt) ? (D.kurt > 0 ? "> 0: leptocúrtica" : "< 0: platicúrtica") : "")}
+            ${card("Excesso de curtose (4º momento)", fx(D.kurt, 4), Number.isFinite(D.kurt) ? (D.kurt > 0 ? "> 0: leptocúrtica" : "< 0: platicúrtica") : "")}
         </div>`;
 
         // Intervalos: regra empírica e confiança
@@ -502,7 +572,7 @@
                 <table class="prob-table"><thead><tr><th>Faixa</th><th>Intervalo</th><th>Dados dentro</th><th>Se fosse normal</th></tr></thead><tbody>${linhasEmp}</tbody></table>
                 <div class="res-cards">
                     ${card("Intervalo de 95% de confiança para a média", `${fx(D.media - marg)} a ${fx(D.media + marg)}`, `x̄ ± t·s/√N, t(${D.n - 1}) = ${fx(t, 4)}`)}
-                    ${card("Margem (nível de confiança 95%)", fx(marg), "como na Estatística descritiva do Excel")}
+                    ${card("Margem (nível de confiança 95%)", fx(marg), "t·s ÷ √N")}
                 </div>`;
             if (Number.isFinite(lie) || Number.isFinite(lse)) {
                 const cps = [];
@@ -529,6 +599,7 @@
         }
 
         h += `<details class="passos"><summary>Rol (dados em ordem crescente)</summary><p class="rol">${D.ord.map((x) => fx(x)).join(" · ")}</p></details>`;
+        h += M.legenda([...LEG_BRUTOS, ...LEG_DIST]);
         out.innerHTML = h;
     };
 
@@ -596,6 +667,7 @@
         if (Number.isFinite(pq) && pq > 0 && pq < 100) {
             h += `<div class="res-cards">${card(`Percentil P${fx(pq, 2)}`, fx(G.sep(pq / 100)), `${fx(pq, 2)}% dos dados abaixo deste valor`)}</div>`;
         }
+        h += M.legenda([...LEG_DIST, ...LEG_CONSULTA]);
         out.innerHTML = h;
     };
 
@@ -623,7 +695,7 @@
             <span>Mais homogêneo: ${M.esc(menor.nome)} (CV = ${fx(menor.cv, 2)}%). O desvio padrão sozinho não serve para comparar grupos com médias diferentes; o CV mede a dispersão em relação à média.</span></div>
             <table class="prob-table"><thead><tr><th>Posição</th><th>Grupo</th><th>Média</th><th>Desvio</th><th>CV = s ÷ x̄ × 100</th><th>Classificação</th></tr></thead><tbody>${
             ord.map((g, i) => `<tr><td>${i + 1}º</td><td>${M.esc(g.nome)}</td><td>${fx(g.m)}</td><td>${fx(g.s)}</td><td class="res">${fx(g.s)} ÷ ${fx(g.m)} = ${fx(g.cv, 2)}%</td><td>${classeCV(g.cv)}</td></tr>`).join("")}</tbody></table>
-            <div class="plot-box">${barras({ itens: itens.map((g, i) => ({ a: i + 0.15, b: i + 0.85, v: Number(g.cv.toFixed(2)), rot: g.nome, tit: `${g.nome}: ${M.fmtTxt(g.cv, 2)}%` })), rotY: "CV %" })}</div>`;
+            <div class="plot-box">${barras({ itens: itens.map((g, i) => ({ a: i + 0.15, b: i + 0.85, v: Number(g.cv.toFixed(2)), rot: g.nome, tit: `${g.nome}: ${M.fmtTxt(g.cv, 2)}%` })), rotY: "CV %" })}</div>${M.legenda(LEG_CV)}`;
     };
 
     const render = () => {

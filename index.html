@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f1117">
-    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
+    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
     <title>MathAcs</title>
     <link rel="icon" type="image/svg+xml" href="assets/mathacs.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.001">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.001">
+    <link rel="stylesheet" href="hub/hub.css?v=1.002">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.002">
 </head>
 <body>
     <div class="app">
@@ -58,6 +58,10 @@
                 <a class="game-link nav-link" href="#tutorial-financeira" data-page="tutorial-financeira" title="Tutorial de Matemática Financeira">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Mat. Financeira</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-eletricidade" data-page="tutorial-eletricidade" title="Tutorial de Eletricidade Básica">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>de Eletricidade</small></span>
                 </a>
                 <a class="game-link nav-link support-link" href="#apoie" data-page="apoie" title="Nos apoie">
                     <span class="game-link-icon" data-icon="heart"></span>
@@ -130,7 +134,7 @@
                 <div class="home-hero">
                     <span class="home-logo" data-logo></span>
                     <h2>Bem-vindo ao MathAcs</h2>
-                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
+                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                     <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
                 </div>
@@ -152,6 +156,12 @@
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Matemática Financeira</span>
                         <span class="card-desc">Juros simples e compostos, taxas, descontos, prestações, Price e SAC, VPL e TIR — teoria, fórmulas e exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-eletricidade" style="--accent:#84cc16">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Eletricidade Básica</span>
+                        <span class="card-desc">Grandezas elétricas, múltiplos, corrente contínua e alternada, lei de Ohm, resistores, potência, kWh e conta de luz, capacitores e Kirchhoff.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
                 </div>
@@ -455,7 +465,7 @@
                         </div>
                         <label class="area-label" for="es-dados">Dados <button type="button" class="btn-ghost btn-mini" id="es-limpar">Limpar</button></label>
                         <textarea id="es-dados" class="calc-area" rows="5" spellcheck="false" placeholder="Ex.: 12 15,5 9 21 …"></textarea>
-                        <p class="calc-note">Separe os valores por espaço, ponto e vírgula ou quebra de linha; a vírgula é o separador decimal. Dá para colar uma coluna ou um bloco de células do Excel. Campos em branco usam o cálculo automático.</p>
+                        <p class="calc-note">Separe os valores por espaço, ponto e vírgula ou quebra de linha; a vírgula é o separador decimal. Dá para colar uma coluna ou um bloco de células de uma planilha. Campos em branco usam o cálculo automático.</p>
                         <div class="calc-out" id="es-out"></div>
                     </div>
 
@@ -526,7 +536,7 @@
                         <label class="area-label">Valores de x (variável independente)<textarea id="co-x" class="calc-area" rows="4" spellcheck="false"></textarea></label>
                         <label class="area-label">Valores de y (variável dependente)<textarea id="co-y" class="calc-area" rows="4" spellcheck="false"></textarea></label>
                     </div>
-                    <p class="calc-note">O 1º x forma par com o 1º y, o 2º com o 2º, e assim por diante. Separe por espaço, ponto e vírgula ou quebra de linha (dá para colar colunas do Excel).</p>
+                    <p class="calc-note">O 1º x forma par com o 1º y, o 2º com o 2º, e assim por diante. Separe por espaço, ponto e vírgula ou quebra de linha (dá para colar colunas de uma planilha).</p>
                     <div class="calc-out" id="co-out"></div>
                     <div class="plot-box" id="co-graf"></div>
                 </div>
@@ -761,6 +771,114 @@
                         <textarea id="fc-cf" class="calc-area" rows="2" spellcheck="false">-10000; 3000; 4000; 4000; 3000</textarea>
                         <div class="calc-out" id="fc-out"></div>
                         <div class="plot-box" id="fc-graf"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Eletricidade ==================== -->
+            <section class="page" id="page-eletricidade" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Eletricidade</span>
+                    <h2>Eletricidade básica</h2>
+                    <p class="lead">Lei de Ohm e potência (informe duas grandezas e veja as outras), associação de resistores e capacitores com divisor de tensão, código de cores, consumo em <strong>kWh</strong> e custo na conta de luz, e conversão de múltiplos (k, M, m, µ, n…).</p>
+                    <div class="seg" role="tablist" id="el-modo">
+                        <button type="button" data-modo="ohm" role="tab">Lei de Ohm e potência</button>
+                        <button type="button" data-modo="assoc" role="tab">Associação</button>
+                        <button type="button" data-modo="cores" role="tab">Código de cores</button>
+                        <button type="button" data-modo="consumo" role="tab">Consumo (kWh)</button>
+                        <button type="button" data-modo="multiplos" role="tab">Múltiplos</button>
+                    </div>
+
+                    <div id="el-ohm">
+                        <div class="formula small-formula">V = R·I &nbsp;|&nbsp; P = V·I = R·I² = V²/R</div>
+                        <div class="calc-grid">
+                            <label>Conheço
+                                <select id="oh-par">
+                                    <option value="VI">Tensão V e corrente I</option>
+                                    <option value="VR">Tensão V e resistência R</option>
+                                    <option value="IR">Corrente I e resistência R</option>
+                                    <option value="PV">Potência P e tensão V</option>
+                                    <option value="PI">Potência P e corrente I</option>
+                                    <option value="PR">Potência P e resistência R</option>
+                                </select>
+                            </label>
+                            <label id="oh-v-lab">Tensão V <span class="in-unit"><input type="text" id="oh-v" value="12" inputmode="decimal"><select id="oh-vu" data-pref="V"></select></span></label>
+                            <label id="oh-i-lab">Corrente I <span class="in-unit"><input type="text" id="oh-i" value="20" inputmode="decimal"><select id="oh-iu" data-pref="A" data-sel="m"></select></span></label>
+                            <label id="oh-r-lab">Resistência R <span class="in-unit"><input type="text" id="oh-r" value="470" inputmode="decimal"><select id="oh-ru" data-pref="Ω"></select></span></label>
+                            <label id="oh-p-lab">Potência P <span class="in-unit"><input type="text" id="oh-p" value="60" inputmode="decimal"><select id="oh-pu" data-pref="W"></select></span></label>
+                        </div>
+                        <div class="calc-out" id="oh-out"></div>
+                        <div class="plot-box" id="oh-graf"></div>
+                    </div>
+
+                    <div id="el-assoc" hidden>
+                        <div class="calc-grid">
+                            <label>Componentes
+                                <select id="as-tipo"><option value="r">Resistores (Ω)</option><option value="c">Capacitores (F)</option></select>
+                            </label>
+                            <label>Ligação
+                                <select id="as-lig"><option value="serie">Série</option><option value="paralelo">Paralelo</option></select>
+                            </label>
+                            <label>Tensão aplicada (V) <input type="text" id="as-v" value="12" inputmode="decimal"></label>
+                        </div>
+                        <label class="area-label" for="as-lista" id="as-lista-lab">Valores separados por ponto e vírgula (aceita prefixos: 4k7, 2,2k, 1M, 470)</label>
+                        <textarea id="as-lista" class="calc-area" rows="2" spellcheck="false">1k; 2,2k; 4k7</textarea>
+                        <div class="calc-out" id="as-out"></div>
+                    </div>
+
+                    <div id="el-cores" hidden>
+                        <div class="calc-grid">
+                            <label>Número de faixas
+                                <select id="cr-nf"><option value="4">4 faixas (2 algarismos)</option><option value="5">5 faixas (3 algarismos)</option></select>
+                            </label>
+                            <label>1ª faixa <select id="cr-f1" data-cor="dig" data-sel="1"></select></label>
+                            <label>2ª faixa <select id="cr-f2" data-cor="dig" data-sel="0"></select></label>
+                            <label id="cr-f3-lab">3ª faixa <select id="cr-f3" data-cor="dig" data-sel="0"></select></label>
+                            <label>Multiplicador <select id="cr-mult" data-cor="mult" data-sel="2"></select></label>
+                            <label>Tolerância <select id="cr-tol" data-cor="tol" data-sel="5"></select></label>
+                        </div>
+                        <div class="calc-out" id="cr-out"></div>
+                        <section class="calc-box">
+                            <h3>Do valor para as cores</h3>
+                            <div class="calc-grid">
+                                <label>Resistência <span class="in-unit"><input type="text" id="cr-valor" value="4,7" inputmode="decimal"><select id="cr-valu" data-pref="Ω" data-sel="k"></select></span></label>
+                            </div>
+                            <div class="calc-out" id="cr-out2"></div>
+                        </section>
+                    </div>
+
+                    <div id="el-consumo" hidden>
+                        <div class="calc-grid">
+                            <label>Tarifa (R$ por kWh, com impostos) <input type="text" id="cs-tarifa" value="0,95" inputmode="decimal"></label>
+                        </div>
+                        <label class="area-label" for="cs-lista">Um aparelho por linha: nome; potência (W); horas de uso por dia; dias por mês; quantidade</label>
+                        <textarea id="cs-lista" class="calc-area" rows="7" spellcheck="false">Chuveiro elétrico; 5500; 0,5; 30; 1
+Geladeira; 150; 10; 30; 1
+Televisão; 100; 5; 30; 1
+Lâmpada LED; 9; 6; 30; 6
+Ferro de passar; 1000; 1; 8; 1
+Ar-condicionado; 1200; 8; 30; 1</textarea>
+                        <div class="calc-out" id="cs-out"></div>
+                    </div>
+
+                    <div id="el-multiplos" hidden>
+                        <div class="calc-grid">
+                            <label>Valor <input type="text" id="mu-v" value="0,047" inputmode="decimal"></label>
+                            <label>Prefixo <select id="mu-p" data-pref="" data-sel="µ"></select></label>
+                            <label>Grandeza
+                                <select id="mu-g">
+                                    <option value="F">Capacitância (F)</option>
+                                    <option value="Ω">Resistência (Ω)</option>
+                                    <option value="V">Tensão (V)</option>
+                                    <option value="A">Corrente (A)</option>
+                                    <option value="W">Potência (W)</option>
+                                    <option value="Wh">Energia (Wh)</option>
+                                    <option value="Hz">Frequência (Hz)</option>
+                                    <option value="H">Indutância (H)</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div class="calc-out" id="mu-out"></div>
                     </div>
                 </div>
             </section>
@@ -1028,7 +1146,7 @@
                             <li><strong>Amplitude total</strong>: AT = x<sub>máx</sub> − x<sub>mín</sub>.</li>
                             <li><strong>Número de classes</strong> pela regra de <strong>Sturges</strong>: k = 1 + 3,32·log N (arredondado).</li>
                             <li><strong>Amplitude de cada classe</strong>: h = AT ÷ k (arredondado). Se as classes não alcançarem o máximo, acrescenta-se uma classe.</li>
-                            <li><strong>Notação</strong>: l |— L inclui o limite inferior e exclui o superior (padrão do IBGE); l —| L faz o contrário (é como conta a função FREQÜÊNCIA do Excel).</li>
+                            <li><strong>Notação</strong>: l |— L inclui o limite inferior e exclui o superior (padrão do IBGE); l —| L faz o contrário: exclui o inferior e inclui o superior.</li>
                         </ul>
                         <div class="tut-formula">k = 1 + 3,32·log N &nbsp;|&nbsp; h = AT ÷ k &nbsp;|&nbsp; xi = (l + L) ÷ 2 &nbsp;|&nbsp; fr = fi ÷ N &nbsp;|&nbsp; Fac = f₁ + f₂ + … + fi</div>
                         <h4>Colunas da tabela</h4>
@@ -1052,7 +1170,7 @@
                         <div class="tut-formula">Md = l + [(N/2 − Fant) ÷ fmd]·h &nbsp;|&nbsp; Mo (Czuber) = l + [Δ₁ ÷ (Δ₁ + Δ₂)]·h &nbsp;|&nbsp; Qk = l + [(k·N/4 − Fant) ÷ f]·h</div>
                         <p>l = limite inferior da classe que contém a posição, Fant = Fac da classe anterior, f = frequência da classe, Δ₁ e Δ₂ = diferença entre a fi da classe modal e a da anterior e a da seguinte. A <strong>moda bruta</strong> é simplesmente o ponto médio da classe com maior frequência.</p>
                         <h4>Quartis e percentis</h4>
-                        <p>Q1, Q2 (= mediana) e Q3 dividem o rol em 4 partes iguais; os percentis, em 100. O MathAcs usa o mesmo método do QUARTIL/PERCENTIL do Excel: a posição é (N − 1)·p, interpolando entre os vizinhos.</p>
+                        <p>Q1, Q2 (= mediana) e Q3 dividem o rol em 4 partes iguais; os percentis, em 100. O MathAcs calcula o percentil P<sub>k</sub> pela posição (N − 1)·k/100 + 1 no rol; se ela cair entre dois termos, interpola entre eles. Q1 = P<sub>25</sub> e Q3 = P<sub>75</sub>.</p>
                         <h4>Exemplo</h4>
                         <p>Nas 48 amostras: x̄ = 397,8 ÷ 48 = 8,2875; Md = 6,4; Mo = 3,6 (aparece 4 vezes); média geométrica 7,1524 e harmônica 6,2932. Pela tabela (pontos médios) a média dá 399 ÷ 48 = 8,3125 — um pouco diferente, porque cada valor foi trocado pelo centro da sua classe.</p>
                     </article>
@@ -1065,7 +1183,7 @@
                         <ul>
                             <li><strong>Amplitude total</strong>: só usa os extremos — rápida, mas grosseira.</li>
                             <li><strong>Desvio absoluto médio</strong> (DAM): média das distâncias à média.</li>
-                            <li><strong>Variância</strong>: média dos quadrados dos desvios. Divide por N para a população (σ²) e por N − 1 para a amostra (s²) — a divisão por N − 1 corrige a tendência da amostra de subestimar a dispersão (correção de Bessel). No Excel: DESVPAD.P e DESVPAD.A.</li>
+                            <li><strong>Variância</strong>: média dos quadrados dos desvios. Divide por N para a população (σ²) e por N − 1 para a amostra (s²) — a divisão por N − 1 corrige a tendência da amostra de subestimar a dispersão (correção de Bessel).</li>
                             <li><strong>Desvio padrão</strong>: raiz da variância, na mesma unidade dos dados.</li>
                             <li><strong>Coeficiente de variação</strong>: dispersão relativa, sem unidade. Até 15% = baixa dispersão (homogêneo); 15% a 30% = média; acima de 30% = alta (heterogêneo).</li>
                         </ul>
@@ -1082,11 +1200,11 @@
                         <h4>Assimetria</h4>
                         <p>Numa distribuição <strong>simétrica</strong>, média = mediana = moda. Com cauda longa à direita (<strong>assimetria positiva</strong>), a média é puxada para cima: Mo &lt; Md &lt; x̄. Com cauda à esquerda (<strong>negativa</strong>), x̄ &lt; Md &lt; Mo.</p>
                         <div class="tut-formula">Pearson: As = (x̄ − Mo) ÷ s &nbsp;ou&nbsp; As = 3(x̄ − Md) ÷ s &nbsp;|&nbsp; |As| &lt; 0,15 simétrica; 0,15 a 1 moderada; &gt; 1 forte</div>
-                        <p>O Excel (DISTORÇÃO) usa o 3º momento padronizado: n ÷ [(n − 1)(n − 2)] · Σ[(x − x̄)/s]³.</p>
+                        <p>O <strong>coeficiente de assimetria pelo 3º momento</strong> é g = N ÷ [(N − 1)(N − 2)] · Σ[(x − x̄)/s]³: zero na distribuição simétrica, positivo com cauda à direita, negativo com cauda à esquerda.</p>
                         <h4>Curtose</h4>
                         <p>Mede o “achatamento” em relação à curva normal. O coeficiente percentílico é</p>
                         <div class="tut-formula">K = (Q3 − Q1) ÷ [2(P90 − P10)] &nbsp;|&nbsp; K = 0,263 mesocúrtica &nbsp;|&nbsp; K &gt; 0,263 platicúrtica (achatada) &nbsp;|&nbsp; K &lt; 0,263 leptocúrtica (alongada)</div>
-                        <p>O Excel (CURT) dá o <em>excesso</em> de curtose: 0 para a normal, positivo para leptocúrtica, negativo para platicúrtica.</p>
+                        <p>O <strong>excesso de curtose pelo 4º momento</strong> é N(N + 1) ÷ [(N − 1)(N − 2)(N − 3)] · Σ[(x − x̄)/s]⁴ − 3(N − 1)² ÷ [(N − 2)(N − 3)]: 0 para a normal, positivo para leptocúrtica, negativo para platicúrtica.</p>
                         <h4>Exemplo</h4>
                         <p>Nas 48 amostras: 3(8,2875 − 6,4) ÷ 4,8953 = 1,16 → assimetria positiva forte (muitos valores pequenos e poucos grandes, até 25,5). K = (10,9 − 4,875) ÷ [2(13,92 − 3,67)] = 0,294 → platicúrtica.</p>
                     </article>
@@ -1161,7 +1279,7 @@
                         <p>A curva normal (de Gauss) tem forma de sino, é simétrica em torno da média μ e sua largura é dada pelo desvio padrão σ. Muitas medições (tempos, pesos, durabilidade) se comportam assim. A área sob a curva entre dois valores é a probabilidade de cair entre eles.</p>
                         <h4>Escore z (padronização)</h4>
                         <div class="tut-formula">z = (x − μ) ÷ σ &nbsp;|&nbsp; P(X &lt; x) = Φ(z) &nbsp;|&nbsp; P(X &gt; x) = 1 − Φ(z) &nbsp;|&nbsp; P(a &lt; X &lt; b) = Φ(z_b) − Φ(z_a) &nbsp;|&nbsp; inversa: x = μ + z·σ</div>
-                        <p>z diz a quantos desvios padrão x está da média. Φ(z) é a área à esquerda de z na normal padrão (média 0, desvio 1) — o valor das tabelas e do DIST.NORM(x; μ; σ; VERDADEIRO) do Excel. Com FALSO, o Excel dá a <em>altura</em> da curva (densidade), que não é uma probabilidade.</p>
+                        <p>z diz a quantos desvios padrão x está da média. Φ(z) é a área à esquerda de z na normal padrão (média 0, desvio 1) — o valor das tabelas da distribuição normal. Já a <em>altura</em> da curva, f(x) = e<sup>−z²/2</sup> ÷ (σ·√(2π)), é a densidade, que não é uma probabilidade.</p>
                         <h4>Exemplo: duração de ligações</h4>
                         <p>Ligações com média de 8 min e desvio de 2 min.</p>
                         <ul>
@@ -1179,7 +1297,7 @@
                     <article class="tut" id="te-algoritmos">
                         <h3>11. Como o MathAcs calcula</h3>
                         <ul>
-                            <li><strong>Leitura dos dados</strong>: aceita vírgula ou ponto decimal, frações e colagem do Excel; calcula as casas decimais dos dados para arredondar a amplitude das classes.</li>
+                            <li><strong>Leitura dos dados</strong>: aceita vírgula ou ponto decimal, frações e dados colados de planilhas; calcula as casas decimais dos dados para arredondar a amplitude das classes.</li>
                             <li><strong>Classes sem erro de arredondamento</strong>: os limites são calculados com números inteiros (dados multiplicados por 10, 100…), então um valor exatamente na fronteira sempre vai para a classe certa.</li>
                             <li><strong>Normal</strong>: Φ(z) pela série de Marsaglia perto do centro e por fração contínua nas caudas (precisão de cerca de 15 algarismos); a inversa pelo algoritmo de Acklam refinado por um passo de Halley.</li>
                             <li><strong>t de Student</strong>: pela função beta incompleta (frações contínuas); o valor crítico por bisseção.</li>
@@ -1369,13 +1487,324 @@
                 </div>
             </section>
 
+            <!-- ==================== Tutorial de Eletricidade Básica ==================== -->
+            <section class="page tutorial" id="page-tutorial-eletricidade" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Eletricidade Básica</h2>
+                    <p class="lead">Das grandezas elétricas à conta de luz: tensão, corrente, resistência, potência e energia, lei de Ohm, resistores, capacitores e circuitos — com fórmulas, exemplos resolvidos e onde fazer cada conta no MathAcs.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-eletricidade" data-ir="te-carga">1. Carga e corrente</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-grandezas">2. Grandezas elétricas</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-multiplos">3. Múltiplos e submúltiplos</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-tipos">4. Corrente contínua e alternada</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-ohm">5. Lei de Ohm</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-resistores">6. Resistores</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-associacao">7. Associação de resistores</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-potencia">8. Potência elétrica</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-energia">9. Energia e kWh</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-capacitores">10. Capacitores</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-kirchhoff">11. Leis de Kirchhoff</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-seguranca">12. Instalações e segurança</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-algoritmos">13. Como o MathAcs calcula</a>
+                        <a href="#tutorial-eletricidade" data-ir="te-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="te-carga">
+                        <h3>1. Carga elétrica e corrente</h3>
+                        <h4>Conceito</h4>
+                        <p>Toda matéria é feita de átomos, com <strong>prótons</strong> (carga positiva) no núcleo e <strong>elétrons</strong> (carga negativa) em volta. Nos metais, alguns elétrons ficam fracamente presos e se movem com facilidade: são os <strong>elétrons livres</strong>.</p>
+                        <ul>
+                            <li><strong>Condutores</strong> (cobre, alumínio, ouro): muitos elétrons livres, deixam a corrente passar.</li>
+                            <li><strong>Isolantes</strong> ou dielétricos (borracha, plástico, vidro, ar seco): quase nenhum elétron livre.</li>
+                            <li><strong>Semicondutores</strong> (silício, germânio): ficam no meio-termo; são a base de diodos, LEDs e transistores.</li>
+                        </ul>
+                        <p>A carga elétrica (Q) é medida em <strong>coulomb (C)</strong>. A carga de um elétron é e = 1,6 × 10<sup>−19</sup> C, então 1 C corresponde a cerca de 6,25 × 10<sup>18</sup> elétrons.</p>
+                        <h4>Corrente elétrica</h4>
+                        <p>Corrente é a quantidade de carga que atravessa o condutor por segundo:</p>
+                        <div class="tut-formula">I = Q ÷ t &nbsp;|&nbsp; 1 A = 1 C/s</div>
+                        <p>Os elétrons andam do polo negativo para o positivo (sentido <strong>real</strong>), mas nos circuitos se usa o sentido <strong>convencional</strong>, do + para o −, herdado de antes da descoberta do elétron. As contas dão o mesmo resultado.</p>
+                    </article>
+
+                    <article class="tut" id="te-grandezas">
+                        <h3>2. Grandezas elétricas</h3>
+                        <ul>
+                            <li><strong>Tensão (V ou U)</strong>: a “força” ou pressão que impulsiona os elétrons pelos condutores — a diferença de potencial (ddp) entre dois pontos. Unidade: <strong>volt (V)</strong>. Múltiplos: kV, MV; submúltiplo: mV. Ex.: pilha 1,5 V, bateria de carro 12 V, tomada 127 V ou 220 V.</li>
+                            <li><strong>Corrente (I)</strong>: o movimento ordenado dos elétrons livres pelo condutor. Unidade: <strong>ampère (A)</strong>. Submúltiplos: mA (0,001 A) e µA. Ex.: LED 20 mA, chuveiro 25 A.</li>
+                            <li><strong>Resistência (R)</strong>: a oposição à passagem da corrente. Unidade: <strong>ohm (Ω)</strong>. Múltiplos: kΩ (1.000 Ω) e MΩ (1.000.000 Ω).</li>
+                            <li><strong>Potência (P)</strong>: a rapidez com que a energia é consumida ou entregue. Unidade: <strong>watt (W)</strong>; kW, MW.</li>
+                            <li><strong>Energia (E)</strong>: potência × tempo. Unidade no SI: joule (J); na conta de luz, <strong>quilowatt-hora (kWh)</strong>.</li>
+                            <li><strong>Capacitância (C)</strong>: a capacidade de dois condutores separados por um dielétrico (isolante) de armazenar cargas. Unidade: <strong>farad (F)</strong>; na prática µF, nF e pF. O dispositivo que armazena cargas é o <strong>capacitor</strong>.</li>
+                            <li><strong>Frequência (f)</strong>: quantos ciclos por segundo tem a corrente alternada. Unidade: <strong>hertz (Hz)</strong>; no Brasil, 60 Hz.</li>
+                        </ul>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Grandeza</th><th>Símbolo</th><th>Unidade</th><th>Múltiplos e submúltiplos usuais</th></tr></thead>
+                            <tbody>
+                                <tr><td>Tensão</td><td>V ou U</td><td>volt (V)</td><td>MV, kV, mV</td></tr>
+                                <tr><td>Corrente</td><td>I</td><td>ampère (A)</td><td>kA, mA, µA</td></tr>
+                                <tr><td>Resistência</td><td>R</td><td>ohm (Ω)</td><td>MΩ, kΩ</td></tr>
+                                <tr><td>Potência</td><td>P</td><td>watt (W)</td><td>MW, kW, mW</td></tr>
+                                <tr><td>Energia</td><td>E</td><td>joule (J) · watt-hora (Wh)</td><td>kWh, MWh</td></tr>
+                                <tr><td>Carga</td><td>Q</td><td>coulomb (C)</td><td>mC, µC</td></tr>
+                                <tr><td>Capacitância</td><td>C</td><td>farad (F)</td><td>mF, µF, nF, pF</td></tr>
+                                <tr><td>Frequência</td><td>f</td><td>hertz (Hz)</td><td>kHz, MHz, GHz</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Como medir</h4>
+                        <p>O <strong>voltímetro</strong> é ligado em paralelo com o componente; o <strong>amperímetro</strong>, em série (o circuito é aberto para ele entrar); o <strong>ohmímetro</strong>, com o circuito desligado. O <strong>multímetro</strong> reúne os três.</p>
+                    </article>
+
+                    <article class="tut" id="te-multiplos">
+                        <h3>3. Múltiplos e submúltiplos</h3>
+                        <p>Os valores em eletricidade variam de picofarads a megawatts, por isso se usam prefixos que andam de 1.000 em 1.000:</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Prefixo</th><th>Símbolo</th><th>Fator</th><th>Exemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>giga</td><td>G</td><td>10<sup>9</sup> = 1.000.000.000</td><td>1 GW (usina)</td></tr>
+                                <tr><td>mega</td><td>M</td><td>10<sup>6</sup> = 1.000.000</td><td>1 MΩ = 1.000.000 Ω</td></tr>
+                                <tr><td>quilo</td><td>k</td><td>10<sup>3</sup> = 1.000</td><td>1 kΩ = 1.000 Ω · 13,8 kV</td></tr>
+                                <tr><td>—</td><td>—</td><td>10<sup>0</sup> = 1</td><td>unidade base</td></tr>
+                                <tr><td>mili</td><td>m</td><td>10<sup>−3</sup> = 0,001</td><td>20 mA = 0,02 A</td></tr>
+                                <tr><td>micro</td><td>µ</td><td>10<sup>−6</sup> = 0,000001</td><td>100 µF = 0,0001 F</td></tr>
+                                <tr><td>nano</td><td>n</td><td>10<sup>−9</sup> = 0,000000001</td><td>100 nF = 0,1 µF</td></tr>
+                                <tr><td>pico</td><td>p</td><td>10<sup>−12</sup></td><td>22 pF</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Convertendo</h4>
+                        <p>Para ir a um prefixo <strong>menor</strong>, multiplique por 1.000 a cada passo; para um <strong>maior</strong>, divida. 4,7 kΩ = 4.700 Ω; 0,047 µF = 47 nF; 250 mA = 0,25 A.</p>
+                        <p><strong>Atenção às letras:</strong> m minúsculo é mili (10<sup>−3</sup>) e M maiúsculo é mega (10<sup>6</sup>) — 1 mΩ e 1 MΩ diferem um bilhão de vezes. Micro é a letra grega <strong>µ</strong>: “mF” é milifarad, não microfarad. O quilo é k minúsculo (kΩ, kV, kW). Na eletrônica também se escreve o prefixo no lugar da vírgula: 4k7 = 4,7 kΩ, 2R2 = 2,2 Ω, 4n7 = 4,7 nF.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#eletricidade">Eletricidade</a> → <strong>Múltiplos</strong>: converte um valor para todos os prefixos de uma vez.</p>
+                    </article>
+
+                    <article class="tut" id="te-tipos">
+                        <h3>4. Corrente contínua e corrente alternada</h3>
+                        <div class="tut-figs">
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da corrente alternada: uma senoide">
+                                    <line class="fig-eixo" x1="10" y1="60" x2="222" y2="60"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                                    <path class="fig-curva" d="M10 60 Q35 0 60 60 T110 60 T160 60 T210 60"/>
+                                    <text x="14" y="18">i</text><text x="210" y="74">t</text>
+                                </svg>
+                                <figcaption><strong>Alternada (CA)</strong>: muda de sentido o tempo todo.</figcaption>
+                            </figure>
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da corrente contínua: uma reta horizontal">
+                                    <line class="fig-eixo" x1="10" y1="100" x2="222" y2="100"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                                    <path class="fig-curva" d="M10 45 H200"/>
+                                    <text x="14" y="18">I (A)</text><text x="205" y="114">t (s)</text>
+                                </svg>
+                                <figcaption><strong>Contínua (CC)</strong>: um único sentido, valor constante.</figcaption>
+                            </figure>
+                        </div>
+                        <h4>Corrente contínua (CC ou DC)</h4>
+                        <p>Os elétrons se deslocam num <strong>único sentido</strong> pelo condutor ou circuito. Fontes: pilhas, baterias, painéis solares e as fontes de celulares e computadores (que transformam CA em CC).</p>
+                        <h4>Corrente alternada (CA ou AC)</h4>
+                        <p>É pulsante: o fluxo de elétrons varia e inverte de sentido periodicamente, numa onda <strong>senoidal</strong>. É a corrente gerada nas usinas (pelos alternadores) e entregue nas tomadas, porque pode ter a tensão elevada ou reduzida com transformadores — o que permite transmiti-la a longas distâncias com pouca perda.</p>
+                        <div class="tut-formula">T = 1 ÷ f &nbsp;|&nbsp; V<sub>pico</sub> = V<sub>eficaz</sub> × √2 &nbsp;|&nbsp; V<sub>eficaz</sub> = V<sub>pico</sub> ÷ √2 ≈ 0,707·V<sub>pico</sub></div>
+                        <p>No Brasil, f = 60 Hz, então cada ciclo dura T = 1/60 s ≈ 16,7 ms. Os 127 V ou 220 V da tomada são valores <strong>eficazes</strong> (RMS): os que produzem o mesmo aquecimento que uma tensão contínua igual. O pico da tomada de 127 V é 127 × √2 ≈ 180 V; o da de 220 V, ≈ 311 V.</p>
+                    </article>
+
+                    <article class="tut" id="te-ohm">
+                        <h3>5. Lei de Ohm</h3>
+                        <h4>Conceito</h4>
+                        <p>Georg Ohm observou (1827) que, num condutor a temperatura constante, a corrente é <strong>proporcional</strong> à tensão aplicada: dobrando a tensão, dobra a corrente. A constante de proporcionalidade é a resistência.</p>
+                        <div class="tut-figs">
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 200 150" role="img" aria-label="Triângulo da lei de Ohm: V em cima, R e I embaixo">
+                                    <path class="fig-linha" d="M100 10 L190 140 H10 Z"/><line class="fig-linha" x1="40" y1="96" x2="160" y2="96"/><line class="fig-linha" x1="100" y1="96" x2="100" y2="140"/>
+                                    <text class="fig-letra" x="100" y="78" text-anchor="middle">V</text>
+                                    <text class="fig-letra" x="66" y="130" text-anchor="middle">R</text>
+                                    <text class="fig-letra" x="134" y="130" text-anchor="middle">I</text>
+                                </svg>
+                                <figcaption>Tampe a grandeza procurada: V = R·I, R = V/I, I = V/R.</figcaption>
+                            </figure>
+                        </div>
+                        <div class="tut-formula">V = R·I &nbsp;|&nbsp; I = V ÷ R &nbsp;|&nbsp; R = V ÷ I</div>
+                        <p>Com V em volts e I em ampères, R sai em ohms. Se a corrente estiver em mA, converta (ou use kΩ: V = kΩ × mA dá volts direto).</p>
+                        <h4>Exemplos</h4>
+                        <ul>
+                            <li>Uma lâmpada de 127 V puxa 0,5 A: R = 127 ÷ 0,5 = <strong>254 Ω</strong>.</li>
+                            <li>Resistor de 1 kΩ em 12 V: I = 12 ÷ 1.000 = 0,012 A = <strong>12 mA</strong>.</li>
+                            <li>Resistor para um LED (2 V, 20 mA) numa fonte de 12 V: o resistor fica com 12 − 2 = 10 V, então R = 10 ÷ 0,02 = 500 Ω. Use o valor comercial acima, <strong>560 Ω</strong> (a corrente fica em 17,9 mA).</li>
+                        </ul>
+                        <h4>Gráfico</h4>
+                        <p>Para um resistor comum (ôhmico) o gráfico corrente × tensão é uma <strong>reta</strong> pela origem, de inclinação 1/R. Lâmpadas incandescentes, diodos e LEDs não seguem a lei de Ohm (são não ôhmicos): sua “resistência” muda com a tensão.</p>
+                        <h4>No MathAcs</h4>
+                        <p><a href="#eletricidade">Eletricidade</a> → <strong>Lei de Ohm e potência</strong>: escolha as duas grandezas que conhece (V, I, R ou P), em qualquer prefixo, e veja as outras, o passo a passo e a reta do resistor.</p>
+                    </article>
+
+                    <article class="tut" id="te-resistores">
+                        <h3>6. Resistores</h3>
+                        <h4>Conceito</h4>
+                        <p>Resistor é o componente feito para ter uma resistência definida: limita a corrente, divide tensões ou produz calor (chuveiro, ferro, aquecedor). Os principais dados são a <strong>resistência</strong> (Ω), a <strong>tolerância</strong> (%) e a <strong>potência máxima</strong> (1/8 W, 1/4 W, 1/2 W, 1 W…).</p>
+                        <h4>Segunda lei de Ohm: resistividade</h4>
+                        <p>A resistência de um fio cresce com o comprimento e diminui com a área da seção:</p>
+                        <div class="tut-formula">R = ρ·L ÷ A &nbsp;&nbsp;(ρ = resistividade em Ω·m, L = comprimento em m, A = área em m²)</div>
+                        <p>Cobre: ρ ≈ 1,72 × 10<sup>−8</sup> Ω·m. Um circuito de 25 m (50 m de fio, ida e volta) com fio de 2,5 mm² = 2,5 × 10<sup>−6</sup> m²: R = 1,72 × 10<sup>−8</sup> × 50 ÷ 2,5 × 10<sup>−6</sup> = <strong>0,344 Ω</strong>. A resistência também aumenta com a temperatura nos metais.</p>
+                        <h4>Código de cores</h4>
+                        <p>As faixas coloridas dão o valor: as primeiras são algarismos, a seguinte é o multiplicador (potência de 10) e a última, afastada, é a tolerância.</p>
+                        <div class="mat-wrap"><table class="prob-table cores-tab">
+                            <thead><tr><th>Cor</th><th>Algarismo</th><th>Multiplicador</th><th>Tolerância</th></tr></thead>
+                            <tbody>
+                                <tr><td><span class="cor" style="background:#1c1c1c"></span>preto</td><td>0</td><td>× 1</td><td>—</td></tr>
+                                <tr><td><span class="cor" style="background:#7c4a1e"></span>marrom</td><td>1</td><td>× 10</td><td>± 1%</td></tr>
+                                <tr><td><span class="cor" style="background:#dc2626"></span>vermelho</td><td>2</td><td>× 100</td><td>± 2%</td></tr>
+                                <tr><td><span class="cor" style="background:#f97316"></span>laranja</td><td>3</td><td>× 1.000</td><td>—</td></tr>
+                                <tr><td><span class="cor" style="background:#facc15"></span>amarelo</td><td>4</td><td>× 10.000</td><td>—</td></tr>
+                                <tr><td><span class="cor" style="background:#16a34a"></span>verde</td><td>5</td><td>× 100.000</td><td>± 0,5%</td></tr>
+                                <tr><td><span class="cor" style="background:#2563eb"></span>azul</td><td>6</td><td>× 1.000.000</td><td>± 0,25%</td></tr>
+                                <tr><td><span class="cor" style="background:#7c3aed"></span>violeta</td><td>7</td><td>× 10<sup>7</sup></td><td>± 0,1%</td></tr>
+                                <tr><td><span class="cor" style="background:#9ca3af"></span>cinza</td><td>8</td><td>× 10<sup>8</sup></td><td>± 0,05%</td></tr>
+                                <tr><td><span class="cor" style="background:#f5f5f4"></span>branco</td><td>9</td><td>× 10<sup>9</sup></td><td>—</td></tr>
+                                <tr><td><span class="cor" style="background:#c9a227"></span>ouro</td><td>—</td><td>× 0,1</td><td>± 5%</td></tr>
+                                <tr><td><span class="cor" style="background:#c0c0c0"></span>prata</td><td>—</td><td>× 0,01</td><td>± 10%</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p>Exemplo: <strong>amarelo, violeta, vermelho, ouro</strong> = 4 e 7 × 100 = 4.700 Ω = <strong>4,7 kΩ ± 5%</strong> (entre 4.465 Ω e 4.935 Ω). Marrom, preto, laranja = 10 × 1.000 = 10 kΩ. Os resistores de 5 faixas (precisão) têm três algarismos antes do multiplicador.</p>
+                        <p>Os valores fabricados seguem as <strong>séries E</strong>: na E12 (± 10%) cada década tem 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68 e 82; a E24 (± 5%) acrescenta valores intermediários.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Código de cores</strong>: das faixas para o valor (com o desenho do resistor) e do valor para as faixas, com o valor comercial mais próximo.</p>
+                    </article>
+
+                    <article class="tut" id="te-associacao">
+                        <h3>7. Associação de resistores</h3>
+                        <div class="tut-figs">
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 80" role="img" aria-label="Três resistores em série">
+                                    <path class="fig-linha" d="M5 40 H25 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H85 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H145 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H225"/>
+                                    <text x="45" y="20" text-anchor="middle">R₁</text><text x="105" y="20" text-anchor="middle">R₂</text><text x="165" y="20" text-anchor="middle">R₃</text>
+                                </svg>
+                                <figcaption><strong>Série</strong>: um único caminho; a mesma corrente em todos.</figcaption>
+                            </figure>
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 110" role="img" aria-label="Três resistores em paralelo">
+                                    <path class="fig-linha" d="M5 55 H70 M70 20 V90 M160 20 V90 M160 55 H225"/>
+                                    <path class="fig-linha" d="M70 20 H95 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H160 M70 55 H95 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H160 M70 90 H95 l4 -9 l8 18 l8 -18 l8 18 l8 -18 l4 9 H160"/>
+                                    <text x="82" y="14" text-anchor="middle">R₁</text><text x="82" y="49" text-anchor="middle">R₂</text><text x="82" y="84" text-anchor="middle">R₃</text>
+                                </svg>
+                                <figcaption><strong>Paralelo</strong>: vários caminhos; a mesma tensão em todos.</figcaption>
+                            </figure>
+                        </div>
+                        <h4>Série</h4>
+                        <p>Os resistores ficam um após o outro. A corrente é a mesma em todos e a tensão total se divide entre eles (<strong>divisor de tensão</strong>):</p>
+                        <div class="tut-formula">R<sub>eq</sub> = R₁ + R₂ + … + Rₙ &nbsp;|&nbsp; I = V ÷ R<sub>eq</sub> &nbsp;|&nbsp; V<sub>k</sub> = V·R<sub>k</sub> ÷ R<sub>eq</sub></div>
+                        <p>Exemplo: 1 kΩ, 2,2 kΩ e 4,7 kΩ em série numa fonte de 12 V: R<sub>eq</sub> = 7,9 kΩ; I = 12 ÷ 7.900 = 1,519 mA; tensões de 1,519 V, 3,342 V e 7,139 V (somam 12 V).</p>
+                        <h4>Paralelo</h4>
+                        <p>Os resistores ligam-se aos mesmos dois pontos. Todos têm a mesma tensão e a corrente total se divide (<strong>divisor de corrente</strong>); o menor resistor leva a maior corrente. A resistência equivalente é sempre <strong>menor que a menor</strong> delas:</p>
+                        <div class="tut-formula">1/R<sub>eq</sub> = 1/R₁ + 1/R₂ + … + 1/Rₙ &nbsp;|&nbsp; dois: R<sub>eq</sub> = R₁·R₂ ÷ (R₁ + R₂) &nbsp;|&nbsp; n iguais: R<sub>eq</sub> = R ÷ n</div>
+                        <p>Exemplo: 6 Ω ∥ 3 Ω = 18 ÷ 9 = 2 Ω. Os mesmos 1 kΩ, 2,2 kΩ e 4,7 kΩ em paralelo dão ≈ 599,8 Ω. As tomadas e lâmpadas de uma casa estão em paralelo: cada aparelho recebe a tensão toda e funciona independente dos outros.</p>
+                        <h4>Mista</h4>
+                        <p>Resolva por partes: substitua cada grupo em série ou em paralelo pelo seu equivalente e repita até sobrar um resistor só.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Associação</strong>: resistores ou capacitores em série ou paralelo; informando a tensão, mostra tensão, corrente e potência em cada um.</p>
+                    </article>
+
+                    <article class="tut" id="te-potencia">
+                        <h3>8. Potência elétrica</h3>
+                        <h4>Conceito</h4>
+                        <p>Potência é a energia transformada por segundo: 1 W = 1 J/s. Combinando P = V·I com a lei de Ohm saem as três formas:</p>
+                        <div class="tut-formula">P = V·I &nbsp;|&nbsp; P = R·I² &nbsp;|&nbsp; P = V² ÷ R</div>
+                        <p>Num resistor, toda a potência vira calor — é o <strong>efeito Joule</strong>, aproveitado no chuveiro, no ferro e na torradeira, e indesejado nos fios (por isso fios finos demais esquentam). Motores: 1 cv = 735,5 W e 1 hp = 745,7 W.</p>
+                        <h4>Exemplos</h4>
+                        <ul>
+                            <li>Chuveiro de 5.500 W em 220 V: I = 5.500 ÷ 220 = <strong>25 A</strong>; R = 220² ÷ 5.500 = 8,8 Ω. Em 127 V, o mesmo chuveiro precisaria de 43,3 A — por isso se prefere 220 V para aparelhos potentes.</li>
+                            <li>Resistor de 100 Ω com 0,1 A: P = 100 × 0,1² = 1 W. Use um resistor de 2 W (folga de pelo menos o dobro).</li>
+                            <li>O chuveiro de 220 V ligado em 127 V: P = 127² ÷ 8,8 ≈ 1.833 W — só um terço da potência, já que P varia com o quadrado da tensão.</li>
+                        </ul>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Lei de Ohm e potência</strong>: aceita a potência como uma das grandezas conhecidas e sugere a potência do resistor.</p>
+                    </article>
+
+                    <article class="tut" id="te-energia">
+                        <h3>9. Energia elétrica e kWh</h3>
+                        <h4>Conceito</h4>
+                        <p>A energia consumida depende da potência <strong>e</strong> do tempo de uso:</p>
+                        <div class="tut-formula">E = P·t &nbsp;|&nbsp; E (kWh) = P (W) × horas ÷ 1.000 &nbsp;|&nbsp; 1 kWh = 3.600.000 J = 3,6 MJ</div>
+                        <p>Um <strong>quilowatt-hora</strong> é a energia de um aparelho de 1.000 W ligado por 1 hora — ou de uma lâmpada de 10 W ligada por 100 horas. É a unidade cobrada pela distribuidora; o medidor (“relógio de luz”) registra os kWh acumulados e a conta é a leitura do mês menos a do mês anterior.</p>
+                        <h4>Exemplos</h4>
+                        <ul>
+                            <li>Chuveiro de 5.500 W, 30 minutos por dia, 30 dias: E = 5.500 × 0,5 × 30 ÷ 1.000 = <strong>82,5 kWh</strong>. A R$ 0,95 por kWh: 82,5 × 0,95 = <strong>R$ 78,38</strong> por mês.</li>
+                            <li>Lâmpada incandescente de 60 W × LED de 9 W, 6 h por dia: 10,8 kWh × 1,62 kWh por mês — a LED gasta 85% menos para iluminar o mesmo.</li>
+                            <li>Geladeira: o motor liga e desliga, então a potência da etiqueta não vale o dia todo; use o consumo mensal do selo Procel (ex.: 35 kWh/mês).</li>
+                        </ul>
+                        <h4>Na conta de luz</h4>
+                        <p>Além dos kWh × tarifa, a fatura tem impostos (ICMS, PIS/Cofins), a contribuição de iluminação pública e a <strong>bandeira tarifária</strong> (verde, amarela ou vermelha), que acrescenta um valor por kWh quando a geração fica mais cara.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Consumo (kWh)</strong>: liste os aparelhos com potência, horas por dia, dias e quantidade; o MathAcs calcula os kWh, o custo, a participação de cada um e a corrente em 127 V e 220 V.</p>
+                    </article>
+
+                    <article class="tut" id="te-capacitores">
+                        <h3>10. Capacitores</h3>
+                        <h4>Conceito</h4>
+                        <p>Capacitor são duas placas condutoras separadas por um <strong>dielétrico</strong> (isolante). Ligado a uma tensão, acumula cargas opostas nas placas e guarda energia num campo elétrico. Capacitância é a carga armazenada por volt:</p>
+                        <div class="tut-formula">Q = C·V &nbsp;|&nbsp; E = ½·C·V² &nbsp;|&nbsp; C = ε·A ÷ d (placas planas)</div>
+                        <p>Exemplo: 100 µF carregado com 12 V guarda Q = 100 × 10<sup>−6</sup> × 12 = 1,2 mC e E = ½ × 100 × 10<sup>−6</sup> × 12² = 7,2 mJ. Usos: filtros de fontes, partida de motores, flash de câmera, temporizadores. Todo capacitor tem uma <strong>tensão máxima</strong> impressa; os eletrolíticos também têm polaridade.</p>
+                        <h4>Associação (o contrário dos resistores)</h4>
+                        <div class="tut-formula">Paralelo: C<sub>eq</sub> = C₁ + C₂ + … &nbsp;|&nbsp; Série: 1/C<sub>eq</sub> = 1/C₁ + 1/C₂ + …</div>
+                        <p>100 nF e 220 nF: em paralelo, 320 nF; em série, 100 × 220 ÷ 320 = 68,75 nF. Em série, todos ficam com a mesma carga e o menor capacitor recebe a maior tensão.</p>
+                        <h4>No MathAcs</h4>
+                        <p>Aba <strong>Associação</strong> com “Capacitores”: capacitância equivalente, carga, tensão e energia em cada um.</p>
+                    </article>
+
+                    <article class="tut" id="te-kirchhoff">
+                        <h3>11. Leis de Kirchhoff</h3>
+                        <p>Quando o circuito não se reduz a série e paralelo, valem duas regras gerais:</p>
+                        <ul>
+                            <li><strong>Lei dos nós</strong> (das correntes): a soma das correntes que chegam a um nó é igual à soma das que saem — a carga não se acumula nem some. Ex.: chegam 3 A num nó e sai 1 A por um ramo: pelo outro saem 2 A.</li>
+                            <li><strong>Lei das malhas</strong> (das tensões): percorrendo qualquer caminho fechado, a soma das tensões é zero — as subidas das fontes igualam as quedas nos resistores. É o que garante que, em série, as tensões somam a da fonte.</li>
+                        </ul>
+                        <div class="tut-formula">Nó: Σ I<sub>entram</sub> = Σ I<sub>saem</sub> &nbsp;|&nbsp; Malha: Σ V = 0</div>
+                        <p>Escrevendo uma equação por nó e por malha, chega-se a um <strong>sistema linear</strong> nas correntes desconhecidas — que pode ser resolvido na ferramenta <a href="#sistemas">Sistemas lineares</a> do MathAcs.</p>
+                    </article>
+
+                    <article class="tut" id="te-seguranca">
+                        <h3>12. Instalações e segurança</h3>
+                        <ul>
+                            <li><strong>Corrente do circuito</strong>: some as potências dos aparelhos que funcionam juntos e divida pela tensão (I = P ÷ V). Ela define a bitola do fio e o disjuntor.</li>
+                            <li><strong>Disjuntor</strong>: desliga quando a corrente passa do valor nominal, protegendo o <strong>fio</strong> contra aquecimento. Deve ser escolhido para o fio, nunca “aumentado” para parar de desarmar.</li>
+                            <li><strong>Fios</strong>: na prática residencial (NBR 5410), 1,5 mm² para iluminação, 2,5 mm² para tomadas e 4 a 6 mm² para chuveiros, conforme a distância e a corrente.</li>
+                            <li><strong>Queda de tensão</strong>: os fios também têm resistência (cap. 6); com 25 A em 0,344 Ω perdem-se 25 × 0,344 ≈ 8,6 V. Fio mais grosso, menos perda e menos aquecimento.</li>
+                            <li><strong>Choque elétrico</strong>: o perigo está na corrente que passa pelo corpo; poucos miliampères já causam contração e acima de cerca de 30 mA pode haver parada cardíaca. Por isso existem o fio terra e o <strong>DR</strong> (dispositivo diferencial residual), que desarma com fugas de 30 mA.</li>
+                        </ul>
+                        <p>Serviços na instalação elétrica devem ser feitos com o circuito desligado e, de preferência, por um eletricista qualificado.</p>
+                    </article>
+
+                    <article class="tut" id="te-algoritmos">
+                        <h3>13. Como o MathAcs calcula</h3>
+                        <ul>
+                            <li><strong>Prefixos</strong>: cada valor é convertido para a unidade base (V, A, Ω, W, F) antes das contas; os resultados voltam com o prefixo de engenharia mais adequado (expoente múltiplo de 3), com 4 algarismos significativos.</li>
+                            <li><strong>Lei de Ohm</strong>: com qualquer par de grandezas, as outras duas saem das seis fórmulas combinadas de V = R·I e P = V·I; a conferência recalcula V e P.</li>
+                            <li><strong>Associação</strong>: série por soma direta, paralelo pela soma dos inversos; a lista aceita “4k7”, “2,2k”, “100n” ou “4u7”.</li>
+                            <li><strong>Código de cores</strong>: do valor para as faixas, arredonda para 2 ou 3 algarismos significativos e procura o valor comercial mais próximo na escala logarítmica (série E12 e E24).</li>
+                            <li><strong>Consumo</strong>: kWh = W × h × dias × quantidade ÷ 1.000; o custo usa a tarifa informada.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="te-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <details><summary>1. Converta: 4,7 kΩ em Ω; 250 mA em A; 0,1 µF em nF; 2,2 MΩ em kΩ.</summary><p>4.700 Ω; 0,25 A; 100 nF; 2.200 kΩ.</p></details>
+                        <details><summary>2. Um resistor de 220 Ω está ligado a 9 V. Qual a corrente e a potência?</summary><p>I = 9 ÷ 220 = 0,0409 A = 40,9 mA; P = 9² ÷ 220 = 0,368 W → use resistor de 1 W (1/2 W ficaria com pouca folga).</p></details>
+                        <details><summary>3. Que resistência tem um aparelho de 1.100 W em 220 V? E a corrente?</summary><p>I = 1.100 ÷ 220 = 5 A; R = 220 ÷ 5 = 44 Ω (ou 220² ÷ 1.100 = 44 Ω).</p></details>
+                        <details><summary>4. Quais as cores de um resistor de 330 Ω ± 5%?</summary><p>3, 3 e multiplicador × 10: <strong>laranja, laranja, marrom, ouro</strong>.</p></details>
+                        <details><summary>5. Resistores de 10 Ω, 20 Ω e 30 Ω em série, ligados a 12 V. Qual a tensão em cada um?</summary><p>R<sub>eq</sub> = 60 Ω; I = 12 ÷ 60 = 0,2 A; tensões 2 V, 4 V e 6 V.</p></details>
+                        <details><summary>6. Os mesmos três resistores em paralelo, em 12 V. Qual a resistência equivalente e a corrente total?</summary><p>1/R<sub>eq</sub> = 1/10 + 1/20 + 1/30 = 11/60 → R<sub>eq</sub> = 5,45 Ω. Correntes 1,2 A + 0,6 A + 0,4 A = 2,2 A (= 12 ÷ 5,45).</p></details>
+                        <details><summary>7. Um ar-condicionado de 1.200 W fica ligado 8 h por dia, 30 dias. Com tarifa de R$ 0,95/kWh, quanto custa por mês?</summary><p>E = 1.200 × 8 × 30 ÷ 1.000 = 288 kWh; custo = 288 × 0,95 = R$ 273,60.</p></details>
+                        <details><summary>8. Qual a tensão de pico da tomada de 220 V? E o período da rede de 60 Hz?</summary><p>V<sub>pico</sub> = 220 × √2 ≈ 311 V; T = 1 ÷ 60 ≈ 16,7 ms.</p></details>
+                        <details><summary>9. Dois capacitores de 10 µF em série, ligados a 50 V. Qual a capacitância equivalente e a carga?</summary><p>C<sub>eq</sub> = 10 × 10 ÷ 20 = 5 µF; Q = 5 × 10<sup>−6</sup> × 50 = 250 µC; cada um fica com 25 V.</p></details>
+                        <details><summary>10. Num nó chegam 5 A e 2 A; por um dos dois ramos de saída passam 4 A. Quanto passa pelo outro?</summary><p>Lei dos nós: 5 + 2 = 4 + I → I = 3 A.</p></details>
+                    </article>
+                </div>
+            </section>
+
             <!-- ==================== Sobre ==================== -->
             <section class="page about" id="page-sobre" hidden>
                 <div class="page-inner">
                     <span class="about-logo" data-logo></span>
                     <span class="badge">Sobre</span>
                     <h2>Sobre o MathAcs</h2>
-                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
+                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
                     <p>
                         O MathAcs reúne a parte matemática do programa <strong>n7</strong>, escrito em Delphi (versão 1.50, 21/03/2006, Salvador-BA):
                         a calculadora, as operações com dois números, a equação do 2º grau pelos coeficientes e pelas raízes,
@@ -1386,7 +1815,8 @@
                         Dos exercícios de estatística feitos em planilha vieram a <strong>Estatística descritiva</strong> (distribuição de frequências,
                         médias, dispersão, assimetria, curtose e capacidade do processo), a <strong>Correlação e regressão</strong> e a
                         <strong>Probabilidade</strong> (distribuição normal, garantia e lucro esperado, binomial, Poisson e análise combinatória).
-                        Completa o conjunto a <strong>Matemática financeira</strong>: juros, taxas, descontos, prestações, Price, SAC, VPL e TIR.
+                        Completa o conjunto a <strong>Matemática financeira</strong>: juros, taxas, descontos, prestações, Price, SAC, VPL e TIR,
+                        e a <strong>Eletricidade básica</strong>: lei de Ohm, potência, resistores, capacitores, código de cores e consumo em kWh.
                         Cada área tem o seu tutorial.
                     </p>
                     <p>
@@ -1486,19 +1916,20 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.001"></script>
-    <script src="hub/numeros.js?v=1.001"></script>
-    <script src="hub/hub.js?v=1.001"></script>
-    <script src="hub/calculadora.js?v=1.001"></script>
-    <script src="hub/operacoes.js?v=1.001"></script>
-    <script src="hub/equacao.js?v=1.001"></script>
-    <script src="hub/sistemas.js?v=1.001"></script>
-    <script src="hub/interpolacao.js?v=1.001"></script>
-    <script src="hub/estatistica.js?v=1.001"></script>
-    <script src="hub/correlacao.js?v=1.001"></script>
-    <script src="hub/probabilidade.js?v=1.001"></script>
-    <script src="hub/financeira.js?v=1.001"></script>
-    <script src="hub/bases.js?v=1.001"></script>
-    <script src="hub/conversoes.js?v=1.001"></script>
+    <script src="hub/icons.js?v=1.002"></script>
+    <script src="hub/numeros.js?v=1.002"></script>
+    <script src="hub/hub.js?v=1.002"></script>
+    <script src="hub/calculadora.js?v=1.002"></script>
+    <script src="hub/operacoes.js?v=1.002"></script>
+    <script src="hub/equacao.js?v=1.002"></script>
+    <script src="hub/sistemas.js?v=1.002"></script>
+    <script src="hub/interpolacao.js?v=1.002"></script>
+    <script src="hub/estatistica.js?v=1.002"></script>
+    <script src="hub/correlacao.js?v=1.002"></script>
+    <script src="hub/probabilidade.js?v=1.002"></script>
+    <script src="hub/financeira.js?v=1.002"></script>
+    <script src="hub/eletricidade.js?v=1.002"></script>
+    <script src="hub/bases.js?v=1.002"></script>
+    <script src="hub/conversoes.js?v=1.002"></script>
 </body>
 </html>

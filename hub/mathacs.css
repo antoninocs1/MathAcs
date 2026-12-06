@@ -1222,6 +1222,185 @@ span.sci-flag {
     opacity: 0.75;
 }
 
+details.legenda {
+    margin-top: 22px;
+}
+
+.legenda-tab td,
+.legenda-tab th {
+    vertical-align: top;
+}
+
+.legenda-tab td:first-child {
+    font-weight: 600;
+    min-width: 150px;
+}
+
+.legenda-tab td.leg-f {
+    font: 600 0.95rem Georgia, "Times New Roman", serif;
+    font-variant-numeric: lining-nums;
+    color: var(--text);
+    min-width: 220px;
+}
+
+.legenda-tab td:last-child {
+    color: var(--text-dim);
+    font-size: 0.86rem;
+}
+
+.legenda-tab tr.leg-grupo td {
+    padding-top: 14px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+/* ---------- Eletricidade ---------- */
+
+.in-unit {
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+}
+
+.in-unit input {
+    flex: 1;
+    width: 0;
+}
+
+.in-unit select {
+    flex: none;
+    padding-inline: 8px;
+}
+
+.res-card.res-card-calc {
+    background: color-mix(in srgb, var(--accent) 20%, var(--bg-elev));
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+}
+
+.resistor-box {
+    margin: 14px 0 6px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
+}
+
+.resistor {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.cores-duas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.cores-opcao h4 {
+    margin: 10px 0 0;
+}
+
+.cores-opcao .resistor-box {
+    margin-top: 8px;
+}
+
+.barra-cel {
+    min-width: 120px;
+}
+
+.barra-cel .barra {
+    display: block;
+    height: 8px;
+    margin-bottom: 3px;
+    border-radius: 4px;
+    background: var(--accent);
+}
+
+.barra-cel small {
+    color: var(--text-dim);
+}
+
+.prob-table tr.sel td {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    font-weight: 700;
+}
+
+.cores-tab .cor {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    vertical-align: -2px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.tut-figs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 12px 0;
+}
+
+.tut-fig {
+    flex: 1 1 220px;
+    max-width: 340px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
+}
+
+.tut-fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 160px;
+    color: var(--text);
+    font: 600 13px system-ui, sans-serif;
+}
+
+.tut-fig svg text {
+    fill: var(--text-dim);
+}
+
+.tut-fig svg .fig-letra {
+    font: 700 26px Georgia, "Times New Roman", serif;
+    fill: var(--accent);
+}
+
+.tut-fig .fig-eixo {
+    stroke: var(--text-dim);
+    stroke-width: 1.5;
+}
+
+.tut-fig .fig-curva {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.tut-fig .fig-linha {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.tut-fig figcaption {
+    margin-top: 6px;
+    font-size: 0.86rem;
+    color: var(--text-dim);
+}
+
 /* ---------- Responsivo ---------- */
 
 @media (max-width: 900px) {

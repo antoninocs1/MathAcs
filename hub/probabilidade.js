@@ -11,6 +11,47 @@
     const f = (x, c = 6) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
     const pct = (p, c = 4) => (Number.isFinite(p) ? M.fmt(p * 100, c) + "%" : "—");
 
+
+    // ----- Legendas: como cada índice é calculado -----
+    const LEG_NORMAL = [
+        ["Escore z (padronização)", "z = (x − μ) ÷ σ", "a quantos desvios padrão x está da média"],
+        ["Probabilidade acumulada", "Φ(z) = área sob a curva normal padrão à esquerda de z", "P(X &lt; x) = Φ(z)"],
+        ["Maior que a", "P(X &gt; a) = 1 − Φ(z<sub>a</sub>)", ""],
+        ["Entre a e b", "P(a &lt; X &lt; b) = Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)", ""],
+        ["Fora de a e b", "P(X &lt; a ou X &gt; b) = 1 − [Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)]", ""],
+        ["Densidade (altura da curva)", "f(x) = e<sup>−z²/2</sup> ÷ (σ·√(2π))", "não é probabilidade; dá a forma do sino"],
+        ["Valor com p% abaixo (inversa)", "x = μ + z·σ, onde Φ(z) = p", "z = Φ⁻¹(p)"],
+        ["Valor com p% acima", "x = μ + z·σ, onde Φ(z) = 1 − p", ""],
+        ["Intervalo central com p%", "μ ± z·σ, onde z = Φ⁻¹(0,5 + p/2)", "cada cauda fica com (1 − p)/2"],
+    ];
+    const LEG_GARANTIA = [
+        ["Escore z da garantia", "z = (garantia − μ) ÷ σ", "μ = vida média, σ = desvio padrão da vida útil"],
+        ["Probabilidade de troca", "P(troca) = P(vida &lt; garantia) = Φ(z)", "fração das unidades que falham dentro da garantia"],
+        ["Lucro esperado por unidade", "E = [1 − P(troca)]·lucro − P(troca)·prejuízo", "média do resultado por unidade vendida"],
+        ["Garantia máxima", "g = μ + Φ⁻¹(p<sub>máx</sub>)·σ", "maior garantia com no máximo p<sub>máx</sub> de trocas"],
+    ];
+    const LEG_BINOMIAL = [
+        "Binomial (n tentativas, probabilidade p de sucesso em cada)",
+        ["Probabilidade de k sucessos", "P(X = k) = C(n, k)·pᵏ·qⁿ⁻ᵏ, com q = 1 − p", "C(n, k) = n! ÷ [k!(n − k)!]"],
+        ["Acumuladas", "P(X ≤ k) = P(X = 0) + … + P(X = k) · P(X ≥ k) = 1 − P(X ≤ k − 1)", ""],
+        ["Média, variância e desvio", "μ = n·p · σ² = n·p·q · σ = √(n·p·q)", ""],
+        ["Aproximação pela normal", "quando n·p ≥ 5 e n·q ≥ 5: P(X ≤ k) ≈ Φ[(k + 0,5 − μ) ÷ σ]", "±0,5 = correção de continuidade"],
+        "Poisson (ocorrências num intervalo, média λ)",
+        ["Probabilidade de k ocorrências", "P(X = k) = e<sup>−λ</sup>·λᵏ ÷ k!", ""],
+        ["Média e variância", "μ = σ² = λ", ""],
+    ];
+    const LEG_CONTAGEM = [
+        ["Fatorial", "n! = n·(n − 1)·…·2·1, com 0! = 1", ""],
+        ["Permutação simples", "P<sub>n</sub> = n!", "ordenar n elementos distintos"],
+        ["Arranjo simples", "A(n, p) = n! ÷ (n − p)!", "escolher p em ordem (a ordem importa)"],
+        ["Combinação simples", "C(n, p) = n! ÷ [p!·(n − p)!]", "escolher p sem ordem"],
+        ["Arranjo com repetição", "AR(n, p) = nᵖ", "cada uma das p posições tem n opções"],
+        ["Combinação com repetição", "CR(n, p) = C(n + p − 1, p)", "escolher p podendo repetir"],
+        ["Permutação circular", "PC(n) = (n − 1)!", "posições em roda"],
+        ["Permutação com repetição", "P = N! ÷ (a!·b!·…), N = a + b + …", "a, b, … = quantas vezes cada elemento se repete"],
+        ["Princípio fundamental da contagem", "total = n₁ × n₂ × … × n<sub>k</sub>", "n<sub>i</sub> = opções da etapa i"],
+    ];
+
     // ----- Abas -----
     const ABAS = ["normal", "garantia", "binomial", "contagem"];
     let aba = M.store.get("pb:aba", "normal");
@@ -103,11 +144,11 @@
                 const pe = t === "inversa" ? p : 1 - p;
                 const zc = E.normInv(pe);
                 const x = mu + zc * sg;
-                h = `<div class="res-banner ok"><strong>x = ${f(x, 4)}</strong><span>${t === "inversa" ? `${pct(p, 2)} dos valores ficam abaixo de ${f(x, 4)}` : `${pct(p, 2)} dos valores ficam acima de ${f(x, 4)}`} (INV.NORM do Excel).</span></div>
+                h = `<div class="res-banner ok"><strong>x = ${f(x, 4)}</strong><span>${t === "inversa" ? `${pct(p, 2)} dos valores ficam abaixo de ${f(x, 4)}` : `${pct(p, 2)} dos valores ficam acima de ${f(x, 4)}`}.</span></div>
                     <div class="res-cards">${card(`z tal que Φ(z) = ${pct(pe, 2)}`, f(zc, 4))}${card("x = μ + z·σ", `${f(mu)} + (${f(zc, 4)}) × ${f(sg)} = ${f(x, 4)}`)}</div>`;
                 graf.innerHTML = curvaNormal(mu, sg, [t === "inversa" ? [-Infinity, x] : [x, Infinity]], [x]);
             }
-            out.innerHTML = h;
+            out.innerHTML = h + M.legenda(LEG_NORMAL);
             return;
         }
         const a = M.num($("nm-a").value);
@@ -140,8 +181,8 @@
         }
         h = `<div class="res-banner ok"><strong>${titulo} = ${f(p, 6)} = ${pct(p)}</strong><span>Área sombreada sob a curva normal com μ = ${f(mu)} e σ = ${f(sg)}.</span></div>
             <ol class="formas">${passos.map((s) => `<li>${s}</li>`).join("")}</ol>
-            <div class="res-cards">${card("Probabilidade", pct(p))}${card("Densidade em a (DIST.NORM com FALSO)", f(E.normPdf(z(a)) / sg, 6))}${card("Φ(a) acumulada (DIST.NORM com VERDADEIRO)", f(Fa, 6))}</div>`;
-        out.innerHTML = h;
+            <div class="res-cards">${card("Probabilidade", pct(p))}${card("Densidade f(a) (altura da curva)", f(E.normPdf(z(a)) / sg, 6), "e^(−z²/2) ÷ (σ·√2π)")}${card("Acumulada Φ(z) até a", f(Fa, 6), `z = ${f(z(a), 4)}`)}</div>`;
+        out.innerHTML = h + M.legenda(LEG_NORMAL);
         graf.innerHTML = curvaNormal(mu, sg, reg, marcas);
     };
 
@@ -176,7 +217,7 @@
             itens.map((p) => `<tr${p === melhor ? ' class="modal-row"' : ""}><td><strong>${M.esc(p.nome)}</strong></td><td>(${f(p.g)} − ${f(p.mu)}) ÷ ${f(p.s)} = ${f(p.z, 4)}</td><td class="res">${pct(p.pf, 2)}</td>
                 <td class="res">${Number.isFinite(p.E) ? `(1 − ${f(p.pf, 4)}) × ${f(p.L)} − ${f(p.pf, 4)} × ${f(p.P)} = <strong>${f(p.E, 2)}</strong>` : "—"}</td>
                 ${Number.isFinite(p.gmax) ? `<td>${f(p.gmax, 3)}</td>` : ""}</tr>`).join("")}</tbody></table></div>
-            <p class="calc-note">Supõe que a vida útil segue a distribuição normal. A última coluna diz qual garantia (no máximo) mantém a proporção de trocas no limite informado: garantia = μ + z·σ.</p>`;
+            <p class="calc-note">Supõe que a vida útil segue a distribuição normal. A última coluna diz qual garantia (no máximo) mantém a proporção de trocas no limite informado: garantia = μ + z·σ.</p>${M.legenda(LEG_GARANTIA)}`;
     };
 
     // ==================== Binomial / Poisson ====================
@@ -271,7 +312,7 @@
             itens.push({ a: k - 0.4, b: k + 0.4, v: pk, rot: String(k), tit: `P(X = ${k}) = ${M.fmtTxt(pk, 6)}`, k });
         }
         h += `<details class="passos"><summary>Tabela da distribuição (k de ${a0} a ${a1})</summary><table class="prob-table"><thead><tr><th>k</th><th>P(X = k)</th><th>%</th><th>P(X ≤ k)</th></tr></thead><tbody>${linhas.join("")}</tbody></table></details>`;
-        out.innerHTML = h;
+        out.innerHTML = h + M.legenda(LEG_BINOMIAL);
         graf.innerHTML = E.barras({ itens, rotY: "P(X = k)", destaque: (it) => dentro(it.k) });
     };
 
@@ -323,7 +364,7 @@
                 blocos.push(`<h4>Permutação com repetição</h4><div class="res-cards">${card(`P = ${tot}! ÷ (${reps.map((v) => v + "!").join("·")})`, grande(r), `${tot} elementos, com grupos repetidos de ${reps.join(", ")}`)}</div>`);
             } else blocos.push(`<p class="calc-err">Repetições: use inteiros ≥ 1 (ex.: para ARARA: 3; 2).</p>`);
         }
-        out.innerHTML = blocos.join("");
+        out.innerHTML = blocos.join("") + M.legenda(LEG_CONTAGEM);
     };
 
     const render = () => {

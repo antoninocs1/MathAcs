@@ -19,6 +19,26 @@
         $("co-nx").value = ex.nx; $("co-ny").value = ex.ny; $("co-x").value = ex.x; $("co-y").value = ex.y; $("co-prev").value = ex.prev;
     }
 
+
+    const LEGENDA = [
+        "Somas usadas",
+        ["Somas", "Σx, Σy, Σx², Σy², Σxy (cada x·y multiplica os valores do mesmo par)", "n = número de pares"],
+        ["Termos auxiliares", "Sxx = nΣx² − (Σx)² · Syy = nΣy² − (Σy)² · Sxy = nΣxy − Σx·Σy", ""],
+        "Correlação",
+        ["Coeficiente de correlação de Pearson", "r = Sxy ÷ √(Sxx·Syy)", "de −1 a 1 · |r| &lt; 0,3 fraca · 0,3 a 0,7 moderada · ≥ 0,7 forte · ≥ 0,9 muito forte"],
+        ["Coeficiente de determinação", "r² = r·r", "parte da variação de y explicada pela reta"],
+        ["Teste t de r", "t = r·√(n − 2) ÷ √(1 − r²), com n − 2 graus de liberdade", "testa se a correlação da população pode ser zero"],
+        ["p-valor", "p = 2·P(T &gt; |t|) na distribuição t de Student", "p &lt; 0,05: correlação significativa a 5%"],
+        "Regressão linear (mínimos quadrados)",
+        ["Inclinação", "a = Sxy ÷ Sxx", "quanto y muda quando x aumenta 1"],
+        ["Intercepto", "b = ȳ − a·x̄", "valor de y quando x = 0"],
+        ["Reta de y em função de x", "ŷ = a·x + b", "use para prever y"],
+        ["Reta de x em função de y", "x̂ = a′·y + b′, com a′ = Sxy ÷ Syy e b′ = x̄ − a′·ȳ", "outra reta; só coincide com a primeira se |r| = 1"],
+        ["Resíduo", "e = y − ŷ", "erro da reta em cada ponto"],
+        ["Erro padrão da estimativa", "s<sub>e</sub> = √[Σe² ÷ (n − 2)]", "dispersão típica dos pontos em torno da reta"],
+        ["Médias", "x̄ = Σx ÷ n · ȳ = Σy ÷ n", "a reta sempre passa por (x̄; ȳ)"],
+    ];
+
     const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
 
     const classeR = (r) => {
@@ -68,7 +88,7 @@
             <span>Reta de regressão: ${M.esc(ny)} = ${f(a)}·${M.esc(nx)}${sinal(b)} · r² = ${f(rr * 100, 2)}% da variação de ${M.esc(ny)} é explicada por ${M.esc(nx)}.</span></div>`;
         h += `<div class="res-cards">
             ${card("Número de pares n", n)}
-            ${card("Coeficiente de correlação r", f(r, 4), "CORREL do Excel")}
+            ${card("Coeficiente de correlação r", f(r, 4), "Sxy ÷ √(Sxx·Syy)")}
             ${card("Coeficiente de determinação r²", f(rr, 4), `${f(rr * 100, 2)}%`)}
             ${card("Inclinação a", f(a), `cada 1 de ${M.esc(nx)} muda ${f(a)} em ${M.esc(ny)}`)}
             ${card("Intercepto b", f(b), `${M.esc(ny)} quando ${M.esc(nx)} = 0`)}
@@ -93,7 +113,8 @@
             <details class="passos"><summary>Tabela de cálculo (x, y, x², y², x·y)</summary><div class="mat-wrap"><table class="prob-table">
                 <thead><tr><th>i</th><th>x</th><th>y</th><th>x²</th><th>y²</th><th>x·y</th><th>ŷ = ax + b</th><th>resíduo y − ŷ</th></tr></thead><tbody>${
                 x.map((v, i) => `<tr><td>${i + 1}</td><td>${f(v)}</td><td>${f(y[i])}</td><td>${f(v * v)}</td><td>${f(y[i] * y[i])}</td><td>${f(v * y[i])}</td><td>${f(a * v + b)}</td><td>${f(residuos[i])}</td></tr>`).join("")}
-                <tr class="tot"><td><strong>Σ</strong></td><td class="res">${f(sx)}</td><td class="res">${f(sy)}</td><td class="res">${f(sxx)}</td><td class="res">${f(syy)}</td><td class="res">${f(sxy)}</td><td></td><td></td></tr></tbody></table></div></details>`;
+                <tr class="tot"><td><strong>Σ</strong></td><td class="res">${f(sx)}</td><td class="res">${f(sy)}</td><td class="res">${f(sxx)}</td><td class="res">${f(syy)}</td><td class="res">${f(sxy)}</td><td></td><td></td></tr></tbody></table></div></details>
+            ${M.legenda(LEGENDA)}`;
         out.innerHTML = h;
 
         const xmin = Math.min(...x), xmax = Math.max(...x);

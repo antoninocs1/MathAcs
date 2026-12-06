@@ -20,6 +20,82 @@
     const opcoesPeriodo = (sel, plural) => Object.keys(DIAS).map((k) => `<option value="${k}"${k === sel ? " selected" : ""}>${plural ? NOMES[k] : "ao " + NOME[k] + " (" + SIGLA[k] + ")"}</option>`).join("");
     document.querySelectorAll("select[data-periodo]").forEach((s) => (s.innerHTML = opcoesPeriodo(s.dataset.periodo, s.dataset.plural === "1")));
 
+
+    // ----- Legendas: como cada índice é calculado -----
+    const LEG_PRAZO = ["Prazo na unidade da taxa", "n = prazo × dias da unidade do prazo ÷ dias da unidade da taxa", "ano comercial: mês = 30 dias, ano = 360 dias"];
+    const LEG_SIMPLES = [
+        ["Juros", "J = C·i·n", "C = capital, i = taxa (decimal: 2% = 0,02), n = prazo"],
+        ["Montante", "M = C·(1 + i·n) = C + J", ""],
+        ["Capital", "C = M ÷ (1 + i·n)", ""],
+        ["Taxa", "i = (M ÷ C − 1) ÷ n", ""],
+        ["Prazo", "n = (M ÷ C − 1) ÷ i", ""],
+        ["Taxa acumulada no prazo", "i·n", ""],
+        ["Juros de cada período", "C·i (sempre sobre o capital inicial)", "o montante cresce em linha reta"],
+        LEG_PRAZO,
+    ];
+    const LEG_COMPOSTOS = [
+        ["Montante", "M = C·(1 + i)ⁿ", "C = capital, i = taxa (decimal), n = prazo"],
+        ["Juros", "J = M − C", ""],
+        ["Capital (valor presente)", "C = M ÷ (1 + i)ⁿ", ""],
+        ["Taxa", "i = (M ÷ C)<sup>1/n</sup> − 1", ""],
+        ["Prazo", "n = ln(M ÷ C) ÷ ln(1 + i)", ""],
+        ["Taxa acumulada no prazo", "(1 + i)ⁿ − 1", ""],
+        ["Juros de cada período", "saldo do início do período × i", "juros sobre juros"],
+        LEG_PRAZO,
+    ];
+    const LEG_TAXAS = [
+        ["Taxa equivalente (compostos)", "i<sub>q</sub> = (1 + i<sub>t</sub>)<sup>q/t</sup> − 1", "q e t = duração dos períodos em dias; mesmo montante no mesmo prazo"],
+        ["Taxa proporcional (simples)", "i<sub>q</sub> = i<sub>t</sub> × q ÷ t", ""],
+        ["Taxa por período de capitalização", "i<sub>c</sub> = taxa nominal ÷ k", "k = quantas capitalizações cabem no período da taxa"],
+        ["Taxa efetiva", "i<sub>ef</sub> = (1 + i<sub>c</sub>)ᵏ − 1", ""],
+        ["Taxa real (Fisher)", "i<sub>real</sub> = (1 + i<sub>aparente</sub>) ÷ (1 + inflação) − 1", "ganho acima da inflação"],
+        ["Conta aproximada", "i<sub>real</sub> ≈ i<sub>aparente</sub> − inflação", "só serve para taxas pequenas"],
+    ];
+    const LEG_DESCONTO = [
+        ["Desconto comercial simples (por fora)", "D = N·d·n · A = N − D = N·(1 − d·n)", "N = valor nominal, d = taxa de desconto, n = prazo"],
+        ["Desconto racional simples (por dentro)", "A = N ÷ (1 + i·n) · D = N − A", ""],
+        ["Desconto racional composto", "A = N ÷ (1 + i)ⁿ", ""],
+        ["Desconto comercial composto", "A = N·(1 − d)ⁿ", ""],
+        ["Taxa efetiva do desconto comercial", "i = (N ÷ A − 1) ÷ n", "custo real de quem desconta o título"],
+        LEG_PRAZO,
+    ];
+    const LEG_SERIES = [
+        ["Fator de valor presente", "a = [1 − (1 + i)⁻ⁿ] ÷ i (com i = 0: a = n)", "i = taxa por período, n = número de pagamentos"],
+        ["Fator de acumulação", "s = [(1 + i)ⁿ − 1] ÷ i (com i = 0: s = n)", ""],
+        ["Ajuste da entrada", "e = 1 sem entrada (0 + n) · e = (1 + i) com entrada (1 + n)", ""],
+        ["Valor presente", "PV = PMT·a·e", ""],
+        ["Prestação", "PMT = PV ÷ (a·e)", ""],
+        ["Coeficiente de financiamento", "CF = 1 ÷ (a·e)", "PMT = valor financiado × CF"],
+        ["Valor futuro dos depósitos", "FV = PMT·s·e", ""],
+        ["Depósito para juntar FV", "PMT = FV ÷ (s·e)", ""],
+        ["Número de prestações", "n = −ln[1 − PV·i ÷ (PMT·e)] ÷ ln(1 + i)", ""],
+        ["Taxa", "i tal que PMT·a(i, n)·e = PV (por bisseção)", "não há fórmula fechada"],
+        ["Total pago e juros", "total = PMT·n · juros = total − PV", ""],
+        ["Taxa anual equivalente", "(1 + i)¹² − 1", "quando i é mensal"],
+    ];
+    const LEG_AMORT = [
+        "Tabela Price (prestações iguais)",
+        ["Prestação", "PMT = PV·i ÷ [1 − (1 + i)⁻ⁿ]", "PV = valor financiado"],
+        ["Juros do período k", "J<sub>k</sub> = i·Saldo<sub>k−1</sub>", ""],
+        ["Amortização", "A<sub>k</sub> = PMT − J<sub>k</sub>", "cresce a cada período"],
+        ["Saldo devedor", "Saldo<sub>k</sub> = Saldo<sub>k−1</sub> − A<sub>k</sub>", ""],
+        "SAC (amortizações iguais)",
+        ["Amortização", "A = PV ÷ n", "constante"],
+        ["Juros do período k", "J<sub>k</sub> = i·Saldo<sub>k−1</sub>", ""],
+        ["Prestação", "P<sub>k</sub> = A + J<sub>k</sub>", "cai A·i a cada período"],
+        ["Total de juros", "i·PV·(n + 1) ÷ 2", ""],
+        "Os dois sistemas",
+        ["Totais", "total pago = Σ prestações · total de juros = Σ J<sub>k</sub>", "Σ amortizações = PV"],
+    ];
+    const LEG_FLUXO = [
+        ["Valor presente de cada fluxo", "VP<sub>t</sub> = CF<sub>t</sub> ÷ (1 + TMA)ᵗ", "CF₀ = investimento (negativo), TMA = taxa mínima de atratividade"],
+        ["Valor presente líquido", "VPL = Σ VP<sub>t</sub>, t = 0, 1, …, n", "&gt; 0: viável · &lt; 0: inviável"],
+        ["Taxa interna de retorno", "TIR = taxa i tal que Σ CF<sub>t</sub> ÷ (1 + i)ᵗ = 0 (por bisseção)", "TIR &gt; TMA: aceitar"],
+        ["Payback simples", "t − 1 + (falta no início do período t) ÷ CF<sub>t</sub>, no período t em que Σ CF fica ≥ 0", "tempo para recuperar o investimento"],
+        ["Payback descontado", "o mesmo, com os valores presentes VP<sub>t</sub>", ""],
+        ["Índice de lucratividade", "IL = (Σ VP<sub>t</sub>, t ≥ 1) ÷ |CF₀|", "&gt; 1: o projeto devolve mais do que custa"],
+    ];
+
     // ----- Abas -----
     const ABAS = ["simples", "compostos", "taxas", "desconto", "series", "amortizacao", "fluxo"];
     let aba = M.store.get("fi:aba", "simples");
@@ -95,7 +171,7 @@
             }
             h += `<details class="passos"><summary>Evolução ${NOME[ui] === "mês" ? "mês a mês" : "por " + NOME[ui]}</summary><table class="prob-table"><thead><tr><th>Período</th><th>Saldo inicial</th><th>Juros do período</th><th>Saldo final</th></tr></thead><tbody>${lin}</tbody></table></details>`;
         }
-        $(out).innerHTML = h;
+        $(out).innerHTML = h + M.legenda(composto ? LEG_COMPOSTOS : LEG_SIMPLES);
         const graf = $(`${px}-graf`);
         if (Number.isFinite(n) && n > 0 && C > 0 && Number.isFinite(i)) {
             graf.innerHTML = `<p class="plot-cap">Montante ao longo do tempo: <span class="leg leg-a">juros compostos</span> <span class="leg leg-b">juros simples</span></p>` + M.plot({
@@ -140,6 +216,7 @@
                 ${card("Conta simplificada (aproximada)", taxa(ia - inf), "aparente − inflação")}
                 ${card("Ganho de poder de compra", real >= 0 ? "sim" : "não: perdeu para a inflação")}</div>`;
         } else $("tx-out3").innerHTML = `<p class="calc-note">Informe a taxa aparente e a inflação do mesmo período.</p>`;
+        $("tx-out3").innerHTML += M.legenda(LEG_TAXAS);
         return h;
     };
 
@@ -160,7 +237,7 @@
             <tr><td>Racional composto</td><td class="mono">A = N ÷ (1 + i)ⁿ</td><td class="res">${moeda(Vrc)}</td><td>${moeda(N - Vrc)}</td></tr>
             <tr><td>Comercial composto</td><td class="mono">A = N·(1 − d)ⁿ</td><td class="res">${moeda(Vcc)}</td><td>${moeda(N - Vcc)}</td></tr>
             </tbody></table>
-            <div class="res-cards">${card("Prazo na unidade da taxa", `${f(n, 4)} ${NOMES[ui]}`)}${card("Taxa efetiva do desconto comercial simples", Number.isFinite(ief) ? taxa(ief) + " " + SIGLA[ui] : "—", "i = (N ÷ A − 1) ÷ n: o custo real para quem desconta")}</div>`;
+            <div class="res-cards">${card("Prazo na unidade da taxa", `${f(n, 4)} ${NOMES[ui]}`)}${card("Taxa efetiva do desconto comercial simples", Number.isFinite(ief) ? taxa(ief) + " " + SIGLA[ui] : "—", "i = (N ÷ A − 1) ÷ n: o custo real para quem desconta")}</div>${M.legenda(LEG_DESCONTO)}`;
     };
 
     // ==================== Séries de pagamentos ====================
@@ -222,7 +299,7 @@
         } else {
             h += `<div class="res-cards">${card("Valor presente (à vista)", moeda(pv))}${card("Prestação", moeda(pmt))}${card("Total pago", moeda(totalPago), `${f(nn, 4)} × ${moeda(pmt)}`)}${card("Juros pagos", moeda(totalPago - pv))}${card("Taxa por período", taxa(i))}${card("Taxa anual equivalente (se mensal)", taxa((1 + i) ** 12 - 1))}</div>`;
         }
-        $("se-out").innerHTML = h;
+        $("se-out").innerHTML = h + M.legenda(LEG_SERIES);
     };
 
     // ==================== Amortização ====================
@@ -270,7 +347,7 @@
                 ${L.map((r) => `<tr><td>${r.k}</td><td class="res">${moeda(r.p)}</td><td>${moeda(r.j)}</td><td>${moeda(r.am)}</td><td>${moeda(r.saldo)}</td></tr>`).join("")}
                 <tr class="tot"><td><strong>Σ</strong></td><td class="res">${moeda(totP)}</td><td class="res">${moeda(totJ)}</td><td class="res">${moeda(pv)}</td><td></td></tr></tbody></table></div></details>`;
         });
-        $("am-out").innerHTML = h;
+        $("am-out").innerHTML = h + M.legenda(LEG_AMORT);
         const cores = { price: "#eab308", sac: "#3b82f6" };
         $("am-graf").innerHTML = `<p class="plot-cap">Valor da prestação por período: ${sistemas.map((s) => `<span class="leg leg-${s === "price" ? "a" : "b"}">${s === "price" ? "Price" : "SAC"}</span>`).join(" ")}</p>` + M.plot({
             fns: sistemas.map((s) => ({ f: (t) => res[s].L[Math.min(n, Math.max(1, Math.round(t))) - 1].p, color: cores[s] })),
@@ -314,7 +391,7 @@
             ${card("Payback simples", Number.isFinite(pb) ? `${f(pb, 2)} períodos` : "não se paga", "tempo para recuperar o investimento")}
             ${card("Payback descontado", Number.isFinite(pbd) ? `${f(pbd, 2)} períodos` : "não se paga", "considerando a TMA")}
             ${card("Índice de lucratividade", f(il, 4), "VP dos retornos ÷ investimento")}</div>
-            <div class="mat-wrap"><table class="prob-table"><thead><tr><th>t</th><th>Fluxo CFₜ</th><th>(1 + TMA)ᵗ</th><th>Valor presente</th><th>Acumulado</th><th>Acumulado descontado</th></tr></thead><tbody>${linhas.join("")}</tbody></table></div>`;
+            <div class="mat-wrap"><table class="prob-table"><thead><tr><th>t</th><th>Fluxo CFₜ</th><th>(1 + TMA)ᵗ</th><th>Valor presente</th><th>Acumulado</th><th>Acumulado descontado</th></tr></thead><tbody>${linhas.join("")}</tbody></table></div>${M.legenda(LEG_FLUXO)}`;
         $("fc-graf").innerHTML = `<p class="plot-cap">VPL em função da taxa (a TIR é onde a curva cruza o zero)</p>` + M.plot({
             fns: [{ f: vpl }],
             points: [{ x: tma, y: V, color: "#3b82f6", label: `TMA: ${moeda(V)}` }, ...(Number.isFinite(tir) ? [{ x: tir, y: 0, color: "#f59e0b", r: 6, label: `TIR ${M.fmtTxt(tir * 100, 2)}%` }] : [])],

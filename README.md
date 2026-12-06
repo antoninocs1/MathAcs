@@ -1,12 +1,12 @@
 # ➕ MathAcs — Matemática e Conversões
 
 Calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade,
-matemática financeira, bases numéricas e conversões de unidades, feito com **JavaScript, HTML e CSS puros**, sem frameworks e sem instalação. Reúne a parte
+matemática financeira, eletricidade básica, bases numéricas e conversões de unidades, feito com **JavaScript, HTML e CSS puros**, sem frameworks e sem instalação. Reúne a parte
 matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e a interpolação por
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.001**
+**Versão 1.002**
 
 ## Ferramentas
 
@@ -21,10 +21,11 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Correlação e regressão | Pearson r, r², teste t, retas y(x) e x(y) por mínimos quadrados, previsão, tabela de somas e gráfico de dispersão |
 | Probabilidade | Normal (P(X < a), > a, entre, inversa, intervalo central) com a área no gráfico, garantia e lucro esperado, binomial, Poisson e análise combinatória exata (BigInt) |
 | Matemática financeira | Juros simples e compostos (qualquer incógnita), taxas equivalente/proporcional/nominal/real, descontos, prestações (PMT, PV, FV, n, taxa), Price e SAC, VPL, TIR e payback |
+| Eletricidade básica | Lei de Ohm e potência (com duas grandezas calcula as outras), associação de resistores e capacitores com divisor de tensão, código de cores (nos dois sentidos), consumo em kWh e custo, múltiplos e submúltiplos |
 | Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo e operações bit a bit |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
-Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade e de Matemática Financeira (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
+Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira e de Eletricidade Básica (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
 e **Outros apps** (SSena, PCF e DinoGames).
 
 ## Do n7 em Delphi para a web
@@ -76,6 +77,7 @@ hub/estatistica.js     # estatística descritiva e funções estatísticas comun
 hub/correlacao.js      # correlação e regressão linear
 hub/probabilidade.js   # normal, garantia, binomial, Poisson e combinatória
 hub/financeira.js      # matemática financeira
+hub/eletricidade.js    # eletricidade básica
 hub/bases.js           # bases numéricas e bits
 hub/conversoes.js      # conversões de unidades
 assets/                # logo, ícones do PWA e logos dos outros apps

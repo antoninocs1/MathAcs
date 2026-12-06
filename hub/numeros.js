@@ -236,5 +236,16 @@
         } catch { prompt("Copie o texto:", texto); }
     };
 
-    window.MATHACS = { Frac, gcd, fmt, fmtTxt, fmtBig, num, esc, plot, store, persist, copiar };
+    /**
+     * Legenda das fórmulas: linhas [[índice, fórmula, o que significa], …] ou ["Título de grupo"].
+     * As fórmulas são HTML (podem ter <sub> e <sup>).
+     */
+    const legenda = (linhas, titulo = "Legenda: como cada índice é calculado") =>
+        `<details class="passos legenda" open><summary>${titulo}</summary><div class="mat-wrap"><table class="prob-table legenda-tab">
+            <thead><tr><th>Índice</th><th>Fórmula</th><th>O que significa</th></tr></thead><tbody>${
+            linhas.map((l) => (typeof l === "string"
+                ? `<tr class="leg-grupo"><td colspan="3">${l}</td></tr>`
+                : `<tr><td>${l[0]}</td><td class="leg-f">${l[1]}</td><td>${l[2] || ""}</td></tr>`)).join("")}</tbody></table></div></details>`;
+
+    window.MATHACS = { Frac, gcd, fmt, fmtTxt, fmtBig, num, esc, plot, store, persist, copiar, legenda };
 })();
