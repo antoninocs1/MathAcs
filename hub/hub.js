@@ -51,7 +51,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.002";
+    const APP_VERSION = "1.003";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";

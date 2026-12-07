@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.002**
+**Versão 1.003**
 
 ## Ferramentas
 
@@ -26,7 +26,7 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
 Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira e de Eletricidade Básica (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
-e **Outros apps** (SSena, PCF e DinoGames).
+e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
 
