@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.003">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.003">
+    <link rel="stylesheet" href="hub/hub.css?v=1.004">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.004">
 </head>
 <body>
     <div class="app">
@@ -45,8 +45,8 @@
             <p class="sidebar-label">Ferramentas</p>
             <nav class="game-list" id="tool-list" aria-label="Ferramentas de cálculo"></nav>
 
-            <p class="sidebar-label">Geral</p>
-            <nav class="game-list" aria-label="Geral">
+            <p class="sidebar-label">Tutoriais</p>
+            <nav class="game-list" aria-label="Tutoriais">
                 <a class="game-link nav-link" href="#tutorial" data-page="tutorial" title="Tutorial de Matemática">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Matemática</small></span>
@@ -63,6 +63,14 @@
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Eletricidade</small></span>
                 </a>
+                <a class="game-link nav-link" href="#tutorial-redacao" data-page="tutorial-redacao" title="Tutorial de Redação (Enem e concursos)">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>de Redação</small></span>
+                </a>
+            </nav>
+
+            <p class="sidebar-label">Geral</p>
+            <nav class="game-list" aria-label="Geral">
                 <a class="game-link nav-link support-link" href="#apoie" data-page="apoie" title="Nos apoie">
                     <span class="game-link-icon" data-icon="heart"></span>
                     <span class="game-link-title">Nos apoie</span>
@@ -139,11 +147,13 @@
                 <div class="home-hero">
                     <span class="home-logo" data-logo></span>
                     <h2>Bem-vindo ao MathAcs</h2>
-                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
+                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta — e um tutorial de redação para o Enem e concursos. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                     <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
                 </div>
+                <h3 class="home-grupo">Ferramentas</h3>
                 <div class="cards" id="cards"></div>
+                <h3 class="home-grupo">Tutoriais</h3>
                 <div class="cards cards-extra">
                     <a class="card" href="#tutorial" style="--accent:#8b5cf6">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
@@ -169,8 +179,15 @@
                         <span class="card-desc">Grandezas elétricas, múltiplos, corrente contínua e alternada, lei de Ohm, resistores, potência, kWh e conta de luz, capacitores e Kirchhoff.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                    <a class="card" href="#tutorial-redacao" style="--accent:#f43f5e">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Redação</span>
+                        <span class="card-desc">Para o Enem e concursos: o método em 8 passos, teses, repertórios, conectivos, proposta de intervenção, redação comentada e um esquema-resumo para montar a sua.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
                 </div>
 
+                <h3 class="home-grupo">Outros apps</h3>
                 <div class="home-extras">
                     <a class="glow-btn pcf-btn" href="https://antoninocs1.github.io/SSena/" target="_blank" rel="noopener">
                         <img src="assets/ssena.svg" alt="" width="40" height="40">
@@ -1812,6 +1829,332 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                 </div>
             </section>
 
+            <!-- ==================== Tutorial de Redação ==================== -->
+            <section class="page tutorial" id="page-tutorial-redacao" style="--accent:#f43f5e" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Redação</h2>
+                    <p class="lead">Um método simples para escrever a redação dissertativo-argumentativa do Enem e de concursos mesmo quando o tema é desconhecido: monte um pequeno esquema no rascunho, defenda uma posição com duas teses e feche com uma proposta de intervenção.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-redacao" data-ir="tr-metodo">1. O método em 8 passos</a>
+                        <a href="#tutorial-redacao" data-ir="tr-banca">2. O que a banca avalia</a>
+                        <a href="#tutorial-redacao" data-ir="tr-tema">3. Palavras-chave e pergunta</a>
+                        <a href="#tutorial-redacao" data-ir="tr-teses">4. Teses e repertórios</a>
+                        <a href="#tutorial-redacao" data-ir="tr-intro">5. Introdução</a>
+                        <a href="#tutorial-redacao" data-ir="tr-des">6. Desenvolvimentos</a>
+                        <a href="#tutorial-redacao" data-ir="tr-concl">7. Conclusão e proposta</a>
+                        <a href="#tutorial-redacao" data-ir="tr-linhas">8. Distribuição das linhas</a>
+                        <a href="#tutorial-redacao" data-ir="tr-conectivos">9. Banco de conectivos</a>
+                        <a href="#tutorial-redacao" data-ir="tr-revisao">10. Revisão e dicas de prova</a>
+                        <a href="#tutorial-redacao" data-ir="tr-exemplo">11. Redação comentada</a>
+                        <a href="#tutorial-redacao" data-ir="tr-pratica">Temas para praticar</a>
+                        <a href="#tutorial-redacao" data-ir="tr-esquema" class="tut-toc-destaque">✎ Esquema-resumo (monte o seu)</a>
+                    </nav>
+
+                    <article class="tut" id="tr-metodo">
+                        <h3>1. O método em 8 passos</h3>
+                        <p>Antes de escrever, monte este roteiro no rascunho. Ele leva poucos minutos e evita os dois maiores problemas da prova: fugir do tema e travar no meio do texto.</p>
+                        <ol>
+                            <li><strong>Identificar o tema</strong> — encontrar as palavras-chave.</li>
+                            <li><strong>Interpretar o tema</strong> — transformá-lo em uma pergunta.</li>
+                            <li><strong>Responder à pergunta</strong> — definir seu posicionamento.</li>
+                            <li><strong>Criar duas teses</strong> — dois motivos (causas) que justifiquem a resposta.</li>
+                            <li><strong>Escolher repertórios</strong> — um exemplo ou referência para cada tese.</li>
+                            <li><strong>Escrever a introdução</strong> — tema, resposta e as duas teses.</li>
+                            <li><strong>Escrever os desenvolvimentos</strong> — um parágrafo para cada tese.</li>
+                            <li><strong>Escrever a conclusão</strong> — retomar o tema e propor uma solução para as duas teses.</li>
+                        </ol>
+                        <div class="tut-formula">Tema → pergunta → resposta → tese 1 + tese 2 → repertórios → 4 parágrafos</div>
+                        <p>No fim deste tutorial está o <a href="#tutorial-redacao" data-ir="tr-esquema">esquema-resumo interativo</a>: preencha o planejamento, escolha os conectivos de cada frase e veja o rascunho montado.</p>
+                        <p><strong>Regra de ouro:</strong> “antes feito e bem feito do que perfeito e não feito”. É melhor entregar uma redação boa e completa do que perder o tempo tentando a redação perfeita.</p>
+                    </article>
+
+                    <article class="tut" id="tr-banca">
+                        <h3>2. O que a banca avalia</h3>
+                        <p>No <strong>Enem</strong>, o texto é dissertativo-argumentativo e recebe de 0 a 200 pontos em cada uma de cinco competências, total de 1.000:</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Competência</th><th>O que se espera</th><th>Onde o método ajuda</th></tr></thead>
+                            <tbody>
+                                <tr><td>1. Norma-padrão</td><td>Ortografia, acentuação, concordância, regência, pontuação</td><td>Revisão (cap. 10)</td></tr>
+                                <tr><td>2. Tema e tipo textual</td><td>Abordar o tema completo, em texto dissertativo-argumentativo, com repertório</td><td>Palavras-chave e repertórios (cap. 3 e 4)</td></tr>
+                                <tr><td>3. Argumentação</td><td>Selecionar e organizar informações em defesa de um ponto de vista</td><td>Pergunta, resposta e duas teses</td></tr>
+                                <tr><td>4. Coesão</td><td>Ligar frases e parágrafos com conectivos e retomadas</td><td>Banco de conectivos (cap. 9)</td></tr>
+                                <tr><td>5. Proposta de intervenção</td><td>Solução detalhada para o problema, respeitando os direitos humanos</td><td>Conclusão com 5 elementos (cap. 7)</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>O que zera a redação no Enem</h4>
+                        <ul>
+                            <li>Fuga total ao tema ou texto que não seja dissertativo-argumentativo.</li>
+                            <li>Texto com até 7 linhas, folha em branco, ou trechos copiados dos textos motivadores sem texto próprio suficiente.</li>
+                            <li>Parte deliberadamente desconectada do tema (orações, receitas, recados), desenhos ou impropérios.</li>
+                            <li>Assinatura ou identificação fora do local indicado.</li>
+                        </ul>
+                        <p>Propostas que desrespeitam os direitos humanos não zeram a redação inteira, mas zeram a competência 5.</p>
+                        <h4>Em concursos</h4>
+                        <p>Cada banca tem suas regras: número de linhas, se pede título, se exige proposta de intervenção, como trata rasuras e qual o peso de cada critério. <strong>Leia o edital</strong> e a proposta da prova antes de escrever. O método deste tutorial funciona nos dois casos; em concursos, a conclusão pode trazer uma síntese ou recomendação em vez de uma proposta completa, se a banca não a exigir.</p>
+                    </article>
+
+                    <article class="tut" id="tr-tema">
+                        <h3>3. Palavras-chave e a pergunta escondida</h3>
+                        <h4>Passo 1 — palavras-chave</h4>
+                        <p>Leia o tema e destaque os elementos centrais. Todos eles precisam aparecer na redação; deixar um de fora é <strong>tangenciar</strong> o tema (perde pontos), e falar de outro assunto é <strong>fugir</strong> do tema (zera).</p>
+                        <p><strong>Tema:</strong> O reconhecimento da contribuição das mulheres nas Ciências da Saúde no Brasil.<br>
+                        <strong>Palavras-chave:</strong> reconhecimento · contribuição · mulheres · Ciências da Saúde · Brasil.</p>
+                        <h4>Passo 2 — a pergunta escondida</h4>
+                        <p>Mesmo sem ponto de interrogação, o tema traz uma pergunta que a banca espera ver respondida. Transforme-o em pergunta:</p>
+                        <ul>
+                            <li>As mulheres estão sendo devidamente reconhecidas nas Ciências da Saúde no Brasil?</li>
+                            <li>A contribuição delas recebe o reconhecimento necessário?</li>
+                        </ul>
+                        <h4>Passo 3 — a resposta (posicionamento)</h4>
+                        <p><strong>Resposta:</strong> Não. O reconhecimento ainda é baixo.</p>
+                        <p>Escolha uma resposta que você consiga defender do começo ao fim, sem se contradizer. Temas que começam com “Desafios para…” já contêm a pergunta “quais são os desafios e como superá-los?” — as duas teses serão os desafios, e a conclusão, a forma de superá-los.</p>
+                    </article>
+
+                    <article class="tut" id="tr-teses">
+                        <h3>4. Teses e repertórios</h3>
+                        <h4>Passo 4 — duas teses</h4>
+                        <p>Tese é um motivo (causa) que justifica a sua resposta. Procure duas teses <strong>diferentes</strong> — uma por parágrafo de desenvolvimento — para não repetir o argumento.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th></th><th>Tese (causa)</th><th>Repertório possível</th></tr></thead>
+                            <tbody>
+                                <tr><td>1ª tese</td><td>Falta de investimentos em pesquisa (e em educação)</td><td>Jaqueline Goes de Jesus, biomédica que integrou a equipe que sequenciou o genoma do novo coronavírus no Brasil em 2020, em cerca de 48 horas</td></tr>
+                                <tr><td>2ª tese</td><td>Desvalorização histórica dos feitos femininos</td><td>Nise da Silveira, psiquiatra que humanizou o tratamento psiquiátrico com a arte e foi marginalizada por muitos colegas; Constituição de 1988, art. 5º, I (homens e mulheres iguais em direitos e obrigações)</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p>Uma dica para achar teses: pense em <strong>causas</strong> de naturezas diferentes — econômica (falta de investimento), cultural (preconceito, machismo, desinformação), educacional (falta de conscientização), legal (lei ausente ou não cumprida), política (omissão do Estado), midiática (pouca visibilidade).</p>
+                        <h4>Passo 5 — repertórios</h4>
+                        <p>Repertório é uma referência que dá sustentação ao argumento: uma lei, um fato histórico, um dado, um livro, um filme, um pensador. Escolha-os <strong>antes</strong> de escrever o parágrafo e mostre como se ligam à tese — um repertório solto, sem explicação, vale pouco.</p>
+                        <ul>
+                            <li><strong>Leis</strong>: Constituição Federal de 1988 (art. 5º, igualdade; art. 6º, direitos sociais: educação, saúde, trabalho, moradia, lazer…; art. 205, educação; art. 196, saúde), Estatuto da Criança e do Adolescente, Estatuto da Pessoa Idosa, Lei Maria da Penha.</li>
+                            <li><strong>Pensadores</strong>: Zygmunt Bauman (modernidade líquida, relações frágeis), Émile Durkheim (fato social), Paulo Freire (educação libertadora), Simone de Beauvoir (“Ninguém nasce mulher: torna-se mulher”), Sérgio Buarque de Holanda (o “homem cordial”).</li>
+                            <li><strong>História e literatura</strong>: escravidão e abolição sem inclusão, Era Vargas e direitos trabalhistas, <em>Vidas Secas</em> (Graciliano Ramos), <em>O Cortiço</em> (Aluísio Azevedo), <em>Quarto de Despejo</em> (Carolina Maria de Jesus).</li>
+                        </ul>
+                        <p><strong>Atenção:</strong> não invente fontes, dados ou citações — por exemplo, atribuir a uma “reportagem do Jornal Nacional” uma informação que você não viu. Use referências que você conhece e consegue sustentar. E relacione cada lei ao argumento com cuidado: a Lei Maria da Penha, por exemplo, trata da violência doméstica e familiar contra a mulher; serve para mostrar que a sociedade precisou de leis para proteger a mulher, não como prova de que a ciência feita por elas é desvalorizada.</p>
+                    </article>
+
+                    <article class="tut" id="tr-intro">
+                        <h3>5. Introdução (5 a 7 linhas)</h3>
+                        <p>A introdução apresenta o tema, a posição defendida e as duas teses que serão desenvolvidas.</p>
+                        <h4>Estrutura</h4>
+                        <ol>
+                            <li>Apresentação do assunto (pode começar com um repertório).</li>
+                            <li>Posicionamento sobre o tema (a resposta à pergunta).</li>
+                            <li>Apresentação da primeira tese.</li>
+                            <li>Apresentação da segunda tese.</li>
+                            <li>Fechamento.</li>
+                        </ol>
+                        <h4>Expressões</h4>
+                        <p>No Brasil contemporâneo… · Ao discorrer sobre… · Ao se observar o…, nota-se… · Tal fato se evidencia diante de… · Nesse contexto… · Entretanto, é importante analisar… · Logo, vale destacar… · Portanto, cabe avaliar profundamente…</p>
+                        <div class="tut-formula">Ao se observar o [assunto], nota-se [posição]. Tal fato se evidencia diante de [tese 1] e [tese 2]. Logo, cabe avaliar esse quadro.</div>
+                    </article>
+
+                    <article class="tut" id="tr-des">
+                        <h3>6. Desenvolvimentos (8 linhas cada)</h3>
+                        <p>Cada parágrafo de desenvolvimento trabalha <strong>uma</strong> tese. O segundo não repete o argumento do primeiro.</p>
+                        <h4>Estrutura de cada parágrafo</h4>
+                        <ol>
+                            <li>Conectivo de abertura (um diferente em cada parágrafo).</li>
+                            <li>Apresentar a tese (frase-tópico).</li>
+                            <li>Explicar por que ela representa um problema (causa → consequência).</li>
+                            <li>Inserir o repertório.</li>
+                            <li>Relacionar o repertório à tese — o passo que mais se esquece.</li>
+                            <li>Fechar o raciocínio, ligando-o ao tema.</li>
+                        </ol>
+                        <h4>Expressões do 1º desenvolvimento</h4>
+                        <p>Inicialmente… · Nesse cenário… · Em primeiro lugar… · É indubitável que… · Não há dúvidas de que… · Nesse sentido, é válido ponderar… · Segundo… · O que corrobora… · O que justifica… · Visto isso… · Destarte, isso mostra… · Uma vez que… · Além de…, há ainda…</p>
+                        <h4>Expressões do 2º desenvolvimento</h4>
+                        <p>Além disso, é imprescindível considerar… · Faz-se mister ainda salientar que… · Ademais… · Outrossim… · Por outro lado… · Diante disso, insta salientar… · Um exemplo disso é… · O que decorre de… · Nota-se… · Assim, o resultado é visível…</p>
+                        <p>Não é preciso colocar um conectivo depois de cada ponto final. O importante é abrir bem os parágrafos e ligar as ideias que dependem umas das outras.</p>
+                    </article>
+
+                    <article class="tut" id="tr-concl">
+                        <h3>7. Conclusão e proposta de intervenção (5 a 7 linhas)</h3>
+                        <p>A conclusão retoma o posicionamento da introdução e fecha o raciocínio com uma solução que ataque <strong>as duas teses</strong>.</p>
+                        <h4>Estrutura</h4>
+                        <ol>
+                            <li>Conectivo conclusivo e retomada do problema.</li>
+                            <li>Proposta de solução.</li>
+                            <li>Quem deve agir.</li>
+                            <li>Para quê (objetivo da medida).</li>
+                            <li>Frase final retomando o tema.</li>
+                        </ol>
+                        <h4>Os 5 elementos da proposta completa (Enem)</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Elemento</th><th>Pergunta</th><th>Exemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Agente</td><td>Quem vai fazer?</td><td>o Ministério da Ciência, Tecnologia e Inovação</td></tr>
+                                <tr><td>Ação</td><td>O que vai fazer?</td><td>ampliar o financiamento de pesquisas</td></tr>
+                                <tr><td>Meio / modo</td><td>Como?</td><td>por meio de editais com bolsas para pesquisadoras</td></tr>
+                                <tr><td>Finalidade</td><td>Para quê?</td><td>a fim de dar visibilidade aos feitos femininos</td></tr>
+                                <tr><td>Detalhamento</td><td>Mais uma informação sobre um dos elementos</td><td>incluindo apoio a pesquisadoras mães</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p>Evite agentes vagos (“a sociedade”, “alguém”, “todos”) e ações genéricas (“conscientizar”, sem dizer como). Prefira órgãos concretos: Governo Federal, Ministério da Educação, Ministério da Saúde, escolas, mídia, ONGs, famílias.</p>
+                        <h4>Expressões</h4>
+                        <p>Portanto… · Em suma… · Diante do exposto… · É evidente que… · Haja vista tudo o que foi supracitado… · Nessa perspectiva, cabe ao… · O Governo Federal deve… · por meio de… · visando promover… / a fim de… · Por conseguinte, essa será… · Logo…</p>
+                    </article>
+
+                    <article class="tut" id="tr-linhas">
+                        <h3>8. Distribuição das linhas</h3>
+                        <p>Para uma folha de 30 linhas:</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Parágrafo</th><th>Linhas</th><th>Frases</th></tr></thead>
+                            <tbody>
+                                <tr><td>1º — Introdução</td><td>5 a 7</td><td>3</td></tr>
+                                <tr><td>2º — Desenvolvimento 1</td><td>8</td><td>3 a 4</td></tr>
+                                <tr><td>3º — Desenvolvimento 2</td><td>8</td><td>3 a 4</td></tr>
+                                <tr><td>4º — Conclusão</td><td>5 a 7</td><td>3</td></tr>
+                                <tr><td><strong>Total</strong></td><td><strong>26 a 30</strong></td><td></td></tr>
+                            </tbody>
+                        </table></div>
+                        <p>Uma linha manuscrita costuma ter de 9 a 12 palavras. Se a banca exige um mínimo (no Enem, mais de 7 linhas; em concursos, geralmente 20 ou 25), não fique perto dele: textos muito curtos perdem em desenvolvimento.</p>
+                    </article>
+
+                    <article class="tut" id="tr-conectivos">
+                        <h3>9. Banco de conectivos</h3>
+                        <p>Conectivos ligam as ideias e mostram ao corretor a relação entre elas. Varie: repetir “além disso” em todos os parágrafos empobrece a coesão.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Função</th><th>Conectivos</th></tr></thead>
+                            <tbody>
+                                <tr><td>Introduzir o tema</td><td>No Brasil contemporâneo, hodiernamente, na contemporaneidade, ao se observar, ao discorrer sobre, sob a ótica de</td></tr>
+                                <tr><td>Começar o 1º argumento</td><td>Inicialmente, em primeiro lugar, primordialmente, nesse cenário, sob esse viés</td></tr>
+                                <tr><td>Acrescentar</td><td>Além disso, ademais, outrossim, também, não só… mas também, faz-se mister ainda salientar</td></tr>
+                                <tr><td>Opor / ressalvar</td><td>Entretanto, contudo, todavia, no entanto, porém, embora, apesar de, por outro lado</td></tr>
+                                <tr><td>Causa</td><td>Porque, pois, uma vez que, visto que, já que, haja vista, em virtude de, devido a</td></tr>
+                                <tr><td>Consequência</td><td>Consequentemente, por conseguinte, de modo que, assim, com isso, o que acarreta</td></tr>
+                                <tr><td>Exemplificar</td><td>Um exemplo disso é, prova disso é, como, a exemplo de, segundo, conforme, de acordo com</td></tr>
+                                <tr><td>Explicar / reafirmar</td><td>Ou seja, isto é, em outras palavras, nesse sentido, o que corrobora, o que justifica</td></tr>
+                                <tr><td>Finalidade</td><td>A fim de, para que, com o intuito de, visando a, com o objetivo de</td></tr>
+                                <tr><td>Concluir</td><td>Portanto, logo, em suma, dessarte, destarte, diante do exposto, haja vista o que foi supracitado</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p><strong>Cuidado com o sentido:</strong> “entretanto” e “contudo” indicam oposição — não use para acrescentar uma ideia que concorda com a anterior. “Destarte” e “dessarte” significam “assim, desse modo”. Se tiver dúvida sobre o sentido ou a grafia de um conectivo, prefira um simples que você domina (“além disso”, “portanto”).</p>
+                    </article>
+
+                    <article class="tut" id="tr-revisao">
+                        <h3>10. Revisão e dicas de prova</h3>
+                        <h4>Antes de passar a limpo</h4>
+                        <ul>
+                            <li>Erros de ortografia, acentuação e concordância; a pontuação.</li>
+                            <li>Coerência: a posição da introdução é a mesma da conclusão? Não houve contradição?</li>
+                            <li>Fuga do tema: todas as palavras-chave aparecem?</li>
+                            <li>Repetições: troque palavras repetidas por sinônimos ou pronomes.</li>
+                            <li>Proposta: tem agente, ação, meio, finalidade e detalhamento?</li>
+                        </ul>
+                        <h4>Na folha definitiva</h4>
+                        <ul>
+                            <li><strong>Textos motivadores</strong> servem só para abrir ideias: nunca copie dados, citações ou trechos deles.</li>
+                            <li><strong>Título</strong>: só coloque se o edital exigir; caso contrário, não gaste linhas.</li>
+                            <li><strong>Viés argumentativo</strong>: em temas sociais, defenda os direitos humanos e a equidade, sem posturas radicais.</li>
+                            <li><strong>Segurança ortográfica</strong>: em dúvida sobre a grafia ou a separação silábica de uma palavra (um nome como Simone de Beauvoir, a translineação de “profissionais”), troque por um sinônimo ou reestruture a frase.</li>
+                            <li><strong>Rasuras</strong>: passe um único traço sobre a palavra errada (nunca rabisque) e escreva a forma correta à frente.</li>
+                            <li><strong>Estética</strong>: faça o recuo de parágrafo (a largura da tampa da caneta), respeite as margens e não deixe espaços em branco no fim das linhas.</li>
+                            <li><strong>Tempo</strong>: no Enem, reserve cerca de 1 h para a redação: 15 min de esquema, 30 min de rascunho e 15 min para passar a limpo.</li>
+                        </ul>
+                        <h4>Recomendações do professor</h4>
+                        <ol>
+                            <li>Não entre em desespero quando aparecer um tema desconhecido.</li>
+                            <li>Não perca tempo tentando encontrar argumentos perfeitos.</li>
+                            <li>Monte o esquema no rascunho antes de escrever.</li>
+                            <li>Defenda um posicionamento do início ao fim, sem se contradizer.</li>
+                            <li>Use duas teses para organizar os desenvolvimentos.</li>
+                            <li>Use conectivos para dar continuidade às ideias.</li>
+                            <li>Priorize coerência, organização e clareza.</li>
+                        </ol>
+                    </article>
+
+                    <article class="tut" id="tr-exemplo">
+                        <h3>11. Redação comentada</h3>
+                        <p><strong>Tema:</strong> O reconhecimento da contribuição das mulheres nas Ciências da Saúde no Brasil.</p>
+                        <h4>Versão produzida na aula</h4>
+                        <div class="red-texto">
+                            <p><span class="red-parte">Introdução</span>No Brasil contemporâneo, o reconhecimento da contribuição das mulheres nas Ciências da Saúde ainda é, infelizmente, baixo. Tal fato se evidencia diante da falta de investimentos na área das pesquisas e da desvalorização dos feitos femininos. Portanto, cabe avaliar profundamente esse quadro social do país.</p>
+                            <p><span class="red-parte">Desenvolvimento 1</span>Nesse cenário, é indubitável que a ausência de investimentos em pesquisas científicas ao longo das unidades federativas do país impulsiona ainda mais essa questão. Segundo reportagem exibida pelo Jornal Nacional, o Brasil ocupa posições desfavoráveis no ranking mundial dos países que investem em pesquisas e pesquisadores da área da saúde, o que corrobora o baixo reconhecimento desses profissionais. Visto isso, não seria diferente com as mulheres, uma vez que, além do baixo fomento governamental, há um número inexpressivo de mulheres atuantes nessa área.</p>
+                            <p><span class="red-parte">Desenvolvimento 2</span>Faz-se mister ainda salientar que os feitos femininos não obtêm o mesmo valor que os masculinos, o que decorre de uma sociedade majoritariamente machista que se perpetua desde a antiguidade. Um exemplo disso é a própria Lei Maria da Penha, criada justamente para ampliar a proteção das mulheres diante da violência e das desigualdades sociais. Na área das Ciências da Saúde, essa realidade também merece atenção, pois nota-se uma clara vantagem numérica masculina, uma vez que não é tão atrativo para as mulheres participar de ambientes nos quais elas não são devidamente valorizadas.</p>
+                            <p><span class="red-parte">Conclusão</span>Portanto, é evidente que o Brasil precisa evoluir urgentemente nessa área, haja vista tudo o que foi supracitado. O Governo Federal deve investir fortemente nas pesquisas sobre Ciências da Saúde, bem como na Educação Básica, visando promover a quebra do machismo enraizado no meio social e valorizar substancialmente os feitos femininos. Logo, o Brasil proporcionará o real reconhecimento da contribuição das mulheres nas Ciências da Saúde.</p>
+                        </div>
+                        <p class="red-nota">Versão organizada e revisada a partir da redação construída na aula; alguns trechos foram ajustados porque a transcrição automática apresentou palavras incompletas.</p>
+                        <h4>O que já está bom</h4>
+                        <ul>
+                            <li>Estrutura completa: introdução com posição e duas teses, um desenvolvimento para cada tese e conclusão com proposta.</li>
+                            <li>Conectivos variados abrindo cada parágrafo; posição mantida do início ao fim.</li>
+                            <li>A proposta ataca as duas teses (pesquisa e educação).</li>
+                        </ul>
+                        <h4>O que pode melhorar</h4>
+                        <ul>
+                            <li><strong>Repertório 1</strong>: a “reportagem do Jornal Nacional” é genérica e não verificável. Troque por um fato que você conhece.</li>
+                            <li><strong>Repertório 2</strong>: a Lei Maria da Penha trata da violência doméstica; ligada direto à ciência, fica forçada. Um exemplo da própria área (uma cientista brasileira) é mais produtivo.</li>
+                            <li><strong>Dado sem fonte</strong>: “número inexpressivo de mulheres atuantes” é uma afirmação forte; sem dado confiável, prefira falar em pouca visibilidade.</li>
+                            <li><strong>Proposta</strong>: tem agente e ação, mas falta o meio (como?) e o detalhamento.</li>
+                            <li><strong>Repetição</strong>: “Portanto” abre a última frase da introdução e a conclusão; troque um deles.</li>
+                        </ul>
+                        <h4>Versão aprimorada</h4>
+                        <div class="red-texto">
+                            <p><span class="red-parte">Introdução</span>No Brasil contemporâneo, a contribuição das mulheres nas Ciências da Saúde ainda não recebe o reconhecimento que merece. Embora a Constituição Federal de 1988 assegure a igualdade de direitos entre homens e mulheres, esse princípio não se concretiza plenamente nos laboratórios e hospitais do país. Tal cenário decorre, sobretudo, do baixo investimento em pesquisa científica e da histórica desvalorização dos feitos femininos.</p>
+                            <p><span class="red-parte">Desenvolvimento 1</span>Nesse contexto, é indubitável que a escassez de investimentos em pesquisa agrava o problema. Sem bolsas, laboratórios equipados e financiamento contínuo, a carreira científica torna-se instável, e quem já enfrenta obstáculos adicionais, como a dupla jornada imposta a muitas mulheres, tende a abandoná-la ou a ter o trabalho pouco divulgado. Prova disso é a biomédica Jaqueline Goes de Jesus, que, em 2020, integrou a equipe que sequenciou o genoma do novo coronavírus no Brasil em cerca de 48 horas: um feito de impacto mundial, obtido em um país que destina recursos limitados à ciência. Visto isso, sem fomento adequado, muitos talentos femininos permanecem invisíveis.</p>
+                            <p><span class="red-parte">Desenvolvimento 2</span>Além disso, é imprescindível considerar a desvalorização histórica dos feitos femininos, herança de uma sociedade patriarcal que, por séculos, afastou as mulheres do ensino superior. Um exemplo disso é a psiquiatra alagoana Nise da Silveira, que humanizou o tratamento de pacientes psiquiátricos ao substituir práticas agressivas, como o eletrochoque, pela terapia ocupacional e pela arte, mas teve o trabalho marginalizado por muitos colegas de sua época. Assim, o resultado é visível: ainda hoje, nomes femininos raramente aparecem nos livros didáticos, o que desestimula novas gerações de pesquisadoras.</p>
+                            <p><span class="red-parte">Conclusão</span>Em suma, o reconhecimento das mulheres nas Ciências da Saúde depende de mudanças estruturais. Nessa perspectiva, cabe ao <mark class="m-agente">Ministério da Ciência, Tecnologia e Inovação</mark>, em parceria com o Ministério da Educação, <mark class="m-acao">ampliar o financiamento de pesquisas e divulgar a trajetória de cientistas brasileiras</mark> <mark class="m-meio">por meio de editais com bolsas para pesquisadoras e da inclusão desses nomes nos materiais didáticos da Educação Básica</mark>, <mark class="m-det">com apoio específico a pesquisadoras mães</mark>, <mark class="m-fim">a fim de dar visibilidade a esses feitos e inspirar novas vocações</mark>. Por conseguinte, o país fará valer, na prática, a igualdade prevista na Constituição.</p>
+                        </div>
+                        <p class="red-legenda"><mark class="m-agente">agente</mark> <mark class="m-acao">ação</mark> <mark class="m-meio">meio/modo</mark> <mark class="m-det">detalhamento</mark> <mark class="m-fim">finalidade</mark></p>
+                    </article>
+
+                    <article class="tut" id="tr-pratica">
+                        <h3>Temas para praticar</h3>
+                        <p>Temas de redação do Enem. Monte o esquema de cada um antes de abrir a sugestão — e depois use o <a href="#tutorial-redacao" data-ir="tr-esquema">esquema-resumo</a> abaixo.</p>
+                        <details><summary>1. Desafios para a valorização da herança africana no Brasil (Enem 2024)</summary><p><strong>Pergunta:</strong> por que a herança africana ainda é pouco valorizada e como mudar isso? <strong>Teses:</strong> o racismo estrutural, herdado de mais de três séculos de escravidão e de uma abolição sem inclusão; e o ensino insuficiente da história e da cultura afro-brasileira, apesar da Lei 10.639/2003, que o tornou obrigatório. <strong>Proposta:</strong> MEC capacitar professores e fiscalizar a aplicação da lei nas escolas, a fim de combater o preconceito.</p></details>
+                        <details><summary>2. Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil (Enem 2023)</summary><p><strong>Pergunta:</strong> por que o trabalho de cuidado feito pelas mulheres é invisível? <strong>Teses:</strong> a cultura patriarcal que trata o cuidado da casa, dos filhos e dos idosos como “obrigação natural” feminina (Simone de Beauvoir); e a falta de políticas públicas, como creches em tempo integral, que gera a dupla jornada. <strong>Proposta:</strong> Governo Federal ampliar creches e o compartilhamento das tarefas por meio de campanhas e de licenças parentais mais equilibradas.</p></details>
+                        <details><summary>3. Desafios para a valorização de comunidades e povos tradicionais no Brasil (Enem 2022)</summary><p><strong>Teses:</strong> a invisibilidade desses povos na mídia e na escola; e os conflitos por terra, com a demarcação lenta e a pressão do garimpo e do desmatamento. <strong>Repertório:</strong> Constituição de 1988, art. 231 (direitos dos indígenas às terras que tradicionalmente ocupam). <strong>Proposta:</strong> Governo Federal acelerar demarcações e fiscalizar territórios, e escolas incluírem as culturas tradicionais no currículo.</p></details>
+                        <details><summary>4. Invisibilidade e registro civil: garantia de acesso à cidadania no Brasil (Enem 2021)</summary><p><strong>Teses:</strong> a desinformação sobre a importância e a gratuidade da certidão de nascimento; e a dificuldade de acesso aos cartórios em regiões remotas. <strong>Repertório:</strong> a certidão é gratuita por lei e é a porta para os demais documentos e direitos (vacinação, matrícula, benefícios). <strong>Proposta:</strong> poder público levar o registro às maternidades e a mutirões itinerantes, divulgando a gratuidade.</p></details>
+                        <details><summary>5. O estigma associado às doenças mentais na sociedade brasileira (Enem 2020)</summary><p><strong>Teses:</strong> o preconceito histórico, que associa doença mental a fraqueza ou periculosidade (o legado dos manicômios); e a falta de informação e de acesso ao tratamento. <strong>Repertório:</strong> Nise da Silveira; a Lei 10.216/2001 (Reforma Psiquiátrica). <strong>Proposta:</strong> Ministério da Saúde ampliar os CAPS e promover campanhas na mídia e nas escolas.</p></details>
+                        <details><summary>6. Democratização do acesso ao cinema no Brasil (Enem 2019)</summary><p><strong>Teses:</strong> a concentração das salas nas grandes cidades e em shoppings; e o custo dos ingressos para a população de baixa renda. <strong>Repertório:</strong> Constituição, art. 215 (o Estado garante o pleno exercício dos direitos culturais e o acesso às fontes da cultura). <strong>Proposta:</strong> Ministério da Cultura financiar cinemas itinerantes e sessões gratuitas em escolas e praças.</p></details>
+                    </article>
+
+                    <article class="tut red-esquema-box" id="tr-esquema">
+                        <h3>✎ Esquema-resumo: monte a sua redação</h3>
+                        <p>O esqueleto da redação em 4 parágrafos e 12 frases. Em cada frase, <strong>troque o conectivo</strong> na lista (ou escolha “Outro” e digite o seu) e complete a ideia. O rascunho é montado embaixo e fica guardado neste aparelho.</p>
+
+                        <h4>Planejamento</h4>
+                        <div class="calc-grid red-plano">
+                            <label class="red-plano-tema">Tema <input type="text" data-plano="tema" placeholder="Copie o tema da prova"></label>
+                            <label>Pergunta escondida <input type="text" data-plano="pergunta" placeholder="O tema vira uma pergunta…"></label>
+                            <label>Resposta (posição) <input type="text" data-plano="posicao" placeholder="Sim / Não, porque…"></label>
+                            <label>1ª tese <input type="text" data-plano="tese1" placeholder="1º motivo (causa)"></label>
+                            <label>Repertório da 1ª tese <input type="text" data-plano="rep1" placeholder="Lei, fato, livro, dado…"></label>
+                            <label>2ª tese <input type="text" data-plano="tese2" placeholder="2º motivo (causa)"></label>
+                            <label>Repertório da 2ª tese <input type="text" data-plano="rep2" placeholder="Lei, fato, livro, dado…"></label>
+                            <label>Proposta (agente + ação) <input type="text" data-plano="proposta" placeholder="Quem faz o quê, como e para quê"></label>
+                        </div>
+
+                        <h4>Esquema</h4>
+                        <div class="red-grupos">
+                            <div class="red-grupo" role="group" aria-label="Conectivos">
+                                <span class="red-grupo-rot">Conectivos</span>
+                                <button type="button" class="btn-ghost" id="red-variar" title="Sorteia outros conectivos em cada frase">🔀 Variar</button>
+                                <button type="button" class="btn-ghost" id="red-padrao" title="Volta aos conectivos do esquema da aula">↺ Os da aula</button>
+                            </div>
+                            <div class="red-grupo" role="group" aria-label="Textos">
+                                <span class="red-grupo-rot">Textos</span>
+                                <button type="button" class="btn-ghost" id="red-exemplo" title="Preenche com a redação sobre as mulheres nas Ciências da Saúde">Ver exemplo</button>
+                                <button type="button" class="btn-ghost" id="red-limpar" title="Apaga o planejamento e os complementos">Limpar</button>
+                            </div>
+                        </div>
+                        <div class="red-esquema" id="red-esquema"></div>
+
+                        <h4>Rascunho</h4>
+                        <div class="red-rascunho" id="red-rascunho"></div>
+                        <div class="red-acoes">
+                            <button type="button" class="btn-primary" id="red-copiar">Copiar planejamento e rascunho</button>
+                            <span class="red-copiado" id="red-copiado" role="status"></span>
+                        </div>
+                        <p class="red-nota">As linhas são uma estimativa (cerca de 11 palavras por linha manuscrita). Conte na sua folha: cada uma tem uma largura diferente.</p>
+                    </article>
+
+                    <p class="red-ref"><strong>Referência:</strong> MARQUES, Ewerthon. <em>A Melhor Aula de Redação do Youtube</em>. Disponível em: <a href="https://youtu.be/Bwcn_Ps-r48" target="_blank" rel="noopener">youtu.be/Bwcn_Ps-r48</a>. Acesso em: 9 dez. 2026.</p>
+                </div>
+            </section>
+
             <!-- ==================== Sobre ==================== -->
             <section class="page about" id="page-sobre" hidden>
                 <div class="page-inner">
@@ -1831,7 +2174,8 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         <strong>Probabilidade</strong> (distribuição normal, garantia e lucro esperado, binomial, Poisson e análise combinatória).
                         Completa o conjunto a <strong>Matemática financeira</strong>: juros, taxas, descontos, prestações, Price, SAC, VPL e TIR,
                         e a <strong>Eletricidade básica</strong>: lei de Ohm, potência, resistores, capacitores, código de cores e consumo em kWh.
-                        Cada área tem o seu tutorial.
+                        Cada área tem o seu tutorial. Para quem estuda para o Enem e concursos, há também o
+                        <strong>Tutorial de Redação</strong>, com o método em 8 passos e um esquema-resumo com conectivos para montar a redação.
                     </p>
                     <p>
                         Novidades da versão web: expressões completas com parênteses e histórico, raízes complexas e gráfico da parábola,
@@ -1930,20 +2274,21 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.003"></script>
-    <script src="hub/numeros.js?v=1.003"></script>
-    <script src="hub/hub.js?v=1.003"></script>
-    <script src="hub/calculadora.js?v=1.003"></script>
-    <script src="hub/operacoes.js?v=1.003"></script>
-    <script src="hub/equacao.js?v=1.003"></script>
-    <script src="hub/sistemas.js?v=1.003"></script>
-    <script src="hub/interpolacao.js?v=1.003"></script>
-    <script src="hub/estatistica.js?v=1.003"></script>
-    <script src="hub/correlacao.js?v=1.003"></script>
-    <script src="hub/probabilidade.js?v=1.003"></script>
-    <script src="hub/financeira.js?v=1.003"></script>
-    <script src="hub/eletricidade.js?v=1.003"></script>
-    <script src="hub/bases.js?v=1.003"></script>
-    <script src="hub/conversoes.js?v=1.003"></script>
+    <script src="hub/icons.js?v=1.004"></script>
+    <script src="hub/numeros.js?v=1.004"></script>
+    <script src="hub/hub.js?v=1.004"></script>
+    <script src="hub/calculadora.js?v=1.004"></script>
+    <script src="hub/operacoes.js?v=1.004"></script>
+    <script src="hub/equacao.js?v=1.004"></script>
+    <script src="hub/sistemas.js?v=1.004"></script>
+    <script src="hub/interpolacao.js?v=1.004"></script>
+    <script src="hub/estatistica.js?v=1.004"></script>
+    <script src="hub/correlacao.js?v=1.004"></script>
+    <script src="hub/probabilidade.js?v=1.004"></script>
+    <script src="hub/financeira.js?v=1.004"></script>
+    <script src="hub/eletricidade.js?v=1.004"></script>
+    <script src="hub/bases.js?v=1.004"></script>
+    <script src="hub/conversoes.js?v=1.004"></script>
+    <script src="hub/redacao.js?v=1.004"></script>
 </body>
 </html>

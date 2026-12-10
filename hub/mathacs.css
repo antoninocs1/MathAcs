@@ -1041,6 +1041,19 @@ span.sci-flag {
     gap: 4px;
 }
 
+/* Listas numeradas: o reset global zera o recuo e os números ficam na margem. */
+.tut ol {
+    margin: 6px 0;
+    padding-left: 28px;
+    display: grid;
+    gap: 4px;
+}
+
+.tut ol li::marker {
+    font-weight: 700;
+    color: var(--accent, var(--brand));
+}
+
 .tut code {
     padding: 0 4px;
     border-radius: 4px;
@@ -1461,4 +1474,310 @@ details.legenda {
     .ticker span {
         animation: none;
     }
+}
+
+/* ---------- Tutorial de Redação ---------- */
+
+.tut-toc a.tut-toc-destaque {
+    border-color: var(--accent);
+    color: var(--accent) !important;
+    font-weight: 600;
+}
+
+.red-texto {
+    display: grid;
+    gap: 10px;
+    margin: 8px 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.red-texto p {
+    margin: 0;
+    text-indent: 2em;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.red-parte {
+    display: block;
+    margin-left: -2em;
+    margin-bottom: 2px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.red-nota {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+}
+
+.red-texto mark,
+.red-legenda mark {
+    padding: 0 2px;
+    border-radius: 4px;
+    color: inherit;
+}
+
+.red-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.8rem;
+}
+
+.red-legenda mark {
+    padding: 2px 8px;
+}
+
+.m-agente { background: color-mix(in srgb, #3b82f6 24%, transparent); }
+.m-acao { background: color-mix(in srgb, #f59e0b 26%, transparent); }
+.m-meio { background: color-mix(in srgb, #22c55e 24%, transparent); }
+.m-det { background: color-mix(in srgb, #a855f7 24%, transparent); }
+.m-fim { background: color-mix(in srgb, #f43f5e 24%, transparent); }
+
+.red-ref {
+    margin-top: 18px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+/* Esquema-resumo */
+
+.calc-grid.red-plano {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.red-plano .red-plano-tema {
+    grid-column: 1 / -1;
+}
+
+.red-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.red-copiado {
+    font-size: 0.85rem;
+    color: var(--accent);
+}
+
+.red-esquema {
+    display: grid;
+    gap: 12px;
+}
+
+.red-bloco {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 12px;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+}
+
+.red-bloco-cab {
+    display: grid;
+    justify-items: center;
+    line-height: 1.1;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.red-num,
+.red-nome {
+    color: #ef4444;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.red-linhas {
+    margin-top: 2px;
+    color: #3b82f6;
+    font-size: 0.9rem;
+}
+
+.red-frases {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.red-frase {
+    display: grid;
+    grid-template-columns: auto minmax(0, 0.95fr) minmax(0, 1.4fr);
+    gap: 8px;
+    align-items: start;
+}
+
+.red-seta {
+    padding-top: 6px;
+    color: #a855f7;
+    font-size: 1.1rem;
+}
+
+.red-con {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+.red-esquema select,
+.red-esquema input,
+.red-esquema textarea {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    font-size: 0.92rem;
+    color: var(--text);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.red-esquema select {
+    font-weight: 600;
+}
+
+.red-esquema select:focus,
+.red-esquema input:focus,
+.red-esquema textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.red-esquema textarea.red-txt {
+    border-style: dashed;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.4;
+}
+
+.red-proposta {
+    grid-column: 2 / -1;
+    color: #22c55e;
+    font-size: 0.85rem;
+    font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.red-rascunho {
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.red-rasc-meta {
+    margin: 10px 0 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+}
+
+.red-rasc-meta:first-child {
+    margin-top: 0;
+}
+
+.red-rasc-par {
+    margin: 0;
+    text-indent: 2em;
+    text-align: justify;
+    line-height: 1.6;
+}
+
+.red-rasc-par.red-vazio {
+    text-indent: 0;
+    color: var(--text-dim);
+    font-style: italic;
+}
+
+.red-rasc-total {
+    margin: 12px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .red-bloco {
+        grid-template-columns: 1fr;
+    }
+
+    .red-bloco-cab {
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+        justify-content: flex-start;
+    }
+
+    .red-frase {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .red-frase .red-txt {
+        grid-column: 2;
+    }
+}
+
+/* Títulos dos grupos da tela inicial (como os do menu) */
+.home-grupo {
+    max-width: 900px;
+    margin: 28px auto 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.home-grupo + .cards-extra {
+    margin-top: 0;
+}
+
+/* Botões do esquema separados por grupo */
+.red-grupos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.red-grupo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+}
+
+.red-grupo-rot {
+    padding: 0 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+}
+
+.home-grupo + .home-extras {
+    margin-top: 0;
 }

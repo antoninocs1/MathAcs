@@ -1,6 +1,6 @@
 // Service worker do MathAcs: deixa o app disponível offline e permite instalar como app.
 // "npm run versao" aumenta CACHE_VERSION para que os usuários recebam a atualização.
-const CACHE_VERSION = "mathacs-v1.003";
+const CACHE_VERSION = "mathacs-v1.004";
 
 const APP_FILES = [
     "./",
@@ -23,6 +23,7 @@ const APP_FILES = [
     "hub/eletricidade.js",
     "hub/bases.js",
     "hub/conversoes.js",
+    "hub/redacao.js",
     "assets/mathacs.svg",
     "assets/ssena.svg",
     "assets/dino.svg",

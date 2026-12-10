@@ -25,7 +25,7 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo e operações bit a bit |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
-Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira e de Eletricidade Básica (teoria, fórmulas, exemplos e exercícios resolvidos), **Sobre**, **Nos apoie** (PIX)
+Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira e de Eletricidade Básica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Sobre**, **Nos apoie** (PIX)
 e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
@@ -78,6 +78,7 @@ hub/correlacao.js      # correlação e regressão linear
 hub/probabilidade.js   # normal, garantia, binomial, Poisson e combinatória
 hub/financeira.js      # matemática financeira
 hub/eletricidade.js    # eletricidade básica
+hub/redacao.js         # esquema-resumo interativo do tutorial de redação
 hub/bases.js           # bases numéricas e bits
 hub/conversoes.js      # conversões de unidades
 assets/                # logo, ícones do PWA e logos dos outros apps
