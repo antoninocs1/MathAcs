@@ -1781,3 +1781,13 @@ details.legenda {
 .home-grupo + .home-extras {
     margin-top: 0;
 }
+
+/* Tutorial de Redação: expressões, uma por linha. */
+.tut ul.tut-expr {
+    margin: 6px 0;
+    gap: 2px;
+}
+
+.tut ul.tut-expr li::marker {
+    color: var(--accent, var(--brand));
+}

@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.004">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.004">
+    <link rel="stylesheet" href="hub/hub.css?v=1.005">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.005">
 </head>
 <body>
     <div class="app">
@@ -140,6 +140,10 @@
                         <span data-icon="flashlight"></span>
                     </button>
                 </div>
+                <!-- volta à tela inicial (aparece nas outras páginas), para quem não usa o menu ☰ -->
+                <a class="icon-btn btn-inicio" id="btn-inicio" href="./" data-home title="Voltar à tela inicial" aria-label="Voltar à tela inicial" hidden>
+                    <span data-icon="home"></span><span class="inicio-label">Início</span>
+                </a>
             </header>
 
             <!-- ==================== Início ==================== -->
@@ -1847,7 +1851,8 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         <a href="#tutorial-redacao" data-ir="tr-linhas">8. Distribuição das linhas</a>
                         <a href="#tutorial-redacao" data-ir="tr-conectivos">9. Banco de conectivos</a>
                         <a href="#tutorial-redacao" data-ir="tr-revisao">10. Revisão e dicas de prova</a>
-                        <a href="#tutorial-redacao" data-ir="tr-exemplo">11. Redação comentada</a>
+                        <a href="#tutorial-redacao" data-ir="tr-titulo">11. Título da redação</a>
+                        <a href="#tutorial-redacao" data-ir="tr-exemplo">12. Redação comentada</a>
                         <a href="#tutorial-redacao" data-ir="tr-pratica">Temas para praticar</a>
                         <a href="#tutorial-redacao" data-ir="tr-esquema" class="tut-toc-destaque">✎ Esquema-resumo (monte o seu)</a>
                     </nav>
@@ -1946,7 +1951,21 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                             <li>Fechamento.</li>
                         </ol>
                         <h4>Expressões</h4>
-                        <p>No Brasil contemporâneo… · Ao discorrer sobre… · Ao se observar o…, nota-se… · Tal fato se evidencia diante de… · Nesse contexto… · Entretanto, é importante analisar… · Logo, vale destacar… · Portanto, cabe avaliar profundamente…</p>
+                        <ul class="tut-expr">
+                            <li>No Brasil contemporâneo…</li>
+                            <li>Hodiernamente… / Na contemporaneidade…</li>
+                            <li>Ao discorrer sobre…, percebe-se que…</li>
+                            <li>Ao se observar o…, nota-se…</li>
+                            <li>Sob a ótica de…, verifica-se que…</li>
+                            <li>Tal fato se evidencia diante de…</li>
+                            <li>Tal fato se reflete…</li>
+                            <li>Essa conjuntura decorre, sobretudo, de… e de…</li>
+                            <li>Nesse contexto…</li>
+                            <li>Entretanto, é importante analisar…</li>
+                            <li>Logo, vale destacar…</li>
+                            <li>Então… / Portanto, cabe avaliar profundamente…</li>
+                            <li>Diante desse cenário, torna-se fundamental discutir…</li>
+                        </ul>
                         <div class="tut-formula">Ao se observar o [assunto], nota-se [posição]. Tal fato se evidencia diante de [tese 1] e [tese 2]. Logo, cabe avaliar esse quadro.</div>
                     </article>
 
@@ -1963,9 +1982,38 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                             <li>Fechar o raciocínio, ligando-o ao tema.</li>
                         </ol>
                         <h4>Expressões do 1º desenvolvimento</h4>
-                        <p>Inicialmente… · Nesse cenário… · Em primeiro lugar… · É indubitável que… · Não há dúvidas de que… · Nesse sentido, é válido ponderar… · Segundo… · O que corrobora… · O que justifica… · Visto isso… · Destarte, isso mostra… · Uma vez que… · Além de…, há ainda…</p>
+                        <ul class="tut-expr">
+                            <li>Inicialmente… / Em primeiro lugar… / Primordialmente…</li>
+                            <li>Nesse cenário… / Nesse contexto…</li>
+                            <li>Sob esse viés…</li>
+                            <li>Nesse sentido, é válido ponderar…</li>
+                            <li>É indubitável que… / Não há dúvidas de que…</li>
+                            <li>Convém ressaltar que…</li>
+                            <li>Segundo reportagem exibida por… / Segundo…</li>
+                            <li>De acordo com… / Conforme…</li>
+                            <li>O que corrobora… / O que justifica…</li>
+                            <li>Visto isso…</li>
+                            <li>Destarte, isso mostra…</li>
+                            <li>Uma vez que… / Visto que…</li>
+                            <li>Além de…, há ainda…</li>
+                            <li>Como consequência… / Por conseguinte…</li>
+                        </ul>
                         <h4>Expressões do 2º desenvolvimento</h4>
-                        <p>Além disso, é imprescindível considerar… · Faz-se mister ainda salientar que… · Ademais… · Outrossim… · Por outro lado… · Diante disso, insta salientar… · Um exemplo disso é… · O que decorre de… · Nota-se… · Assim, o resultado é visível…</p>
+                        <ul class="tut-expr">
+                            <li>Faz-se mister ainda salientar que…</li>
+                            <li>Além disso, é imprescindível considerar…</li>
+                            <li>Ademais… / Outrossim…</li>
+                            <li>Somado a isso… / Paralelamente a isso…</li>
+                            <li>Diante disso, vale salientar… / insta salientar…</li>
+                            <li>É importante ainda salientar que…</li>
+                            <li>Por outro lado…</li>
+                            <li>Um exemplo disso é… / Prova disso é…</li>
+                            <li>A exemplo de…</li>
+                            <li>O que decorre de…</li>
+                            <li>Nota-se… / Percebe-se, assim, que…</li>
+                            <li>Dessa forma… / Com isso…</li>
+                            <li>Assim, o resultado será visível…</li>
+                        </ul>
                         <p>Não é preciso colocar um conectivo depois de cada ponto final. O importante é abrir bem os parágrafos e ligar as ideias que dependem umas das outras.</p>
                     </article>
 
@@ -1993,7 +2041,20 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         </table></div>
                         <p>Evite agentes vagos (“a sociedade”, “alguém”, “todos”) e ações genéricas (“conscientizar”, sem dizer como). Prefira órgãos concretos: Governo Federal, Ministério da Educação, Ministério da Saúde, escolas, mídia, ONGs, famílias.</p>
                         <h4>Expressões</h4>
-                        <p>Portanto… · Em suma… · Diante do exposto… · É evidente que… · Haja vista tudo o que foi supracitado… · Nessa perspectiva, cabe ao… · O Governo Federal deve… · por meio de… · visando promover… / a fim de… · Por conseguinte, essa será… · Logo…</p>
+                        <ul class="tut-expr">
+                            <li>Portanto… / Logo…</li>
+                            <li>Em suma… / Diante do exposto…</li>
+                            <li>É evidente que…</li>
+                            <li>Haja vista tudo o que foi supracitado…</li>
+                            <li>Nessa perspectiva, cabe ao… (propor a solução)</li>
+                            <li>Para mitigar esse problema…</li>
+                            <li>O Governo Federal deve… / Compete ao Ministério da…</li>
+                            <li>por meio de… / mediante…</li>
+                            <li>visando promover… / a fim de… / com o intuito de…</li>
+                            <li>Por conseguinte, essa será…</li>
+                            <li>Dessa maneira… / Assim…</li>
+                            <li>Só assim será possível…</li>
+                        </ul>
                     </article>
 
                     <article class="tut" id="tr-linhas">
@@ -2046,7 +2107,7 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         <h4>Na folha definitiva</h4>
                         <ul>
                             <li><strong>Textos motivadores</strong> servem só para abrir ideias: nunca copie dados, citações ou trechos deles.</li>
-                            <li><strong>Título</strong>: só coloque se o edital exigir; caso contrário, não gaste linhas.</li>
+                            <li><strong>Título</strong>: só coloque se o edital exigir; caso contrário, não gaste linhas (veja o <a href="#tutorial-redacao" data-ir="tr-titulo">capítulo 11</a>).</li>
                             <li><strong>Viés argumentativo</strong>: em temas sociais, defenda os direitos humanos e a equidade, sem posturas radicais.</li>
                             <li><strong>Segurança ortográfica</strong>: em dúvida sobre a grafia ou a separação silábica de uma palavra (um nome como Simone de Beauvoir, a translineação de “profissionais”), troque por um sinônimo ou reestruture a frase.</li>
                             <li><strong>Rasuras</strong>: passe um único traço sobre a palavra errada (nunca rabisque) e escreva a forma correta à frente.</li>
@@ -2065,8 +2126,38 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         </ol>
                     </article>
 
+                    <article class="tut" id="tr-titulo">
+                        <h3>11. Título da redação</h3>
+                        <h4>É obrigatório?</h4>
+                        <p><strong>Não, na maioria das provas.</strong> No Enem o título é opcional: não ganha nem perde pontos por existir. Em concursos depende da banca — algumas exigem, outras dispensam. Por isso:</p>
+                        <ul>
+                            <li><strong>Edital não pede título</strong> → não coloque. Você economiza tempo e uma linha da folha para o texto.</li>
+                            <li><strong>Edital exige título</strong> → coloque sempre: a falta dele pode custar pontos.</li>
+                            <li><strong>A folha tem um campo próprio para o título</strong> → escreva-o nesse campo, e não nas linhas do texto.</li>
+                        </ul>
+                        <h4>Se optar por colocar, como definir</h4>
+                        <ol>
+                            <li><strong>Escreva o título por último</strong>, depois do rascunho pronto: assim ele combina com a posição que o texto realmente defende.</li>
+                            <li><strong>Ligue-o ao tema e à sua tese</strong>: use as palavras-chave, mas evite apenas copiar o tema da prova.</li>
+                            <li><strong>Seja curto</strong>: de 3 a 8 palavras, que caibam em uma única linha.</li>
+                            <li><strong>Prefira uma frase nominal</strong> (sem verbo) ou com dois-pontos: <em>“Ciência sem reconhecimento: o apagamento feminino na saúde”</em>.</li>
+                            <li><strong>Não coloque ponto final</strong>; evite aspas, sublinhado, abreviações e gírias. Ponto de interrogação só se o texto responder à pergunta.</li>
+                            <li>Use letra maiúscula no início (e nos nomes próprios). Não escreva seu nome nem qualquer marca de identificação.</li>
+                            <li>Mantenha a coerência: um título que promete uma coisa e um texto que defende outra prejudica a avaliação.</li>
+                        </ol>
+                        <h4>Onde escrever e se deve pular linha</h4>
+                        <ul>
+                            <li>Escreva o título <strong>centralizado na primeira linha</strong>.</li>
+                            <li><strong>Não pule linha</strong> entre o título e o texto: comece o primeiro parágrafo, com o recuo de parágrafo, logo na linha seguinte (2ª linha). Linhas em branco desperdiçam espaço e deixam “buracos” na folha.</li>
+                            <li>Lembre que, nas linhas do texto, o título ocupa uma das linhas disponíveis: numa folha de 30 linhas, restam 29 para a redação — ajuste a distribuição dos parágrafos.</li>
+                            <li>Se o edital ou a banca orientarem de outro modo (por exemplo, pular uma linha), siga o edital.</li>
+                        </ul>
+                        <div class="tut-formula">Linha 1: título centralizado, sem ponto final · Linha 2: recuo + início da introdução</div>
+                        <p><strong>Outros exemplos</strong> para o tema da aula: <em>“O apagamento das cientistas brasileiras”</em> · <em>“Saúde: uma ciência também feminina”</em> · <em>“Mulheres na ciência: contribuição sem reconhecimento”</em>.</p>
+                    </article>
+
                     <article class="tut" id="tr-exemplo">
-                        <h3>11. Redação comentada</h3>
+                        <h3>12. Redação comentada</h3>
                         <p><strong>Tema:</strong> O reconhecimento da contribuição das mulheres nas Ciências da Saúde no Brasil.</p>
                         <h4>Versão produzida na aula</h4>
                         <div class="red-texto">
@@ -2274,21 +2365,21 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.004"></script>
-    <script src="hub/numeros.js?v=1.004"></script>
-    <script src="hub/hub.js?v=1.004"></script>
-    <script src="hub/calculadora.js?v=1.004"></script>
-    <script src="hub/operacoes.js?v=1.004"></script>
-    <script src="hub/equacao.js?v=1.004"></script>
-    <script src="hub/sistemas.js?v=1.004"></script>
-    <script src="hub/interpolacao.js?v=1.004"></script>
-    <script src="hub/estatistica.js?v=1.004"></script>
-    <script src="hub/correlacao.js?v=1.004"></script>
-    <script src="hub/probabilidade.js?v=1.004"></script>
-    <script src="hub/financeira.js?v=1.004"></script>
-    <script src="hub/eletricidade.js?v=1.004"></script>
-    <script src="hub/bases.js?v=1.004"></script>
-    <script src="hub/conversoes.js?v=1.004"></script>
-    <script src="hub/redacao.js?v=1.004"></script>
+    <script src="hub/icons.js?v=1.005"></script>
+    <script src="hub/numeros.js?v=1.005"></script>
+    <script src="hub/hub.js?v=1.005"></script>
+    <script src="hub/calculadora.js?v=1.005"></script>
+    <script src="hub/operacoes.js?v=1.005"></script>
+    <script src="hub/equacao.js?v=1.005"></script>
+    <script src="hub/sistemas.js?v=1.005"></script>
+    <script src="hub/interpolacao.js?v=1.005"></script>
+    <script src="hub/estatistica.js?v=1.005"></script>
+    <script src="hub/correlacao.js?v=1.005"></script>
+    <script src="hub/probabilidade.js?v=1.005"></script>
+    <script src="hub/financeira.js?v=1.005"></script>
+    <script src="hub/eletricidade.js?v=1.005"></script>
+    <script src="hub/bases.js?v=1.005"></script>
+    <script src="hub/conversoes.js?v=1.005"></script>
+    <script src="hub/redacao.js?v=1.005"></script>
 </body>
 </html>

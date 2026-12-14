@@ -52,7 +52,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.004";
+    const APP_VERSION = "1.005";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -120,6 +120,8 @@
         page.el.scrollTop = 0;
         // Cada página tem a cor da sua ferramenta no destaque (--accent).
         if (page.tool) page.el.style.setProperty("--accent", page.tool.color);
+        // Botão da casinha no topo: só fora da tela inicial.
+        $("btn-inicio").hidden = name === "home";
         document.dispatchEvent(new CustomEvent("mathacs-pagina", { detail: name }));
     };
 
