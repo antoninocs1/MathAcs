@@ -1791,3 +1791,124 @@ details.legenda {
 .tut ul.tut-expr li::marker {
     color: var(--accent, var(--brand));
 }
+
+/* ---------- Regra de três ---------- */
+
+.r3-linha {
+    margin: 8px 0;
+    padding: 10px 12px;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+.r3-exemplos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.r3-tab th,
+.r3-tab td {
+    text-align: center;
+}
+
+.r3-seta {
+    color: var(--accent);
+    font-size: 1.15em;
+    font-weight: 800;
+}
+
+.r3-tab tr.r3-rel td {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.r3-eq {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    margin-left: 4px;
+}
+
+.r3-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 2px 3px;
+    line-height: 1.25;
+}
+
+.r3-frac > span:first-child {
+    padding: 0 4px;
+    border-bottom: 1.5px solid currentColor;
+}
+
+/* ---------- Lógica ---------- */
+
+.lg-teclas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.lg-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.lg-grid input {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+.lg-grid input.bad {
+    border-color: #f87171;
+}
+
+.lg-tab th,
+.lg-tab td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.lg-tab th {
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.lg-tab td.lg-v {
+    color: #22c55e;
+    font-weight: 700;
+}
+
+.lg-tab td.lg-f {
+    color: #f87171;
+    font-weight: 700;
+}
+
+[data-theme="light"] .lg-tab td.lg-v {
+    color: #15803d;
+}
+
+[data-theme="light"] .lg-tab td.lg-f {
+    color: #dc2626;
+}
+
+.lg-tab tr.lg-crit td {
+    background: color-mix(in srgb, #22c55e 12%, transparent);
+}
+
+.lg-tab tr.lg-bad td {
+    background: color-mix(in srgb, #f87171 14%, transparent);
+}
+
+.lg-tab td.calc-note {
+    text-align: left;
+    font-weight: 400;
+}

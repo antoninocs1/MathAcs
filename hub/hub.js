@@ -16,6 +16,8 @@
             desc: "Expressões com parênteses, potências, raízes, logaritmos, trigonometria, fatorial, memória e histórico." },
         { id: "operacoes", title: "Operações (a e b)", icon: "ops", color: "#14b8a6",
             desc: "Todas as contas com dois números de uma vez: potência, raiz, % de, div, mod, MDC, MMC, log e médias." },
+        { id: "regra3", title: "Proporção (razão, regra de três e divisão)", page: "Razão, proporção e regra de três", icon: "balanca", color: "#d946ef",
+            desc: "Razões, proporções (quarta, terceira e média proporcional), regra de três simples e composta e divisão proporcional, com o passo a passo em frações exatas." },
         { id: "equacao", title: "Equação do 2º grau", icon: "parabola", color: "#f59e0b",
             desc: "Bhaskara pelos coeficientes ou pelas raízes, raízes complexas, vértice, forma fatorada, biquadrada e gráfico." },
         { id: "sistemas", title: "Sistemas lineares", icon: "sistema", color: "#8b5cf6",
@@ -34,6 +36,8 @@
             desc: "Lei de Ohm e potência, associação de resistores e capacitores, código de cores, consumo em kWh e custo na conta de luz." },
         { id: "bases", title: "Bases numéricas", icon: "binario", color: "#22c55e",
             desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2 e operações bit a bit." },
+        { id: "logica", title: "Lógica (proposicional)", page: "Lógica proposicional", icon: "logica", color: "#0ea5e9",
+            desc: "Tabela-verdade, tautologia e contradição, negação (De Morgan), equivalências e validade de argumentos." },
         { id: "conversoes", title: "Conversões (de unidades)", icon: "regua", color: "#ef4444",
             desc: "Temperatura (°C, °F, K, °Ra, °Ré), comprimento, área, volume, massa, tempo, velocidade, pressão, energia e mais." },
     ];
@@ -44,6 +48,8 @@
         "tutorial-estatistica": { el: $("page-tutorial-estatistica"), title: "Tutorial de Estatística" },
         "tutorial-financeira": { el: $("page-tutorial-financeira"), title: "Tutorial de Matemática Financeira" },
         "tutorial-eletricidade": { el: $("page-tutorial-eletricidade"), title: "Tutorial de Eletricidade Básica" },
+        "tutorial-regra3": { el: $("page-tutorial-regra3"), title: "Tutorial de Razão, Proporção e Regra de Três" },
+        "tutorial-logica": { el: $("page-tutorial-logica"), title: "Tutorial de Lógica" },
         "tutorial-redacao": { el: $("page-tutorial-redacao"), title: "Tutorial de Redação" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
         apoie: { el: $("page-apoie"), title: "Nos apoie" },
@@ -52,7 +58,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.005";
+    const APP_VERSION = "1.007";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";

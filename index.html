@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0f1117">
-    <meta name="description" content="MathAcs - calculadora científica, equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
+    <meta name="description" content="MathAcs - calculadora científica, razão, proporção, regra de três simples e composta, divisão proporcional, lógica proposicional (tabela-verdade), equação do 2º grau, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas (decimal, hexadecimal, octal e binário) e conversões de unidades.">
     <title>MathAcs</title>
     <link rel="icon" type="image/svg+xml" href="assets/mathacs.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.005">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.005">
+    <link rel="stylesheet" href="hub/hub.css?v=1.007">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.007">
 </head>
 <body>
     <div class="app">
@@ -45,11 +45,15 @@
             <p class="sidebar-label">Ferramentas</p>
             <nav class="game-list" id="tool-list" aria-label="Ferramentas de cálculo"></nav>
 
-            <p class="sidebar-label">Tutoriais</p>
-            <nav class="game-list" aria-label="Tutoriais">
+            <p class="sidebar-label">Tutoriais de Matemática</p>
+            <nav class="game-list" aria-label="Tutoriais de Matemática">
                 <a class="game-link nav-link" href="#tutorial" data-page="tutorial" title="Tutorial de Matemática">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Matemática</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-regra3" data-page="tutorial-regra3" title="Tutorial de Razão, Proporção e Regra de Três">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>Razão, Proporção e Regra de 3</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-estatistica" data-page="tutorial-estatistica" title="Tutorial de Estatística e Probabilidade">
                     <span class="game-link-icon" data-icon="book"></span>
@@ -59,6 +63,14 @@
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Mat. Financeira</small></span>
                 </a>
+                <a class="game-link nav-link" href="#tutorial-logica" data-page="tutorial-logica" title="Tutorial de Lógica">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Tutorial<small>de Lógica</small></span>
+                </a>
+            </nav>
+
+            <p class="sidebar-label">Outros tutoriais</p>
+            <nav class="game-list" aria-label="Outros tutoriais">
                 <a class="game-link nav-link" href="#tutorial-eletricidade" data-page="tutorial-eletricidade" title="Tutorial de Eletricidade Básica">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Tutorial<small>de Eletricidade</small></span>
@@ -151,18 +163,24 @@
                 <div class="home-hero">
                     <span class="home-logo" data-logo></span>
                     <h2>Bem-vindo ao MathAcs</h2>
-                    <p>Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões de unidades — com o <strong>passo a passo</strong> de cada conta — e um tutorial de redação para o Enem e concursos. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
+                    <p>Calculadora científica, razão, proporção e regra de três, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas, lógica e conversões de unidades — com o <strong>passo a passo</strong> de cada conta — e um tutorial de redação para o Enem e concursos. Escolha uma ferramenta no menu ou nos cartões abaixo.</p>
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                     <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
                 </div>
                 <h3 class="home-grupo">Ferramentas</h3>
                 <div class="cards" id="cards"></div>
-                <h3 class="home-grupo">Tutoriais</h3>
+                <h3 class="home-grupo">Tutoriais de Matemática</h3>
                 <div class="cards cards-extra">
                     <a class="card" href="#tutorial" style="--accent:#8b5cf6">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Matemática</span>
                         <span class="card-desc">Equações, Bhaskara, sistemas lineares (Gauss e método prático), interpolação de Newton, bases numéricas e unidades — teoria, fórmulas e exercícios.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-regra3" style="--accent:#d946ef">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Razão, Proporção e Regra de Três</span>
+                        <span class="card-desc">Razão, proporção e suas propriedades, grandezas diretamente e inversamente proporcionais, divisão proporcional, regra de três simples e composta, porcentagem e escalas — com exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
                     <a class="card" href="#tutorial-estatistica" style="--accent:#06b6d4">
@@ -177,6 +195,15 @@
                         <span class="card-desc">Juros simples e compostos, taxas, descontos, prestações, Price e SAC, VPL e TIR — teoria, fórmulas e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                    <a class="card" href="#tutorial-logica" style="--accent:#0ea5e9">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Lógica</span>
+                        <span class="card-desc">Proposições, conectivos, tabelas-verdade, equivalências, negações, argumentos e quantificadores — no papel e com a ferramenta, como nos concursos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                </div>
+                <h3 class="home-grupo">Outros tutoriais</h3>
+                <div class="cards cards-extra">
                     <a class="card" href="#tutorial-eletricidade" style="--accent:#84cc16">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Eletricidade Básica</span>
@@ -285,6 +312,196 @@
                         <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="op-troca">⇄ Trocar a e b</button></label>
                     </div>
                     <div class="calc-out" id="op-out"></div>
+                </div>
+            </section>
+
+            <!-- ==================== Regra de três ==================== -->
+            <section class="page" id="page-regra3" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Proporção</span>
+                    <h2>Razão, proporção e regra de três</h2>
+                    <p class="lead">Simplifique <strong>razões</strong>, resolva e verifique <strong>proporções</strong> (quarta, terceira e média proporcional), monte a <strong>regra de três</strong> simples ou composta — com a tabela das setas, <strong>direta</strong> (as duas aumentam juntas) ou <strong>inversa</strong> (uma aumenta e a outra diminui) — e faça a <strong>divisão proporcional</strong> e a regra de sociedade. Tudo com o passo a passo e frações exatas. Veja o <a href="#tutorial-regra3">tutorial</a>.</p>
+                    <div class="seg" role="tablist" id="r3-modo">
+                        <button type="button" data-modo="proporcao" role="tab">Razão e proporção</button>
+                        <button type="button" data-modo="simples" role="tab">Regra de três simples</button>
+                        <button type="button" data-modo="composta" role="tab">Regra de três composta</button>
+                        <button type="button" data-modo="divisao" role="tab">Divisão proporcional</button>
+                    </div>
+
+                    <div id="r3-proporcao" hidden>
+                        <div class="calc-grid">
+                            <label>O que calcular
+                                <select id="r3p-tipo">
+                                    <option value="razao">Razão a : b (simplificar, decimal, %)</option>
+                                    <option value="proporcao" selected>Proporção a/b = c/d (achar x ou verificar)</option>
+                                    <option value="media">Média e terceira proporcional</option>
+                                    <option value="numeros">Dois números pela razão e pela soma, diferença ou produto</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div id="r3p-g-razao" hidden>
+                            <div class="formula small-formula">razão de a para b = a/b = a : b (b ≠ 0)</div>
+                            <div class="calc-grid">
+                                <label>a (antecedente) <input type="text" id="r3p-ra" value="12" inputmode="decimal"></label>
+                                <label>b (consequente) <input type="text" id="r3p-rb" value="18" inputmode="decimal"></label>
+                            </div>
+                        </div>
+                        <div id="r3p-g-proporcao">
+                            <div class="formula small-formula">a/b = c/d &nbsp;⇔&nbsp; a·d = b·c — deixe vazio (ou escreva x) o termo procurado; com os quatro preenchidos, verifica</div>
+                            <div class="calc-grid">
+                                <label>a <input type="text" id="r3p-a" value="3" inputmode="decimal"></label>
+                                <label>b <input type="text" id="r3p-b" value="4" inputmode="decimal"></label>
+                                <label>c <input type="text" id="r3p-c" value="x" inputmode="decimal"></label>
+                                <label>d <input type="text" id="r3p-d" value="20" inputmode="decimal"></label>
+                            </div>
+                        </div>
+                        <div id="r3p-g-media" hidden>
+                            <div class="formula small-formula">Média proporcional de a e c: b = √(a·c) &nbsp;|&nbsp; Terceira proporcional de a e b: c = b²/a</div>
+                            <div class="calc-grid">
+                                <label>Primeiro número <input type="text" id="r3p-ma" value="4" inputmode="decimal"></label>
+                                <label>Segundo número <input type="text" id="r3p-mb" value="9" inputmode="decimal"></label>
+                            </div>
+                        </div>
+                        <div id="r3p-g-numeros" hidden>
+                            <div class="formula small-formula">a/b = p/q ⇒ a = p·k e b = q·k; k sai da soma, da diferença ou do produto</div>
+                            <div class="calc-grid">
+                                <label>Razão: p <input type="text" id="r3p-np" value="3" inputmode="decimal"></label>
+                                <label>Razão: q <input type="text" id="r3p-nq" value="4" inputmode="decimal"></label>
+                                <label>Conhecido
+                                    <select id="r3p-nop"><option value="soma">Soma a + b</option><option value="diferenca">Diferença a − b</option><option value="produto">Produto a · b</option></select>
+                                </label>
+                                <label>Valor <input type="text" id="r3p-nv" value="84" inputmode="decimal"></label>
+                            </div>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex1">Razão 12 : 18</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex2">3/4 = x/20</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex3">Verificar 6/9 = 10/15</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex4">Média de 4 e 9</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex5">Soma 84, razão 3/4</button>
+                        </p>
+                        <div class="calc-out" id="r3p-out"></div>
+                    </div>
+
+                    <div id="r3-simples">
+                        <div class="formula small-formula">Direta: A₁/A₂ = B₁/x &nbsp;|&nbsp; Inversa: A₂/A₁ = B₁/x (A₁·B₁ = A₂·x)</div>
+                        <div class="calc-grid">
+                            <label>Grandeza A (nome) <input type="text" id="r3s-na" value="Quantidade (kg)"></label>
+                            <label>Grandeza B — a procurada (nome) <input type="text" id="r3s-nb" value="Preço (R$)"></label>
+                            <label>Relação entre A e B
+                                <select id="r3s-rel"><option value="direta">Diretamente proporcionais</option><option value="inversa">Inversamente proporcionais</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-grid">
+                            <label>A₁ (situação 1) <input type="text" id="r3s-a1" value="3" inputmode="decimal"></label>
+                            <label>B₁ (situação 1) <input type="text" id="r3s-b1" value="18" inputmode="decimal"></label>
+                            <label>A₂ (situação 2) <input type="text" id="r3s-a2" value="5" inputmode="decimal"></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex1">Preço × quantidade</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex2">Operários × dias</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex3">Velocidade × tempo</button>
+                        </p>
+                        <div class="calc-out" id="r3s-out"></div>
+                    </div>
+
+                    <div id="r3-composta" hidden>
+                        <div class="formula small-formula">x = x₁ · (razões das outras grandezas: direta = valor₂/valor₁ · inversa = valor₁/valor₂)</div>
+                        <div class="calc-grid">
+                            <label>Grandeza procurada (nome) <input type="text" id="r3c-nx" value="Dias"></label>
+                            <label>Valor dela na situação 1 <input type="text" id="r3c-x1" value="8" inputmode="decimal"></label>
+                            <label>Outras grandezas
+                                <select id="r3c-k"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3c-l1">
+                            <label>Grandeza 1 <input type="text" id="r3c-n1" value="Pedreiros"></label>
+                            <label>Situação 1 <input type="text" id="r3c-a1" value="5" inputmode="decimal"></label>
+                            <label>Situação 2 <input type="text" id="r3c-b1" value="4" inputmode="decimal"></label>
+                            <label>Relação com a procurada <select id="r3c-r1"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3c-l2">
+                            <label>Grandeza 2 <input type="text" id="r3c-n2" value="Muro (m)"></label>
+                            <label>Situação 1 <input type="text" id="r3c-a2" value="40" inputmode="decimal"></label>
+                            <label>Situação 2 <input type="text" id="r3c-b2" value="60" inputmode="decimal"></label>
+                            <label>Relação com a procurada <select id="r3c-r2"><option value="direta">Direta</option><option value="inversa">Inversa</option></select></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3c-l3" hidden>
+                            <label>Grandeza 3 <input type="text" id="r3c-n3" value="Horas por dia"></label>
+                            <label>Situação 1 <input type="text" id="r3c-a3" value="8" inputmode="decimal"></label>
+                            <label>Situação 2 <input type="text" id="r3c-b3" value="8" inputmode="decimal"></label>
+                            <label>Relação com a procurada <select id="r3c-r3"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3c-l4" hidden>
+                            <label>Grandeza 4 <input type="text" id="r3c-n4" value="Eficiência (%)"></label>
+                            <label>Situação 1 <input type="text" id="r3c-a4" value="100" inputmode="decimal"></label>
+                            <label>Situação 2 <input type="text" id="r3c-b4" value="100" inputmode="decimal"></label>
+                            <label>Relação com a procurada <select id="r3c-r4"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex1">Pedreiros e muro</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex2">Máquinas e peças</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex3">Operários, horas e casas</button>
+                        </p>
+                        <div class="calc-out" id="r3c-out"></div>
+                    </div>
+
+                    <div id="r3-divisao" hidden>
+                        <div class="formula small-formula">parte = peso · k, com k = total ÷ soma dos pesos &nbsp;|&nbsp; direta: peso = valor · inversa: peso = 1/valor · dois critérios: multiplica</div>
+                        <div class="calc-grid">
+                            <label>Total a dividir <input type="text" id="r3d-n" value="2700" inputmode="decimal"></label>
+                            <label>Número de partes
+                                <select id="r3d-k"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-grid">
+                            <label>Critério 1 (nome) <input type="text" id="r3d-c1n" value="Idade"></label>
+                            <label>Critério 1 é
+                                <select id="r3d-c1r"><option value="direta">Diretamente proporcional</option><option value="inversa">Inversamente proporcional</option></select>
+                            </label>
+                            <label>Critério 2 (nome) <input type="text" id="r3d-c2n" value="Tempo (meses)"></label>
+                            <label>Critério 2 é
+                                <select id="r3d-c2r"><option value="nenhum">— sem 2º critério —</option><option value="direta">Diretamente proporcional</option><option value="inversa">Inversamente proporcional</option></select>
+                            </label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l1">
+                            <label>Parte 1 (nome) <input type="text" id="r3d-p1" value="Ana"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a1" value="4" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b1" value="1" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l2">
+                            <label>Parte 2 (nome) <input type="text" id="r3d-p2" value="Bruno"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a2" value="5" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b2" value="1" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l3">
+                            <label>Parte 3 (nome) <input type="text" id="r3d-p3" value="Carla"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a3" value="9" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b3" value="1" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l4" hidden>
+                            <label>Parte 4 (nome) <input type="text" id="r3d-p4" value="Davi"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a4" value="2" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b4" value="1" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l5" hidden>
+                            <label>Parte 5 (nome) <input type="text" id="r3d-p5" value="Elisa"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a5" value="3" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b5" value="1" inputmode="decimal"></label>
+                        </div>
+                        <div class="calc-grid r3-linha" id="r3d-l6" hidden>
+                            <label>Parte 6 (nome) <input type="text" id="r3d-p6" value="Fábio"></label>
+                            <label>Critério 1 <input type="text" id="r3d-a6" value="4" inputmode="decimal"></label>
+                            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b6" value="1" inputmode="decimal"></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex1">Diretamente às idades</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex2">Inversamente a 2, 3 e 4</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex3">Filhos e faltas</button>
+                            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex4">Sociedade (capital × tempo)</button>
+                        </p>
+                        <div class="calc-out" id="r3d-out"></div>
+                    </div>
                 </div>
             </section>
 
@@ -431,6 +648,76 @@
                         </div>
                         <div class="calc-out" id="bo-out"></div>
                     </section>
+                </div>
+            </section>
+
+            <!-- ==================== Lógica proposicional ==================== -->
+            <section class="page" id="page-logica" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Lógica</span>
+                    <h2>Lógica proposicional</h2>
+                    <p class="lead">Tabela-verdade com todas as colunas intermediárias, <strong>tautologia</strong>, <strong>contradição</strong> ou <strong>contingência</strong>, negação pelas leis de De Morgan, <strong>equivalência</strong> entre duas proposições e <strong>validade de argumentos</strong> — o que mais cai em concursos. Veja o <a href="#tutorial-logica">tutorial</a>.</p>
+                    <div class="seg" role="tablist" id="lg-modo">
+                        <button type="button" data-modo="tabela" role="tab">Tabela-verdade</button>
+                        <button type="button" data-modo="equiv" role="tab">Equivalência</button>
+                        <button type="button" data-modo="arg" role="tab">Argumento (validade)</button>
+                    </div>
+
+                    <div class="lg-teclas" aria-label="Inserir símbolo">
+                        <button type="button" class="btn-ghost btn-mini" data-ins="¬" title="Negação: não (~ ou !)">¬ não</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=" ∧ " title="Conjunção: e (^ ou &amp;)">∧ e</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=" ∨ " title="Disjunção: ou (v ou |)">∨ ou</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=" ⊻ " title="Disjunção exclusiva: ou… ou… (xor)">⊻ ou… ou</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=" → " title="Condicional: se… então (->)">→ se… então</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=" ↔ " title="Bicondicional: se e somente se (&lt;->)">↔ se e só se</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins="(">(</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins=")">)</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins="p">p</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins="q">q</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins="r">r</button>
+                        <button type="button" class="btn-ghost btn-mini" data-ins="s">s</button>
+                    </div>
+                    <p class="calc-note">Pelo teclado: <code>~</code> ou <code>!</code> (não), <code>^</code> ou <code>&amp;</code> (e), <code>v</code> ou <code>|</code> (ou), <code>xor</code> (ou… ou), <code>-&gt;</code> (se… então), <code>&lt;-&gt;</code> (se e somente se). Proposições: uma letra cada (p, q, r…), menos <code>e</code> e <code>v</code>; <code>V</code> e <code>F</code> são as constantes.</p>
+
+                    <div id="lg-tabela">
+                        <div class="calc-grid lg-grid">
+                            <label>Proposição <input type="text" id="lg-exp" value="(p ∧ q) → r" spellcheck="false" autocomplete="off"></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t1">Contrapositiva (tautologia)</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t2">p ∧ ¬p (contradição)</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t3">(p ∧ q) → r</button>
+                        </p>
+                        <div class="calc-out" id="lg-t-out"></div>
+                    </div>
+
+                    <div id="lg-equiv" hidden>
+                        <div class="calc-grid lg-grid">
+                            <label>1ª proposição <input type="text" id="lg-e1" value="¬(p ∧ q)" spellcheck="false" autocomplete="off"></label>
+                            <label>2ª proposição <input type="text" id="lg-e2" value="¬p ∨ ¬q" spellcheck="false" autocomplete="off"></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e1">De Morgan</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e2">Condicional × recíproca</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e3">Negação da condicional</button>
+                        </p>
+                        <div class="calc-out" id="lg-e-out"></div>
+                    </div>
+
+                    <div id="lg-arg" hidden>
+                        <label class="area-label" for="lg-prem">Premissas (uma por linha)</label>
+                        <textarea id="lg-prem" class="calc-area" rows="3" spellcheck="false">p → q
+q → r</textarea>
+                        <div class="calc-grid lg-grid">
+                            <label>Conclusão <input type="text" id="lg-conc" value="p → r" spellcheck="false" autocomplete="off"></label>
+                        </div>
+                        <p class="r3-exemplos">Exemplos:
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a1">Modus ponens</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a2">Silogismo hipotético</button>
+                            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a3">Falácia (afirmar o consequente)</button>
+                        </p>
+                        <div class="calc-out" id="lg-a-out"></div>
+                    </div>
                 </div>
             </section>
 
@@ -924,6 +1211,7 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                     <span class="badge">Tutorial</span>
                     <h2>Tutorial de Matemática do MathAcs</h2>
                     <p class="lead">Cada capítulo traz o <strong>conceito</strong>, o <strong>desenvolvimento teórico</strong>, as <strong>fórmulas</strong>, um <strong>exemplo</strong> e <strong>onde usar no MathAcs</strong>. No fim há exercícios resolvidos.</p>
+                    <p><strong>Trilha de matemática do MathAcs:</strong> este tutorial cobre operações, equações, sistemas, interpolação, bases e unidades. Os outros assuntos têm tutorial próprio, junto da ferramenta correspondente: <a href="#tutorial-regra3">Razão, Proporção e Regra de Três</a> · <a href="#tutorial-estatistica">Estatística e Probabilidade</a> · <a href="#tutorial-financeira">Matemática Financeira</a> · <a href="#tutorial-logica">Lógica</a>.</p>
 
                     <nav class="tut-toc" aria-label="Capítulos">
                         <a href="#tutorial" data-ir="tut-operacoes">1. Potência, raiz, logaritmo, MDC e MMC</a>
@@ -952,7 +1240,7 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         <h4>Exemplo</h4>
                         <p>mdc(84, 36): 84 = 36·2 + 12; 36 = 12·3 + 0 → mdc = 12 e mmc = 84·36/12 = 252. log₂ 1024 = ln 1024 / ln 2 = 10. ³√27 = 27<sup>1/3</sup> = 3.</p>
                         <h4>Porcentagem</h4>
-                        <p>“a% de b” = a·b/100 (a operação do n7). “a é quantos % de b” = a/b·100. A <strong>variação percentual</strong> de a para b é (b − a)/a·100.</p>
+                        <p>“a% de b” = a·b/100 (a operação do n7). “a é quantos % de b” = a/b·100. A <strong>variação percentual</strong> de a para b é (b − a)/a·100. Porcentagem é uma razão de consequente 100 — veja <a href="#tutorial-regra3">Razão, Proporção e Regra de Três</a>.</p>
                         <h4>No MathAcs</h4>
                         <p>Página <a href="#operacoes">Operações</a> (todas as contas com a e b de uma vez, com o passo a passo do MDC) e a <a href="#calculadora">Calculadora</a> (<code>raiz(n; x)</code>, <code>log(a; b)</code>, <code>mdc(a; b)</code>, <code>mmc(a; b)</code>).</p>
                     </article>
@@ -1833,6 +2121,533 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                 </div>
             </section>
 
+            <!-- ==================== Tutorial de Razão, Proporção e Regra de Três ==================== -->
+            <section class="page tutorial" id="page-tutorial-regra3" style="--accent:#d946ef" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Razão, Proporção e Regra de Três</h2>
+                    <p class="lead">Do conceito de <strong>razão</strong> às <strong>proporções</strong> e suas propriedades, <strong>grandezas diretamente e inversamente proporcionais</strong>, <strong>divisão proporcional</strong> e regra de sociedade, regra de três <strong>simples</strong> e <strong>composta</strong> (pelo método das setas e pelo de causa e efeito), porcentagem e escalas — para resolver no papel e conferir na ferramenta <a href="#regra3">Razão, proporção e regra de três</a>. Faz parte da trilha de matemática do MathAcs: veja também o <a href="#tutorial">Tutorial de Matemática</a> e o de <a href="#tutorial-financeira">Matemática Financeira</a>.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-regra3" data-ir="tr-razao">1. Razão</a>
+                        <a href="#tutorial-regra3" data-ir="tr-proporcao">2. Proporção e suas propriedades</a>
+                        <a href="#tutorial-regra3" data-ir="tr-grandezas">3. Grandezas diretas e inversas</a>
+                        <a href="#tutorial-regra3" data-ir="tr-divisao">4. Divisão proporcional e regra de sociedade</a>
+                        <a href="#tutorial-regra3" data-ir="tr-simples">5. Regra de três simples</a>
+                        <a href="#tutorial-regra3" data-ir="tr-composta">6. Regra de três composta (setas)</a>
+                        <a href="#tutorial-regra3" data-ir="tr-causa">7. Método de causa e efeito</a>
+                        <a href="#tutorial-regra3" data-ir="tr-porcentagem">8. Porcentagem e escalas</a>
+                        <a href="#tutorial-regra3" data-ir="tr-cuidados">9. Cuidados e pegadinhas</a>
+                        <a href="#tutorial-regra3" data-ir="tr-app">10. No MathAcs</a>
+                        <a href="#tutorial-regra3" data-ir="tr-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="tr-razao">
+                        <h3>1. Razão</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Razão</strong> de a para b (com b ≠ 0) é o quociente <strong>a/b</strong>, também escrito <strong>a : b</strong> — lê-se “a para b” ou “a está para b”. Ela <strong>compara</strong> duas quantidades dizendo quantas vezes uma cabe na outra. O primeiro termo (a) é o <strong>antecedente</strong>; o segundo (b), o <strong>consequente</strong>.</p>
+                        <div class="tut-formula">razão de a para b = a/b = a : b &nbsp;|&nbsp; a = antecedente, b = consequente (b ≠ 0)</div>
+                        <h4>Exemplo</h4>
+                        <p>Numa turma há 12 meninas e 18 meninos.</p>
+                        <ul>
+                            <li>Meninas para meninos: 12/18 = <strong>2/3</strong> — “2 meninas para cada 3 meninos”.</li>
+                            <li>Meninos para meninas: 18/12 = <strong>3/2</strong> — é a <strong>razão inversa</strong> da anterior (troca antecedente e consequente; o produto das duas dá 1).</li>
+                            <li>Meninas para o total: 12/30 = 2/5 = 0,4 = <strong>40%</strong> — a mesma razão pode ser escrita como fração, decimal ou porcentagem.</li>
+                        </ul>
+                        <h4>Razões equivalentes e simplificação</h4>
+                        <p>Multiplicar ou dividir os dois termos pelo mesmo número (≠ 0) não muda a razão: 2/3 = 4/6 = 12/18. Para a forma mais simples, divida pelo <strong>MDC</strong> dos termos (mdc(12, 18) = 6 → 12/18 = 2/3). O MDC sai na página <a href="#operacoes">Operações</a>.</p>
+                        <h4>Unidades</h4>
+                        <p>Entre grandezas da <strong>mesma espécie</strong>, converta para a mesma unidade antes de dividir — e a razão fica <strong>sem unidade</strong>. A razão entre 30 min e 2 h é 30/120 = <strong>1/4</strong> (e não 30/2 = 15). Entre grandezas de <strong>espécies diferentes</strong>, a razão tem unidade e vira uma nova grandeza (km/h, g/cm³, hab/km²).</p>
+                        <h4>Razões especiais</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Razão</th><th>Definição</th><th>Exemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>Escala</td><td>medida no desenho ÷ medida real (mesma unidade)</td><td>2 cm no mapa para 1 km real: 2/100.000 = 1 : 50.000</td></tr>
+                                <tr><td>Velocidade média</td><td>distância ÷ tempo</td><td>360 km em 4,5 h → 80 km/h</td></tr>
+                                <tr><td>Consumo médio</td><td>distância ÷ combustível</td><td>420 km com 35 L → 12 km/L</td></tr>
+                                <tr><td>Densidade</td><td>massa ÷ volume</td><td>540 g em 200 cm³ → 2,7 g/cm³</td></tr>
+                                <tr><td>Densidade demográfica</td><td>habitantes ÷ área</td><td>150.000 hab em 600 km² → 250 hab/km²</td></tr>
+                                <tr><td>Porcentagem</td><td>razão de consequente 100</td><td>18 em 60 → 18/60 = 30/100 = 30%</td></tr>
+                                <tr><td>Probabilidade</td><td>casos favoráveis ÷ casos possíveis</td><td>tirar par num dado: 3/6 = 1/2</td></tr>
+                            </tbody>
+                        </table></div>
+                    </article>
+
+                    <article class="tut" id="tr-proporcao">
+                        <h3>2. Proporção e suas propriedades</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Proporção</strong> é a igualdade entre duas razões: <strong>a/b = c/d</strong> (ou a : b :: c : d), lida “a está para b assim como c está para d”. Os termos <strong>a</strong> e <strong>d</strong> são os <strong>extremos</strong>; <strong>b</strong> e <strong>c</strong>, os <strong>meios</strong>.</p>
+                        <h4>Propriedade fundamental</h4>
+                        <p>Numa proporção, o produto dos <strong>extremos</strong> é igual ao produto dos <strong>meios</strong> — é a famosa “multiplicação em cruz”. Serve para <strong>verificar</strong> se quatro números formam uma proporção e para <strong>achar</strong> um termo desconhecido.</p>
+                        <div class="tut-formula">a/b = c/d &nbsp;⇔&nbsp; a·d = b·c</div>
+                        <ul>
+                            <li>3/4 e 15/20 formam proporção? 3·20 = 60 e 4·15 = 60 → <strong>sim</strong>.</li>
+                            <li>2/3 e 5/7? 2·7 = 14 e 3·5 = 15 → <strong>não</strong>.</li>
+                            <li>3/4 = x/20 → 4·x = 3·20 → x = 60/4 = <strong>15</strong>.</li>
+                        </ul>
+                        <h4>Quarta, terceira e média proporcional</h4>
+                        <ul>
+                            <li><strong>Quarta proporcional</strong> de a, b e c é o x de a/b = c/x → <strong>x = b·c/a</strong>. A de 2, 5 e 8: 2/5 = 8/x → x = <strong>20</strong>. Toda regra de três simples é o cálculo de uma quarta proporcional.</li>
+                            <li><strong>Proporção contínua</strong> é a que tem os meios iguais: a/b = b/c.</li>
+                            <li><strong>Média proporcional</strong> (ou média geométrica) de a e c é o b de a/b = b/c → <strong>b = √(a·c)</strong>. A de 4 e 9: √36 = <strong>6</strong> (4/6 = 6/9).</li>
+                            <li><strong>Terceira proporcional</strong> de a e b é o c de a/b = b/c → <strong>c = b²/a</strong>. A de 4 e 6: 36/4 = <strong>9</strong>.</li>
+                        </ul>
+                        <h4>Outras propriedades (se a/b = c/d)</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Propriedade</th><th>Fórmula</th><th>Uso típico</th></tr></thead>
+                            <tbody>
+                                <tr><td>Soma</td><td>(a + b)/b = (c + d)/d &nbsp;e&nbsp; (a + b)/a = (c + d)/c</td><td>conhecida a soma dos termos de uma razão</td></tr>
+                                <tr><td>Diferença</td><td>(a − b)/b = (c − d)/d &nbsp;e&nbsp; (a − b)/a = (c − d)/c</td><td>conhecida a diferença</td></tr>
+                                <tr><td>Soma dos antecedentes e dos consequentes</td><td>(a + c)/(b + d) = a/b = c/d</td><td>juntar partes; divisão proporcional</td></tr>
+                                <tr><td>Diferença dos antecedentes e dos consequentes</td><td>(a − c)/(b − d) = a/b (b ≠ d)</td><td>conhecida a diferença entre partes</td></tr>
+                                <tr><td>Produto</td><td>(a·c)/(b·d) = a²/b² = c²/d²</td><td>conhecido o produto</td></tr>
+                            </tbody>
+                        </table></div>
+                        <p>Vale também para mais de duas razões — <strong>série de razões iguais</strong> (proporção múltipla):</p>
+                        <div class="tut-formula">a/b = c/d = e/f = k &nbsp;⇒&nbsp; (a + c + e)/(b + d + f) = k</div>
+                        <h4>O truque da constante k</h4>
+                        <p>Quase todo problema de proporção sai escrevendo cada termo como múltiplo de uma constante: se a/b = 3/4, então <strong>a = 3k</strong> e <strong>b = 4k</strong>.</p>
+                        <ul>
+                            <li><strong>Soma:</strong> dois números somam 84 e estão na razão 3/4. 3k + 4k = 84 → k = 12 → <strong>36 e 48</strong>. (Pela propriedade: a/3 = b/4 = (a + b)/7 = 84/7 = 12.)</li>
+                            <li><strong>Diferença:</strong> as idades de pai e filho estão na razão 5/3 e a diferença é 14 anos. 5k − 3k = 14 → k = 7 → <strong>35 e 21 anos</strong>.</li>
+                            <li><strong>Produto:</strong> a/b = 2/3 e a·b = 54. 2k·3k = 6k² = 54 → k = 3 → <strong>a = 6 e b = 9</strong>.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="tr-grandezas">
+                        <h3>3. Grandezas diretamente e inversamente proporcionais</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Grandeza</strong> é tudo o que pode ser medido ou contado: tempo, preço, distância, número de pessoas. Duas grandezas são <strong>dependentes</strong> quando a variação de uma provoca a variação da outra. A pergunta é: <em>de que jeito</em> uma varia com a outra?</p>
+                        <h4>Diretamente proporcionais</h4>
+                        <p>x e y são diretamente proporcionais quando a <strong>razão</strong> entre os valores correspondentes é constante: <strong>y/x = k</strong>, ou seja, <strong>y = k·x</strong>. Multiplicando x por um número, y fica multiplicado <strong>pelo mesmo número</strong> (dobra → dobra, triplica → triplica, cai pela metade → cai pela metade). O <strong>k</strong> é a <strong>constante de proporcionalidade</strong> — o valor de y para cada unidade de x.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Gasolina (L) — x</th><td>1</td><td>2</td><td>5</td><td>10</td></tr></thead>
+                            <tbody><tr><th>Preço (R$) — y</th><td>6</td><td>12</td><td>30</td><td>60</td></tr>
+                            <tr class="r3-rel"><th>y/x</th><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody>
+                        </table></div>
+                        <p>Exemplos: quantidade comprada e preço pago; distância e combustível gasto (com consumo constante); número de máquinas e peças produzidas; perímetro do quadrado e lado.</p>
+                        <h4>Inversamente proporcionais</h4>
+                        <p>x e y são inversamente proporcionais quando o <strong>produto</strong> dos valores correspondentes é constante: <strong>x·y = k</strong>, ou seja, <strong>y = k/x</strong>. Multiplicando x por um número, y fica <strong>dividido</strong> pelo mesmo número (dobra → cai pela metade, triplica → cai a um terço). Dito de outro modo: y é diretamente proporcional a <strong>1/x</strong>.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Velocidade (km/h) — x</th><td>40</td><td>60</td><td>80</td><td>120</td></tr></thead>
+                            <tbody><tr><th>Tempo para 240 km (h) — y</th><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+                            <tr class="r3-rel"><th>x·y</th><td>240</td><td>240</td><td>240</td><td>240</td></tr></tbody>
+                        </table></div>
+                        <p>Exemplos: velocidade e tempo de viagem; número de operários e dias de obra; número de torneiras e tempo para encher um tanque; número de pessoas e a parte de cada uma numa divisão.</p>
+                        <div class="tut-formula">Direta: y₁/x₁ = y₂/x₂ = k &nbsp;(y = k·x) &nbsp;|&nbsp; Inversa: x₁·y₁ = x₂·y₂ = k &nbsp;(y = k/x)</div>
+                        <h4>Os gráficos</h4>
+                        <div class="tut-figs">
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da proporção direta: uma reta que sai da origem">
+                                    <line class="fig-eixo" x1="10" y1="110" x2="222" y2="110"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                                    <path class="fig-curva" d="M10 110 L205 22"/>
+                                    <text x="16" y="20">y</text><text x="210" y="104">x</text>
+                                </svg>
+                                <figcaption><strong>Direta</strong> (y = k·x): <strong>reta que passa pela origem</strong>; k é a inclinação.</figcaption>
+                            </figure>
+                            <figure class="tut-fig">
+                                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da proporção inversa: um ramo de hipérbole que se aproxima dos eixos sem tocá-los">
+                                    <line class="fig-eixo" x1="10" y1="110" x2="222" y2="110"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                                    <polyline class="fig-curva" points="26,10 30,30 40,56.7 50,70 70,83.3 90,90 130,96.7 170,100 215,102.2"/>
+                                    <text x="34" y="20">y</text><text x="210" y="94">x</text>
+                                </svg>
+                                <figcaption><strong>Inversa</strong> (y = k/x): <strong>ramo de hipérbole</strong>; chega perto dos eixos, mas nunca os toca.</figcaption>
+                            </figure>
+                        </div>
+                        <h4>Como decidir</h4>
+                        <ol>
+                            <li><strong>Com uma tabela de valores:</strong> calcule y/x e x·y em cada coluna. Se a razão é sempre a mesma, é direta; se o produto é sempre o mesmo, é inversa; se nenhum dos dois, <strong>não é proporcional</strong>.</li>
+                            <li><strong>Sem tabela:</strong> pergunte <em>“se esta grandeza dobrar, a outra dobra ou cai pela metade?”</em> — o <strong>teste do dobro</strong>, que é mais seguro do que só “aumenta ou diminui”.</li>
+                        </ol>
+                        <h4>Cuidado: variar junto não é ser proporcional</h4>
+                        <ul>
+                            <li><strong>“Aumentar junto” não basta para ser direta.</strong> A corrida de táxi (R$ 5 de bandeirada + R$ 3 por km) aumenta com a distância, mas 2 km custam R$ 11 e 4 km custam R$ 17, não R$ 22. É uma função afim y = a·x + b com b ≠ 0: o gráfico é uma reta que <strong>não</strong> passa pela origem.</li>
+                            <li><strong>“Uma aumenta e a outra diminui” não basta para ser inversa.</strong> Um crédito de R$ 20 no celular, gastando R$ 0,50 por minuto: o saldo diminui conforme os minutos aumentam, mas o produto minutos × saldo não é constante (10 min → R$ 15; 20 min → R$ 10).</li>
+                            <li><strong>Potências não são proporção simples.</strong> Dobrando o lado do quadrado, a área quadruplica: a área é proporcional ao <strong>quadrado</strong> do lado (A = l²), não ao lado.</li>
+                        </ul>
+                        <h4>Grandeza proporcional a várias outras</h4>
+                        <p>Quando y é diretamente proporcional a x e inversamente proporcional a z (cada comparação feita com as demais fixas), as relações se multiplicam:</p>
+                        <div class="tut-formula">y = k · x / z &nbsp;⇔&nbsp; y·z / x = constante</div>
+                        <p>Exemplo: o tempo T de uma obra é diretamente proporcional ao tamanho M da obra e inversamente proporcional ao número O de operários: T = k·M/O. É exatamente essa ideia que sustenta a <strong>regra de três composta</strong> (capítulo 6): cada grandeza entra com a sua razão, direta ou invertida, e as razões se multiplicam.</p>
+                    </article>
+
+                    <article class="tut" id="tr-divisao">
+                        <h3>4. Divisão proporcional e regra de sociedade</h3>
+                        <h4>Partes diretamente proporcionais</h4>
+                        <p>Dividir N em partes diretamente proporcionais a a, b e c é achar x, y e z com x/a = y/b = z/c = k e x + y + z = N. Pela série de razões iguais, <strong>k = N/(a + b + c)</strong>, e cada parte é o seu número vezes k.</p>
+                        <div class="tut-formula">x = a·k, &nbsp;y = b·k, &nbsp;z = c·k &nbsp;com&nbsp; k = N/(a + b + c)</div>
+                        <p>Exemplo: dividir 360 em partes diretamente proporcionais a 2, 3 e 4. k = 360/9 = 40 → <strong>80, 120 e 160</strong>.</p>
+                        <h4>Partes inversamente proporcionais</h4>
+                        <p>Ser inversamente proporcional a a, b e c é ser diretamente proporcional a <strong>1/a, 1/b e 1/c</strong>. Para evitar frações, multiplique os inversos pelo MMC dos números.</p>
+                        <p>Exemplo: dividir 390 em partes inversamente proporcionais a 2, 3 e 4. Inversos: 1/2, 1/3, 1/4; × 12 (o MMC) → 6, 4 e 3, que somam 13. k = 390/13 = 30 → <strong>180, 120 e 90</strong>. Conferência: 180·2 = 120·3 = 90·4 = 360 (o produto é constante, como deve ser na inversa).</p>
+                        <h4>Divisão composta</h4>
+                        <p>Se as partes devem ser proporcionais a mais de um critério, <strong>multiplique</strong> os fatores de cada pessoa: direto entra como está, inverso entra dividindo.</p>
+                        <p>Exemplo: um bônus de R$ 3.600 é dividido entre A, B e C de forma diretamente proporcional ao número de filhos (2, 3 e 5) e inversamente proporcional ao número de faltas (4, 2 e 5). Fatores: 2/4, 3/2 e 5/5 = 1/2, 3/2 e 1; × 2 → 1, 3 e 2 (soma 6). k = 3.600/6 = 600 → <strong>A: R$ 600, B: R$ 1.800, C: R$ 1.200</strong>.</p>
+                        <h4>Regra de sociedade</h4>
+                        <p>Numa sociedade, o lucro (ou o prejuízo) é dividido em partes diretamente proporcionais ao <strong>capital × tempo</strong> de cada sócio. Se os tempos são iguais, basta o capital.</p>
+                        <p>Exemplo: A investiu R$ 20.000 por 12 meses e B investiu R$ 30.000 por 6 meses; o lucro foi de R$ 14.000. Pesos: 20.000·12 = 240.000 e 30.000·6 = 180.000, na razão 4 : 3. k = 14.000/7 = 2.000 → <strong>A: R$ 8.000 e B: R$ 6.000</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tr-simples">
+                        <h3>5. Regra de três simples</h3>
+                        <h4>Conceito</h4>
+                        <p>Duas grandezas proporcionais, três valores conhecidos e um desconhecido (x). Daí o nome: com <strong>três</strong> valores achamos o quarto — é o cálculo de uma <strong>quarta proporcional</strong> (capítulo 2).</p>
+                        <h4>Método em 4 passos</h4>
+                        <ol>
+                            <li>Monte uma <strong>tabela</strong>: cada grandeza numa coluna (na mesma unidade), cada situação numa linha.</li>
+                            <li>Ponha uma <strong>seta</strong> na coluna do x (por costume, para baixo ↓).</li>
+                            <li>Compare a outra grandeza com a do x: se for <strong>direta</strong>, seta no mesmo sentido (↓); se for <strong>inversa</strong>, seta no sentido oposto (↑).</li>
+                            <li>Escreva a proporção seguindo as setas — na inversa, <strong>inverta</strong> a razão — e multiplique em cruz.</li>
+                        </ol>
+                        <div class="tut-formula">Direta: A₁/A₂ = B₁/x ⇒ x = B₁·A₂/A₁ &nbsp;|&nbsp; Inversa: A₂/A₁ = B₁/x ⇒ x = A₁·B₁/A₂</div>
+                        <h4>Exemplo — direta</h4>
+                        <p>3 kg de carne custam R$ 18. Quanto custam 5 kg? Mais carne, mais dinheiro → direta. 3/5 = 18/x → 3x = 90 → <strong>x = R$ 30</strong>.</p>
+                        <div class="mat-wrap"><table class="prob-table r3-tab">
+                            <thead><tr><th></th><th>Carne (kg) <span class="r3-seta">↓</span></th><th>Preço (R$) <span class="r3-seta">↓</span></th></tr></thead>
+                            <tbody><tr><td>Situação 1</td><td>3</td><td>18</td></tr><tr><td>Situação 2</td><td>5</td><td>x</td></tr></tbody>
+                        </table></div>
+                        <h4>Exemplo — inversa</h4>
+                        <p>6 operários fazem um serviço em 10 dias. Em quantos dias 4 operários fazem o mesmo serviço? Menos operários, mais dias → inversa. Invertendo: 4/6 = 10/x → 4x = 60 → <strong>x = 15 dias</strong>. Atalho da inversa: o produto é constante — 6·10 = 4·x.</p>
+                        <div class="mat-wrap"><table class="prob-table r3-tab">
+                            <thead><tr><th></th><th>Operários <span class="r3-seta">↑</span></th><th>Dias <span class="r3-seta">↓</span></th></tr></thead>
+                            <tbody><tr><td>Situação 1</td><td>6</td><td>10</td></tr><tr><td>Situação 2</td><td>4</td><td>x</td></tr></tbody>
+                        </table></div>
+                        <h4>Atalho: redução à unidade</h4>
+                        <p>Outra forma de pensar a direta é achar primeiro o valor de <strong>1 unidade</strong> (a constante k): 3 kg custam R$ 18 → 1 kg custa R$ 6 → 5 kg custam <strong>R$ 30</strong>. Na inversa, ache o “total de trabalho” (o produto): 6 operários × 10 dias = 60 dias-operário → 60/4 = <strong>15 dias</strong>.</p>
+                        <h4>Sem ferramenta: conferência rápida</h4>
+                        <p>Antes de calcular, estime: se a resposta deve <em>aumentar</em> (5 kg &gt; 3 kg ⇒ preço maior que 18), o x tem de sair maior que o valor conhecido. Se sair menor, a relação foi trocada.</p>
+                    </article>
+
+                    <article class="tut" id="tr-composta">
+                        <h3>6. Regra de três composta (método das setas)</h3>
+                        <h4>Conceito</h4>
+                        <p>Três ou mais grandezas ao mesmo tempo. O segredo é comparar <strong>cada grandeza com a do x, uma de cada vez</strong>, imaginando as outras fixas — é a grandeza proporcional a várias outras do capítulo 3.</p>
+                        <h4>Método</h4>
+                        <ol>
+                            <li>Tabela com todas as grandezas (colunas) e as duas situações (linhas).</li>
+                            <li>Seta ↓ na coluna do x.</li>
+                            <li>Para cada outra grandeza: direta → ↓; inversa → ↑.</li>
+                            <li>A razão do x é igual ao <strong>produto</strong> das outras razões, invertendo as que têm seta ↑.</li>
+                        </ol>
+                        <div class="tut-formula">x₁/x = (razão 1)·(razão 2)·… &nbsp;⇔&nbsp; x = x₁ · Π (direta: valor₂/valor₁ · inversa: valor₁/valor₂)</div>
+                        <h4>Exemplo</h4>
+                        <p>5 pedreiros constroem 40 m de muro em 8 dias. Em quantos dias 4 pedreiros constroem 60 m?</p>
+                        <div class="mat-wrap"><table class="prob-table r3-tab">
+                            <thead><tr><th></th><th>Pedreiros <span class="r3-seta">↑</span></th><th>Muro (m) <span class="r3-seta">↓</span></th><th>Dias <span class="r3-seta">↓</span></th></tr></thead>
+                            <tbody><tr><td>Situação 1</td><td>5</td><td>40</td><td>8</td></tr><tr><td>Situação 2</td><td>4</td><td>60</td><td>x</td></tr></tbody>
+                        </table></div>
+                        <ul>
+                            <li>Pedreiros × dias: menos pedreiros, mais dias → <strong>inversa</strong> (inverte: 4/5).</li>
+                            <li>Muro × dias: mais muro, mais dias → <strong>direta</strong> (fica: 40/60).</li>
+                        </ul>
+                        <p>8/x = (4/5)·(40/60) = 160/300 = 8/15 → <strong>x = 15 dias</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tr-causa">
+                        <h3>7. Método de causa e efeito (sem setas)</h3>
+                        <h4>Conceito</h4>
+                        <p>Separe as grandezas em dois grupos: a <strong>causa</strong> (quem faz o trabalho: pessoas, máquinas, horas por dia, dias, eficiência) e o <strong>efeito</strong> (o que é produzido: peças, metros, casas — ou a dificuldade do serviço). A causa de uma situação vezes o efeito da outra são iguais:</p>
+                        <div class="tut-formula">(causas da situação 1) × (efeitos da situação 2) = (causas da situação 2) × (efeitos da situação 1)</div>
+                        <p>A vantagem é que não é preciso decidir quem é direta ou inversa: basta classificar cada grandeza. No fundo é a proporção causa/efeito = constante.</p>
+                        <h4>Exemplo</h4>
+                        <p>Mesmo problema dos pedreiros: causa = pedreiros × dias; efeito = metros. 5·8·60 = 4·x·40 → 2.400 = 160x → <strong>x = 15 dias</strong>.</p>
+                        <h4>Outro exemplo</h4>
+                        <p>10 operários, trabalhando 6 h por dia, constroem 2 casas em 12 dias. Em quantos dias 8 operários, trabalhando 9 h por dia, constroem 3 casas? Causa: operários × horas × dias; efeito: casas. 10·6·12·3 = 8·9·x·2 → 2.160 = 144x → <strong>x = 15 dias</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tr-porcentagem">
+                        <h3>8. Porcentagem e escalas com regra de três</h3>
+                        <h4>Porcentagem</h4>
+                        <p>Porcentagem é uma razão de consequente 100: o <strong>total</strong> corresponde a <strong>100%</strong>. Toda conta de porcentagem é uma regra de três direta.</p>
+                        <ul>
+                            <li>30% de 250: 100% → 250, 30% → x ⇒ x = 250·30/100 = <strong>75</strong>.</li>
+                            <li>45 é quantos % de 180? 180 → 100%, 45 → x ⇒ x = 45·100/180 = <strong>25%</strong>.</li>
+                            <li>Depois de um desconto de 20%, um produto custa R$ 64. Preço original: 80% → 64, 100% → x ⇒ x = <strong>R$ 80</strong> (e não 64 + 20%, que daria 76,80).</li>
+                        </ul>
+                        <h4>Escalas</h4>
+                        <p>Escala 1:50.000 quer dizer que 1 cm no mapa equivale a 50.000 cm (500 m) no real. 3 cm no mapa → 3·50.000 = 150.000 cm = <strong>1,5 km</strong>.</p>
+                        <p><strong>Atenção às áreas e volumes:</strong> a escala vale para comprimentos. Se o comprimento está na escala 1 : n, a <strong>área</strong> fica na escala 1 : n² e o <strong>volume</strong> na escala 1 : n³. Numa planta 1 : 100, 1 cm² do desenho é 10.000 cm² = 1 m² real.</p>
+                        <h4>Na matemática financeira</h4>
+                        <p>Juros simples são uma regra de três direta com o tempo (o dobro do prazo dá o dobro dos juros); juros compostos <strong>não</strong> são. Para eles, use a <a href="#financeira">Matemática financeira</a> e o <a href="#tutorial-financeira">tutorial</a>.</p>
+                    </article>
+
+                    <article class="tut" id="tr-cuidados">
+                        <h3>9. Cuidados e pegadinhas</h3>
+                        <ul>
+                            <li><strong>Mesma unidade</strong> em cada coluna: horas com horas, minutos com minutos (4 h 20 min = 260 min).</li>
+                            <li><strong>Ordem da razão</strong>: “razão de a para b” é a/b, não b/a.</li>
+                            <li><strong>Compare sempre com a coluna do x</strong>, nunca as outras grandezas entre si.</li>
+                            <li><strong>Eficiência ou rendimento</strong> (máquina 20% mais rápida = 1,2) entra como causa: mais eficiência, menos tempo (inversa com o tempo) e mais produção (direta com a produção).</li>
+                            <li><strong>Dificuldade</strong> do serviço entra como efeito: serviço mais difícil, mais tempo.</li>
+                            <li><strong>Resposta inteira</strong>: se der 7,5 operários, são necessários 8. Se der 7,5 dias, são 7 dias e meio.</li>
+                            <li><strong>Nem tudo é proporcional</strong>: idade e altura, lado e área, tarifa com valor fixo — aí não se usa regra de três (capítulo 3).</li>
+                            <li><strong>Aumentos e descontos sucessivos</strong> não se somam: +10% e depois −10% dá ×1,1·0,9 = ×0,99, ou seja, −1%.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="tr-app">
+                        <h3>10. No MathAcs</h3>
+                        <p>A ferramenta <a href="#regra3">Razão, proporção e regra de três</a> tem quatro abas:</p>
+                        <ul>
+                            <li><strong>Razão e proporção</strong>: simplifica uma razão (com o MDC) e mostra decimal, porcentagem e razão inversa; resolve a proporção a/b = c/d deixando vazio (ou com x) o termo procurado — ou verifica, com os quatro preenchidos, se é proporção; calcula a média e a terceira proporcional; e acha dois números conhecendo a razão e a soma, a diferença ou o produto.</li>
+                            <li><strong>Simples</strong>: dê nome às duas grandezas, informe A₁, B₁ e A₂ e escolha direta ou inversa. Mostra a tabela com as setas, a proporção, a multiplicação em cruz, a constante de proporcionalidade e o resultado que daria com a outra relação — para você conferir se escolheu a certa. Serve também para achar a quarta proporcional e fazer contas de porcentagem e escala.</li>
+                            <li><strong>Composta</strong>: de 1 a 4 grandezas além da procurada, cada uma com a sua relação. Mostra a tabela, a proporção montada, o efeito de cada grandeza no resultado (× fator) e a conta final.</li>
+                            <li><strong>Divisão proporcional</strong>: divide um total em 2 a 6 partes, direta ou inversamente proporcionais a um critério — ou a dois, como filhos e faltas, ou capital × tempo na regra de sociedade. Mostra os fatores, os pesos inteiros, a constante k e a conferência.</li>
+                        </ul>
+                        <p>As contas são feitas com <strong>frações exatas</strong>: quando a divisão não termina, aparece a fração e a aproximação (ex.: 10/3 ≈ 3,333333). Aceita decimais com vírgula e frações (2,5 ou 5/2). Para conferir um MDC ou MMC à parte, use <a href="#operacoes">Operações</a>.</p>
+                    </article>
+
+                    <article class="tut" id="tr-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <h4>Razão e proporção</h4>
+                        <details><summary>1. Numa prova de 40 questões, Ana acertou 28. Qual a razão entre acertos e erros? E entre acertos e o total?</summary><p>Erros: 40 − 28 = 12. Acertos/erros = 28/12 = <strong>7/3</strong> (7 acertos para cada 3 erros). Acertos/total = 28/40 = 7/10 = <strong>70%</strong>.</p></details>
+                        <details><summary>2. Qual a razão entre 45 minutos e 2 horas?</summary><p>Mesma unidade: 2 h = 120 min. 45/120 = <strong>3/8</strong> (dividindo pelo mdc 15).</p></details>
+                        <details><summary>3. Os números 6, 9, 10 e 15 formam, nessa ordem, uma proporção?</summary><p>6/9 = 10/15? Extremos: 6·15 = 90; meios: 9·10 = 90 → <strong>sim</strong> (as duas razões valem 2/3).</p></details>
+                        <details><summary>4. Calcule a média proporcional de 3 e 27 e a terceira proporcional de 3 e 9.</summary><p>Média proporcional: √(3·27) = √81 = <strong>9</strong>. Terceira proporcional: 9²/3 = <strong>27</strong> (3/9 = 9/27).</p></details>
+                        <details><summary>5. Dois números somam 72 e estão na razão 5/7. Quais são?</summary><p>5k + 7k = 72 → k = 6 → <strong>30 e 42</strong>.</p></details>
+                        <details><summary>6. A razão entre dois números é 4/9 e o produto deles é 144. Quais são?</summary><p>4k·9k = 36k² = 144 → k² = 4 → k = 2 → <strong>8 e 18</strong>.</p></details>
+                        <h4>Grandezas proporcionais</h4>
+                        <details><summary>7. Na tabela x = 1, 2, 3, 4 e y = 5, 8, 11, 14, as grandezas são proporcionais?</summary><p>y/x = 5; 4; 3,67; 3,5 — a razão não é constante. x·y = 5; 16; 33; 56 — o produto também não. <strong>Não são proporcionais</strong>: y = 3x + 2 (função afim, o gráfico não passa pela origem).</p></details>
+                        <details><summary>8. y é inversamente proporcional a x. Quando x = 4, y = 15. Quanto vale y quando x = 6?</summary><p>k = x·y = 4·15 = 60 → y = 60/6 = <strong>10</strong>.</p></details>
+                        <details><summary>9. y é diretamente proporcional a x e inversamente proporcional a z. Com x = 6 e z = 3, y = 10. Quanto vale y com x = 9 e z = 5?</summary><p>y = k·x/z → 10 = k·6/3 → k = 5. Então y = 5·9/5 = <strong>9</strong>.</p></details>
+                        <h4>Divisão proporcional</h4>
+                        <details><summary>10. Divida R$ 2.700 entre três irmãos em partes diretamente proporcionais às idades 4, 5 e 9 anos.</summary><p>k = 2.700/(4 + 5 + 9) = 2.700/18 = 150 → <strong>R$ 600, R$ 750 e R$ 1.350</strong>.</p></details>
+                        <details><summary>11. Divida 540 em partes inversamente proporcionais a 3 e 6.</summary><p>Inversos: 1/3 e 1/6; × 6 → 2 e 1 (soma 3). k = 540/3 = 180 → <strong>360 e 180</strong>. Conferência: 360·3 = 180·6 = 1.080.</p></details>
+                        <details><summary>12. Três sócios entraram com R$ 10.000, R$ 15.000 e R$ 25.000 pelo mesmo tempo. Como dividir um lucro de R$ 20.000?</summary><p>Proporcional aos capitais 10 : 15 : 25 = 2 : 3 : 5 (soma 10). k = 20.000/10 = 2.000 → <strong>R$ 4.000, R$ 6.000 e R$ 10.000</strong>.</p></details>
+                        <h4>Regra de três</h4>
+                        <details><summary>13. Um carro consome 12 L de combustível a cada 150 km. Quantos litros consome em 400 km?</summary><p>Direta (mais km, mais litros): 150/400 = 12/x → x = 12·400/150 = <strong>32 L</strong>.</p></details>
+                        <details><summary>14. Oito torneiras iguais enchem um tanque em 15 h. Em quanto tempo 12 torneiras enchem o mesmo tanque?</summary><p>Inversa (mais torneiras, menos tempo): 8·15 = 12·x → x = <strong>10 h</strong>.</p></details>
+                        <details><summary>15. Uma receita para 6 pessoas leva 450 g de farinha. Quanto usar para 10 pessoas?</summary><p>Direta: x = 450·10/6 = <strong>750 g</strong>.</p></details>
+                        <details><summary>16. A 90 km/h uma viagem dura 4 h 20 min. Quanto dura a 100 km/h?</summary><p>Em minutos: 4 h 20 min = 260 min. Inversa: 90·260 = 100·x → x = 234 min = <strong>3 h 54 min</strong>.</p></details>
+                        <details><summary>17. 12 costureiras fazem 360 camisas em 5 dias. Quantas camisas 9 costureiras fazem em 8 dias?</summary><p>Camisas é o x. Costureiras: direta; dias: direta. x = 360·(9/12)·(8/5) = 360·0,75·1,6 = <strong>432 camisas</strong>.</p></details>
+                        <details><summary>18. 4 máquinas, trabalhando 6 h por dia, produzem 1.200 peças em 5 dias. Em quantos dias 3 máquinas, trabalhando 8 h por dia, produzem 1.800 peças?</summary><p>Dias é o x. Máquinas: inversa (× 4/3); horas por dia: inversa (× 6/8); peças: direta (× 1.800/1.200). x = 5·(4/3)·(6/8)·(3/2) = <strong>7,5 dias</strong>. Por causa e efeito: 4·6·5·1.800 = 3·8·x·1.200 → 216.000 = 28.800x → x = 7,5.</p></details>
+                        <details><summary>19. Se 3 gatos comem 3 ratos em 3 minutos, quantos gatos comem 100 ratos em 100 minutos?</summary><p>Gatos é o x. Ratos: direta (mais ratos, mais gatos: × 100/3); minutos: inversa (mais tempo, menos gatos: × 3/100). x = 3·(100/3)·(3/100) = <strong>3 gatos</strong> — cada gato come 1 rato a cada 3 minutos.</p></details>
+                        <h4>Porcentagem e escalas</h4>
+                        <details><summary>20. Num mapa de escala 1:250.000, duas cidades estão a 6 cm. Qual a distância real?</summary><p>6·250.000 = 1.500.000 cm = <strong>15 km</strong>.</p></details>
+                        <details><summary>21. Numa planta na escala 1:50, uma sala mede 8 cm × 6 cm. Quais as medidas e a área reais?</summary><p>8·50 = 400 cm = 4 m e 6·50 = 300 cm = 3 m → área real <strong>12 m²</strong>. Pela escala de área (1 : 50² = 1 : 2.500): 48 cm²·2.500 = 120.000 cm² = 12 m².</p></details>
+                        <details><summary>22. Depois de um aumento de 12%, um produto passou a custar R$ 168. Quanto custava antes?</summary><p>112% → 168; 100% → x ⇒ x = 168·100/112 = <strong>R$ 150</strong>.</p></details>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== Tutorial de Lógica ==================== -->
+            <section class="page tutorial" id="page-tutorial-logica" style="--accent:#0ea5e9" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Lógica</h2>
+                    <p class="lead">Proposições, conectivos, tabelas-verdade, equivalências, negações, argumentos e quantificadores — com as técnicas para resolver <strong>no papel</strong>, como nas provas de concursos, e como conferir tudo na ferramenta <a href="#logica">Lógica proposicional</a>.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-logica" data-ir="tl-proposicoes">1. Proposições</a>
+                        <a href="#tutorial-logica" data-ir="tl-conectivos">2. Conectivos</a>
+                        <a href="#tutorial-logica" data-ir="tl-tabela">3. Construindo a tabela-verdade</a>
+                        <a href="#tutorial-logica" data-ir="tl-tauto">4. Tautologia, contradição e contingência</a>
+                        <a href="#tutorial-logica" data-ir="tl-equiv">5. Equivalências lógicas</a>
+                        <a href="#tutorial-logica" data-ir="tl-negacao">6. Negação de proposições</a>
+                        <a href="#tutorial-logica" data-ir="tl-argumentos">7. Argumentos: válidos e falácias</a>
+                        <a href="#tutorial-logica" data-ir="tl-quant">8. Quantificadores e diagramas</a>
+                        <a href="#tutorial-logica" data-ir="tl-papel">9. Resolvendo sem ferramenta</a>
+                        <a href="#tutorial-logica" data-ir="tl-app">10. Com a ferramenta do MathAcs</a>
+                        <a href="#tutorial-logica" data-ir="tl-exercicios">Exercícios resolvidos</a>
+                    </nav>
+
+                    <article class="tut" id="tl-proposicoes">
+                        <h3>1. Proposições</h3>
+                        <h4>Conceito</h4>
+                        <p><strong>Proposição</strong> é uma frase declarativa à qual se pode atribuir um, e só um, valor lógico: <strong>verdadeiro (V)</strong> ou <strong>falso (F)</strong>. Vale o princípio da não contradição (não é V e F ao mesmo tempo) e o do terceiro excluído (ou é V ou é F, não há terceira opção).</p>
+                        <ul>
+                            <li>São proposições: “Salvador é a capital da Bahia” (V), “2 + 2 = 5” (F).</li>
+                            <li><strong>Não</strong> são: perguntas (“Que horas são?”), exclamações (“Que belo dia!”), ordens (“Estude!”), sentenças abertas (“x + 2 = 5”, “Ele é médico” — depende de quem é x ou ele) e paradoxos (“Esta frase é falsa”).</li>
+                        </ul>
+                        <p>Proposições <strong>simples</strong> são representadas por letras (p, q, r…). As <strong>compostas</strong> são formadas por simples ligadas por <strong>conectivos</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tl-conectivos">
+                        <h3>2. Conectivos</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Conectivo</th><th>Símbolo</th><th>Leitura</th><th>É verdadeira quando…</th></tr></thead>
+                            <tbody>
+                                <tr><td>Negação</td><td>¬p (~p)</td><td>não p; não é verdade que p</td><td>p é falsa (inverte o valor)</td></tr>
+                                <tr><td>Conjunção</td><td>p ∧ q</td><td>p e q; p, mas q; p, porém q</td><td>as duas são V (basta uma F para ser F)</td></tr>
+                                <tr><td>Disjunção inclusiva</td><td>p ∨ q</td><td>p ou q</td><td>pelo menos uma é V (só é F se as duas forem F)</td></tr>
+                                <tr><td>Disjunção exclusiva</td><td>p ⊻ q</td><td>ou p ou q (mas não ambos)</td><td>exatamente uma é V (valores diferentes)</td></tr>
+                                <tr><td>Condicional</td><td>p → q</td><td>se p, então q; quando p, q; p implica q</td><td>sempre, <strong>exceto</strong> quando p é V e q é F</td></tr>
+                                <tr><td>Bicondicional</td><td>p ↔ q</td><td>p se e somente se q</td><td>p e q têm o mesmo valor</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Tabela-verdade de todos os conectivos</h4>
+                        <div class="mat-wrap"><table class="prob-table lg-tab">
+                            <thead><tr><th>p</th><th>q</th><th>¬p</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊻ q</th><th>p → q</th><th>p ↔ q</th></tr></thead>
+                            <tbody>
+                                <tr><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                                <tr><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td></tr>
+                                <tr><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td></tr>
+                                <tr><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>A condicional em detalhe</h4>
+                        <p>“Se chover, levo o guarda-chuva” só é <strong>quebrada</strong> se chover (V) e eu não levar (F). Se não chover, a promessa não foi testada — a condicional é V qualquer que seja o resto. Macete: <strong>V → F = F</strong>; o resto é V.</p>
+                        <p>Outras formas de dizer p → q: “q, se p”; “p somente se q”; “p é condição <strong>suficiente</strong> para q”; “q é condição <strong>necessária</strong> para p”; “todo p é q”.</p>
+                    </article>
+
+                    <article class="tut" id="tl-tabela">
+                        <h3>3. Construindo a tabela-verdade</h3>
+                        <h4>Número de linhas</h4>
+                        <p>Com n proposições simples diferentes há <strong>2ⁿ linhas</strong>: 2 proposições → 4 linhas, 3 → 8, 4 → 16.</p>
+                        <h4>Preenchendo as colunas</h4>
+                        <p>Na 1ª coluna, metade V e metade F; na 2ª, alterne em blocos da metade do anterior; na última, V e F alternados. Depois resolva de dentro para fora: primeiro os parênteses e as negações, depois os conectivos na ordem de precedência.</p>
+                        <div class="tut-formula">Ordem (da mais forte para a mais fraca): ¬ &nbsp;→&nbsp; ∧ &nbsp;→&nbsp; ∨ e ⊻ &nbsp;→&nbsp; → &nbsp;→&nbsp; ↔ &nbsp;(na dúvida, use parênteses)</div>
+                        <h4>Exemplo: p ∨ ¬q</h4>
+                        <div class="mat-wrap"><table class="prob-table lg-tab">
+                            <thead><tr><th>p</th><th>q</th><th>¬q</th><th>p ∨ ¬q</th></tr></thead>
+                            <tbody>
+                                <tr><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td></tr>
+                                <tr><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                                <tr><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td></tr>
+                                <tr><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                            </tbody>
+                        </table></div>
+                    </article>
+
+                    <article class="tut" id="tl-tauto">
+                        <h3>4. Tautologia, contradição e contingência</h3>
+                        <ul>
+                            <li><strong>Tautologia</strong>: V em todas as linhas. Ex.: p ∨ ¬p (“chove ou não chove”).</li>
+                            <li><strong>Contradição</strong>: F em todas as linhas. Ex.: p ∧ ¬p (“chove e não chove”).</li>
+                            <li><strong>Contingência</strong>: V em algumas linhas e F em outras. Ex.: p → q.</li>
+                        </ul>
+                        <p>Duas proposições A e B são <strong>equivalentes</strong> (A ≡ B) quando A ↔ B é tautologia — têm a mesma tabela. A <strong>implica logicamente</strong> B (A ⇒ B) quando A → B é tautologia — sempre que A é V, B também é.</p>
+                        <h4>Sem montar a tabela inteira</h4>
+                        <p>Para provar que algo é tautologia, tente torná-lo <strong>falso</strong>. Ex.: p → (q → p) só seria F com p = V e (q → p) = F; mas com p = V, q → p é sempre V. Não há como ser F: é tautologia.</p>
+                    </article>
+
+                    <article class="tut" id="tl-equiv">
+                        <h3>5. Equivalências lógicas</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Nome</th><th>Equivalência</th></tr></thead>
+                            <tbody>
+                                <tr><td>Dupla negação</td><td>¬¬p ≡ p</td></tr>
+                                <tr><td>Comutativas</td><td>p ∧ q ≡ q ∧ p &nbsp;·&nbsp; p ∨ q ≡ q ∨ p</td></tr>
+                                <tr><td>Distributivas</td><td>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) &nbsp;·&nbsp; p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r)</td></tr>
+                                <tr><td>De Morgan</td><td>¬(p ∧ q) ≡ ¬p ∨ ¬q &nbsp;·&nbsp; ¬(p ∨ q) ≡ ¬p ∧ ¬q</td></tr>
+                                <tr><td>Contrapositiva</td><td>p → q ≡ ¬q → ¬p</td></tr>
+                                <tr><td>Condicional como disjunção</td><td>p → q ≡ ¬p ∨ q</td></tr>
+                                <tr><td>Bicondicional</td><td>p ↔ q ≡ (p → q) ∧ (q → p)</td></tr>
+                                <tr><td>Exportação</td><td>(p ∧ q) → r ≡ p → (q → r)</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Exemplo em português</h4>
+                        <p>“Se chove, a rua fica molhada” é equivalente a “Se a rua não está molhada, então não choveu” (contrapositiva) e a “Não chove ou a rua fica molhada”.</p>
+                        <p><strong>Atenção</strong>: a <em>recíproca</em> (q → p: “se a rua está molhada, choveu”) e a <em>inversa</em> (¬p → ¬q: “se não chove, a rua não fica molhada”) <strong>não</strong> são equivalentes a p → q — é a pegadinha mais comum.</p>
+                    </article>
+
+                    <article class="tut" id="tl-negacao">
+                        <h3>6. Negação de proposições</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Proposição</th><th>Negação</th><th>Exemplo</th></tr></thead>
+                            <tbody>
+                                <tr><td>p ∧ q</td><td>¬p ∨ ¬q</td><td>“Estudo e trabalho” → “Não estudo ou não trabalho”</td></tr>
+                                <tr><td>p ∨ q</td><td>¬p ∧ ¬q</td><td>“Vou ao cinema ou ao teatro” → “Não vou ao cinema e não vou ao teatro”</td></tr>
+                                <tr><td>p → q</td><td>p ∧ ¬q</td><td>“Se estudo, passo” → “Estudo e não passo”</td></tr>
+                                <tr><td>p ↔ q</td><td>p ⊻ q</td><td>“Saio se e somente se fizer sol” → “Ou saio ou faz sol”</td></tr>
+                                <tr><td>p ⊻ q</td><td>p ↔ q</td><td>“Ou João ou Maria viaja” → “João viaja se e somente se Maria viaja”</td></tr>
+                                <tr><td>Todo A é B</td><td>Algum A não é B</td><td>“Todo aluno passou” → “Algum aluno não passou”</td></tr>
+                                <tr><td>Algum A é B</td><td>Nenhum A é B</td><td>“Algum gato é preto” → “Nenhum gato é preto”</td></tr>
+                                <tr><td>Nenhum A é B</td><td>Algum A é B</td><td>“Nenhum político é honesto” → “Algum político é honesto”</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Pegadinhas</h4>
+                        <ul>
+                            <li>A negação de “todo” <strong>não</strong> é “nenhum”: basta <em>um</em> contraexemplo.</li>
+                            <li>A negação de uma condicional <strong>não</strong> é outra condicional: é uma conjunção (“e”).</li>
+                            <li>A negação de “João é alto” é “João não é alto” — não “João é baixo” (ele pode ser de altura média).</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="tl-argumentos">
+                        <h3>7. Argumentos: válidos e falácias</h3>
+                        <h4>Conceito</h4>
+                        <p>Um <strong>argumento</strong> é um conjunto de <strong>premissas</strong> P₁, P₂, … que leva a uma <strong>conclusão</strong> C. Ele é <strong>válido</strong> quando, sempre que todas as premissas são V, a conclusão também é V — ou seja, quando (P₁ ∧ P₂ ∧ …) → C é tautologia. A validade depende só da <strong>forma</strong>, não de o conteúdo ser verdadeiro.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                            <thead><tr><th>Forma</th><th>Premissas</th><th>Conclusão</th><th></th></tr></thead>
+                            <tbody>
+                                <tr><td>Modus ponens</td><td>p → q; p</td><td>q</td><td class="ok">válido</td></tr>
+                                <tr><td>Modus tollens</td><td>p → q; ¬q</td><td>¬p</td><td class="ok">válido</td></tr>
+                                <tr><td>Silogismo hipotético</td><td>p → q; q → r</td><td>p → r</td><td class="ok">válido</td></tr>
+                                <tr><td>Silogismo disjuntivo</td><td>p ∨ q; ¬p</td><td>q</td><td class="ok">válido</td></tr>
+                                <tr><td>Dilema construtivo</td><td>p → q; r → s; p ∨ r</td><td>q ∨ s</td><td class="ok">válido</td></tr>
+                                <tr><td>Simplificação / adição</td><td>p ∧ q &nbsp;/&nbsp; p</td><td>p &nbsp;/&nbsp; p ∨ q</td><td class="ok">válido</td></tr>
+                                <tr><td>Afirmar o consequente</td><td>p → q; q</td><td>p</td><td class="calc-err">falácia</td></tr>
+                                <tr><td>Negar o antecedente</td><td>p → q; ¬p</td><td>¬q</td><td class="calc-err">falácia</td></tr>
+                            </tbody>
+                        </table></div>
+                        <h4>Testando no papel: método da conclusão falsa</h4>
+                        <p>Suponha a conclusão <strong>F</strong> e todas as premissas <strong>V</strong>. Se der para preencher sem contradição, achou um contraexemplo: o argumento é <strong>inválido</strong>. Se aparecer uma contradição, é <strong>válido</strong>.</p>
+                        <p>Ex.: “p → q; q; logo p”. Faça p = F (conclusão falsa) e q = V: p → q = V e q = V. Premissas V e conclusão F, sem contradição → <strong>inválido</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tl-quant">
+                        <h3>8. Quantificadores e diagramas lógicos</h3>
+                        <p>Frases com <strong>todo</strong>, <strong>algum</strong> e <strong>nenhum</strong> se resolvem com diagramas (conjuntos):</p>
+                        <ul>
+                            <li><strong>Todo A é B</strong>: o círculo A fica dentro do círculo B.</li>
+                            <li><strong>Algum A é B</strong> (pelo menos um): os círculos se cruzam, e a parte comum tem elemento.</li>
+                            <li><strong>Nenhum A é B</strong>: os círculos ficam separados.</li>
+                            <li><strong>Algum A não é B</strong>: há elemento de A fora de B.</li>
+                        </ul>
+                        <h4>Exemplo</h4>
+                        <p>“Todo médico é estudioso. Algum estudioso é rico. Logo, algum médico é rico.” Desenhe médicos dentro de estudiosos e os ricos cruzando os estudiosos <em>fora</em> dos médicos: as premissas valem e a conclusão não. <strong>Inválido</strong>.</p>
+                        <p>“Todo médico é estudioso. Nenhum estudioso é preguiçoso. Logo, nenhum médico é preguiçoso.” Médicos ficam dentro de estudiosos, que não tocam os preguiçosos: <strong>válido</strong>.</p>
+                    </article>
+
+                    <article class="tut" id="tl-papel">
+                        <h3>9. Resolvendo sem ferramenta (técnica das provas)</h3>
+                        <p>Nas questões em que “todas as afirmações são verdadeiras”, não monte tabela: <strong>comece pela proposição simples</strong> (ou por uma conjunção) e vá propagando os valores.</p>
+                        <ul>
+                            <li><strong>Conjunção V</strong> → as duas partes são V.</li>
+                            <li><strong>Disjunção V</strong> com uma parte F → a outra é V.</li>
+                            <li><strong>Condicional V</strong> com antecedente V → consequente V (modus ponens).</li>
+                            <li><strong>Condicional V</strong> com consequente F → antecedente F (modus tollens).</li>
+                            <li>Condicional V com antecedente F ou consequente V → <strong>não conclui nada</strong> sobre a outra parte.</li>
+                        </ul>
+                        <h4>Exemplo</h4>
+                        <p>São verdadeiras: (1) “Se Ana vai à festa, Bia vai.” (2) “Se Bia vai, Caio não vai.” (3) “Caio vai.”</p>
+                        <ol>
+                            <li>De (3): Caio vai = V, então “Caio não vai” = F.</li>
+                            <li>Em (2), o consequente é F → o antecedente é F: <strong>Bia não vai</strong>.</li>
+                            <li>Em (1), o consequente (“Bia vai”) é F → <strong>Ana não vai</strong>.</li>
+                        </ol>
+                        <h4>Questões de verdade e mentira</h4>
+                        <p>Quando alguém mente e os outros falam a verdade, <strong>suponha</strong> que um deles mente e veja se as falas ficam coerentes; se houver contradição, troque o suspeito. Procure duas falas que se contradizem: uma delas é a mentira.</p>
+                    </article>
+
+                    <article class="tut" id="tl-app">
+                        <h3>10. Com a ferramenta do MathAcs</h3>
+                        <p>Na <a href="#logica">Lógica proposicional</a>, digite com os botões de símbolos ou pelo teclado: <code>~</code> não, <code>^</code> e, <code>v</code> ou, <code>xor</code> ou… ou, <code>-&gt;</code> se… então, <code>&lt;-&gt;</code> se e somente se. Também valem as palavras <code>e</code>, <code>ou</code> e <code>não</code>.</p>
+                        <ul>
+                            <li><strong>Tabela-verdade</strong>: todas as colunas intermediárias, a classificação (tautologia, contradição ou contingência), a negação já “empurrada” pelas leis de De Morgan, a contrapositiva (quando é uma condicional) e a forma normal disjuntiva.</li>
+                            <li><strong>Equivalência</strong>: compara duas proposições linha a linha e diz se são equivalentes, se uma é a negação da outra ou se uma implica a outra.</li>
+                            <li><strong>Argumento</strong>: uma premissa por linha e a conclusão. Destaca em verde as linhas com todas as premissas V e em vermelho os contraexemplos.</li>
+                        </ul>
+                        <p>Dica de estudo: resolva primeiro no papel e use a ferramenta para conferir. Ela aceita até 7 proposições simples (128 linhas).</p>
+                    </article>
+
+                    <article class="tut" id="tl-exercicios">
+                        <h3>Exercícios resolvidos</h3>
+                        <details><summary>1. Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?</summary><p>4 proposições simples: 2⁴ = <strong>16 linhas</strong>.</p></details>
+                        <details><summary>2. Se p é V e q é F, qual o valor de (p → q) ∨ ¬p?</summary><p>p → q = V → F = F; ¬p = F. F ∨ F = <strong>F</strong>.</p></details>
+                        <details><summary>3. Qual a negação de “Se estudo, então passo”?</summary><p>¬(p → q) ≡ p ∧ ¬q: <strong>“Estudo e não passo”</strong>.</p></details>
+                        <details><summary>4. Qual a negação de “Pedro é médico ou Ana é dentista”?</summary><p>De Morgan: <strong>“Pedro não é médico e Ana não é dentista”</strong>.</p></details>
+                        <details><summary>5. Qual frase é equivalente a “Se não chove, vou à praia”?</summary><p>¬p → q ≡ ¬q → p (contrapositiva): <strong>“Se não vou à praia, então chove”</strong>. Também ≡ p ∨ q: “Chove ou vou à praia”.</p></details>
+                        <details><summary>6. Qual a negação de “Todos os alunos passaram”?</summary><p><strong>“Algum aluno não passou”</strong> (pelo menos um). “Nenhum aluno passou” está errado.</p></details>
+                        <details><summary>7. p → (q → p) é tautologia, contradição ou contingência?</summary><p>Só seria F com p = V e q → p = F, mas com p = V a condicional q → p é V. Nunca é F: <strong>tautologia</strong>.</p></details>
+                        <details><summary>8. “Se João estuda, é aprovado. João não foi aprovado. Logo, João não estudou.” É válido?</summary><p>É o <strong>modus tollens</strong> (p → q; ¬q ⊢ ¬p): <strong>válido</strong>.</p></details>
+                        <details><summary>9. “Se chover, a festa é cancelada. A festa foi cancelada. Logo, choveu.” É válido?</summary><p><strong>Inválido</strong>: é a falácia de afirmar o consequente. A festa pode ter sido cancelada por outro motivo (p = F, q = V deixa as premissas V e a conclusão F).</p></details>
+                        <details><summary>10. São verdadeiras: “Se Lia é engenheira, Rui é médico”, “Rui não é médico ou Téo é advogado” e “Téo não é advogado”. O que se conclui?</summary><p>Téo não é advogado (V) → na disjunção, “Téo é advogado” é F, então “Rui não é médico” é V. Na condicional, o consequente “Rui é médico” é F, então o antecedente é F: <strong>Lia não é engenheira e Rui não é médico</strong>.</p></details>
+                    </article>
+                </div>
+            </section>
+
             <!-- ==================== Tutorial de Redação ==================== -->
             <section class="page tutorial" id="page-tutorial-redacao" style="--accent:#f43f5e" hidden>
                 <div class="page-inner wide">
@@ -2252,7 +3067,7 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                     <span class="about-logo" data-logo></span>
                     <span class="badge">Sobre</span>
                     <h2>Sobre o MathAcs</h2>
-                    <p class="lead">Calculadora científica, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
+                    <p class="lead">Calculadora científica, razão, proporção e regra de três, equações, sistemas lineares, interpolação, estatística, probabilidade, matemática financeira, eletricidade básica, bases numéricas, lógica e conversões — em JavaScript, HTML e CSS, sem instalação, direto no navegador do computador ou do celular.</p>
                     <p>
                         O MathAcs reúne a parte matemática do programa <strong>n7</strong>, escrito em Delphi (versão 1.50, 21/03/2006, Salvador-BA):
                         a calculadora, as operações com dois números, a equação do 2º grau pelos coeficientes e pelas raízes,
@@ -2264,7 +3079,9 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
                         médias, dispersão, assimetria, curtose e capacidade do processo), a <strong>Correlação e regressão</strong> e a
                         <strong>Probabilidade</strong> (distribuição normal, garantia e lucro esperado, binomial, Poisson e análise combinatória).
                         Completa o conjunto a <strong>Matemática financeira</strong>: juros, taxas, descontos, prestações, Price, SAC, VPL e TIR,
-                        e a <strong>Eletricidade básica</strong>: lei de Ohm, potência, resistores, capacitores, código de cores e consumo em kWh.
+                        a <strong>Eletricidade básica</strong>: lei de Ohm, potência, resistores, capacitores, código de cores e consumo em kWh,
+                        a ferramenta de <strong>Razão, proporção e regra de três</strong> (razões, proporções, regra de três simples e composta com as setas e divisão proporcional, com o passo a passo), e a <strong>Lógica proposicional</strong>:
+                        tabela-verdade, equivalências, negações e validade de argumentos.
                         Cada área tem o seu tutorial. Para quem estuda para o Enem e concursos, há também o
                         <strong>Tutorial de Redação</strong>, com o método em 8 passos e um esquema-resumo com conectivos para montar a redação.
                     </p>
@@ -2365,21 +3182,23 @@ Ar-condicionado; 1200; 8; 30; 1</textarea>
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.005"></script>
-    <script src="hub/numeros.js?v=1.005"></script>
-    <script src="hub/hub.js?v=1.005"></script>
-    <script src="hub/calculadora.js?v=1.005"></script>
-    <script src="hub/operacoes.js?v=1.005"></script>
-    <script src="hub/equacao.js?v=1.005"></script>
-    <script src="hub/sistemas.js?v=1.005"></script>
-    <script src="hub/interpolacao.js?v=1.005"></script>
-    <script src="hub/estatistica.js?v=1.005"></script>
-    <script src="hub/correlacao.js?v=1.005"></script>
-    <script src="hub/probabilidade.js?v=1.005"></script>
-    <script src="hub/financeira.js?v=1.005"></script>
-    <script src="hub/eletricidade.js?v=1.005"></script>
-    <script src="hub/bases.js?v=1.005"></script>
-    <script src="hub/conversoes.js?v=1.005"></script>
-    <script src="hub/redacao.js?v=1.005"></script>
+    <script src="hub/icons.js?v=1.007"></script>
+    <script src="hub/numeros.js?v=1.007"></script>
+    <script src="hub/hub.js?v=1.007"></script>
+    <script src="hub/calculadora.js?v=1.007"></script>
+    <script src="hub/operacoes.js?v=1.007"></script>
+    <script src="hub/regra3.js?v=1.007"></script>
+    <script src="hub/equacao.js?v=1.007"></script>
+    <script src="hub/sistemas.js?v=1.007"></script>
+    <script src="hub/interpolacao.js?v=1.007"></script>
+    <script src="hub/estatistica.js?v=1.007"></script>
+    <script src="hub/correlacao.js?v=1.007"></script>
+    <script src="hub/probabilidade.js?v=1.007"></script>
+    <script src="hub/financeira.js?v=1.007"></script>
+    <script src="hub/eletricidade.js?v=1.007"></script>
+    <script src="hub/bases.js?v=1.007"></script>
+    <script src="hub/logica.js?v=1.007"></script>
+    <script src="hub/conversoes.js?v=1.007"></script>
+    <script src="hub/redacao.js?v=1.007"></script>
 </body>
 </html>
