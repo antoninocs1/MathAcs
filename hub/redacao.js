@@ -1,10 +1,9 @@
 // Tutorial de Redação: esquema-resumo interativo.
 // 4 parágrafos x 3 frases; em cada frase o conectivo é escolhido numa lista (ou digitado em "Outro")
 // e o complemento é livre. Planejamento, conectivos e textos ficam no localStorage.
-(() => {
+window.MATHACS.aoCarregar("tutorial-redacao", () => {
     const $ = (id) => document.getElementById(id);
     const box = $("red-esquema");
-    if (!box) return;
 
     const KEY = "mathacs-redacao";
     const OUTRO = "__outro";
@@ -93,7 +92,7 @@
         try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch { /* indisponível */ }
     };
 
-    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const esc = window.MATHACS.esc;
 
     const conectivo = (b, i) => {
         const f = estado.frases[b][i];
@@ -272,4 +271,4 @@
     const reajustar = () => box.querySelectorAll(".red-txt").forEach(ajustarAltura);
     document.addEventListener("mathacs-pagina", (ev) => ev.detail === "tutorial-redacao" && requestAnimationFrame(reajustar));
     window.addEventListener("resize", reajustar);
-})();
+});

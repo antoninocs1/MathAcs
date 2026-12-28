@@ -301,8 +301,6 @@
     if (typeof document === "undefined") return;
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
-    const pagina = $("page-tutorial-algebra");
-    if (!pagina) return;
 
     // ---------- Exibição ----------
     const tabela = (r) => UI.mostrar([{ cols: titulos(r.cols), linhas: r.linhas }]);
@@ -313,46 +311,48 @@
         return `${tabela(r)}${r.passos.length ? `<details class="alg-detalhe"><summary>Passo a passo e árvore</summary><p>A execução vai das folhas (relações) para a raiz:</p><ol class="alg-passos">${passos}</ol><div class="mat-wrap"><ul class="alg-arvore">${no(r.arvore)}</ul></div></details>` : ""}`;
     };
 
-    const campo = $("alg-texto"), out = $("alg-out");
-    const executar = () => (out.innerHTML = mostrar(rodar(campo.value)));
-    const abrir = (texto) => {
-        campo.value = texto;
-        M.store.set("campo:alg-texto", texto);
-        executar();
-        $("al-lab").scrollIntoView({ behavior: "smooth", block: "start" });
-    };
-    M.persist(["alg-texto"]);
-    $("alg-rodar").addEventListener("click", executar);
-    const teclado = (destino) => (s) => UI.botao(s, "btn-ghost", () => {
-        const c = $(destino), ini = c.selectionStart, meio = s.indexOf("]") > 0 ? s.indexOf("[") + 1 : s.length;
-        c.setRangeText(s, ini, c.selectionEnd, "end");
-        c.focus();
-        c.setSelectionRange(ini + meio, ini + meio);
-        c.dispatchEvent(new Event("input"));
-    });
-    const SIMBOLOS = ["σ[]()", "π[]()", "ρ[→]()", "γ[; ]()", "⨝", "⟕", "×", "∪", "∩", "−", "÷", "∧", "∨", "¬", "≠", "→"];
-    $("alg-teclas").append(...SIMBOLOS.map(teclado("alg-texto")));
-    $("ex-alg-teclas").append(...SIMBOLOS.map(teclado("ex-alg-resposta")));
-    $("alg-tabelas").append(...Object.keys(RELACOES).map((t) => UI.botao(t, "btn-ghost", () => { campo.value = t; M.store.set("campo:alg-texto", t); executar(); })));
-    campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); executar(); } });
+    M.aoCarregar("tutorial-algebra", (pagina) => {
+        const campo = $("alg-texto"), out = $("alg-out");
+        const executar = () => (out.innerHTML = mostrar(rodar(campo.value)));
+        const abrir = (texto) => {
+            campo.value = texto;
+            M.store.set("campo:alg-texto", texto);
+            executar();
+            $("al-lab").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        M.persist(["alg-texto"]);
+        $("alg-rodar").addEventListener("click", executar);
+        const teclado = (destino) => (s) => UI.botao(s, "btn-ghost", () => {
+            const c = $(destino), ini = c.selectionStart, meio = s.indexOf("]") > 0 ? s.indexOf("[") + 1 : s.length;
+            c.setRangeText(s, ini, c.selectionEnd, "end");
+            c.focus();
+            c.setSelectionRange(ini + meio, ini + meio);
+            c.dispatchEvent(new Event("input"));
+        });
+        const SIMBOLOS = ["σ[]()", "π[]()", "ρ[→]()", "γ[; ]()", "⨝", "⟕", "×", "∪", "∩", "−", "÷", "∧", "∨", "¬", "≠", "→"];
+        $("alg-teclas").append(...SIMBOLOS.map(teclado("alg-texto")));
+        $("ex-alg-teclas").append(...SIMBOLOS.map(teclado("ex-alg-resposta")));
+        $("alg-tabelas").append(...Object.keys(RELACOES).map((t) => UI.botao(t, "btn-ghost", () => { campo.value = t; M.store.set("campo:alg-texto", t); executar(); })));
+        campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); executar(); } });
 
-    // Exemplos dos capítulos
-    pagina.querySelectorAll("pre[data-algebra]").forEach((pre) => {
-        const texto = pre.textContent.trim();
-        const saida = document.createElement("div");
-        saida.className = "sql-saida";
-        saida.hidden = true;
-        saida.setAttribute("aria-live", "polite");
-        const barra = document.createElement("div");
-        barra.className = "sql-barra";
-        barra.append(UI.botao("▶ Calcular", "btn-ghost", (b) => {
-            saida.hidden = !saida.hidden;
-            if (!saida.hidden) saida.innerHTML = mostrar(rodar(texto));
-            b.textContent = saida.hidden ? "▶ Calcular" : "Fechar resultado";
-        }), UI.botao("✎ Abrir na calculadora", "btn-ghost", () => abrir(texto)));
-        pre.after(barra, saida);
+        // Exemplos dos capítulos
+        pagina.querySelectorAll("pre[data-algebra]").forEach((pre) => {
+            const texto = pre.textContent.trim();
+            const saida = document.createElement("div");
+            saida.className = "sql-saida";
+            saida.hidden = true;
+            saida.setAttribute("aria-live", "polite");
+            const barra = document.createElement("div");
+            barra.className = "sql-barra";
+            barra.append(UI.botao("▶ Calcular", "btn-ghost", (b) => {
+                saida.hidden = !saida.hidden;
+                if (!saida.hidden) saida.innerHTML = mostrar(rodar(texto));
+                b.textContent = saida.hidden ? "▶ Calcular" : "Fechar resultado";
+            }), UI.botao("✎ Abrir na calculadora", "btn-ghost", () => abrir(texto)));
+            pre.after(barra, saida);
+        });
+        UI.exemplos(pagina, () => undefined, () => {});
+        UI.exercicios("ex-alg", DESAFIOS, (d, texto) => { const c = corrigir(d, texto); return { ...c, html: mostrar(c.r) }; },
+            (d) => `<pre class="sql-code">${M.esc(d.sol)}</pre>${mostrar(rodar(d.sol))}`);
     });
-    UI.exemplos(pagina, () => undefined, () => {});
-    UI.exercicios("ex-alg", DESAFIOS, (d, texto) => { const c = corrigir(d, texto); return { ...c, html: mostrar(c.r) }; },
-        (d) => `<pre class="sql-code">${M.esc(d.sol)}</pre>${mostrar(rodar(d.sol))}`);
 })();

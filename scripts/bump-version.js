@@ -5,8 +5,9 @@
 //
 // O que muda:
 //   - APP_VERSION em hub/hub.js (aparece no rodapé do menu)
-//   - CACHE_VERSION em sw.js (o PWA baixa os arquivos novos e mostra "Nova versão disponível")
+//   - VERSION em sw.js (o PWA baixa os arquivos novos e mostra "Nova versão disponível")
 //   - os ?v= dos .js/.css no index.html (o navegador não usa arquivo antigo)
+//   - a versão no README.md e no package.json (lá no formato do npm: 1.010 vira 1.10.0)
 "use strict";
 
 const fs = require("fs");
@@ -32,7 +33,7 @@ if (!/^\d+\.\d+$/.test(next)) {
 
 write("hub/hub.js", hub.replace(match[0], `const APP_VERSION = "${next}";`));
 
-const sw = read("sw.js").replace(/const CACHE_VERSION = "[^"]*";/, `const CACHE_VERSION = "mathacs-v${next}";`);
+const sw = read("sw.js").replace(/const VERSION = "[^"]*";/, `const VERSION = "${next}";`);
 write("sw.js", sw);
 
 const pages = ["index.html", ...fs.readdirSync(ROOT, { withFileTypes: true })
@@ -40,5 +41,9 @@ const pages = ["index.html", ...fs.readdirSync(ROOT, { withFileTypes: true })
     .map((d) => `${d.name}/index.html`)];
 pages.forEach((page) => write(page, read(page).replace(/\?v=[\w.]+"/g, `?v=${next}"`)));
 
+write("README.md", read("README.md").replace(/\*\*Versão [\d.]+\*\*/, `**Versão ${next}**`));
+const semver = `${next.split(".").map(Number).join(".")}.0`;
+write("package.json", read("package.json").replace(/"version": "[^"]*"/, `"version": "${semver}"`));
+
 console.log(`Versão ${current} -> ${next}`);
-console.log(`Atualizados: hub/hub.js, sw.js, ${pages.join(", ")}`);
+console.log(`Atualizados: hub/hub.js, sw.js, README.md, package.json, ${pages.join(", ")}`);

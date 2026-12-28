@@ -83,31 +83,6 @@
     };
     const PORTAS = [["AND", "A · B", (a, b) => a & b], ["OR", "A + B", (a, b) => a | b], ["NOT (A)", "¬A", (a) => 1 - a], ["NAND", "¬(A · B)", (a, b) => 1 - (a & b)], ["NOR", "¬(A + B)", (a, b) => 1 - (a | b)], ["XOR", "A ⊕ B", (a, b) => a ^ b], ["XNOR", "¬(A ⊕ B)", (a, b) => 1 - (a ^ b)]];
     const somador = (a, b, c) => ({ s: a ^ b ^ c, vai: (a & b) | (c & (a ^ b)) });
-    globalThis.MATHACS_CPU = { criar, PORTAS, somador, ErroCPU };
-    if (typeof document === "undefined") return;
-
-    const $ = (id) => document.getElementById(id);
-    const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
-    if (!$("cpu-texto")) return;
-
-    // ---------- Portas ----------
-    const entrada = { A: 0, B: 0, C: 0 };
-    const luz = (v) => `<span class="ar-luz${v ? " ar-on" : ""}">${v}</span>`;
-    const portas = () => {
-        const { A, B, C } = entrada, s = somador(A, B, C);
-        $("ar-saidas").innerHTML = PORTAS.map(([n, e, f]) => `<div class="ar-porta"><strong>${n}</strong><small>${e}</small>${luz(f(A, B))}</div>`).join("");
-        $("ar-somador").innerHTML = `${A} + ${B} + ${C} = <strong>${s.vai}${s.s}</strong> em binário (${A + B + C} em decimal). Soma ${luz(s.s)} Vai-um ${luz(s.vai)}`;
-    };
-    document.querySelectorAll("[data-entrada]").forEach((b) => b.addEventListener("click", () => {
-        const k = b.dataset.entrada;
-        entrada[k] = 1 - entrada[k];
-        b.textContent = `${k === "C" ? "Vem-um" : k} = ${entrada[k]}`;
-        b.setAttribute("aria-pressed", String(!!entrada[k]));
-        portas();
-    }));
-    portas();
-
-    // ---------- CPU ----------
     const EXEMPLOS = {
         "Soma C = A + B": "A = 7\nB = 5\nC = 0\n\n      LOAD  R1, A\n      LOAD  R2, B\n      ADD   R3, R1, R2\n      STORE R3, C\n      HALT",
         "Se X = Y": "X = 4\nY = 4\nIGUAIS = 0\n\n      LOAD  R1, X\n      LOAD  R2, Y\n      BNE   R1, R2, fim\n      LI    R3, 1\n      STORE R3, IGUAIS\nfim:  HALT",
@@ -115,43 +90,68 @@
         "Maior de dois": "A = 12\nB = 30\nMAIOR = 0\n\n      LOAD  R1, A\n      LOAD  R2, B\n      BLT   R1, R2, outro\n      STORE R1, MAIOR\n      HALT\noutro: STORE R2, MAIOR\n      HALT",
         "Fatorial": "N = 5\nFAT = 0\n\n      LOAD  R1, N\n      LI    R2, 1\n      LI    R0, 0\nlaco: BEQ   R1, R0, fim\n      MUL   R2, R2, R1\n      SUB   R1, R1, 1\n      JMP   laco\nfim:  STORE R2, FAT\n      HALT",
     };
-    const campo = $("cpu-texto"), out = $("cpu-out");
-    let cpu = null, historico = [];
-    const mostrar = (erro) => {
-        if (!cpu) { out.innerHTML = erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""; return; }
-        const u = cpu.ultima;
-        out.innerHTML = `${erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""}
-            <div class="cpu-painel">
-                <div><h4>Programa</h4><ol class="cpu-prog" start="0">${cpu.prog.map((p, k) => `<li${k === cpu.pc && !cpu.parou ? ' class="cpu-atual" aria-current="step"' : ""}><code>${M.esc(p.texto)}</code></li>`).join("")}</ol></div>
-                <div><h4>Registradores</h4><div class="cpu-celulas"><span><b>PC</b>${cpu.pc}</span>${cpu.regs.map((v, k) => `<span><b>R${k}</b>${v}</span>`).join("")}</div>
-                    <h4>Memória</h4><div class="cpu-celulas">${Object.entries(cpu.mem).map(([k, v]) => `<span><b>${M.esc(k)}</b>${v}</span>`).join("") || "vazia"}</div></div>
-            </div>
-            ${u && !u.fim ? `<p><strong>Busca:</strong> instrução ${u.pc}. <strong>Decodificação:</strong> <code>${M.esc(u.texto)}</code>. <strong>Execução:</strong> ${M.esc(u.faz)}.</p>` : ""}
-            <p class="calc-note">${M.fmt(Math.min(cpu.passos, MAX_PASSOS))} instruções executadas, ${M.fmt(cpu.acessos)} acessos a dados na memória${cpu.parou ? ". <strong>O programa terminou.</strong>" : "."}</p>
-            ${historico.length > 1 ? `<details><summary>Histórico (últimas ${historico.length})</summary><ol class="cpu-hist">${historico.map((h) => `<li><code>${M.esc(h.texto)}</code>: ${M.esc(h.faz)}</li>`).join("")}</ol></details>` : ""}`;
-    };
-    const tentar = (f) => {
-        try {
-            if (!cpu) { cpu = criar(campo.value); historico = []; }
-            f();
-            mostrar();
-        } catch (e) {
-            if (!(e instanceof ErroCPU)) throw e;
-            if (cpu) cpu.parou = true;
-            mostrar(e.message);
-        }
-    };
-    const andar = () => {
-        const segue = cpu.passo();
-        if (cpu.ultima && !cpu.ultima.fim) { historico.push(cpu.ultima); if (historico.length > 100) historico.shift(); }
-        return segue;
-    };
-    const zerar = () => { cpu = null; historico = []; };
-    M.persist(["cpu-texto"]); if (!campo.value.trim()) campo.value = Object.values(EXEMPLOS)[0];
-    campo.addEventListener("input", () => { zerar(); out.innerHTML = ""; });
-    $("cpu-passo").addEventListener("click", () => { if (cpu?.parou) zerar(); tentar(andar); });
-    $("cpu-rodar").addEventListener("click", () => { if (cpu?.parou) zerar(); tentar(() => { while (andar()); }); });
-    $("cpu-reiniciar").addEventListener("click", () => { zerar(); tentar(() => {}); });
-    $("cpu-exemplos").append(...Object.entries(EXEMPLOS).map(([n, t]) => UI.botao(n, "btn-ghost", () => { campo.value = t; M.store.set("campo:cpu-texto", t); zerar(); tentar(() => {}); })));
-    globalThis.MATHACS_CPU.EXEMPLOS = EXEMPLOS;
+    globalThis.MATHACS_CPU = { criar, PORTAS, somador, ErroCPU, EXEMPLOS };
+    if (typeof document === "undefined") return;
+
+    const $ = (id) => document.getElementById(id);
+    const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
+
+    M.aoCarregar("tutorial-arquitetura", (pagina) => {
+        // ---------- Portas ----------
+        const entrada = { A: 0, B: 0, C: 0 };
+        const luz = (v) => `<span class="ar-luz${v ? " ar-on" : ""}">${v}</span>`;
+        const portas = () => {
+            const { A, B, C } = entrada, s = somador(A, B, C);
+            $("ar-saidas").innerHTML = PORTAS.map(([n, e, f]) => `<div class="ar-porta"><strong>${n}</strong><small>${e}</small>${luz(f(A, B))}</div>`).join("");
+            $("ar-somador").innerHTML = `${A} + ${B} + ${C} = <strong>${s.vai}${s.s}</strong> em binário (${A + B + C} em decimal). Soma ${luz(s.s)} Vai-um ${luz(s.vai)}`;
+        };
+        pagina.querySelectorAll("[data-entrada]").forEach((b) => b.addEventListener("click", () => {
+            const k = b.dataset.entrada;
+            entrada[k] = 1 - entrada[k];
+            b.textContent = `${k === "C" ? "Vem-um" : k} = ${entrada[k]}`;
+            b.setAttribute("aria-pressed", String(!!entrada[k]));
+            portas();
+        }));
+        portas();
+
+        // ---------- CPU ----------
+        const campo = $("cpu-texto"), out = $("cpu-out");
+        let cpu = null, historico = [];
+        const mostrar = (erro) => {
+            if (!cpu) { out.innerHTML = erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""; return; }
+            const u = cpu.ultima;
+            out.innerHTML = `${erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""}
+                <div class="cpu-painel">
+                    <div><h4>Programa</h4><ol class="cpu-prog" start="0">${cpu.prog.map((p, k) => `<li${k === cpu.pc && !cpu.parou ? ' class="cpu-atual" aria-current="step"' : ""}><code>${M.esc(p.texto)}</code></li>`).join("")}</ol></div>
+                    <div><h4>Registradores</h4><div class="cpu-celulas"><span><b>PC</b>${cpu.pc}</span>${cpu.regs.map((v, k) => `<span><b>R${k}</b>${v}</span>`).join("")}</div>
+                        <h4>Memória</h4><div class="cpu-celulas">${Object.entries(cpu.mem).map(([k, v]) => `<span><b>${M.esc(k)}</b>${v}</span>`).join("") || "vazia"}</div></div>
+                </div>
+                ${u && !u.fim ? `<p><strong>Busca:</strong> instrução ${u.pc}. <strong>Decodificação:</strong> <code>${M.esc(u.texto)}</code>. <strong>Execução:</strong> ${M.esc(u.faz)}.</p>` : ""}
+                <p class="calc-note">${M.fmt(Math.min(cpu.passos, MAX_PASSOS))} instruções executadas, ${M.fmt(cpu.acessos)} acessos a dados na memória${cpu.parou ? ". <strong>O programa terminou.</strong>" : "."}</p>
+                ${historico.length > 1 ? `<details><summary>Histórico (últimas ${historico.length})</summary><ol class="cpu-hist">${historico.map((h) => `<li><code>${M.esc(h.texto)}</code>: ${M.esc(h.faz)}</li>`).join("")}</ol></details>` : ""}`;
+        };
+        const tentar = (f) => {
+            try {
+                if (!cpu) { cpu = criar(campo.value); historico = []; }
+                f();
+                mostrar();
+            } catch (e) {
+                if (!(e instanceof ErroCPU)) throw e;
+                if (cpu) cpu.parou = true;
+                mostrar(e.message);
+            }
+        };
+        const andar = () => {
+            const segue = cpu.passo();
+            if (cpu.ultima && !cpu.ultima.fim) { historico.push(cpu.ultima); if (historico.length > 100) historico.shift(); }
+            return segue;
+        };
+        const zerar = () => { cpu = null; historico = []; };
+        M.persist(["cpu-texto"]); if (!campo.value.trim()) campo.value = Object.values(EXEMPLOS)[0];
+        campo.addEventListener("input", () => { zerar(); out.innerHTML = ""; });
+        $("cpu-passo").addEventListener("click", () => { if (cpu?.parou) zerar(); tentar(andar); });
+        $("cpu-rodar").addEventListener("click", () => { if (cpu?.parou) zerar(); tentar(() => { while (andar()); }); });
+        $("cpu-reiniciar").addEventListener("click", () => { zerar(); tentar(() => {}); });
+        $("cpu-exemplos").append(...Object.entries(EXEMPLOS).map(([n, t]) => UI.botao(n, "btn-ghost", () => { campo.value = t; M.store.set("campo:cpu-texto", t); zerar(); tentar(() => {}); })));
+    });
 })();

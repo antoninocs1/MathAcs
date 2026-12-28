@@ -111,8 +111,7 @@
     if (typeof document === "undefined") return;
 
     const $ = (id) => document.getElementById(id);
-    const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui, pagina = $("page-tutorial-algoritmos");
-    if (!pagina) return;
+    const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
 
     // ---------- Peças de tela ----------
     const colorir = (texto) => texto.replace(/(\/\/[^\n]*)|("[^"\n]*")|(\d+(?:\.\d+)?)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu, (t, com, txt, num, id) =>
@@ -202,40 +201,42 @@
     $("pgl-reiniciar").addEventListener("click", zerar);
     $("pgl-exemplos").append(...Object.entries(PRONTOS).map(([n, x]) => UI.botao(n, "btn-ghost", () => abrir(x.t, x.e))));
 
-    // ---------- Exemplos do tutorial ----------
-    pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
-        const texto = pre.textContent.trim(), ent = (pre.dataset.entradas || "").split("|").filter(Boolean);
-        pre.innerHTML = colorir(texto);
-        if (!pre.hasAttribute("data-rodar")) return;
-        const saida = document.createElement("div");
-        saida.className = "sql-saida";
-        saida.setAttribute("aria-live", "polite");
-        saida.hidden = true;
-        const barra = document.createElement("div");
-        barra.className = "sql-barra";
-        barra.append(
-            UI.botao("▶ Executar", "btn-ghost", (b) => {
-                saida.hidden = !saida.hidden;
-                if (!saida.hidden) saida.innerHTML = `${ent.length ? `<p class="calc-note">Entradas usadas: ${M.esc(ent.join("; "))}</p>` : ""}${resultado(A.rodar(texto, ent), true)}`;
-                b.textContent = saida.hidden ? "▶ Executar" : "Fechar resultado";
-            }),
-            UI.botao("✎ Abrir no laboratório", "btn-ghost", () => abrir(texto, ent.join("\n"))),
-        );
-        pre.after(barra, saida);
-    });
+    M.aoCarregar("tutorial-algoritmos", (pagina) => {
+        // ---------- Exemplos do tutorial ----------
+        pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
+            const texto = pre.textContent.trim(), ent = (pre.dataset.entradas || "").split("|").filter(Boolean);
+            pre.innerHTML = colorir(texto);
+            if (!pre.hasAttribute("data-rodar")) return;
+            const saida = document.createElement("div");
+            saida.className = "sql-saida";
+            saida.setAttribute("aria-live", "polite");
+            saida.hidden = true;
+            const barra = document.createElement("div");
+            barra.className = "sql-barra";
+            barra.append(
+                UI.botao("▶ Executar", "btn-ghost", (b) => {
+                    saida.hidden = !saida.hidden;
+                    if (!saida.hidden) saida.innerHTML = `${ent.length ? `<p class="calc-note">Entradas usadas: ${M.esc(ent.join("; "))}</p>` : ""}${resultado(A.rodar(texto, ent), true)}`;
+                    b.textContent = saida.hidden ? "▶ Executar" : "Fechar resultado";
+                }),
+                UI.botao("✎ Abrir no laboratório", "btn-ghost", () => abrir(texto, ent.join("\n"))),
+            );
+            pre.after(barra, saida);
+        });
 
-    // ---------- Exercícios e listas ----------
-    const resumo = (e) => (e.length > 24 ? `${e.slice(0, 24).join("; ")}… (${e.length} valores)` : e.join("; ") || "nenhuma");
-    [["pgl", DESAFIOS], ["pgll", A.LISTAS]].forEach(([p, lista]) => {
-        UI.exercicios(p, lista,
-            (d, texto) => {
-                const r = corrigir(d, texto);
-                return { ...r, html: r.caso ? `<p>Entradas do teste: <code>${M.esc(resumo(r.caso.e))}</code></p>${resultado(r.r)}` : "" };
-            },
-            (d) => `<pre class="sql-code">${colorir(d.sol)}</pre><p class="calc-note">Entradas usadas: ${M.esc(resumo(d.casos[0].e))}</p>${resultado(A.rodar(d.sol, d.casos[0].e))}`);
-        $(`${p}-testar`).addEventListener("click", () => {
-            const d = lista[Number($(`${p}-desafio`).value) || 0];
-            abrir($(`${p}-resposta`).value.trim() || 'ALGORITMO "resposta"\nVAR\n\nINICIO\n\nFIMALGORITMO', d.casos[0].e.join("\n"));
+        // ---------- Exercícios e listas ----------
+        const resumo = (e) => (e.length > 24 ? `${e.slice(0, 24).join("; ")}… (${e.length} valores)` : e.join("; ") || "nenhuma");
+        [["pgl", DESAFIOS], ["pgll", A.LISTAS]].forEach(([p, lista]) => {
+            UI.exercicios(p, lista,
+                (d, texto) => {
+                    const r = corrigir(d, texto);
+                    return { ...r, html: r.caso ? `<p>Entradas do teste: <code>${M.esc(resumo(r.caso.e))}</code></p>${resultado(r.r)}` : "" };
+                },
+                (d) => `<pre class="sql-code">${colorir(d.sol)}</pre><p class="calc-note">Entradas usadas: ${M.esc(resumo(d.casos[0].e))}</p>${resultado(A.rodar(d.sol, d.casos[0].e))}`);
+            $(`${p}-testar`).addEventListener("click", () => {
+                const d = lista[Number($(`${p}-desafio`).value) || 0];
+                abrir($(`${p}-resposta`).value.trim() || 'ALGORITMO "resposta"\nVAR\n\nINICIO\n\nFIMALGORITMO', d.casos[0].e.join("\n"));
+            });
         });
     });
 })();

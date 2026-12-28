@@ -7,7 +7,7 @@
     const E = M.est;
     if (!$("pb-modo") || !E) return;
 
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const f = (x, c = 6) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
     const pct = (p, c = 4) => (Number.isFinite(p) ? M.fmt(p * 100, c) + "%" : "—");
 
@@ -54,20 +54,10 @@
 
     // ----- Abas -----
     const ABAS = ["normal", "garantia", "binomial", "contagem"];
-    let aba = M.store.get("pb:aba", "normal");
-    const mostrarAba = (nome) => {
-        aba = ABAS.includes(nome) ? nome : "normal";
-        M.store.set("pb:aba", aba);
-        ABAS.forEach((a) => ($(`pb-${a}`).hidden = a !== aba));
-        $("pb-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "normal";
+    const mostrarAba = M.abas("pb", ABAS, "normal", (nome) => {
+        aba = nome;
         render();
-    };
-    $("pb-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ==================== Normal ====================
@@ -395,5 +385,5 @@
         render();
     });
     montarGar();
-    mostrarAba(aba);
+    mostrarAba();
 })();

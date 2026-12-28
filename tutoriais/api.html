@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-api, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de API REST com Kotlin e Spring Boot</h2>
+    <p class="lead">Uma API de produtos completa: banco MySQL no Docker, validação, erros com o código certo, documentação automática e testes. O código desta página foi compilado e testado com Spring Boot 4.2.1, Kotlin 2.4 e Java 21.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-api" data-ir="ap-rest">1. API REST</a>
+        <a href="#tutorial-api" data-ir="ap-projeto">2. Criar o projeto</a>
+        <a href="#tutorial-api" data-ir="ap-banco">3. Banco no Docker</a>
+        <a href="#tutorial-api" data-ir="ap-config">4. Configuração</a>
+        <a href="#tutorial-api" data-ir="ap-modelo">5. Entidade e DTOs</a>
+        <a href="#tutorial-api" data-ir="ap-camadas">6. As três camadas</a>
+        <a href="#tutorial-api" data-ir="ap-erros">7. Erros e validação</a>
+        <a href="#tutorial-api" data-ir="ap-testar">8. Executar e testar</a>
+    </nav>
+
+    <article class="tut" id="ap-rest">
+        <h3>1. O que é uma API REST</h3>
+        <p>Uma API é a porta de entrada de um sistema para outros programas. No estilo <strong>REST</strong>, cada coisa é um <strong>recurso</strong> com endereço próprio (<code>/api/produtos/7</code>), e o verbo HTTP diz o que fazer com ele.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Verbo</th><th>Uso</th><th>Resposta comum</th><th>Repetir dá no mesmo?</th></tr></thead>
+            <tbody>
+                <tr><td class="res">GET</td><td>Consultar</td><td>200</td><td>Sim, e não altera nada</td></tr>
+                <tr><td class="res">POST</td><td>Criar</td><td>201, com o endereço do novo recurso</td><td>Não: cria outro</td></tr>
+                <tr><td class="res">PUT</td><td>Substituir por inteiro</td><td>200 ou 204</td><td>Sim</td></tr>
+                <tr><td class="res">PATCH</td><td>Alterar uma parte</td><td>200 ou 204</td><td>Depende</td></tr>
+                <tr><td class="res">DELETE</td><td>Excluir</td><td>204</td><td>Sim</td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Código</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">400</td><td>O pedido está errado: campo faltando, valor inválido</td></tr>
+                <tr><td class="res">401 e 403</td><td>Não se identificou; identificou-se, mas não pode</td></tr>
+                <tr><td class="res">404</td><td>O recurso não existe</td></tr>
+                <tr><td class="res">409</td><td>Conflito com o estado atual</td></tr>
+                <tr><td class="res">500</td><td>Falha do servidor</td></tr>
+            </tbody>
+        </table></div>
+        <p>Não responda 200 com o texto "produto não encontrado": quem consome a API decide pelo <strong>código</strong>.</p>
+        <h4>O caminho de um pedido</h4>
+        <ol class="agil-fluxo">
+            <li><strong>Controller</strong><span>Recebe o HTTP e valida</span></li>
+            <li><strong>Service</strong><span>Regras e transação</span></li>
+            <li><strong>Repository</strong><span>Fala com o banco</span></li>
+            <li><strong>MySQL</strong><span>Guarda os dados</span></li>
+        </ol>
+    </article>
+
+    <article class="tut" id="ap-projeto">
+        <h3>2. Criar o projeto</h3>
+        <p>Instale o <strong>JDK 21</strong>, o <strong>Docker</strong> e uma IDE, como o IntelliJ IDEA. Em <a href="https://start.spring.io" target="_blank" rel="noopener">start.spring.io</a>, escolha:</p>
+        <ul>
+            <li><strong>Project:</strong> Gradle Kotlin. <strong>Language:</strong> Kotlin. <strong>Packaging:</strong> Jar. <strong>Java:</strong> 21.</li>
+            <li><strong>Group:</strong> <code>com.exemplo</code>. <strong>Artifact:</strong> <code>loja</code>.</li>
+            <li><strong>Dependencies:</strong> Spring Web, Spring Data JPA, MySQL Driver, Validation, Spring Boot Actuator e H2 Database.</li>
+        </ul>
+        <p>No <code>build.gradle.kts</code> gerado, deixe o H2 só para os testes e acrescente a documentação:</p>
+        <pre class="sql-code" data-copiar>dependencies {
+    // … as que o Initializr gerou, e mais:
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
+    testRuntimeOnly("com.h2database:h2")
+}</pre>
+        <p>O springdoc 3 é para o Spring Boot 4. No Boot 3, use a linha 2 do springdoc.</p>
+        <p>Os arquivos a seguir ficam em <code>src/main/kotlin/com/exemplo/loja</code>. O pacote do topo de cada arquivo precisa combinar com a pasta da classe principal: o Spring só procura componentes dali para baixo.</p>
+    </article>
+
+    <article class="tut" id="ap-banco">
+        <h3>3. O banco no Docker</h3>
+        <p>Na raiz do projeto, crie <code>docker-compose.yml</code>:</p>
+        <pre class="sql-code" data-copiar>services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: loja
+      MYSQL_USER: app
+      MYSQL_PASSWORD: segredo
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "3307:3306"
+    volumes:
+      - dados:/var/lib/mysql
+
+volumes:
+  dados:</pre>
+        <pre class="sql-code" data-copiar>docker compose up -d
+docker compose ps</pre>
+        <ul>
+            <li>A porta <strong>3307</strong> do seu computador leva à 3306 do contêiner, para não brigar com um MySQL já instalado.</li>
+            <li>O volume guarda os dados quando o contêiner é recriado. <code>docker compose down -v</code> <strong>apaga</strong> o volume.</li>
+            <li>O MySQL 5.7 não recebe mais correções. A versão 8.4 é de suporte longo (LTS).</li>
+            <li>Esta senha serve só para desenvolvimento. Não grave senhas reais no repositório.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="ap-config">
+        <h3>4. Configuração</h3>
+        <p>Troque o <code>application.properties</code> por <code>src/main/resources/application.yml</code>:</p>
+        <pre class="sql-code" data-copiar>server:
+  port: 8081
+spring:
+  application:
+    name: loja
+  datasource:
+    url: jdbc:mysql://localhost:3307/loja
+    username: app
+    password: ${DB_SENHA:segredo}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: always</pre>
+        <p>A senha vem da variável de ambiente <code>DB_SENHA</code>; sem ela, vale "segredo". O dialeto e o driver são detectados sozinhos: um dialeto de PostgreSQL com banco MySQL, por exemplo, gera SQL errado.</p>
+        <p>Crie a tabela em <code>src/main/resources/schema.sql</code>:</p>
+        <pre class="sql-code" data-copiar>CREATE TABLE IF NOT EXISTS produtos (
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nome       VARCHAR(100)   NOT NULL,
+    descricao  VARCHAR(255),
+    preco      DECIMAL(10, 2) NOT NULL,
+    quantidade INT            NOT NULL,
+    criado_em  TIMESTAMP      NOT NULL DEFAULT CURRENT_TIMESTAMP
+);</pre>
+        <p>Com <code>ddl-auto: validate</code>, o Hibernate só confere se a tabela combina com a classe. O <code>update</code> cria colunas sozinho, mas não renomeia nem remove, e não deve ir para produção. Em projetos reais, controle as mudanças com <strong>Flyway</strong> ou <strong>Liquibase</strong>.</p>
+    </article>
+
+    <article class="tut" id="ap-modelo">
+        <h3>5. Entidade e DTOs</h3>
+        <p><code>Produto.kt</code>, que representa a linha da tabela:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import jakarta.persistence.Column
+import jakarta.persistence.Entity
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import jakarta.persistence.Id
+import jakarta.persistence.Table
+import java.math.BigDecimal
+import java.time.LocalDateTime
+
+@Entity
+@Table(name = "produtos")
+class Produto(
+    @Column(nullable = false, length = 100)
+    var nome: String,
+
+    var descricao: String?,
+
+    @Column(nullable = false, precision = 10, scale = 2)
+    var preco: BigDecimal,
+
+    @Column(nullable = false)
+    var quantidade: Int,
+
+    @Column(name = "criado_em", nullable = false, updatable = false)
+    val criadoEm: LocalDateTime = LocalDateTime.now(),
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long? = null,
+)</pre>
+        <ul>
+            <li><strong>Classe comum, e não <code>data class</code>:</strong> o <code>equals</code> de uma <code>data class</code> compara todos os campos, inclusive o <code>id</code> que muda ao gravar, o que atrapalha o JPA.</li>
+            <li><strong><code>BigDecimal</code> para dinheiro:</strong> <code>Double</code> não representa 0,10 com exatidão.</li>
+            <li>O plugin <code>kotlin("plugin.jpa")</code> cria o construtor vazio que o JPA exige.</li>
+        </ul>
+        <p><code>ProdutoDtos.kt</code>, o que entra e o que sai da API:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import jakarta.validation.constraints.DecimalMin
+import jakarta.validation.constraints.Digits
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.PositiveOrZero
+import jakarta.validation.constraints.Size
+import java.math.BigDecimal
+import java.time.LocalDateTime
+
+data class ProdutoRequest(
+    @field:NotBlank @field:Size(max = 100)
+    val nome: String,
+
+    @field:Size(max = 255)
+    val descricao: String? = null,
+
+    @field:DecimalMin("0.01") @field:Digits(integer = 8, fraction = 2)
+    val preco: BigDecimal,
+
+    @field:PositiveOrZero
+    val quantidade: Int,
+)
+
+data class QuantidadeRequest(
+    @field:PositiveOrZero
+    val quantidade: Int,
+)
+
+data class ProdutoResponse(
+    val id: Long,
+    val nome: String,
+    val descricao: String?,
+    val preco: BigDecimal,
+    val quantidade: Int,
+    val criadoEm: LocalDateTime,
+)
+
+fun Produto.paraResponse() =
+    ProdutoResponse(id!!, nome, descricao, preco, quantidade, criadoEm)</pre>
+        <p>Os DTOs separam a API do banco. Sem eles, quem chama poderia mandar o <code>id</code> ou a data de criação, e uma coluna nova vazaria na resposta. O <code>@field:</code> faz a validação valer para o campo da classe Kotlin.</p>
+    </article>
+
+    <article class="tut" id="ap-camadas">
+        <h3>6. Repositório, serviço e controlador</h3>
+        <p><code>ProdutoRepository.kt</code>. O <code>JpaRepository</code> já traz <code>findAll</code>, <code>findById</code>, <code>save</code> e <code>delete</code>:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.jpa.repository.Query
+import org.springframework.data.repository.query.Param
+import java.math.BigDecimal
+
+interface ProdutoRepository : JpaRepository&lt;Produto, Long&gt; {
+
+    // O Spring Data escreve o SQL a partir do nome do método
+    fun findByNomeContainingIgnoreCase(nome: String): List&lt;Produto&gt;
+
+    // SQL nativo, para quando o nome do método não basta
+    @Query(
+        value = "SELECT * FROM produtos WHERE preco &gt; :preco ORDER BY preco",
+        nativeQuery = true,
+    )
+    fun acimaDoPreco(@Param("preco") preco: BigDecimal): List&lt;Produto&gt;
+}</pre>
+        <p>Parâmetros como <code>:preco</code> protegem contra <strong>injeção de SQL</strong>. Nunca monte a consulta juntando textos.</p>
+        <p><code>ProdutoService.kt</code>:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import org.springframework.data.repository.findByIdOrNull
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
+import java.math.BigDecimal
+
+class ProdutoNaoEncontrado(id: Long) : RuntimeException("Produto $id não encontrado")
+
+@Service
+@Transactional(readOnly = true)
+class ProdutoService(private val repositorio: ProdutoRepository) {
+
+    fun listar(nome: String?): List&lt;ProdutoResponse&gt; {
+        val produtos = if (nome.isNullOrBlank()) repositorio.findAll()
+        else repositorio.findByNomeContainingIgnoreCase(nome)
+        return produtos.map { it.paraResponse() }
+    }
+
+    fun acimaDoPreco(preco: BigDecimal) = repositorio.acimaDoPreco(preco).map { it.paraResponse() }
+
+    fun buscar(id: Long) = achar(id).paraResponse()
+
+    @Transactional
+    fun criar(dados: ProdutoRequest) =
+        repositorio.save(Produto(dados.nome, dados.descricao, dados.preco, dados.quantidade)).paraResponse()
+
+    @Transactional
+    fun alterar(id: Long, dados: ProdutoRequest): ProdutoResponse {
+        val produto = achar(id)
+        produto.nome = dados.nome
+        produto.descricao = dados.descricao
+        produto.preco = dados.preco
+        produto.quantidade = dados.quantidade
+        return produto.paraResponse() // o JPA grava as mudanças no fim da transação
+    }
+
+    @Transactional
+    fun alterarQuantidade(id: Long, quantidade: Int): ProdutoResponse {
+        val produto = achar(id)
+        produto.quantidade = quantidade
+        return produto.paraResponse()
+    }
+
+    @Transactional
+    fun excluir(id: Long) = repositorio.delete(achar(id))
+
+    private fun achar(id: Long) = repositorio.findByIdOrNull(id) ?: throw ProdutoNaoEncontrado(id)
+}</pre>
+        <p>Uma interface <code>ProdutoService</code> com uma única implementação não é necessária. Se criar uma, o <code>@Service</code> vai na classe, não na interface.</p>
+        <p><code>ProdutoController.kt</code>:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.tags.Tag
+import jakarta.validation.Valid
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PatchMapping
+import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.PutMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
+import org.springframework.web.bind.annotation.ResponseStatus
+import org.springframework.web.bind.annotation.RestController
+import java.math.BigDecimal
+import java.net.URI
+
+@Tag(name = "Produtos")
+@RestController
+@RequestMapping("/api/produtos")
+class ProdutoController(private val servico: ProdutoService) {
+
+    @Operation(summary = "Lista os produtos; o filtro por nome é opcional")
+    @GetMapping
+    fun listar(@RequestParam(required = false) nome: String?) = servico.listar(nome)
+
+    @Operation(summary = "Lista os produtos acima de um preço")
+    @GetMapping("/acima-de/{preco}")
+    fun acimaDoPreco(@PathVariable preco: BigDecimal) = servico.acimaDoPreco(preco)
+
+    @Operation(summary = "Busca um produto pelo id")
+    @GetMapping("/{id}")
+    fun buscar(@PathVariable id: Long) = servico.buscar(id)
+
+    @Operation(summary = "Cria um produto")
+    @PostMapping
+    fun criar(@Valid @RequestBody dados: ProdutoRequest): ResponseEntity&lt;ProdutoResponse&gt; {
+        val produto = servico.criar(dados)
+        return ResponseEntity.created(URI("/api/produtos/${produto.id}")).body(produto)
+    }
+
+    @Operation(summary = "Altera todos os dados de um produto")
+    @PutMapping("/{id}")
+    fun alterar(@PathVariable id: Long, @Valid @RequestBody dados: ProdutoRequest) =
+        servico.alterar(id, dados)
+
+    @Operation(summary = "Altera só a quantidade")
+    @PatchMapping("/{id}/quantidade")
+    fun alterarQuantidade(@PathVariable id: Long, @Valid @RequestBody dados: QuantidadeRequest) =
+        servico.alterarQuantidade(id, dados.quantidade)
+
+    @Operation(summary = "Exclui um produto")
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    fun excluir(@PathVariable id: Long) = servico.excluir(id)
+}</pre>
+    </article>
+
+    <article class="tut" id="ap-erros">
+        <h3>7. Erros e validação</h3>
+        <p><code>TratadorDeErros.kt</code> transforma as exceções em respostas padronizadas:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import org.springframework.http.HttpStatus
+import org.springframework.http.ProblemDetail
+import org.springframework.web.bind.MethodArgumentNotValidException
+import org.springframework.web.bind.annotation.ExceptionHandler
+import org.springframework.web.bind.annotation.RestControllerAdvice
+
+@RestControllerAdvice
+class TratadorDeErros {
+
+    @ExceptionHandler(ProdutoNaoEncontrado::class)
+    fun naoEncontrado(e: ProdutoNaoEncontrado): ProblemDetail =
+        ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, e.message ?: "Não encontrado")
+
+    @ExceptionHandler(MethodArgumentNotValidException::class)
+    fun invalido(e: MethodArgumentNotValidException): ProblemDetail =
+        ProblemDetail.forStatusAndDetail(
+            HttpStatus.BAD_REQUEST,
+            e.bindingResult.fieldErrors.joinToString("; ") { "${it.field}: ${it.defaultMessage}" },
+        )
+}</pre>
+        <p>Um produto inexistente devolve 404, com um corpo no formato <em>Problem Details</em>:</p>
+        <pre class="sql-code">{
+  "title": "Not Found",
+  "status": 404,
+  "detail": "Produto 99 não encontrado",
+  "instance": "/api/produtos/99"
+}</pre>
+        <p>Não devolva a mensagem interna de exceções inesperadas: ela pode revelar tabelas e caminhos do servidor.</p>
+    </article>
+
+    <article class="tut" id="ap-testar">
+        <h3>8. Executar e testar</h3>
+        <pre class="sql-code" data-copiar>./gradlew bootRun</pre>
+        <p>No Windows, use <code>gradlew.bat bootRun</code>. Depois abra:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Endereço</th><th>O que é</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>http://localhost:8081/swagger-ui.html</code></td><td>Documentação para testar no navegador</td></tr>
+                <tr><td class="res"><code>http://localhost:8081/v3/api-docs</code></td><td>A mesma descrição, em JSON</td></tr>
+                <tr><td class="res"><code>http://localhost:8081/actuator/health</code></td><td>Saúde da aplicação</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="sql-code" data-copiar>curl -i -X POST http://localhost:8081/api/produtos \
+  -H "Content-Type: application/json" \
+  -d '{"nome": "Janela", "preco": 350.00, "quantidade": 4}'
+
+curl http://localhost:8081/api/produtos?nome=jan
+
+curl -i -X PATCH http://localhost:8081/api/produtos/1/quantidade \
+  -H "Content-Type: application/json" -d '{"quantidade": 9}'
+
+curl -i -X DELETE http://localhost:8081/api/produtos/1</pre>
+        <p>As aspas simples acima são do Linux, do macOS e do Git Bash. No Prompt do Windows, use a página do Swagger.</p>
+        <h4>Testes automáticos</h4>
+        <p>Em <code>src/test/kotlin/com/exemplo/loja/ProdutoApiTest.kt</code>. Usam o H2, um banco em memória, então não precisam do Docker:</p>
+        <pre class="sql-code" data-copiar>package com.exemplo.loja
+
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.boot.test.context.SpringBootTest
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
+import org.springframework.http.MediaType
+import org.springframework.test.web.servlet.MockMvc
+import org.springframework.test.web.servlet.delete
+import org.springframework.test.web.servlet.get
+import org.springframework.test.web.servlet.patch
+import org.springframework.test.web.servlet.post
+import org.springframework.test.web.servlet.put
+
+@SpringBootTest(
+    properties = [
+        "spring.datasource.url=jdbc:h2:mem:loja;MODE=MySQL",
+        "spring.datasource.username=sa",
+        "spring.datasource.password=",
+    ],
+)
+@AutoConfigureMockMvc
+class ProdutoApiTest(@Autowired private val mvc: MockMvc) {
+
+    private val janela = """{"nome": "Janela", "preco": 350.00, "quantidade": 4}"""
+
+    @Test
+    fun `cria, altera, busca e exclui`() {
+        val local = mvc.post("/api/produtos") {
+            contentType = MediaType.APPLICATION_JSON
+            content = janela
+        }.andExpect { status { isCreated() } }.andReturn().response.getHeader("Location")!!
+
+        mvc.patch("$local/quantidade") {
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"quantidade": 9}"""
+        }.andExpect { status { isOk() } }
+
+        mvc.get(local).andExpect {
+            status { isOk() }
+            jsonPath("$.quantidade") { value(9) }
+        }
+        mvc.put(local) {
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"nome": "Janela dupla", "preco": 420.50, "quantidade": 2}"""
+        }.andExpect { status { isOk() } }
+        mvc.get("/api/produtos?nome=DUPLA").andExpect { jsonPath("$.length()") { value(1) } }
+        mvc.get("/api/produtos/acima-de/400").andExpect { jsonPath("$[0].nome") { value("Janela dupla") } }
+        mvc.delete(local).andExpect { status { isNoContent() } }
+        mvc.get(local).andExpect { status { isNotFound() } }
+    }
+
+    @Test
+    fun `recusa dados inválidos`() {
+        mvc.post("/api/produtos") {
+            contentType = MediaType.APPLICATION_JSON
+            content = """{"nome": "", "preco": 0, "quantidade": -1}"""
+        }.andExpect { status { isBadRequest() } }
+    }
+
+    @Test
+    fun `publica a documentação e a saúde`() {
+        mvc.get("/v3/api-docs").andExpect { status { isOk() } }
+        mvc.get("/actuator/health").andExpect { jsonPath("$.status") { value("UP") } }
+    }
+}</pre>
+        <pre class="sql-code" data-copiar>./gradlew test</pre>
+        <p>O H2 imita o MySQL, mas não é igual. Para testar no banco verdadeiro, conheça o <strong>Testcontainers</strong>.</p>
+        <h4>Antes de publicar</h4>
+        <ul>
+            <li><strong>Segurança:</strong> esta API não tem login. Acrescente o Spring Security antes de expô-la.</li>
+            <li><strong>Paginação:</strong> <code>findAll()</code> devolve a tabela inteira. Use <code>Pageable</code>.</li>
+            <li><strong>Swagger e Actuator:</strong> restrinja o acesso em produção.</li>
+            <li><strong>HTTPS</strong> e senhas fora do código.</li>
+        </ul>
+        <p>Para entender o que o banco faz por baixo, veja <a href="#tutorial-transacoes" data-ir="tx-conceito">Transações</a> e <a href="#tutorial-banco" data-ir="tb-select">Banco de Dados e SQL</a>.</p>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> Documentação do <a href="https://docs.spring.io/spring-boot/" target="_blank" rel="noopener">Spring Boot</a>, do <a href="https://docs.spring.io/spring-data/jpa/reference/" target="_blank" rel="noopener">Spring Data JPA</a> e do <a href="https://springdoc.org/" target="_blank" rel="noopener">springdoc-openapi</a>. <a href="https://kotlinlang.org/docs/jvm-spring-boot-restful.html" target="_blank" rel="noopener">Kotlin com Spring</a>. RFC 9110, <em>HTTP Semantics</em>. RFC 9457, <em>Problem Details for HTTP APIs</em>. Roteiro inicial baseado em material de aula.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

@@ -173,7 +173,7 @@
 
     const VF = (b) => `<td class="${b ? "lg-v" : "lg-f"}">${b ? V_() : F_()}</td>`;
     const erro = (out, msg) => { $(out).innerHTML = `<p class="calc-err">${M.esc(msg)}</p>`; };
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const limiteVars = (vars) => {
         if (vars.length > MAX_VARS) throw new Error(`até ${MAX_VARS} proposições diferentes (${2 ** MAX_VARS} linhas); esta tem ${vars.length}`);
     };
@@ -194,21 +194,11 @@
 
     // ---------- Abas ----------
     const ABAS = ["tabela", "valor", "equiv", "arg", "circ", "quant"];
-    let aba = M.store.get("lg:aba", "tabela");
-    const mostrarAba = (n) => {
-        aba = ABAS.includes(n) ? n : "tabela";
-        M.store.set("lg:aba", aba);
-        ABAS.forEach((a) => ($(`lg-${a}`).hidden = a !== aba));
-        $("lg-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "tabela";
+    const mostrarAba = M.abas("lg", ABAS, "tabela", (nome) => {
+        aba = nome;
         $("lg-teclas").hidden = aba === "quant";
         render();
-    };
-    $("lg-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ==================== Tabela-verdade ====================
@@ -1004,5 +994,5 @@
     const ids = ["lg-exp", "lg-v-exp", "lg-e1", "lg-e2", "lg-prem", "lg-conc", "lg-c-exp", "lg-c-fonte", "lg-c-n", "lg-q-u", "lg-q-pre", "lg-q-pred"];
     M.persist(ids);
     ["lg-exp", "lg-v-exp", "lg-e1", "lg-e2", "lg-prem", "lg-conc", "lg-c-exp", "lg-q-u", "lg-q-pre", "lg-q-pred"].forEach((id) => $(id).addEventListener("input", render));
-    mostrarAba(aba);
+    mostrarAba();
 })();

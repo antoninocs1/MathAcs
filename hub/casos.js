@@ -375,53 +375,54 @@
     if (typeof document === "undefined") return;
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    const pagina = $("page-tutorial-casos");
-    if (!pagina) return;
 
     // ---------- Estrutura das tabelas ----------
     const estrutura = (esquema) => Object.entries(esquema).map(([t, e]) => `<div class="bd-tabela"><strong>${t}</strong><ul>${e.cols.map(([c]) => {
         const fk = e.fks.find(([x]) => x === c);
         return `<li>${e.pk.includes(c) ? `<b>${c}</b> <em>PK</em>` : c}${fk ? ` <em title="Aponta para ${fk[1]}">→ ${fk[1]}</em>` : ""}</li>`;
     }).join("")}</ul></div>`).join("");
-    pagina.querySelectorAll("[data-estrutura]").forEach((div) => {
-        const id = div.dataset.estrutura;
-        div.className = "bd-tabelas";
-        div.innerHTML = estrutura(BANCOS[id].esquema);
-        const barra = document.createElement("div");
-        barra.className = "sql-barra";
-        barra.append(SQL.ui.botao("⧉ Copiar o script para MySQL", "btn-ghost", (b) => M.copiar(script(id), b)), SQL.ui.botao("▶ Abrir no laboratório", "btn-ghost", () => abrir(`SELECT * FROM ${Object.keys(BANCOS[id].esquema)[0]};`, id)));
-        div.after(barra);
-    });
 
-    // ---------- Laboratório, exemplos e exercícios ----------
-    const escolha = $("caso-banco");
-    escolha.innerHTML = Object.entries(BANCOS).map(([id, b]) => `<option value="${id}">${b.nome}</option>`).join("");
-    const salvo = M.store.get("caso-banco", "pedidos");
-    escolha.value = BANCOS[salvo] ? salvo : "pedidos";
-    const lab = SQL.ui.laboratorio("caso", BANCOS[escolha.value].esquema, "ec-lab");
-    const trocar = (id) => {
-        escolha.value = id;
-        M.store.set("caso-banco", id);
-        lab.trocar(BANCOS[id].esquema);
-    };
-    escolha.addEventListener("change", () => {
-        trocar(escolha.value);
-        $("caso-tabelas").firstElementChild.click();
-    });
-    const abrir = (texto, id) => {
-        if (escolha.value !== id) trocar(id);
-        lab.abrir(texto);
-    };
-    const bancoDe = (pre) => pre.closest("[data-banco]").dataset.banco;
-    SQL.ui.exemplos(pagina, (pre) => BANCOS[bancoDe(pre)].esquema, (texto, pre) => abrir(texto, bancoDe(pre)));
+    M.aoCarregar("tutorial-casos", (pagina) => {
+        pagina.querySelectorAll("[data-estrutura]").forEach((div) => {
+            const id = div.dataset.estrutura;
+            div.className = "bd-tabelas";
+            div.innerHTML = estrutura(BANCOS[id].esquema);
+            const barra = document.createElement("div");
+            barra.className = "sql-barra";
+            barra.append(SQL.ui.botao("⧉ Copiar o script para MySQL", "btn-ghost", (b) => M.copiar(script(id), b)), SQL.ui.botao("▶ Abrir no laboratório", "btn-ghost", () => abrir(`SELECT * FROM ${Object.keys(BANCOS[id].esquema)[0]};`, id)));
+            div.after(barra);
+        });
 
-    SQL.ui.exerciciosSQL("ex-caso", DESAFIOS);
-    const verTabelas = () => {
-        const d = DESAFIOS[Number($("ex-caso-desafio").value) || 0];
-        $("ex-caso-tabelas").innerHTML = `Banco: <strong>${d.tema}</strong>. ${Object.entries(d.esquema).map(([t, e]) => `<code>${t}(${e.cols.map(([c]) => c).join(", ")})</code>`).join(" ")}`;
-    };
-    ["ex-caso-desafio", "ex-caso-anterior", "ex-caso-proximo"].forEach((id) => $(id).addEventListener(id.endsWith("desafio") ? "change" : "click", verTabelas));
-    verTabelas();
+        // ---------- Laboratório, exemplos e exercícios ----------
+        const escolha = $("caso-banco");
+        escolha.innerHTML = Object.entries(BANCOS).map(([id, b]) => `<option value="${id}">${b.nome}</option>`).join("");
+        const salvo = M.store.get("caso-banco", "pedidos");
+        escolha.value = BANCOS[salvo] ? salvo : "pedidos";
+        const lab = SQL.ui.laboratorio("caso", BANCOS[escolha.value].esquema, "ec-lab");
+        const trocar = (id) => {
+            escolha.value = id;
+            M.store.set("caso-banco", id);
+            lab.trocar(BANCOS[id].esquema);
+        };
+        escolha.addEventListener("change", () => {
+            trocar(escolha.value);
+            $("caso-tabelas").firstElementChild.click();
+        });
+        const abrir = (texto, id) => {
+            if (escolha.value !== id) trocar(id);
+            lab.abrir(texto);
+        };
+        const bancoDe = (pre) => pre.closest("[data-banco]").dataset.banco;
+        SQL.ui.exemplos(pagina, (pre) => BANCOS[bancoDe(pre)].esquema, (texto, pre) => abrir(texto, bancoDe(pre)));
+
+        SQL.ui.exerciciosSQL("ex-caso", DESAFIOS);
+        const verTabelas = () => {
+            const d = DESAFIOS[Number($("ex-caso-desafio").value) || 0];
+            $("ex-caso-tabelas").innerHTML = `Banco: <strong>${d.tema}</strong>. ${Object.entries(d.esquema).map(([t, e]) => `<code>${t}(${e.cols.map(([c]) => c).join(", ")})</code>`).join(" ")}`;
+        };
+        ["ex-caso-desafio", "ex-caso-anterior", "ex-caso-proximo"].forEach((id) => $(id).addEventListener(id.endsWith("desafio") ? "change" : "click", verTabelas));
+        verTabelas();
+    });
 
     // ---------- Ferramenta SQL: o laboratório com todos os bancos ----------
     const TODOS = { tutorial: { nome: "Empresa (do tutorial)", esquema: SQL.ESQUEMA }, ...BANCOS };

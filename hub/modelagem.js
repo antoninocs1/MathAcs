@@ -109,7 +109,6 @@
 
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
-    if (!$("df-atributos")) return;
 
     const mostrar = (a) => {
         if (a.erro) return `<p class="calc-err">${M.esc(a.erro)}</p>`;
@@ -128,18 +127,20 @@
             <h4>Decomposição em FNBC</h4>${rel(a.relB)}<p class="calc-note">Sem perda de informação. ${a.perdidas.length ? `<strong>Dependência que deixa de ser garantida pelas chaves:</strong> ${a.perdidas.map(df).join("; ")}.` : "Todas as dependências foram preservadas."}</p>`}
             <details><summary>Cobertura mínima das dependências</summary>${a.cobertura.length ? lista(a.cobertura.map(df)) : "<p>Não há dependências.</p>"}</details>`;
     };
-    const campos = ["df-atributos", "df-deps", "df-fecho"];
-    M.persist(campos);
-    const executar = () => ($("df-out").innerHTML = mostrar(analisar(...campos.map((c) => $(c).value))));
-    $("df-rodar").addEventListener("click", executar);
-    [
-        ["Remessa", "Cod_prod, Cod_forn, Quant, Cidade, Status_F", "Cod_prod, Cod_forn -> Quant\nCod_forn -> Cidade, Status_F"],
-        ["Empregado", "Mat, Nome, Endereco, Funcao, Salario_base, Depto", "Mat -> Nome, Endereco, Funcao, Depto\nFuncao -> Salario_base"],
-        ["Livro", "ISBN, Titulo, Autor_ID, Nome_Autor, Nacionalidade, Editora_ID, Pais", "ISBN -> Titulo, Autor_ID, Editora_ID\nAutor_ID -> Nome_Autor, Nacionalidade\nEditora_ID -> Pais"],
-        ["Turma", "Estudante, Assunto, Professor", "Estudante, Assunto -> Professor\nProfessor -> Assunto"],
-        ["R(A, B, C, D, E)", "A, B, C, D, E", "AB -> C\nC -> D\nD -> B\nA -> E"],
-    ].forEach(([nome, at, d]) => $("df-exemplos").append(UI.botao(nome, "btn-ghost", () => {
-        [at, d, ""].forEach((v, i) => { $(campos[i]).value = v; M.store.set(`campo:${campos[i]}`, v); });
-        executar();
-    })));
+    M.aoCarregar("tutorial-modelagem", () => {
+        const campos = ["df-atributos", "df-deps", "df-fecho"];
+        M.persist(campos);
+        const executar = () => ($("df-out").innerHTML = mostrar(analisar(...campos.map((c) => $(c).value))));
+        $("df-rodar").addEventListener("click", executar);
+        [
+            ["Remessa", "Cod_prod, Cod_forn, Quant, Cidade, Status_F", "Cod_prod, Cod_forn -> Quant\nCod_forn -> Cidade, Status_F"],
+            ["Empregado", "Mat, Nome, Endereco, Funcao, Salario_base, Depto", "Mat -> Nome, Endereco, Funcao, Depto\nFuncao -> Salario_base"],
+            ["Livro", "ISBN, Titulo, Autor_ID, Nome_Autor, Nacionalidade, Editora_ID, Pais", "ISBN -> Titulo, Autor_ID, Editora_ID\nAutor_ID -> Nome_Autor, Nacionalidade\nEditora_ID -> Pais"],
+            ["Turma", "Estudante, Assunto, Professor", "Estudante, Assunto -> Professor\nProfessor -> Assunto"],
+            ["R(A, B, C, D, E)", "A, B, C, D, E", "AB -> C\nC -> D\nD -> B\nA -> E"],
+        ].forEach(([nome, at, d]) => $("df-exemplos").append(UI.botao(nome, "btn-ghost", () => {
+            [at, d, ""].forEach((v, i) => { $(campos[i]).value = v; M.store.set(`campo:${campos[i]}`, v); });
+            executar();
+        })));
+    });
 })();

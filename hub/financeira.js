@@ -6,7 +6,7 @@
     const M = window.MATHACS;
     if (!$("fi-modo")) return;
 
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const moeda = (x) => (Number.isFinite(x) ? (x < 0 ? "−" : "") + "R$ " + Math.abs(x).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—");
     const f = (x, c = 6) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
     const taxa = (i, c = 4) => (Number.isFinite(i) ? M.fmt(i * 100, c) + "%" : "—");
@@ -98,20 +98,10 @@
 
     // ----- Abas -----
     const ABAS = ["simples", "compostos", "taxas", "desconto", "series", "amortizacao", "fluxo"];
-    let aba = M.store.get("fi:aba", "simples");
-    const mostrarAba = (nome) => {
-        aba = ABAS.includes(nome) ? nome : "simples";
-        M.store.set("fi:aba", aba);
-        ABAS.forEach((a) => ($(`fi-${a}`).hidden = a !== aba));
-        $("fi-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "simples";
+    const mostrarAba = M.abas("fi", ABAS, "simples", (nome) => {
+        aba = nome;
         render();
-    };
-    $("fi-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ==================== Juros simples e compostos ====================
@@ -415,5 +405,5 @@
     const ids = [...document.querySelectorAll("#page-financeira input, #page-financeira select, #page-financeira textarea")].map((el) => el.id).filter(Boolean);
     M.persist(ids);
     ids.forEach((id) => $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", render));
-    mostrarAba(aba);
+    mostrarAba();
 })();

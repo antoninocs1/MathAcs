@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-arquitetura, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Arquitetura de Computadores</h2>
+    <p class="lead">Das portas lógicas aos supercomputadores: hardware, memória, CPU, CISC e RISC. Ligue e desligue entradas para ver as portas funcionando e escreva programas num <strong>simulador de CPU</strong> que mostra cada passo.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-arquitetura" data-ir="ar-conceitos">1. Hardware e software</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-memoria">2. Memória</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-cpu">3. CPU</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-cisc">4. CISC e RISC</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-portas">5. Portas lógicas</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-super">6. Supercomputadores</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-exercicios" class="tut-toc-destaque">✎ Exercícios resolvidos</a>
+        <a href="#tutorial-arquitetura" data-ir="ar-lab" class="tut-toc-destaque">▶ Simulador de CPU</a>
+    </nav>
+
+    <article class="tut" id="ar-conceitos">
+        <h3>1. Computador, hardware e software</h3>
+        <p>Um computador recebe dados, processa-os seguindo um <strong>programa</strong> e devolve informação:</p>
+        <ol class="agil-fluxo">
+            <li><strong>Entrada</strong><span>Teclado, mouse, câmera, sensores</span></li>
+            <li><strong>Processamento</strong><span>CPU e memória</span></li>
+            <li><strong>Saída</strong><span>Tela, impressora, som</span></li>
+        </ol>
+        <p>O <strong>hardware</strong> é a parte física; o <strong>software</strong>, os programas. O <strong>firmware</strong> fica entre os dois: é o software gravado no equipamento, como o que liga a placa-mãe.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Dispositivo</th><th>Tipo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Teclado, mouse, scanner, microfone</td><td>Entrada</td></tr>
+                <tr><td class="res">Monitor, projetor, impressora, alto-falante</td><td>Saída</td></tr>
+                <tr><td class="res">Tela sensível ao toque, disco, SSD, pen drive, placa de rede</td><td>Entrada e saída</td></tr>
+            </tbody>
+        </table></div>
+        <p>Cada dispositivo tem um <strong>controlador</strong>, um circuito que conversa com ele. O <em>driver</em> é o programa que ensina o sistema operacional a usar esse controlador.</p>
+        <h4>Modelo de von Neumann</h4>
+        <p>Programa e dados ficam na <strong>mesma memória</strong>, e a CPU busca uma instrução de cada vez. É a base de quase todos os computadores. O limite vem do caminho entre os dois: a CPU costuma ficar esperando a memória. Na arquitetura <strong>Harvard</strong>, instruções e dados têm caminhos separados; os processadores atuais fazem isso nas caches mais próximas do núcleo.</p>
+    </article>
+
+    <article class="tut" id="ar-memoria">
+        <h3>2. Bits, bytes e memória</h3>
+        <p>O <strong>bit</strong> vale 0 ou 1. O <strong>byte</strong> tem 8 bits, o que dá 2⁸ = 256 combinações.</p>
+        <p><strong>Um caractere ocupa 1 byte?</strong> Só nos mais simples. A letra A é <code>01000001</code>, um byte. Em UTF-8, o padrão da internet, <code>ç</code> ocupa 2 bytes e a maioria dos emojis, 4.</p>
+        <h4>Quilo ou kibi?</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Decimal (fabricantes de disco)</th><th>Bytes</th><th>Binário (memória)</th><th>Bytes</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1 kB (quilobyte)</td><td>1.000</td><td>1 KiB (kibibyte)</td><td>1.024</td></tr>
+                <tr><td class="res">1 MB</td><td>1.000.000</td><td>1 MiB</td><td>1.048.576</td></tr>
+                <tr><td class="res">1 GB</td><td>10⁹</td><td>1 GiB</td><td>2³⁰ = 1.073.741.824</td></tr>
+                <tr><td class="res">1 TB</td><td>10¹²</td><td>1 TiB</td><td>2⁴⁰</td></tr>
+            </tbody>
+        </table></div>
+        <p>Muitos livros e o Windows escrevem KB querendo dizer 1.024 bytes. Por isso um disco de 1 TB aparece com cerca de 931 "GB": 10¹² ÷ 2³⁰ ≈ 931.</p>
+        <p><strong>Bit ou byte?</strong> Uma internet de 100 Mb/s (megabits) baixa no máximo 12,5 MB/s (megabytes): divida por 8.</p>
+        <h4>Hierarquia de memória</h4>
+        <p>Quanto mais perto da CPU, mais rápida, menor e mais cara por byte. Os valores são ordens de grandeza:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Memória</th><th>Tempo de acesso</th><th>Tamanho comum</th><th>Perde sem energia?</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Registradores</td><td>Menos de 1 ns</td><td>Centenas de bytes</td><td>Sim</td></tr>
+                <tr><td class="res">Cache (L1, L2, L3)</td><td>1 a 40 ns</td><td>KiB a dezenas de MiB</td><td>Sim</td></tr>
+                <tr><td class="res">RAM</td><td>Perto de 100 ns</td><td>8 a 64 GiB</td><td>Sim</td></tr>
+                <tr><td class="res">SSD</td><td>Dezenas de µs</td><td>Centenas de GB a TB</td><td>Não</td></tr>
+                <tr><td class="res">Disco rígido</td><td>Perto de 10 ms</td><td>TB</td><td>Não</td></tr>
+            </tbody>
+        </table></div>
+        <p>A <strong>ROM</strong> (hoje quase sempre memória flash) guarda o firmware e não perde os dados. A cache funciona porque os programas têm <strong>localidade</strong>: tendem a repetir os mesmos dados e a usar os vizinhos.</p>
+        <p>Para treinar conversões, use a ferramenta de <a href="#bases">Bases numéricas</a>.</p>
+    </article>
+
+    <article class="tut" id="ar-cpu">
+        <h3>3. CPU e ciclo de instrução</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Parte</th><th>Função</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Unidade de controle</td><td>Decodifica a instrução e comanda as outras partes</td></tr>
+                <tr><td class="res">ULA (unidade lógica e aritmética)</td><td>Soma, subtrai, compara e faz operações lógicas</td></tr>
+                <tr><td class="res">Registradores</td><td>Guardam os valores em uso</td></tr>
+                <tr><td class="res">PC (contador de programa)</td><td>Diz qual é a próxima instrução</td></tr>
+                <tr><td class="res">Barramentos</td><td>Levam endereços, dados e sinais de controle</td></tr>
+            </tbody>
+        </table></div>
+        <ol class="agil-fluxo">
+            <li><strong>Busca</strong><span>Lê a instrução que o PC indica</span></li>
+            <li><strong>Decodificação</strong><span>Descobre a operação e os operandos</span></li>
+            <li><strong>Execução</strong><span>A ULA calcula, ou acessa-se a memória</span></li>
+            <li><strong>Escrita</strong><span>Guarda o resultado</span></li>
+        </ol>
+        <h4>Desempenho</h4>
+        <p>Tempo = <strong>instruções × ciclos por instrução × duração do ciclo</strong>. Um clock de 4 GHz dá 4 bilhões de ciclos por segundo, com 0,25 ns cada.</p>
+        <p>Exemplo: 2 bilhões de instruções, 1,5 ciclo cada, a 3 GHz: 2 × 10⁹ × 1,5 ÷ (3 × 10⁹) = <strong>1 segundo</strong>. Por isso o clock sozinho não diz qual processador é mais rápido.</p>
+        <p><strong>Mais núcleos</strong> só ajudam na parte que pode ser dividida. É a <strong>lei de Amdahl</strong>: se 90% do programa é paralelo, com 10 núcleos o ganho é 1 ÷ (0,1 + 0,9 ÷ 10) ≈ 5,3 vezes, e nunca passará de 10.</p>
+    </article>
+
+    <article class="tut" id="ar-cisc">
+        <h3>4. CISC e RISC</h3>
+        <p>Todo processador entende um <strong>conjunto de instruções</strong> (ISA). Há duas filosofias:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>CISC</th><th>RISC</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Ideia</td><td>Instruções que fazem muito</td><td>Instruções simples e regulares</td></tr>
+                <tr><td class="res">Tamanho da instrução</td><td>Variável</td><td>Em geral fixo</td></tr>
+                <tr><td class="res">Acesso à memória</td><td>Várias instruções podem acessar</td><td>Só LOAD e STORE</td></tr>
+                <tr><td class="res">Registradores</td><td>Poucos</td><td>Muitos</td></tr>
+                <tr><td class="res">Programa em linguagem de máquina</td><td>Tende a ser menor</td><td>Tende a ter mais instruções</td></tr>
+                <tr><td class="res">Exemplos</td><td>x86 e x86-64 (Intel, AMD), Motorola 68000</td><td>ARM, RISC-V, MIPS, PowerPC</td></tr>
+            </tbody>
+        </table></div>
+        <h4>C = A + B nos dois</h4>
+        <pre class="sql-code">; CISC (x86-64)                     ; RISC (didático)
+mov eax, [A]                        LOAD  R1, A
+add eax, [B]   ; lê a memória       LOAD  R2, B
+mov [C], eax                        ADD   R3, R1, R2
+                                    STORE R3, C</pre>
+        <p>No x86, uma instrução comum aceita no máximo <strong>um</strong> operando na memória. Não existe <code>ADD C, A, B</code> com os três na memória, embora existisse em máquinas como o VAX. A diferença aparece em <code>add eax, [B]</code>, que lê a memória e soma.</p>
+        <h4>Comparar e desviar</h4>
+        <pre class="sql-code">; x86-64                            ; RISC
+mov eax, [X]                        LOAD  R1, X
+cmp eax, [Y]                        LOAD  R2, Y
+je  iguais                          BEQ   R1, R2, iguais</pre>
+        <p>O <code>BEQ</code> já compara os registradores: não é preciso subtrair antes.</p>
+        <h4>Pipeline</h4>
+        <p>Como numa linha de montagem, a CPU começa uma instrução antes de terminar a anterior:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ciclo</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Instrução 1</td><td>Busca</td><td>Decod.</td><td>Exec.</td><td>Escrita</td><td></td><td></td></tr>
+                <tr><td class="res">Instrução 2</td><td></td><td>Busca</td><td>Decod.</td><td>Exec.</td><td>Escrita</td><td></td></tr>
+                <tr><td class="res">Instrução 3</td><td></td><td></td><td>Busca</td><td>Decod.</td><td>Exec.</td><td>Escrita</td></tr>
+            </tbody>
+        </table></div>
+        <p>Três instruções em 6 ciclos, e não em 12. Com <em>k</em> etapas e <em>n</em> instruções, são <strong>k + n − 1</strong> ciclos no caso ideal. Cada instrução ainda leva 4 ciclos: o que melhora é a <strong>vazão</strong>, que chega perto de uma por ciclo. Desvios e resultados que ainda não ficaram prontos causam paradas.</p>
+        <h4>Quem ganhou?</h4>
+        <p>Os dois se misturaram. Processadores x86 traduzem as instruções para micro-operações simples, parecidas com RISC, e os ARM ganharam instruções mais elaboradas. O consumo depende mais do projeto do chip que do conjunto de instruções. ARM domina os celulares e chegou a notebooks e servidores; x86 é forte em PCs e servidores; RISC-V, aberto e sem royalties, cresce em sistemas embarcados.</p>
+    </article>
+
+    <article class="tut" id="ar-portas">
+        <h3>5. Portas lógicas</h3>
+        <p>As portas são circuitos de transistores que calculam com 0 e 1. Toque nas entradas:</p>
+        <div class="red-acoes">
+            <button type="button" class="btn-ghost" data-entrada="A" aria-pressed="false">A = 0</button>
+            <button type="button" class="btn-ghost" data-entrada="B" aria-pressed="false">B = 0</button>
+        </div>
+        <div id="ar-saidas" class="ar-portas" aria-live="polite"></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>NAND</th><th>NOR</th><th>XOR</th><th>XNOR</th></tr></thead>
+            <tbody>
+                <tr><td class="res">0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td class="res">0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td class="res">1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+                <tr><td class="res">1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Porta</th><th>A saída é 1 quando…</th></tr></thead>
+            <tbody>
+                <tr><td class="res">AND (E)</td><td>todas as entradas são 1</td></tr>
+                <tr><td class="res">OR (OU)</td><td>pelo menos uma é 1</td></tr>
+                <tr><td class="res">NOT (NÃO)</td><td>a entrada é 0</td></tr>
+                <tr><td class="res">NAND</td><td>pelo menos uma é 0</td></tr>
+                <tr><td class="res">NOR</td><td>todas são 0</td></tr>
+                <tr><td class="res">XOR (OU exclusivo)</td><td>as entradas são diferentes</td></tr>
+                <tr><td class="res">XNOR</td><td>as entradas são iguais</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>NAND e NOR são universais:</strong> com uma só delas se constrói qualquer circuito. Só com NAND: ¬A = A NAND A; A · B = (A NAND B) NAND (A NAND B); A + B = (A NAND A) NAND (B NAND B).</p>
+        <h4>Leis úteis</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Lei</th><th>Forma</th></tr></thead>
+            <tbody>
+                <tr><td class="res">De Morgan</td><td>¬(A · B) = ¬A + ¬B e ¬(A + B) = ¬A · ¬B</td></tr>
+                <tr><td class="res">Distributiva</td><td>A · (B + C) = A · B + A · C e A + B · C = (A + B) · (A + C)</td></tr>
+                <tr><td class="res">Absorção</td><td>A + A · B = A</td></tr>
+                <tr><td class="res">Complemento</td><td>A + ¬A = 1 e A · ¬A = 0</td></tr>
+            </tbody>
+        </table></div>
+        <p>Monte a tabela-verdade de qualquer expressão na ferramenta de <a href="#logica">Lógica</a>.</p>
+        <h4>Das portas à soma</h4>
+        <p>O <strong>somador completo</strong> soma dois bits e o "vem-um" da coluna anterior: Soma = A ⊕ B ⊕ Vem; Vai = A · B + Vem · (A ⊕ B). Encadeando 32 deles, soma-se um número de 32 bits. Ele usa A e B acima e mais esta entrada:</p>
+        <div class="red-acoes"><button type="button" class="btn-ghost" data-entrada="C" aria-pressed="false">Vem-um = 0</button></div>
+        <p id="ar-somador" aria-live="polite"></p>
+    </article>
+
+    <article class="tut" id="ar-super">
+        <h3>6. Supercomputadores</h3>
+        <p>Um supercomputador reúne milhares de <strong>nós</strong>, cada um com CPUs e, em geral, GPUs, ligados por uma rede muito rápida. O problema é dividido em partes, resolvidas ao mesmo tempo.</p>
+        <p>O desempenho é medido em <strong>FLOPS</strong>, operações de ponto flutuante por segundo:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Unidade</th><th>Operações por segundo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Teraflops</td><td>10¹², um trilhão</td></tr>
+                <tr><td class="res">Petaflops</td><td>10¹⁵, um quatrilhão</td></tr>
+                <tr><td class="res">Exaflops</td><td>10¹⁸, um quintilhão</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Os cinco primeiros em novembro de 2026</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Posição</th><th>Nome</th><th>País</th><th>Petaflops (Linpack)</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1</td><td>LineShine</td><td>China</td><td>2.198,4</td></tr>
+                <tr><td class="res">2</td><td>El Capitan</td><td>Estados Unidos</td><td>1.809</td></tr>
+                <tr><td class="res">3</td><td>Frontier</td><td>Estados Unidos</td><td>1.353</td></tr>
+                <tr><td class="res">4</td><td>Aurora</td><td>Estados Unidos</td><td>1.012</td></tr>
+                <tr><td class="res">5</td><td>JUPITER Booster</td><td>Alemanha</td><td>1.000</td></tr>
+            </tbody>
+        </table></div>
+        <p>A lista do <a href="https://top500.org/lists/top500/2026/11/" target="_blank" rel="noopener">TOP500</a> muda a cada seis meses, em junho e em novembro. Ela usa um teste (Linpack, precisão de 64 bits) que não representa todos os programas. Números de "exaflops de IA" usam precisão menor e <strong>não</strong> são comparáveis.</p>
+        <h4>Como são organizados</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Ideia</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Vetorial</td><td>Uma instrução sobre muitos dados</td><td>Cray-1 (1976)</td></tr>
+                <tr><td class="res">Massivamente paralelo</td><td>Milhares de nós com rede própria</td><td>Frontier, El Capitan</td></tr>
+                <tr><td class="res">Cluster</td><td>Computadores comuns em rede rápida</td><td>Beowulf</td></tr>
+                <tr><td class="res">Nuvem</td><td>Capacidade alugada por hora</td><td>Instâncias para computação de alto desempenho</td></tr>
+            </tbody>
+        </table></div>
+        <p>Em geral, cada nó tem a <strong>sua</strong> memória, e os nós trocam mensagens (padrão <strong>MPI</strong>). Memória compartilhada existe <strong>dentro</strong> do nó. O sistema operacional é quase sempre Linux.</p>
+        <h4>Para que servem</h4>
+        <ul>
+            <li>Previsão do tempo e modelos do clima.</li>
+            <li>Simulação de proteínas e busca de medicamentos.</li>
+            <li>Aerodinâmica, reatores e novos materiais.</li>
+            <li>Astronomia e física de partículas.</li>
+            <li>Treinamento de modelos de inteligência artificial.</li>
+        </ul>
+        <h4>Desafios</h4>
+        <p>Consumo de dezenas de megawatts, refrigeração, custo de centenas de milhões de dólares, falhas de peças durante um cálculo longo e a dificuldade de escrever programas que aproveitem tantos núcleos.</p>
+        <p><strong>E o computador quântico?</strong> Não é um supercomputador mais rápido. Ele usa qubits e pode superar os clássicos só em <strong>alguns</strong> problemas, como fatoração e simulação de moléculas. As máquinas atuais ainda erram muito e servem sobretudo à pesquisa.</p>
+    </article>
+
+    <article class="tut" id="ar-exercicios">
+        <h3>✎ Exercícios resolvidos</h3>
+        <details><summary>1. Quantos valores cabem em 10 bits? E em 32?</summary>
+            <p>2¹⁰ = 1.024. 2³² = 4.294.967.296, e por isso um endereço de 32 bits alcança no máximo 4 GiB de memória.</p>
+        </details>
+        <details><summary>2. Um arquivo de 700 MB numa internet de 50 Mb/s leva quanto tempo?</summary>
+            <p>700 MB × 8 = 5.600 Mb. 5.600 ÷ 50 = 112 segundos, quase 2 minutos, no melhor caso.</p>
+        </details>
+        <details><summary>3. Num pipeline ideal de 5 etapas, quantos ciclos levam 100 instruções?</summary>
+            <p>5 + 100 − 1 = 104 ciclos. Sem pipeline seriam 500: ganho de cerca de 4,8 vezes.</p>
+        </details>
+        <details><summary>4. Que porta tem saída 1 só para A = 1 e B = 1? E que porta usar para saber se dois bits são iguais?</summary>
+            <p>AND. Para a igualdade, XNOR.</p>
+        </details>
+        <details><summary>5. Simplifique Y = A · B + A · ¬B</summary>
+            <p>Y = A · (B + ¬B) = A · 1 = A. O circuito se reduz a um fio.</p>
+        </details>
+        <details><summary>6. Alarme: soa se estiver ligado (L) e a porta (P) ou a janela (J) abrir</summary>
+            <p>Y = L · (P + J): uma porta OR seguida de uma AND.</p>
+        </details>
+        <details><summary>7. No simulador, conte as instruções executadas para somar de 1 a 10. Por que são mais que as 9 escritas?</summary>
+            <p>O laço de quatro instruções se repete 10 vezes: 3 (início) + 10 × 4 + 1 (último BEQ) + 2 (STORE e HALT) = 46.</p>
+        </details>
+    </article>
+
+    <article class="tut" id="ar-lab">
+        <h3>▶ Simulador de CPU</h3>
+        <p>Uma CPU didática do tipo RISC, com 8 registradores. Avance passo a passo e veja a busca, a decodificação e a execução.</p>
+        <div class="red-acoes" id="cpu-exemplos"></div>
+        <label class="sql-rotulo" for="cpu-texto">Programa</label>
+        <textarea id="cpu-texto" class="sql-area sql-editor" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="cpu-passo">Próximo passo</button>
+            <button type="button" class="btn-ghost" id="cpu-rodar">▶ Executar tudo</button>
+            <button type="button" class="btn-ghost" id="cpu-reiniciar">↺ Reiniciar</button>
+        </div>
+        <div id="cpu-out" class="sql-saida-livre" aria-live="polite"></div>
+        <details><summary>Instruções aceitas</summary>
+            <div class="mat-wrap"><table class="prob-table">
+                <thead><tr><th>Instrução</th><th>O que faz</th></tr></thead>
+                <tbody>
+                    <tr><td class="res"><code>LI R1, 10</code></td><td>R1 recebe o número 10</td></tr>
+                    <tr><td class="res"><code>MOV R1, R2</code></td><td>R1 recebe R2</td></tr>
+                    <tr><td class="res"><code>LOAD R1, A</code></td><td>Lê a variável A da memória</td></tr>
+                    <tr><td class="res"><code>STORE R1, A</code></td><td>Grava R1 na variável A</td></tr>
+                    <tr><td class="res"><code>ADD R3, R1, R2</code></td><td>R3 = R1 + R2. O último pode ser um número</td></tr>
+                    <tr><td class="res"><code>SUB</code> e <code>MUL</code></td><td>Subtração e multiplicação, no mesmo formato</td></tr>
+                    <tr><td class="res"><code>BEQ R1, R2, rotulo</code></td><td>Desvia se forem iguais</td></tr>
+                    <tr><td class="res"><code>BNE</code> e <code>BLT</code></td><td>Desviam se forem diferentes; se o primeiro for menor</td></tr>
+                    <tr><td class="res"><code>JMP rotulo</code></td><td>Desvia sempre</td></tr>
+                    <tr><td class="res"><code>NOP</code> e <code>HALT</code></td><td>Não faz nada; encerra</td></tr>
+                </tbody>
+            </table></div>
+            <p>Declare as variáveis no início (<code>A = 7</code>), marque posições com <code>rotulo:</code> e comente com ponto e vírgula. Existem os registradores R0 a R7, e todos começam em 0.</p>
+        </details>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> PATTERSON, D.; HENNESSY, J. <em>Organização e Projeto de Computadores</em>. GEN LTC, 2017. STALLINGS, W. <em>Arquitetura e Organização de Computadores</em>. Pearson, 2017. TANENBAUM, A.; AUSTIN, T. <em>Organização Estruturada de Computadores</em>. Pearson, 2013. TOP500, <a href="https://top500.org/lists/top500/2026/11/" target="_blank" rel="noopener">lista de novembro de 2026</a>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

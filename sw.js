@@ -1,6 +1,7 @@
 // Service worker do MathAcs: deixa o app disponível offline e permite instalar como app.
-// "npm run versao" aumenta CACHE_VERSION para que os usuários recebam a atualização.
-const CACHE_VERSION = "mathacs-v1.010";
+// "npm run versao" aumenta VERSION para que os usuários recebam a atualização.
+const VERSION = "1.011";
+const CACHE_VERSION = `mathacs-v${VERSION}`;
 
 const APP_FILES = [
     "./",
@@ -10,6 +11,7 @@ const APP_FILES = [
     "hub/mathacs.css",
     "hub/icons.js",
     "hub/numeros.js",
+    "hub/carregador.js",
     "hub/hub.js",
     "hub/calculadora.js",
     "hub/operacoes.js",
@@ -39,6 +41,22 @@ const APP_FILES = [
     "hub/listas.js",
     "hub/algoritmos.js",
     "hub/tutoriais.js",
+    "tutoriais/agil.html",
+    "tutoriais/algebra.html",
+    "tutoriais/algoritmos.html",
+    "tutoriais/api.html",
+    "tutoriais/arquitetura.html",
+    "tutoriais/banco.html",
+    "tutoriais/casos.html",
+    "tutoriais/eletricidade.html",
+    "tutoriais/estatistica.html",
+    "tutoriais/financeira.html",
+    "tutoriais/logica.html",
+    "tutoriais/matematica.html",
+    "tutoriais/modelagem.html",
+    "tutoriais/redacao.html",
+    "tutoriais/regra3.html",
+    "tutoriais/transacoes.html",
     "assets/mathacs.svg",
     "assets/ssena.svg",
     "assets/dino.svg",
@@ -50,10 +68,13 @@ const APP_FILES = [
     "assets/icons/apple-touch-icon.png",
 ];
 
+// O app pede estes arquivos com ?v=: guardados com o mesmo endereço, não ficam em dobro no cache.
+const withVersion = (file) => (/^(hub|tutoriais)\//.test(file) ? `${file}?v=${VERSION}` : file);
+
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_VERSION)
-            .then((cache) => cache.addAll(APP_FILES))
+            .then((cache) => cache.addAll(APP_FILES.map(withVersion)))
             .then(() => self.skipWaiting())
     );
 });
@@ -78,7 +99,7 @@ self.addEventListener("fetch", (event) => {
                 if (response.ok) cache.put(request, response.clone());
                 return response;
             } catch {
-                const cached = await cache.match(request, { ignoreSearch: true });
+                const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
                 if (cached) return cached;
                 if (request.mode === "navigate") return cache.match("index.html");
                 throw new Error("offline");

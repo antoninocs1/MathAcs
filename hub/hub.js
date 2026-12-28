@@ -71,7 +71,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.010";
+    const APP_VERSION = "1.011";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -137,6 +137,8 @@
         title.textContent = page.title;
         document.title = name === "home" ? "MathAcs" : `${page.title} · MathAcs`;
         page.el.scrollTop = 0;
+        // Tutoriais: o texto vem de tutoriais/*.html na primeira vez.
+        window.MATHACS.carregar(name);
         // Cada página tem a cor da sua ferramenta no destaque (--accent).
         if (page.tool) page.el.style.setProperty("--accent", page.tool.color);
         // Botão da casinha no topo: só fora da tela inicial.
@@ -153,9 +155,14 @@
         });
     };
 
+    /** "#sistemas" → "sistemas". Endereço malformado ("#%E0") → "" (abre o Início). */
+    const pageFromHash = (hash) => {
+        try { return decodeURIComponent(hash.slice(1)); } catch { return ""; }
+    };
+
     const route = () => {
-        const id = decodeURIComponent(location.hash.slice(1));
-        const page = PAGES[id] ? id : "home";
+        const id = pageFromHash(location.hash);
+        const page = Object.hasOwn(PAGES, id) ? id : "home";
         openPage(page);
         updateActiveLinks(page);
         closeMobileMenu();
@@ -168,10 +175,11 @@
         event.preventDefault();
         const alvo = $(link.dataset.ir);
         const href = link.getAttribute("href");
-        // Alvo em outra página (escondida): abre a página e depois rola até a seção.
-        if (alvo?.closest("[hidden]") && href?.startsWith("#")) {
+        // Alvo em outra página (escondida ou ainda não carregada): abre a página e depois rola até a seção.
+        if ((!alvo || alvo.closest("[hidden]")) && href?.startsWith("#")) {
             location.hash = href;
-            setTimeout(() => alvo.scrollIntoView({ block: "start" }), 80);
+            window.MATHACS.carregar(pageFromHash(href)).then(() =>
+                setTimeout(() => $(link.dataset.ir)?.scrollIntoView({ block: "start" }), 80));
             return;
         }
         alvo?.scrollIntoView({ behavior: "smooth", block: "start" });

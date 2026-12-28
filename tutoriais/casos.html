@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-casos, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Estudos de Caso em SQL</h2>
+    <p class="lead">Sete bancos completos para praticar: pedidos, loja virtual, hospital, universidade, loterias, biblioteca e transportadora. São 43 exercícios corrigidos na hora, com visões, gatilhos, funções e procedimentos comentados, e o script de cada banco pronto para o MySQL.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-casos" data-ir="ec-intro">1. Como usar</a>
+        <a href="#tutorial-casos" data-ir="ec-pedidos">2. Sistema de pedidos</a>
+        <a href="#tutorial-casos" data-ir="ec-loja">3. Loja virtual</a>
+        <a href="#tutorial-casos" data-ir="ec-hospital">4. Hospital</a>
+        <a href="#tutorial-casos" data-ir="ec-universidade">5. Universidade</a>
+        <a href="#tutorial-casos" data-ir="ec-loteria">6. Loterias</a>
+        <a href="#tutorial-casos" data-ir="ec-biblioteca">7. Biblioteca</a>
+        <a href="#tutorial-casos" data-ir="ec-transportadora">8. Transportadora</a>
+        <a href="#tutorial-casos" data-ir="ec-exercicios" class="tut-toc-destaque">✎ Exercícios com correção</a>
+        <a href="#tutorial-casos" data-ir="ec-lab" class="tut-toc-destaque">▶ Laboratório SQL</a>
+    </nav>
+
+    <article class="tut" id="ec-intro">
+        <h3>1. Como usar esta página</h3>
+        <ol>
+            <li>Leia o caso e observe as tabelas: <strong>PK</strong> é a chave primária e → indica a chave estrangeira.</li>
+            <li>Execute os exemplos aqui mesmo, sem instalar nada e sem internet.</li>
+            <li>Resolva os <a href="#tutorial-casos" data-ir="ec-exercicios">exercícios</a>. Vale qualquer consulta que chegue ao mesmo resultado.</li>
+            <li>Para usar num banco de verdade, copie o <strong>script para MySQL</strong> de cada caso.</li>
+        </ol>
+        <p>Pessoas, CPFs, telefones e e-mails são fictícios. Gatilhos, funções e procedimentos aparecem para leitura: o laboratório desta página não os executa, mas funcionam no MySQL depois de criado o banco com o script.</p>
+        <p><strong>Antes de começar:</strong> estes casos usam <a href="#tutorial-banco" data-ir="tb-joins">junções e subconsultas</a>. Para desenhar um banco do zero, veja <a href="#tutorial-modelagem" data-ir="mo-fases">Modelagem de Dados</a>.</p>
+    </article>
+
+    <article class="tut" id="ec-pedidos">
+        <h3>2. Sistema de pedidos</h3>
+        <p>Clientes fazem pedidos, e cada pedido tem itens com produto, quantidade e subtotal.</p>
+        <div data-estrutura="pedidos"></div>
+        <h4>Qual junção usar?</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pergunta</th><th>Junção</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Pedidos com o cliente identificado</td><td><code>INNER JOIN</code></td></tr>
+                <tr><td class="res">Todos os clientes, com ou sem pedidos</td><td><code>clientes LEFT JOIN pedidos</code></td></tr>
+                <tr><td class="res">Todos os pedidos, com ou sem cliente</td><td><code>pedidos LEFT JOIN clientes</code></td></tr>
+                <tr><td class="res">Os dois lados completos</td><td><code>FULL JOIN</code> (não existe no MySQL)</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Atenção ao lado:</strong> <code>pedidos RIGHT JOIN clientes</code> mantém todos os <strong>clientes</strong>, e não os pedidos sem cliente. Para esses, pedidos precisa estar do lado preservado:</p>
+        <div data-banco="pedidos"><pre class="sql-code" data-rodar>SELECT p.id_pedido, c.nome, p.total
+FROM pedidos p
+LEFT JOIN clientes c ON c.id_cliente = p.id_cliente;</pre></div>
+        <p>No MySQL, o <code>FULL JOIN</code> é montado com a união de duas junções externas:</p>
+        <div data-banco="pedidos"><pre class="sql-code" data-rodar>SELECT c.nome, p.id_pedido
+FROM clientes c LEFT JOIN pedidos p ON p.id_cliente = c.id_cliente
+UNION
+SELECT c.nome, p.id_pedido
+FROM clientes c RIGHT JOIN pedidos p ON p.id_cliente = c.id_cliente;</pre></div>
+        <h4>Período de datas com hora</h4>
+        <p><code>BETWEEN '2025-01-01' AND '2025-01-31'</code> para à <strong>meia-noite</strong> do dia 31 e perde o que foi vendido naquele dia. Use o primeiro dia do mês seguinte, sem incluí-lo:</p>
+        <div data-banco="pedidos"><pre class="sql-code" data-rodar>SELECT p.nome, i.quantidade, pe.data_pedido
+FROM itens_pedido i
+JOIN pedidos pe ON pe.id_pedido = i.id_pedido
+JOIN produtos p ON p.id_produto = i.id_produto
+WHERE pe.data_pedido &gt;= '2025-01-01'
+  AND pe.data_pedido &lt; '2025-02-01';</pre></div>
+        <h4>O total gravado confere com os itens?</h4>
+        <div data-banco="pedidos"><pre class="sql-code" data-rodar>SELECT p.id_pedido, p.total, COALESCE(SUM(i.subtotal), 0) AS soma_itens
+FROM pedidos p
+LEFT JOIN itens_pedido i ON i.id_pedido = p.id_pedido
+GROUP BY p.id_pedido, p.total;</pre></div>
+        <p>Guardar o total ao lado dos itens é redundância. Se for por desempenho, algo precisa mantê-lo em dia.</p>
+        <h4>Função que soma os itens</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE FUNCTION fn_total_pedido(p_id_pedido INT)
+RETURNS DECIMAL(10,2)
+READS SQL DATA
+BEGIN
+    DECLARE v_total DECIMAL(10,2);
+    SELECT COALESCE(SUM(subtotal), 0) INTO v_total
+    FROM itens_pedido
+    WHERE id_pedido = p_id_pedido;
+    RETURN v_total;
+END $$
+DELIMITER ;
+
+SELECT id_pedido, fn_total_pedido(id_pedido) FROM pedidos;</pre>
+        <p>É <code>READS SQL DATA</code>, e não <code>DETERMINISTIC</code>: o mesmo pedido pode dar outro total se os itens mudarem. Conforme a configuração do log binário, o MySQL recusa criar a função para quem não tem privilégio de administrador (erro 1419); fale com o administrador antes de mudar <code>log_bin_trust_function_creators</code>.</p>
+        <h4>Gatilho que acerta o status</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE TRIGGER trg_status_pedido
+BEFORE UPDATE ON pedidos
+FOR EACH ROW
+BEGIN
+    IF NEW.total &lt;&gt; OLD.total THEN
+        SET NEW.status = IF(NEW.total &gt; 500, 'Em Processamento', 'Aguardando Pagamento');
+    END IF;
+END $$
+DELIMITER ;</pre>
+        <ul>
+            <li>Sem o <code>IF NEW.total &lt;&gt; OLD.total</code>, qualquer alteração sobrescreveria o status. Seria impossível marcar um pedido como "Enviado".</li>
+            <li>Tem de ser <code>BEFORE</code>: um gatilho não pode fazer <code>UPDATE</code> na própria tabela que o disparou. No Oracle, isso dá o erro ORA-04091 (tabela mutante). Lá também se usa <code>BEFORE</code> e <code>:NEW.status := …</code>.</li>
+            <li>Para <strong>impedir</strong> a exclusão de um cliente com pedidos, não é preciso gatilho: a chave estrangeira já recusa.</li>
+        </ul>
+        <h4>Procedimento que registra um pedido</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE PROCEDURE sp_registrar_pedido(IN p_id_cliente INT, IN p_itens JSON)
+BEGIN
+    DECLARE v_id INT;
+    DECLARE v_esperados INT;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        RESIGNAL;
+    END;
+
+    START TRANSACTION;
+    INSERT INTO pedidos (id_cliente, total, status)
+    VALUES (p_id_cliente, 0, 'Aguardando Pagamento');
+    SET v_id = LAST_INSERT_ID();
+    SET v_esperados = JSON_LENGTH(p_itens);
+
+    INSERT INTO itens_pedido (id_pedido, id_produto, quantidade, subtotal)
+    SELECT v_id, p.id_produto, j.quantidade, j.quantidade * p.preco
+    FROM JSON_TABLE(p_itens, '$[*]' COLUMNS (
+             id_produto INT PATH '$.produto',
+             quantidade INT PATH '$.quantidade')) AS j
+    JOIN produtos p ON p.id_produto = j.id_produto;
+
+    IF ROW_COUNT() &lt;&gt; v_esperados THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Há produto inexistente no pedido';
+    END IF;
+
+    UPDATE pedidos
+    SET total = (SELECT SUM(subtotal) FROM itens_pedido WHERE id_pedido = v_id)
+    WHERE id_pedido = v_id;
+    COMMIT;
+    SELECT v_id AS id_pedido;
+END $$
+DELIMITER ;
+
+CALL sp_registrar_pedido(1, '[{"produto": 2, "quantidade": 3}, {"produto": 3, "quantidade": 1}]');</pre>
+        <p>O erro mais comum neste exercício é <strong>trocar</strong> o total a cada item, em vez de <strong>somar</strong>. Aqui o total sai da soma dos itens já gravados. Como o procedimento confirma a transação, não o chame de dentro de outra.</p>
+        <h4>Visões com WITH CHECK OPTION</h4>
+        <p>Exercício clássico, com <code>Empregado(matricula, nome NOT NULL, funcao, salario, comissao, coddepart)</code> e a visão <code>Analista</code>, que filtra <code>funcao = 'Analista'</code>:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Comando</th><th>O que acontece</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>UPDATE Analista SET funcao = 'Programador'</code> numa matrícula que existe na visão</td><td>Erro: a linha sairia da visão</td></tr>
+                <tr><td class="res">O mesmo <code>UPDATE</code> com a matrícula 117, que não existe</td><td><strong>Nenhum erro:</strong> 0 linhas alteradas</td></tr>
+                <tr><td class="res"><code>INSERT INTO Analista (matricula, nome, funcao)</code></td><td>Aceito, pois salário e comissão admitem nulo</td></tr>
+                <tr><td class="res"><code>INSERT INTO MaioresSalarios (matricula, funcao, salario, comissao)</code></td><td>Erro: <code>nome</code> é obrigatório e não está na visão</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="ec-loja">
+        <h3>3. Loja virtual</h3>
+        <p>Uma loja com endereços, categorias, estoque, pagamentos e um registro das mudanças de estoque.</p>
+        <div data-estrutura="loja"></div>
+        <h4>Visão dos pedidos detalhados</h4>
+        <div data-banco="loja"><pre class="sql-code" data-rodar>CREATE VIEW vw_pedidos_detalhados AS
+SELECT p.id_pedido, c.nome AS cliente, p.status, pr.nome AS produto,
+       i.quantidade, i.subtotal,
+       (SELECT SUM(x.subtotal) FROM itens_pedido x
+        WHERE x.id_pedido = p.id_pedido) AS total_pedido
+FROM pedidos p
+JOIN clientes c ON c.id_cliente = p.id_cliente
+JOIN itens_pedido i ON i.id_pedido = p.id_pedido
+JOIN produtos pr ON pr.id_produto = i.id_produto;
+
+SELECT * FROM vw_pedidos_detalhados;</pre></div>
+        <h4>A armadilha dos totais multiplicados</h4>
+        <p>O pedido 3 tem <strong>um</strong> item de R$ 80 e <strong>dois</strong> pagamentos (R$ 50 e R$ 30). Juntar itens e pagamentos na mesma consulta repete o item para cada pagamento, e o total dobra:</p>
+        <div data-banco="loja"><pre class="sql-code" data-rodar>SELECT p.id_pedido, SUM(i.subtotal) AS total_errado, SUM(g.valor_pago) AS pago_errado
+FROM pedidos p
+JOIN itens_pedido i ON i.id_pedido = p.id_pedido
+JOIN pagamentos g ON g.id_pedido = p.id_pedido
+GROUP BY p.id_pedido;</pre></div>
+        <p>Some cada parte <strong>separadamente</strong> e só depois junte:</p>
+        <div data-banco="loja"><pre class="sql-code" data-rodar>SELECT p.id_pedido, i.total, COALESCE(g.pago, 0) AS pago
+FROM pedidos p
+JOIN (SELECT id_pedido, SUM(subtotal) AS total
+      FROM itens_pedido GROUP BY id_pedido) i ON i.id_pedido = p.id_pedido
+LEFT JOIN (SELECT id_pedido, SUM(valor_pago) AS pago
+           FROM pagamentos GROUP BY id_pedido) g ON g.id_pedido = p.id_pedido;</pre></div>
+        <h4>Procedimentos</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE PROCEDURE sp_listar_pedidos_cliente(IN p_id_cliente INT)
+BEGIN
+    SELECT p.id_pedido, p.data_pedido, p.status,
+           COALESCE(SUM(i.quantidade), 0) AS itens,
+           COALESCE(SUM(i.subtotal), 0) AS total
+    FROM pedidos p
+    LEFT JOIN itens_pedido i ON i.id_pedido = p.id_pedido
+    WHERE p.id_cliente = p_id_cliente
+    GROUP BY p.id_pedido, p.data_pedido, p.status
+    ORDER BY p.data_pedido DESC;
+END $$
+
+CREATE PROCEDURE sp_detalhes_pedido(IN p_id_pedido INT)
+BEGIN
+    SELECT * FROM vw_pedidos_detalhados WHERE id_pedido = p_id_pedido;
+END $$
+DELIMITER ;
+
+CALL sp_listar_pedidos_cliente(1);</pre>
+        <h4>Gatilho de auditoria do estoque</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE TRIGGER trg_update_estoque
+AFTER UPDATE ON produtos
+FOR EACH ROW
+BEGIN
+    IF NEW.estoque &lt;&gt; OLD.estoque THEN
+        INSERT INTO log_estoque (id_produto, estoque_antigo, estoque_novo, tipo_operacao, usuario)
+        VALUES (NEW.id_produto, OLD.estoque, NEW.estoque,
+                IF(NEW.estoque &gt; OLD.estoque, 'AUMENTO', 'REDUCAO'), USER());
+    END IF;
+END $$
+DELIMITER ;</pre>
+        <p>O usuário é gravado pelo gatilho porque <code>DEFAULT USER()</code>, sem parênteses, é erro de sintaxe no MySQL. Dentro de um gatilho, <code>USER()</code> mostra quem se conectou; <code>CURRENT_USER()</code> mostraria o dono do gatilho.</p>
+        <h4>O que melhorar no modelo</h4>
+        <ul>
+            <li>Guardar o <strong>preço unitário</strong> no item: só com o subtotal, o preço da época precisa ser recalculado.</li>
+            <li>Exigir <code>id_cliente NOT NULL</code> em pedidos, se não houver venda anônima.</li>
+            <li>Criar <code>CHECK (estoque &gt;= 0)</code> e <code>CHECK (quantidade &gt; 0)</code>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="ec-hospital">
+        <h3>4. Hospital</h3>
+        <p>Pacientes, médicos, consultas, exames, prescrições, internações e pagamentos.</p>
+        <div data-estrutura="hospital"></div>
+        <h4>Visão do histórico do paciente</h4>
+        <p>Precisa mostrar também quem nunca se consultou. Basta uma <code>INNER JOIN</code> no meio do caminho para o paciente sumir:</p>
+        <div data-banco="hospital"><pre class="sql-code" data-rodar>CREATE VIEW vw_historico_paciente AS
+SELECT p.id_paciente, p.nome AS nome_paciente, c.data_consulta,
+       m.nome AS nome_medico, m.especialidade, e.tipo_exame, e.resultado
+FROM pacientes p
+LEFT JOIN consultas c ON c.id_paciente = p.id_paciente
+LEFT JOIN medicos m ON m.id_medico = c.id_medico
+LEFT JOIN exames e ON e.id_consulta = c.id_consulta;
+
+SELECT * FROM vw_historico_paciente ORDER BY nome_paciente, data_consulta;</pre></div>
+        <h4>Médicos sem consultas</h4>
+        <p>Com <code>NOT IN</code>, uma única consulta sem médico (<code>id_medico</code> nulo) faria o resultado vir <strong>vazio</strong>. <code>NOT EXISTS</code> não tem esse problema:</p>
+        <div data-banco="hospital"><pre class="sql-code" data-rodar>SELECT m.id_medico, m.nome, m.crm, m.especialidade
+FROM medicos m
+WHERE NOT EXISTS (SELECT 1
+                  FROM consultas c
+                  WHERE c.id_medico = m.id_medico);</pre></div>
+        <pre class="sql-code">DELIMITER $$
+CREATE PROCEDURE sp_consultas_medico(IN p_id_medico INT)
+BEGIN
+    SELECT c.id_consulta, p.nome AS nome_paciente, p.telefone, p.email, c.data_consulta
+    FROM consultas c
+    JOIN pacientes p ON p.id_paciente = c.id_paciente
+    WHERE c.id_medico = p_id_medico
+    ORDER BY c.data_consulta;
+END $$
+DELIMITER ;</pre>
+        <h4>Gatilho do pagamento</h4>
+        <p>A regra "valor maior que zero é Pago" parece boa, mas transforma em pago <strong>qualquer</strong> cobrança, até a de R$ 300 do João, que está pendente. O gatilho abaixo só completa o que não foi informado:</p>
+        <pre class="sql-code">DELIMITER $$
+CREATE TRIGGER trg_pagamento_inserido
+BEFORE INSERT ON pagamentos
+FOR EACH ROW
+BEGIN
+    IF NEW.status IS NULL THEN
+        SET NEW.status = IF(NEW.valor &gt; 0, 'Pago', 'Pendente');
+    END IF;
+    IF NEW.data_pagamento IS NULL THEN
+        SET NEW.data_pagamento = CURDATE();
+    END IF;
+END $$
+DELIMITER ;</pre>
+        <h4>O que melhorar no modelo</h4>
+        <ul>
+            <li><code>medicos.especialidade</code> é um texto solto, e a tabela <code>especialidades</code> não se liga a nada. Como um médico pode ter várias, crie <code>medico_especialidade(id_medico, id_especialidade)</code>.</li>
+            <li><code>quartos</code> e <code>enfermarias</code> também estão soltos: a internação deveria apontar para o leito ocupado.</li>
+            <li>O status do quarto pode contradizer as internações. Quarto ocupado é o que tem internação sem alta.</li>
+            <li>Uma cobrança e um pagamento são fatos diferentes: a data do pagamento de algo pendente não faz sentido.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="ec-universidade">
+        <h3>5. Universidade</h3>
+        <p>Alunos, cursos, disciplinas, turmas, matrículas, notas e mensalidades.</p>
+        <div data-estrutura="universidade"></div>
+        <h4>Visão do boletim</h4>
+        <div data-banco="universidade"><pre class="sql-code" data-rodar>CREATE VIEW vw_boletim_aluno AS
+SELECT a.nome AS aluno, d.nome_disciplina, t.ano, t.semestre,
+       ROUND(AVG(n.nota), 2) AS media
+FROM alunos a
+JOIN matriculas m ON m.id_aluno = a.id_aluno
+JOIN turmas t ON t.id_turma = m.id_turma
+JOIN disciplinas d ON d.id_disciplina = t.id_disciplina
+LEFT JOIN notas n ON n.id_matricula = m.id_matricula
+GROUP BY m.id_matricula, a.nome, d.nome_disciplina, t.ano, t.semestre;
+
+SELECT * FROM vw_boletim_aluno ORDER BY aluno, ano;</pre></div>
+        <h4>Alunos acima da média da turma</h4>
+        <p>"Média da turma" pode ser duas coisas. Na turma 1, Maria tem 8,5 e 7,5, e João tem só um 6:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Interpretação</th><th>Conta</th><th>Resultado</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Média de <strong>todas as notas</strong></td><td>(8,5 + 7,5 + 6) ÷ 3</td><td>7,33</td></tr>
+                <tr><td class="res">Média das <strong>médias dos alunos</strong></td><td>(8 + 6) ÷ 2</td><td>7,00</td></tr>
+            </tbody>
+        </table></div>
+        <p>A segunda dá o mesmo peso a cada aluno. Combine qual usar <strong>antes</strong> de escrever a consulta:</p>
+        <div data-banco="universidade"><pre class="sql-code" data-rodar>SELECT a.nome, x.media
+FROM (SELECT m.id_aluno, AVG(n.nota) AS media
+      FROM matriculas m JOIN notas n ON n.id_matricula = m.id_matricula
+      WHERE m.id_turma = 1
+      GROUP BY m.id_aluno) x
+JOIN alunos a ON a.id_aluno = x.id_aluno
+WHERE x.media &gt; (SELECT AVG(y.media)
+                 FROM (SELECT AVG(n.nota) AS media
+                       FROM matriculas m JOIN notas n ON n.id_matricula = m.id_matricula
+                       WHERE m.id_turma = 1
+                       GROUP BY m.id_aluno) y);</pre></div>
+        <h4>Relatório de pagamentos com total acumulado</h4>
+        <p>A função de janela soma linha a linha. Não roda no laboratório daqui, mas funciona no MySQL 8 e no PostgreSQL:</p>
+        <pre class="sql-code">DELIMITER $$
+CREATE PROCEDURE sp_relatorio_pagamentos(IN p_id_aluno INT)
+BEGIN
+    SELECT data_pagamento, metodo, valor,
+           SUM(valor) OVER (ORDER BY data_pagamento, id_pagamento) AS acumulado
+    FROM pagamentos
+    WHERE id_aluno = p_id_aluno
+    ORDER BY data_pagamento, id_pagamento;
+END $$
+DELIMITER ;</pre>
+        <h4>Gatilho de auditoria das notas</h4>
+        <pre class="sql-code">DELIMITER $$
+CREATE TRIGGER trg_update_nota
+AFTER UPDATE ON notas
+FOR EACH ROW
+BEGIN
+    IF NEW.nota &lt;&gt; OLD.nota THEN
+        INSERT INTO log_notas (id_nota, nota_antiga, nota_nova, usuario)
+        VALUES (OLD.id_nota, OLD.nota, NEW.nota, USER());
+    END IF;
+END $$
+DELIMITER ;</pre>
+        <h4>O que melhorar no modelo</h4>
+        <ul>
+            <li><code>UNIQUE (id_aluno, id_turma)</code> em matrículas: hoje o aluno pode ser matriculado duas vezes na mesma turma.</li>
+            <li><code>CHECK (nota BETWEEN 0 AND 10)</code> em notas.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="ec-loteria">
+        <h3>6. Loterias</h3>
+        <p>Um desafio curto: monte o banco, insira dados e responda a quatro consultas.</p>
+        <div data-estrutura="loteria"></div>
+        <details><summary>Total pago em prêmios só da Mega-Sena</summary>
+        <div data-banco="loteria"><pre class="sql-code" data-rodar>SELECT SUM(p.valor_pago) AS total_pago
+FROM pagamentos p
+JOIN apostas a ON a.id_aposta = p.id_aposta
+JOIN loterias l ON l.id_loteria = a.id_loteria
+WHERE l.nome = 'Mega-Sena';</pre></div>
+        </details>
+        <details><summary>Todas as apostas, pagas ou não</summary>
+            <p>Se precisar de uma condição sobre pagamentos, como o ano, ponha-a no <code>ON</code>. No <code>WHERE</code>, ela eliminaria as apostas não pagas.</p>
+        <div data-banco="loteria"><pre class="sql-code" data-rodar>SELECT a.id_aposta, c.nome, l.nome AS loteria, p.valor_pago
+FROM apostas a
+JOIN clientes c ON c.id_cliente = a.id_cliente
+JOIN loterias l ON l.id_loteria = a.id_loteria
+LEFT JOIN pagamentos p ON p.id_aposta = a.id_aposta;</pre></div>
+        </details>
+        <p><strong>Na modelagem:</strong> guardar os números num texto só (<code>'04 11 23 35 48 59'</code>) fere a 1FN e impede conferir os acertos por SQL. Com <code>aposta_numero(id_aposta, numero)</code> e <code>resultado_numero(id_resultado, numero)</code>, bastaria uma junção e um <code>COUNT</code>.</p>
+    </article>
+
+    <article class="tut" id="ec-biblioteca">
+        <h3>7. Biblioteca</h3>
+        <p>O livro é a obra; o exemplar é cada cópia. Empresta-se o exemplar e reserva-se o livro. O diagrama está em <a href="#tutorial-modelagem" data-ir="mo-casos">Modelagem</a>.</p>
+        <div data-estrutura="biblioteca"></div>
+        <h4>Contar exemplares ou empréstimos?</h4>
+        <p>O mesmo exemplar pode ser emprestado várias vezes. Para "quantos exemplares já saíram", use <code>COUNT(DISTINCT …)</code>:</p>
+        <div data-banco="biblioteca"><pre class="sql-code" data-rodar>SELECT l.titulo, COUNT(*) AS emprestimos, COUNT(DISTINCT e.id_exemplar) AS exemplares
+FROM livros l
+JOIN exemplares x ON x.isbn = l.isbn
+JOIN emprestimos e ON e.id_exemplar = x.id_exemplar
+GROUP BY l.isbn, l.titulo;</pre></div>
+        <h4>Disponíveis para empréstimo agora</h4>
+        <div data-banco="biblioteca"><pre class="sql-code" data-rodar>SELECT l.titulo, x.id_exemplar
+FROM exemplares x
+JOIN livros l ON l.isbn = x.isbn
+WHERE x.referencia = 'N'
+  AND NOT EXISTS (SELECT 1
+                  FROM emprestimos e
+                  WHERE e.id_exemplar = x.id_exemplar
+                    AND e.data_devolucao IS NULL);</pre></div>
+        <p>A multa não precisa de coluna. No MySQL, os dias de atraso de quem já devolveu são <code>GREATEST(DATEDIFF(data_devolucao, data_prevista), 0)</code>.</p>
+    </article>
+
+    <article class="tut" id="ec-transportadora">
+        <h3>8. Transportadora</h3>
+        <p>Motoristas fazem entregas com veículos, e os veículos passam por oficinas.</p>
+        <div data-estrutura="transportadora"></div>
+        <h4>Quanto cada veículo gastou e rendeu</h4>
+        <p>Serviços e entregas são dois lados "N" do veículo. Vale a mesma regra da loja: some antes de juntar.</p>
+        <div data-banco="transportadora"><pre class="sql-code" data-rodar>SELECT v.placa, v.modelo,
+       COALESCE((SELECT SUM(s.valor) FROM servicos s WHERE s.placa = v.placa), 0) AS oficina,
+       COALESCE((SELECT SUM(e.valor_frete) FROM entregas e WHERE e.placa = v.placa), 0) AS fretes
+FROM veiculos v
+ORDER BY v.placa;</pre></div>
+        <h4>Motoristas acima da média em fevereiro</h4>
+        <p>O enunciado "acima do valor médio dos fretes" não diz se a média é geral ou só de fevereiro. Aqui é a <strong>geral</strong>:</p>
+        <div data-banco="transportadora"><pre class="sql-code" data-rodar>SELECT DISTINCT m.nome
+FROM motoristas m
+JOIN entregas e ON e.id_motorista = m.id_motorista
+WHERE e.data_entrega &gt;= '2006-02-01' AND e.data_entrega &lt; '2006-03-01'
+  AND e.valor_frete &gt; (SELECT AVG(valor_frete) FROM entregas);</pre></div>
+    </article>
+
+    <article class="tut" id="ec-exercicios">
+        <h3>✎ Exercícios com correção</h3>
+        <p>Seu progresso fica salvo neste aparelho.</p>
+        <label class="sql-rotulo" for="ex-caso-desafio">Exercício</label>
+        <select id="ex-caso-desafio" class="sql-area"></select>
+        <p id="ex-caso-enunciado" class="sql-enunciado"></p>
+        <p id="ex-caso-tabelas" class="calc-note bd-lista"></p>
+        <label class="sql-rotulo" for="ex-caso-resposta">Sua consulta</label>
+        <textarea id="ex-caso-resposta" class="sql-area sql-editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="ex-caso-conferir">Conferir</button>
+            <button type="button" class="btn-ghost" id="ex-caso-solucao">Ver uma solução</button>
+            <button type="button" class="btn-ghost" id="ex-caso-anterior">← Anterior</button>
+            <button type="button" class="btn-ghost" id="ex-caso-proximo">Próximo →</button>
+            <span class="sql-progresso" id="ex-caso-progresso"></span>
+        </div>
+        <div id="ex-caso-correcao" class="sql-saida-livre" aria-live="polite"></div>
+    </article>
+
+    <article class="tut" id="ec-lab">
+        <h3>▶ Laboratório SQL</h3>
+        <p>Escolha o banco e experimente. As alterações valem até recarregar a página ou restaurar.</p>
+        <label class="sql-rotulo" for="caso-banco">Banco</label>
+        <select id="caso-banco" class="sql-area"></select>
+        <div class="red-acoes" id="caso-tabelas"></div>
+        <label class="sql-rotulo" for="caso-texto">Comandos (separe por ponto e vírgula)</label>
+        <textarea id="caso-texto" class="sql-area sql-editor" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT * FROM clientes;</textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="caso-rodar">▶ Executar</button>
+            <button type="button" class="btn-ghost" id="caso-restaurar">↺ Restaurar o banco</button>
+            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+        </div>
+        <div id="caso-out" class="sql-saida-livre" aria-live="polite"></div>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> MySQL 8.4 Reference Manual, <em>Stored Objects</em>. Oracle Database PL/SQL Language Reference, <em>Triggers</em>. As consultas da biblioteca e da transportadora vêm de listas do Prof. Isaac Douglas Moreira, com dados de exemplo criados para esta página.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

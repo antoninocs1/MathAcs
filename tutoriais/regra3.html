@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-regra3, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Razão, Proporção e Regra de Três</h2>
+    <p class="lead">Do conceito de <strong>razão</strong> às <strong>proporções</strong> e suas propriedades, <strong>grandezas diretamente e inversamente proporcionais</strong>, <strong>divisão proporcional</strong> e regra de sociedade, regra de três <strong>simples</strong> e <strong>composta</strong> (pelo método das setas e pelo de causa e efeito), porcentagem e escalas — para resolver no papel e conferir na ferramenta <a href="#regra3">Razão, proporção e regra de três</a>. Faz parte da trilha de matemática do MathAcs: veja também o <a href="#tutorial">Tutorial de Matemática</a> e o de <a href="#tutorial-financeira">Matemática Financeira</a>.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-regra3" data-ir="tr-razao">1. Razão</a>
+        <a href="#tutorial-regra3" data-ir="tr-proporcao">2. Proporção e suas propriedades</a>
+        <a href="#tutorial-regra3" data-ir="tr-grandezas">3. Grandezas diretas e inversas</a>
+        <a href="#tutorial-regra3" data-ir="tr-divisao">4. Divisão proporcional e regra de sociedade</a>
+        <a href="#tutorial-regra3" data-ir="tr-simples">5. Regra de três simples</a>
+        <a href="#tutorial-regra3" data-ir="tr-composta">6. Regra de três composta (setas)</a>
+        <a href="#tutorial-regra3" data-ir="tr-causa">7. Método de causa e efeito</a>
+        <a href="#tutorial-regra3" data-ir="tr-porcentagem">8. Porcentagem e escalas</a>
+        <a href="#tutorial-regra3" data-ir="tr-cuidados">9. Cuidados e pegadinhas</a>
+        <a href="#tutorial-regra3" data-ir="tr-app">10. No MathAcs</a>
+        <a href="#tutorial-regra3" data-ir="tr-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="tr-razao">
+        <h3>1. Razão</h3>
+        <h4>Conceito</h4>
+        <p><strong>Razão</strong> de a para b (com b ≠ 0) é o quociente <strong>a/b</strong>, também escrito <strong>a : b</strong> — lê-se “a para b” ou “a está para b”. Ela <strong>compara</strong> duas quantidades dizendo quantas vezes uma cabe na outra. O primeiro termo (a) é o <strong>antecedente</strong>; o segundo (b), o <strong>consequente</strong>.</p>
+        <div class="tut-formula">razão de a para b = a/b = a : b &nbsp;|&nbsp; a = antecedente, b = consequente (b ≠ 0)</div>
+        <h4>Exemplo</h4>
+        <p>Numa turma há 12 meninas e 18 meninos.</p>
+        <ul>
+            <li>Meninas para meninos: 12/18 = <strong>2/3</strong> — “2 meninas para cada 3 meninos”.</li>
+            <li>Meninos para meninas: 18/12 = <strong>3/2</strong> — é a <strong>razão inversa</strong> da anterior (troca antecedente e consequente; o produto das duas dá 1).</li>
+            <li>Meninas para o total: 12/30 = 2/5 = 0,4 = <strong>40%</strong> — a mesma razão pode ser escrita como fração, decimal ou porcentagem.</li>
+        </ul>
+        <h4>Razões equivalentes e simplificação</h4>
+        <p>Multiplicar ou dividir os dois termos pelo mesmo número (≠ 0) não muda a razão: 2/3 = 4/6 = 12/18. Para a forma mais simples, divida pelo <strong>MDC</strong> dos termos (mdc(12, 18) = 6 → 12/18 = 2/3). O MDC sai na página <a href="#operacoes">Operações</a>.</p>
+        <h4>Unidades</h4>
+        <p>Entre grandezas da <strong>mesma espécie</strong>, converta para a mesma unidade antes de dividir — e a razão fica <strong>sem unidade</strong>. A razão entre 30 min e 2 h é 30/120 = <strong>1/4</strong> (e não 30/2 = 15). Entre grandezas de <strong>espécies diferentes</strong>, a razão tem unidade e vira uma nova grandeza (km/h, g/cm³, hab/km²).</p>
+        <h4>Razões especiais</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Razão</th><th>Definição</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td>Escala</td><td>medida no desenho ÷ medida real (mesma unidade)</td><td>2 cm no mapa para 1 km real: 2/100.000 = 1 : 50.000</td></tr>
+                <tr><td>Velocidade média</td><td>distância ÷ tempo</td><td>360 km em 4,5 h → 80 km/h</td></tr>
+                <tr><td>Consumo médio</td><td>distância ÷ combustível</td><td>420 km com 35 L → 12 km/L</td></tr>
+                <tr><td>Densidade</td><td>massa ÷ volume</td><td>540 g em 200 cm³ → 2,7 g/cm³</td></tr>
+                <tr><td>Densidade demográfica</td><td>habitantes ÷ área</td><td>150.000 hab em 600 km² → 250 hab/km²</td></tr>
+                <tr><td>Porcentagem</td><td>razão de consequente 100</td><td>18 em 60 → 18/60 = 30/100 = 30%</td></tr>
+                <tr><td>Probabilidade</td><td>casos favoráveis ÷ casos possíveis</td><td>tirar par num dado: 3/6 = 1/2</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="tr-proporcao">
+        <h3>2. Proporção e suas propriedades</h3>
+        <h4>Conceito</h4>
+        <p><strong>Proporção</strong> é a igualdade entre duas razões: <strong>a/b = c/d</strong> (ou a : b :: c : d), lida “a está para b assim como c está para d”. Os termos <strong>a</strong> e <strong>d</strong> são os <strong>extremos</strong>; <strong>b</strong> e <strong>c</strong>, os <strong>meios</strong>.</p>
+        <h4>Propriedade fundamental</h4>
+        <p>Numa proporção, o produto dos <strong>extremos</strong> é igual ao produto dos <strong>meios</strong> — é a famosa “multiplicação em cruz”. Serve para <strong>verificar</strong> se quatro números formam uma proporção e para <strong>achar</strong> um termo desconhecido.</p>
+        <div class="tut-formula">a/b = c/d &nbsp;⇔&nbsp; a·d = b·c</div>
+        <ul>
+            <li>3/4 e 15/20 formam proporção? 3·20 = 60 e 4·15 = 60 → <strong>sim</strong>.</li>
+            <li>2/3 e 5/7? 2·7 = 14 e 3·5 = 15 → <strong>não</strong>.</li>
+            <li>3/4 = x/20 → 4·x = 3·20 → x = 60/4 = <strong>15</strong>.</li>
+        </ul>
+        <h4>Quarta, terceira e média proporcional</h4>
+        <ul>
+            <li><strong>Quarta proporcional</strong> de a, b e c é o x de a/b = c/x → <strong>x = b·c/a</strong>. A de 2, 5 e 8: 2/5 = 8/x → x = <strong>20</strong>. Toda regra de três simples é o cálculo de uma quarta proporcional.</li>
+            <li><strong>Proporção contínua</strong> é a que tem os meios iguais: a/b = b/c.</li>
+            <li><strong>Média proporcional</strong> (ou média geométrica) de a e c é o b de a/b = b/c → <strong>b = √(a·c)</strong>. A de 4 e 9: √36 = <strong>6</strong> (4/6 = 6/9).</li>
+            <li><strong>Terceira proporcional</strong> de a e b é o c de a/b = b/c → <strong>c = b²/a</strong>. A de 4 e 6: 36/4 = <strong>9</strong>.</li>
+        </ul>
+        <h4>Outras propriedades (se a/b = c/d)</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Propriedade</th><th>Fórmula</th><th>Uso típico</th></tr></thead>
+            <tbody>
+                <tr><td>Soma</td><td>(a + b)/b = (c + d)/d &nbsp;e&nbsp; (a + b)/a = (c + d)/c</td><td>conhecida a soma dos termos de uma razão</td></tr>
+                <tr><td>Diferença</td><td>(a − b)/b = (c − d)/d &nbsp;e&nbsp; (a − b)/a = (c − d)/c</td><td>conhecida a diferença</td></tr>
+                <tr><td>Soma dos antecedentes e dos consequentes</td><td>(a + c)/(b + d) = a/b = c/d</td><td>juntar partes; divisão proporcional</td></tr>
+                <tr><td>Diferença dos antecedentes e dos consequentes</td><td>(a − c)/(b − d) = a/b (b ≠ d)</td><td>conhecida a diferença entre partes</td></tr>
+                <tr><td>Produto</td><td>(a·c)/(b·d) = a²/b² = c²/d²</td><td>conhecido o produto</td></tr>
+            </tbody>
+        </table></div>
+        <p>Vale também para mais de duas razões — <strong>série de razões iguais</strong> (proporção múltipla):</p>
+        <div class="tut-formula">a/b = c/d = e/f = k &nbsp;⇒&nbsp; (a + c + e)/(b + d + f) = k</div>
+        <h4>O truque da constante k</h4>
+        <p>Quase todo problema de proporção sai escrevendo cada termo como múltiplo de uma constante: se a/b = 3/4, então <strong>a = 3k</strong> e <strong>b = 4k</strong>.</p>
+        <ul>
+            <li><strong>Soma:</strong> dois números somam 84 e estão na razão 3/4. 3k + 4k = 84 → k = 12 → <strong>36 e 48</strong>. (Pela propriedade: a/3 = b/4 = (a + b)/7 = 84/7 = 12.)</li>
+            <li><strong>Diferença:</strong> as idades de pai e filho estão na razão 5/3 e a diferença é 14 anos. 5k − 3k = 14 → k = 7 → <strong>35 e 21 anos</strong>.</li>
+            <li><strong>Produto:</strong> a/b = 2/3 e a·b = 54. 2k·3k = 6k² = 54 → k = 3 → <strong>a = 6 e b = 9</strong>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tr-grandezas">
+        <h3>3. Grandezas diretamente e inversamente proporcionais</h3>
+        <h4>Conceito</h4>
+        <p><strong>Grandeza</strong> é tudo o que pode ser medido ou contado: tempo, preço, distância, número de pessoas. Duas grandezas são <strong>dependentes</strong> quando a variação de uma provoca a variação da outra. A pergunta é: <em>de que jeito</em> uma varia com a outra?</p>
+        <h4>Diretamente proporcionais</h4>
+        <p>x e y são diretamente proporcionais quando a <strong>razão</strong> entre os valores correspondentes é constante: <strong>y/x = k</strong>, ou seja, <strong>y = k·x</strong>. Multiplicando x por um número, y fica multiplicado <strong>pelo mesmo número</strong> (dobra → dobra, triplica → triplica, cai pela metade → cai pela metade). O <strong>k</strong> é a <strong>constante de proporcionalidade</strong> — o valor de y para cada unidade de x.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Gasolina (L) — x</th><td>1</td><td>2</td><td>5</td><td>10</td></tr></thead>
+            <tbody><tr><th>Preço (R$) — y</th><td>6</td><td>12</td><td>30</td><td>60</td></tr>
+            <tr class="r3-rel"><th>y/x</th><td>6</td><td>6</td><td>6</td><td>6</td></tr></tbody>
+        </table></div>
+        <p>Exemplos: quantidade comprada e preço pago; distância e combustível gasto (com consumo constante); número de máquinas e peças produzidas; perímetro do quadrado e lado.</p>
+        <h4>Inversamente proporcionais</h4>
+        <p>x e y são inversamente proporcionais quando o <strong>produto</strong> dos valores correspondentes é constante: <strong>x·y = k</strong>, ou seja, <strong>y = k/x</strong>. Multiplicando x por um número, y fica <strong>dividido</strong> pelo mesmo número (dobra → cai pela metade, triplica → cai a um terço). Dito de outro modo: y é diretamente proporcional a <strong>1/x</strong>.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Velocidade (km/h) — x</th><td>40</td><td>60</td><td>80</td><td>120</td></tr></thead>
+            <tbody><tr><th>Tempo para 240 km (h) — y</th><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+            <tr class="r3-rel"><th>x·y</th><td>240</td><td>240</td><td>240</td><td>240</td></tr></tbody>
+        </table></div>
+        <p>Exemplos: velocidade e tempo de viagem; número de operários e dias de obra; número de torneiras e tempo para encher um tanque; número de pessoas e a parte de cada uma numa divisão.</p>
+        <div class="tut-formula">Direta: y₁/x₁ = y₂/x₂ = k &nbsp;(y = k·x) &nbsp;|&nbsp; Inversa: x₁·y₁ = x₂·y₂ = k &nbsp;(y = k/x)</div>
+        <h4>Os gráficos</h4>
+        <div class="tut-figs">
+            <figure class="tut-fig">
+                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da proporção direta: uma reta que sai da origem">
+                    <line class="fig-eixo" x1="10" y1="110" x2="222" y2="110"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                    <path class="fig-curva" d="M10 110 L205 22"/>
+                    <text x="16" y="20">y</text><text x="210" y="104">x</text>
+                </svg>
+                <figcaption><strong>Direta</strong> (y = k·x): <strong>reta que passa pela origem</strong>; k é a inclinação.</figcaption>
+            </figure>
+            <figure class="tut-fig">
+                <svg viewBox="0 0 230 120" role="img" aria-label="Gráfico da proporção inversa: um ramo de hipérbole que se aproxima dos eixos sem tocá-los">
+                    <line class="fig-eixo" x1="10" y1="110" x2="222" y2="110"/><line class="fig-eixo" x1="10" y1="10" x2="10" y2="110"/>
+                    <polyline class="fig-curva" points="26,10 30,30 40,56.7 50,70 70,83.3 90,90 130,96.7 170,100 215,102.2"/>
+                    <text x="34" y="20">y</text><text x="210" y="94">x</text>
+                </svg>
+                <figcaption><strong>Inversa</strong> (y = k/x): <strong>ramo de hipérbole</strong>; chega perto dos eixos, mas nunca os toca.</figcaption>
+            </figure>
+        </div>
+        <h4>Como decidir</h4>
+        <ol>
+            <li><strong>Com uma tabela de valores:</strong> calcule y/x e x·y em cada coluna. Se a razão é sempre a mesma, é direta; se o produto é sempre o mesmo, é inversa; se nenhum dos dois, <strong>não é proporcional</strong>.</li>
+            <li><strong>Sem tabela:</strong> pergunte <em>“se esta grandeza dobrar, a outra dobra ou cai pela metade?”</em> — o <strong>teste do dobro</strong>, que é mais seguro do que só “aumenta ou diminui”.</li>
+        </ol>
+        <h4>Cuidado: variar junto não é ser proporcional</h4>
+        <ul>
+            <li><strong>“Aumentar junto” não basta para ser direta.</strong> A corrida de táxi (R$ 5 de bandeirada + R$ 3 por km) aumenta com a distância, mas 2 km custam R$ 11 e 4 km custam R$ 17, não R$ 22. É uma função afim y = a·x + b com b ≠ 0: o gráfico é uma reta que <strong>não</strong> passa pela origem.</li>
+            <li><strong>“Uma aumenta e a outra diminui” não basta para ser inversa.</strong> Um crédito de R$ 20 no celular, gastando R$ 0,50 por minuto: o saldo diminui conforme os minutos aumentam, mas o produto minutos × saldo não é constante (10 min → R$ 15; 20 min → R$ 10).</li>
+            <li><strong>Potências não são proporção simples.</strong> Dobrando o lado do quadrado, a área quadruplica: a área é proporcional ao <strong>quadrado</strong> do lado (A = l²), não ao lado.</li>
+        </ul>
+        <h4>Grandeza proporcional a várias outras</h4>
+        <p>Quando y é diretamente proporcional a x e inversamente proporcional a z (cada comparação feita com as demais fixas), as relações se multiplicam:</p>
+        <div class="tut-formula">y = k · x / z &nbsp;⇔&nbsp; y·z / x = constante</div>
+        <p>Exemplo: o tempo T de uma obra é diretamente proporcional ao tamanho M da obra e inversamente proporcional ao número O de operários: T = k·M/O. É exatamente essa ideia que sustenta a <strong>regra de três composta</strong> (capítulo 6): cada grandeza entra com a sua razão, direta ou invertida, e as razões se multiplicam.</p>
+    </article>
+
+    <article class="tut" id="tr-divisao">
+        <h3>4. Divisão proporcional e regra de sociedade</h3>
+        <h4>Partes diretamente proporcionais</h4>
+        <p>Dividir N em partes diretamente proporcionais a a, b e c é achar x, y e z com x/a = y/b = z/c = k e x + y + z = N. Pela série de razões iguais, <strong>k = N/(a + b + c)</strong>, e cada parte é o seu número vezes k.</p>
+        <div class="tut-formula">x = a·k, &nbsp;y = b·k, &nbsp;z = c·k &nbsp;com&nbsp; k = N/(a + b + c)</div>
+        <p>Exemplo: dividir 360 em partes diretamente proporcionais a 2, 3 e 4. k = 360/9 = 40 → <strong>80, 120 e 160</strong>.</p>
+        <h4>Partes inversamente proporcionais</h4>
+        <p>Ser inversamente proporcional a a, b e c é ser diretamente proporcional a <strong>1/a, 1/b e 1/c</strong>. Para evitar frações, multiplique os inversos pelo MMC dos números.</p>
+        <p>Exemplo: dividir 390 em partes inversamente proporcionais a 2, 3 e 4. Inversos: 1/2, 1/3, 1/4; × 12 (o MMC) → 6, 4 e 3, que somam 13. k = 390/13 = 30 → <strong>180, 120 e 90</strong>. Conferência: 180·2 = 120·3 = 90·4 = 360 (o produto é constante, como deve ser na inversa).</p>
+        <h4>Divisão composta</h4>
+        <p>Se as partes devem ser proporcionais a mais de um critério, <strong>multiplique</strong> os fatores de cada pessoa: direto entra como está, inverso entra dividindo.</p>
+        <p>Exemplo: um bônus de R$ 3.600 é dividido entre A, B e C de forma diretamente proporcional ao número de filhos (2, 3 e 5) e inversamente proporcional ao número de faltas (4, 2 e 5). Fatores: 2/4, 3/2 e 5/5 = 1/2, 3/2 e 1; × 2 → 1, 3 e 2 (soma 6). k = 3.600/6 = 600 → <strong>A: R$ 600, B: R$ 1.800, C: R$ 1.200</strong>.</p>
+        <h4>Regra de sociedade</h4>
+        <p>Numa sociedade, o lucro (ou o prejuízo) é dividido em partes diretamente proporcionais ao <strong>capital × tempo</strong> de cada sócio. Se os tempos são iguais, basta o capital.</p>
+        <p>Exemplo: A investiu R$ 20.000 por 12 meses e B investiu R$ 30.000 por 6 meses; o lucro foi de R$ 14.000. Pesos: 20.000·12 = 240.000 e 30.000·6 = 180.000, na razão 4 : 3. k = 14.000/7 = 2.000 → <strong>A: R$ 8.000 e B: R$ 6.000</strong>.</p>
+    </article>
+
+    <article class="tut" id="tr-simples">
+        <h3>5. Regra de três simples</h3>
+        <h4>Conceito</h4>
+        <p>Duas grandezas proporcionais, três valores conhecidos e um desconhecido (x). Daí o nome: com <strong>três</strong> valores achamos o quarto — é o cálculo de uma <strong>quarta proporcional</strong> (capítulo 2).</p>
+        <h4>Método em 4 passos</h4>
+        <ol>
+            <li>Monte uma <strong>tabela</strong>: cada grandeza numa coluna (na mesma unidade), cada situação numa linha.</li>
+            <li>Ponha uma <strong>seta</strong> na coluna do x (por costume, para baixo ↓).</li>
+            <li>Compare a outra grandeza com a do x: se for <strong>direta</strong>, seta no mesmo sentido (↓); se for <strong>inversa</strong>, seta no sentido oposto (↑).</li>
+            <li>Escreva a proporção seguindo as setas — na inversa, <strong>inverta</strong> a razão — e multiplique em cruz.</li>
+        </ol>
+        <div class="tut-formula">Direta: A₁/A₂ = B₁/x ⇒ x = B₁·A₂/A₁ &nbsp;|&nbsp; Inversa: A₂/A₁ = B₁/x ⇒ x = A₁·B₁/A₂</div>
+        <h4>Exemplo — direta</h4>
+        <p>3 kg de carne custam R$ 18. Quanto custam 5 kg? Mais carne, mais dinheiro → direta. 3/5 = 18/x → 3x = 90 → <strong>x = R$ 30</strong>.</p>
+        <div class="mat-wrap"><table class="prob-table r3-tab">
+            <thead><tr><th></th><th>Carne (kg) <span class="r3-seta">↓</span></th><th>Preço (R$) <span class="r3-seta">↓</span></th></tr></thead>
+            <tbody><tr><td>Situação 1</td><td>3</td><td>18</td></tr><tr><td>Situação 2</td><td>5</td><td>x</td></tr></tbody>
+        </table></div>
+        <h4>Exemplo — inversa</h4>
+        <p>6 operários fazem um serviço em 10 dias. Em quantos dias 4 operários fazem o mesmo serviço? Menos operários, mais dias → inversa. Invertendo: 4/6 = 10/x → 4x = 60 → <strong>x = 15 dias</strong>. Atalho da inversa: o produto é constante — 6·10 = 4·x.</p>
+        <div class="mat-wrap"><table class="prob-table r3-tab">
+            <thead><tr><th></th><th>Operários <span class="r3-seta">↑</span></th><th>Dias <span class="r3-seta">↓</span></th></tr></thead>
+            <tbody><tr><td>Situação 1</td><td>6</td><td>10</td></tr><tr><td>Situação 2</td><td>4</td><td>x</td></tr></tbody>
+        </table></div>
+        <h4>Atalho: redução à unidade</h4>
+        <p>Outra forma de pensar a direta é achar primeiro o valor de <strong>1 unidade</strong> (a constante k): 3 kg custam R$ 18 → 1 kg custa R$ 6 → 5 kg custam <strong>R$ 30</strong>. Na inversa, ache o “total de trabalho” (o produto): 6 operários × 10 dias = 60 dias-operário → 60/4 = <strong>15 dias</strong>.</p>
+        <h4>Sem ferramenta: conferência rápida</h4>
+        <p>Antes de calcular, estime: se a resposta deve <em>aumentar</em> (5 kg &gt; 3 kg ⇒ preço maior que 18), o x tem de sair maior que o valor conhecido. Se sair menor, a relação foi trocada.</p>
+    </article>
+
+    <article class="tut" id="tr-composta">
+        <h3>6. Regra de três composta (método das setas)</h3>
+        <h4>Conceito</h4>
+        <p>Três ou mais grandezas ao mesmo tempo. O segredo é comparar <strong>cada grandeza com a do x, uma de cada vez</strong>, imaginando as outras fixas — é a grandeza proporcional a várias outras do capítulo 3.</p>
+        <h4>Método</h4>
+        <ol>
+            <li>Tabela com todas as grandezas (colunas) e as duas situações (linhas).</li>
+            <li>Seta ↓ na coluna do x.</li>
+            <li>Para cada outra grandeza: direta → ↓; inversa → ↑.</li>
+            <li>A razão do x é igual ao <strong>produto</strong> das outras razões, invertendo as que têm seta ↑.</li>
+        </ol>
+        <div class="tut-formula">x₁/x = (razão 1)·(razão 2)·… &nbsp;⇔&nbsp; x = x₁ · Π (direta: valor₂/valor₁ · inversa: valor₁/valor₂)</div>
+        <h4>Exemplo</h4>
+        <p>5 pedreiros constroem 40 m de muro em 8 dias. Em quantos dias 4 pedreiros constroem 60 m?</p>
+        <div class="mat-wrap"><table class="prob-table r3-tab">
+            <thead><tr><th></th><th>Pedreiros <span class="r3-seta">↑</span></th><th>Muro (m) <span class="r3-seta">↓</span></th><th>Dias <span class="r3-seta">↓</span></th></tr></thead>
+            <tbody><tr><td>Situação 1</td><td>5</td><td>40</td><td>8</td></tr><tr><td>Situação 2</td><td>4</td><td>60</td><td>x</td></tr></tbody>
+        </table></div>
+        <ul>
+            <li>Pedreiros × dias: menos pedreiros, mais dias → <strong>inversa</strong> (inverte: 4/5).</li>
+            <li>Muro × dias: mais muro, mais dias → <strong>direta</strong> (fica: 40/60).</li>
+        </ul>
+        <p>8/x = (4/5)·(40/60) = 160/300 = 8/15 → <strong>x = 15 dias</strong>.</p>
+    </article>
+
+    <article class="tut" id="tr-causa">
+        <h3>7. Método de causa e efeito (sem setas)</h3>
+        <h4>Conceito</h4>
+        <p>Separe as grandezas em dois grupos: a <strong>causa</strong> (quem faz o trabalho: pessoas, máquinas, horas por dia, dias, eficiência) e o <strong>efeito</strong> (o que é produzido: peças, metros, casas — ou a dificuldade do serviço). A causa de uma situação vezes o efeito da outra são iguais:</p>
+        <div class="tut-formula">(causas da situação 1) × (efeitos da situação 2) = (causas da situação 2) × (efeitos da situação 1)</div>
+        <p>A vantagem é que não é preciso decidir quem é direta ou inversa: basta classificar cada grandeza. No fundo é a proporção causa/efeito = constante.</p>
+        <h4>Exemplo</h4>
+        <p>Mesmo problema dos pedreiros: causa = pedreiros × dias; efeito = metros. 5·8·60 = 4·x·40 → 2.400 = 160x → <strong>x = 15 dias</strong>.</p>
+        <h4>Outro exemplo</h4>
+        <p>10 operários, trabalhando 6 h por dia, constroem 2 casas em 12 dias. Em quantos dias 8 operários, trabalhando 9 h por dia, constroem 3 casas? Causa: operários × horas × dias; efeito: casas. 10·6·12·3 = 8·9·x·2 → 2.160 = 144x → <strong>x = 15 dias</strong>.</p>
+    </article>
+
+    <article class="tut" id="tr-porcentagem">
+        <h3>8. Porcentagem e escalas com regra de três</h3>
+        <h4>Porcentagem</h4>
+        <p>Porcentagem é uma razão de consequente 100: o <strong>total</strong> corresponde a <strong>100%</strong>. Toda conta de porcentagem é uma regra de três direta.</p>
+        <ul>
+            <li>30% de 250: 100% → 250, 30% → x ⇒ x = 250·30/100 = <strong>75</strong>.</li>
+            <li>45 é quantos % de 180? 180 → 100%, 45 → x ⇒ x = 45·100/180 = <strong>25%</strong>.</li>
+            <li>Depois de um desconto de 20%, um produto custa R$ 64. Preço original: 80% → 64, 100% → x ⇒ x = <strong>R$ 80</strong> (e não 64 + 20%, que daria 76,80).</li>
+        </ul>
+        <h4>Escalas</h4>
+        <p>Escala 1:50.000 quer dizer que 1 cm no mapa equivale a 50.000 cm (500 m) no real. 3 cm no mapa → 3·50.000 = 150.000 cm = <strong>1,5 km</strong>.</p>
+        <p><strong>Atenção às áreas e volumes:</strong> a escala vale para comprimentos. Se o comprimento está na escala 1 : n, a <strong>área</strong> fica na escala 1 : n² e o <strong>volume</strong> na escala 1 : n³. Numa planta 1 : 100, 1 cm² do desenho é 10.000 cm² = 1 m² real.</p>
+        <h4>Na matemática financeira</h4>
+        <p>Juros simples são uma regra de três direta com o tempo (o dobro do prazo dá o dobro dos juros); juros compostos <strong>não</strong> são. Para eles, use a <a href="#financeira">Matemática financeira</a> e o <a href="#tutorial-financeira">tutorial</a>.</p>
+    </article>
+
+    <article class="tut" id="tr-cuidados">
+        <h3>9. Cuidados e pegadinhas</h3>
+        <ul>
+            <li><strong>Mesma unidade</strong> em cada coluna: horas com horas, minutos com minutos (4 h 20 min = 260 min).</li>
+            <li><strong>Ordem da razão</strong>: “razão de a para b” é a/b, não b/a.</li>
+            <li><strong>Compare sempre com a coluna do x</strong>, nunca as outras grandezas entre si.</li>
+            <li><strong>Eficiência ou rendimento</strong> (máquina 20% mais rápida = 1,2) entra como causa: mais eficiência, menos tempo (inversa com o tempo) e mais produção (direta com a produção).</li>
+            <li><strong>Dificuldade</strong> do serviço entra como efeito: serviço mais difícil, mais tempo.</li>
+            <li><strong>Resposta inteira</strong>: se der 7,5 operários, são necessários 8. Se der 7,5 dias, são 7 dias e meio.</li>
+            <li><strong>Nem tudo é proporcional</strong>: idade e altura, lado e área, tarifa com valor fixo — aí não se usa regra de três (capítulo 3).</li>
+            <li><strong>Aumentos e descontos sucessivos</strong> não se somam: +10% e depois −10% dá ×1,1·0,9 = ×0,99, ou seja, −1%.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tr-app">
+        <h3>10. No MathAcs</h3>
+        <p>A ferramenta <a href="#regra3">Razão, proporção e regra de três</a> tem quatro abas:</p>
+        <ul>
+            <li><strong>Razão e proporção</strong>: simplifica uma razão (com o MDC) e mostra decimal, porcentagem e razão inversa; resolve a proporção a/b = c/d deixando vazio (ou com x) o termo procurado — ou verifica, com os quatro preenchidos, se é proporção; calcula a média e a terceira proporcional; e acha dois números conhecendo a razão e a soma, a diferença ou o produto.</li>
+            <li><strong>Simples</strong>: dê nome às duas grandezas, informe A₁, B₁ e A₂ e escolha direta ou inversa. Mostra a tabela com as setas, a proporção, a multiplicação em cruz, a constante de proporcionalidade e o resultado que daria com a outra relação — para você conferir se escolheu a certa. Serve também para achar a quarta proporcional e fazer contas de porcentagem e escala.</li>
+            <li><strong>Composta</strong>: de 1 a 4 grandezas além da procurada, cada uma com a sua relação. Mostra a tabela, a proporção montada, o efeito de cada grandeza no resultado (× fator) e a conta final.</li>
+            <li><strong>Divisão proporcional</strong>: divide um total em 2 a 6 partes, direta ou inversamente proporcionais a um critério — ou a dois, como filhos e faltas, ou capital × tempo na regra de sociedade. Mostra os fatores, os pesos inteiros, a constante k e a conferência.</li>
+        </ul>
+        <p>As contas são feitas com <strong>frações exatas</strong>: quando a divisão não termina, aparece a fração e a aproximação (ex.: 10/3 ≈ 3,333333). Aceita decimais com vírgula e frações (2,5 ou 5/2). Para conferir um MDC ou MMC à parte, use <a href="#operacoes">Operações</a>.</p>
+    </article>
+
+    <article class="tut" id="tr-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <h4>Razão e proporção</h4>
+        <details><summary>1. Numa prova de 40 questões, Ana acertou 28. Qual a razão entre acertos e erros? E entre acertos e o total?</summary><p>Erros: 40 − 28 = 12. Acertos/erros = 28/12 = <strong>7/3</strong> (7 acertos para cada 3 erros). Acertos/total = 28/40 = 7/10 = <strong>70%</strong>.</p></details>
+        <details><summary>2. Qual a razão entre 45 minutos e 2 horas?</summary><p>Mesma unidade: 2 h = 120 min. 45/120 = <strong>3/8</strong> (dividindo pelo mdc 15).</p></details>
+        <details><summary>3. Os números 6, 9, 10 e 15 formam, nessa ordem, uma proporção?</summary><p>6/9 = 10/15? Extremos: 6·15 = 90; meios: 9·10 = 90 → <strong>sim</strong> (as duas razões valem 2/3).</p></details>
+        <details><summary>4. Calcule a média proporcional de 3 e 27 e a terceira proporcional de 3 e 9.</summary><p>Média proporcional: √(3·27) = √81 = <strong>9</strong>. Terceira proporcional: 9²/3 = <strong>27</strong> (3/9 = 9/27).</p></details>
+        <details><summary>5. Dois números somam 72 e estão na razão 5/7. Quais são?</summary><p>5k + 7k = 72 → k = 6 → <strong>30 e 42</strong>.</p></details>
+        <details><summary>6. A razão entre dois números é 4/9 e o produto deles é 144. Quais são?</summary><p>4k·9k = 36k² = 144 → k² = 4 → k = 2 → <strong>8 e 18</strong>.</p></details>
+        <h4>Grandezas proporcionais</h4>
+        <details><summary>7. Na tabela x = 1, 2, 3, 4 e y = 5, 8, 11, 14, as grandezas são proporcionais?</summary><p>y/x = 5; 4; 3,67; 3,5 — a razão não é constante. x·y = 5; 16; 33; 56 — o produto também não. <strong>Não são proporcionais</strong>: y = 3x + 2 (função afim, o gráfico não passa pela origem).</p></details>
+        <details><summary>8. y é inversamente proporcional a x. Quando x = 4, y = 15. Quanto vale y quando x = 6?</summary><p>k = x·y = 4·15 = 60 → y = 60/6 = <strong>10</strong>.</p></details>
+        <details><summary>9. y é diretamente proporcional a x e inversamente proporcional a z. Com x = 6 e z = 3, y = 10. Quanto vale y com x = 9 e z = 5?</summary><p>y = k·x/z → 10 = k·6/3 → k = 5. Então y = 5·9/5 = <strong>9</strong>.</p></details>
+        <h4>Divisão proporcional</h4>
+        <details><summary>10. Divida R$ 2.700 entre três irmãos em partes diretamente proporcionais às idades 4, 5 e 9 anos.</summary><p>k = 2.700/(4 + 5 + 9) = 2.700/18 = 150 → <strong>R$ 600, R$ 750 e R$ 1.350</strong>.</p></details>
+        <details><summary>11. Divida 540 em partes inversamente proporcionais a 3 e 6.</summary><p>Inversos: 1/3 e 1/6; × 6 → 2 e 1 (soma 3). k = 540/3 = 180 → <strong>360 e 180</strong>. Conferência: 360·3 = 180·6 = 1.080.</p></details>
+        <details><summary>12. Três sócios entraram com R$ 10.000, R$ 15.000 e R$ 25.000 pelo mesmo tempo. Como dividir um lucro de R$ 20.000?</summary><p>Proporcional aos capitais 10 : 15 : 25 = 2 : 3 : 5 (soma 10). k = 20.000/10 = 2.000 → <strong>R$ 4.000, R$ 6.000 e R$ 10.000</strong>.</p></details>
+        <h4>Regra de três</h4>
+        <details><summary>13. Um carro consome 12 L de combustível a cada 150 km. Quantos litros consome em 400 km?</summary><p>Direta (mais km, mais litros): 150/400 = 12/x → x = 12·400/150 = <strong>32 L</strong>.</p></details>
+        <details><summary>14. Oito torneiras iguais enchem um tanque em 15 h. Em quanto tempo 12 torneiras enchem o mesmo tanque?</summary><p>Inversa (mais torneiras, menos tempo): 8·15 = 12·x → x = <strong>10 h</strong>.</p></details>
+        <details><summary>15. Uma receita para 6 pessoas leva 450 g de farinha. Quanto usar para 10 pessoas?</summary><p>Direta: x = 450·10/6 = <strong>750 g</strong>.</p></details>
+        <details><summary>16. A 90 km/h uma viagem dura 4 h 20 min. Quanto dura a 100 km/h?</summary><p>Em minutos: 4 h 20 min = 260 min. Inversa: 90·260 = 100·x → x = 234 min = <strong>3 h 54 min</strong>.</p></details>
+        <details><summary>17. 12 costureiras fazem 360 camisas em 5 dias. Quantas camisas 9 costureiras fazem em 8 dias?</summary><p>Camisas é o x. Costureiras: direta; dias: direta. x = 360·(9/12)·(8/5) = 360·0,75·1,6 = <strong>432 camisas</strong>.</p></details>
+        <details><summary>18. 4 máquinas, trabalhando 6 h por dia, produzem 1.200 peças em 5 dias. Em quantos dias 3 máquinas, trabalhando 8 h por dia, produzem 1.800 peças?</summary><p>Dias é o x. Máquinas: inversa (× 4/3); horas por dia: inversa (× 6/8); peças: direta (× 1.800/1.200). x = 5·(4/3)·(6/8)·(3/2) = <strong>7,5 dias</strong>. Por causa e efeito: 4·6·5·1.800 = 3·8·x·1.200 → 216.000 = 28.800x → x = 7,5.</p></details>
+        <details><summary>19. Se 3 gatos comem 3 ratos em 3 minutos, quantos gatos comem 100 ratos em 100 minutos?</summary><p>Gatos é o x. Ratos: direta (mais ratos, mais gatos: × 100/3); minutos: inversa (mais tempo, menos gatos: × 3/100). x = 3·(100/3)·(3/100) = <strong>3 gatos</strong> — cada gato come 1 rato a cada 3 minutos.</p></details>
+        <h4>Porcentagem e escalas</h4>
+        <details><summary>20. Num mapa de escala 1:250.000, duas cidades estão a 6 cm. Qual a distância real?</summary><p>6·250.000 = 1.500.000 cm = <strong>15 km</strong>.</p></details>
+        <details><summary>21. Numa planta na escala 1:50, uma sala mede 8 cm × 6 cm. Quais as medidas e a área reais?</summary><p>8·50 = 400 cm = 4 m e 6·50 = 300 cm = 3 m → área real <strong>12 m²</strong>. Pela escala de área (1 : 50² = 1 : 2.500): 48 cm²·2.500 = 120.000 cm² = 12 m².</p></details>
+        <details><summary>22. Depois de um aumento de 12%, um produto passou a custar R$ 168. Quanto custava antes?</summary><p>112% → 168; 100% → x ⇒ x = 168·100/112 = <strong>R$ 150</strong>.</p></details>
+    </article>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

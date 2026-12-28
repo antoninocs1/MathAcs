@@ -247,5 +247,31 @@
                 ? `<tr class="leg-grupo"><td colspan="3">${l}</td></tr>`
                 : `<tr><td>${l[0]}</td><td class="leg-f">${l[1]}</td><td>${l[2] || ""}</td></tr>`)).join("")}</tbody></table></div></details>`;
 
-    window.MATHACS = { Frac, gcd, fmt, fmtTxt, fmtBig, num, esc, plot, store, persist, copiar, legenda };
+    /** Cartão de resultado: rótulo, valor e uma nota opcional (HTML). */
+    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+
+    /**
+     * Abas de uma ferramenta: botões [data-modo] em #p-modo e painéis #p-nome. A última aberta fica salva.
+     * Devolve mostrar(nome); sem nome, abre a que estava salva. aoTrocar(nome) roda a cada troca.
+     */
+    const abas = (p, nomes, padrao, aoTrocar) => {
+        const barra = document.getElementById(`${p}-modo`);
+        const mostrar = (pedida = store.get(`${p}:aba`, padrao)) => {
+            const aba = nomes.includes(pedida) ? pedida : padrao;
+            store.set(`${p}:aba`, aba);
+            nomes.forEach((a) => (document.getElementById(`${p}-${a}`).hidden = a !== aba));
+            barra.querySelectorAll("button").forEach((b) => {
+                b.classList.toggle("active", b.dataset.modo === aba);
+                b.setAttribute("aria-selected", String(b.dataset.modo === aba));
+            });
+            aoTrocar(aba);
+        };
+        barra.addEventListener("click", (e) => {
+            const b = e.target.closest("[data-modo]");
+            if (b) mostrar(b.dataset.modo);
+        });
+        return mostrar;
+    };
+
+    window.MATHACS = { Frac, gcd, fmt, fmtTxt, fmtBig, num, esc, plot, store, persist, copiar, legenda, card, abas };
 })();

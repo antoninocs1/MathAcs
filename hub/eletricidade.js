@@ -6,7 +6,7 @@
     const M = window.MATHACS;
     if (!$("el-modo")) return;
 
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const erro = (el, msg) => { $(el).innerHTML = `<p class="calc-err">${msg}</p>`; };
     const moeda = (x) => (Number.isFinite(x) ? "R$ " + x.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—");
     const f = (x, c = 6) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
@@ -99,20 +99,10 @@
 
     // ----- Abas -----
     const ABAS = ["ohm", "assoc", "cores", "consumo", "multiplos"];
-    let aba = M.store.get("el:aba", "ohm");
-    const mostrarAba = (nome) => {
-        aba = ABAS.includes(nome) ? nome : "ohm";
-        M.store.set("el:aba", aba);
-        ABAS.forEach((a) => ($(`el-${a}`).hidden = a !== aba));
-        $("el-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "ohm";
+    const mostrarAba = M.abas("el", ABAS, "ohm", (nome) => {
+        aba = nome;
         render();
-    };
-    $("el-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ==================== Lei de Ohm e potência ====================
@@ -359,5 +349,5 @@
     M.persist(ids);
     tipoAtual = $("as-tipo").value;
     ids.forEach((id) => $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", render));
-    mostrarAba(aba);
+    mostrarAba();
 })();

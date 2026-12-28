@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-agil, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Metodologia Ágil com Scrum</h2>
+    <p class="lead">Valores, papéis, fases, artefatos e cerimônias do Scrum, histórias de usuário, Planning Poker e métricas, com base na metodologia ágil do Ministério da Educação (MEC) e no Guia do Scrum. No fim, um planejador de Sprint e um gerador de histórias.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-agil" data-ir="ta-visao">1. O que é ser ágil</a>
+        <a href="#tutorial-agil" data-ir="ta-valores">2. Valores</a>
+        <a href="#tutorial-agil" data-ir="ta-papeis">3. Papéis</a>
+        <a href="#tutorial-agil" data-ir="ta-fases">4. Fases</a>
+        <a href="#tutorial-agil" data-ir="ta-artefatos">5. Artefatos</a>
+        <a href="#tutorial-agil" data-ir="ta-historias">6. Histórias</a>
+        <a href="#tutorial-agil" data-ir="ta-pronto">7. Prioridade e Pronto</a>
+        <a href="#tutorial-agil" data-ir="ta-eventos">8. Cerimônias</a>
+        <a href="#tutorial-agil" data-ir="ta-poker">9. Planning Poker</a>
+        <a href="#tutorial-agil" data-ir="ta-metricas">10. Métricas</a>
+        <a href="#tutorial-agil" data-ir="ta-matriz">11. Quem faz o quê</a>
+        <a href="#tutorial-agil" data-ir="ta-guia">12. MEC e Guia do Scrum</a>
+        <a href="#tutorial-agil" data-ir="ta-exercicios">Exercícios resolvidos</a>
+        <a href="#tutorial-agil" data-ir="ta-planejador" class="tut-toc-destaque">⏱ Planejador da Sprint</a>
+        <a href="#tutorial-agil" data-ir="ta-gerador" class="tut-toc-destaque">✎ Gerador de histórias de usuário</a>
+    </nav>
+
+    <article class="tut" id="ta-visao">
+        <h3>1. O que é ser ágil</h3>
+        <p>Ser ágil é entregar o produto em <strong>partes pequenas e utilizáveis</strong>, ouvir quem usa e ajustar o rumo. O <strong>Scrum</strong> é o framework ágil mais conhecido: organiza o trabalho em ciclos curtos, de duração fixa, chamados <strong>Sprints</strong>.</p>
+        <h4>Os 4 valores do Manifesto Ágil (2001)</h4>
+        <ul>
+            <li><strong>Indivíduos e interações</strong> mais que processos e ferramentas.</li>
+            <li><strong>Software em funcionamento</strong> mais que documentação abrangente.</li>
+            <li><strong>Colaboração com o cliente</strong> mais que negociação de contratos.</li>
+            <li><strong>Responder a mudanças</strong> mais que seguir um plano.</li>
+        </ul>
+        <p>Os itens da direita também têm valor; os da esquerda têm mais.</p>
+        <h4>Os 3 pilares do Scrum (empirismo)</h4>
+        <div class="tut-formula">Transparência → Inspeção → Adaptação</div>
+        <p>As decisões se baseiam no que já foi entregue e observado, não só no que foi previsto.</p>
+        <h4>Tradicional e ágil</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Aspecto</th><th>Em cascata</th><th>Ágil</th></tr></thead>
+            <tbody>
+                <tr><td>Escopo</td><td>Definido todo no início</td><td>Evolui no backlog</td></tr>
+                <tr><td>Entrega</td><td>Uma, no final</td><td>Um incremento a cada Sprint</td></tr>
+                <tr><td>Mudança</td><td>Exceção, com alto custo</td><td>Esperada, entra na próxima prioridade</td></tr>
+                <tr><td>Retorno do cliente</td><td>Tarde</td><td>A cada ciclo</td></tr>
+                <tr><td>Combina com</td><td>Requisitos estáveis e conhecidos</td><td>Problemas complexos e incertos</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="ta-valores">
+        <h3>2. Os cinco valores do Scrum</h3>
+        <p>Seguir as práticas não basta: o time fica proficiente quando adota os valores e reflete sobre eles. Eles são o guia cultural do trabalho.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Valor</th><th>O que significa</th><th>No dia a dia</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Compromisso</td><td>Com os objetivos e com a entrega de valor</td><td>Cada um responde pela própria contribuição</td></tr>
+                <tr><td class="res">Coragem</td><td>Para decidir, enfrentar riscos e experimentar</td><td>Dizer cedo que a meta está em risco</td></tr>
+                <tr><td class="res">Foco</td><td>No trabalho mais importante da Sprint</td><td>Terminar uma história antes de abrir outra</td></tr>
+                <tr><td class="res">Abertura</td><td>Para compartilhar informações e ouvir críticas</td><td>Mostrar também o que não ficou pronto</td></tr>
+                <tr><td class="res">Respeito</td><td>Pelas contribuições e perspectivas de cada um</td><td>Discutir a ideia, não a pessoa</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="ta-papeis">
+        <h3>3. Papéis do time</h3>
+        <p>São responsabilidades, <strong>não cargos</strong>. O time é pequeno, auto-organizado e sem hierarquia interna.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Papel</th><th>Foco</th><th>Responsabilidade-chave</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Product Owner (PO)<br><small>Gerente do Produto, no MEC</small></td><td>Negócio</td><td>Maximizar o valor e priorizar o backlog</td></tr>
+                <tr><td class="res">Scrum Master (SM)</td><td>Processo</td><td>Garantir o uso do Scrum e ajudar a remover impedimentos</td></tr>
+                <tr><td class="res">Time de Desenvolvimento</td><td>Entrega</td><td>Construir incrementos com qualidade</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Product Owner</h4>
+        <ul>
+            <li>Representa o cliente e o negócio; <strong>cada produto tem um único PO</strong>.</li>
+            <li>Transforma a estratégia em histórias, ordena o backlog e tira as dúvidas do time.</li>
+            <li>Precisa conhecer o negócio e ter disponibilidade: um PO ausente trava a Sprint.</li>
+        </ul>
+        <h4>Scrum Master</h4>
+        <ul>
+            <li>É um <strong>líder que serve</strong>: não chefia, facilita e lidera pelo exemplo.</li>
+            <li>Cuida dos eventos e artefatos, media conflitos e promove a melhoria contínua.</li>
+            <li>Acompanha métricas como velocidade, lead time, cycle time e WIP (<a href="#tutorial-agil" data-ir="ta-metricas">capítulo 10</a>).</li>
+        </ul>
+        <h4>Time de Desenvolvimento</h4>
+        <ul>
+            <li>Reúne todas as habilidades necessárias para entregar o incremento.</li>
+            <li>Define a Meta da Sprint com o PO e decide <strong>como</strong> fazer o trabalho.</li>
+            <li>No MEC, de 3 a 9 desenvolvedores (5 a 11 pessoas no time ágil).</li>
+            <li>Usa, quando ajudam, TDD, BDD, integração contínua e entrega contínua.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="ta-fases">
+        <h3>4. As cinco fases (modelo do MEC)</h3>
+        <p>As fases são da metodologia do MEC, não do Scrum. Elas situam as Sprints dentro da vida do produto, da necessidade até a operação.</p>
+        <ol class="agil-fluxo">
+            <li><strong>Preparação</strong><span>Entender a necessidade</span><em>Visão do Produto</em></li>
+            <li><strong>Concepção</strong><span>Detalhar os requisitos</span><em>Backlog do Produto</em></li>
+            <li><strong>Construção</strong><span>Desenvolver em Sprints</span><em>Incrementos</em></li>
+            <li><strong>Homologação</strong><span>Validar a entrega</span><em>Termo de Aceite</em></li>
+            <li><strong>Implantação</strong><span>Pôr em produção</span><em>Produto em operação</em></li>
+        </ol>
+        <p class="calc-note">Em destaque, a saída de cada fase. Construção, homologação e implantação se repetem a cada incremento.</p>
+        <details><summary>Preparação: a declaração de visão</summary><p>O Gerente de Produto é nomeado e a visão responde: por que o produto é necessário? Que benefícios traz? Que estratégias atende? Quem vai usar? Qual é o estado futuro desejado? Em projetos longos, revise-a periodicamente.</p></details>
+        <details><summary>Concepção: da visão ao backlog</summary><p>Descreva a arquitetura preliminar, as necessidades funcionais e não funcionais, as integrações, os sistemas afetados e os dados. O resultado são histórias priorizadas, prontas para o refinamento contínuo.</p></details>
+        <details><summary>Construção: as Sprints</summary><p>O time desenvolve os itens do Sprint Backlog (código, testes, pacotes e documentação) e realiza as cerimônias. A qualidade é construída durante a Sprint, não verificada só no fim.</p></details>
+        <details><summary>Homologação: a validação</summary><p>O Gerente de Produto valida os critérios de aceitação num ambiente igual ao de produção. Defeitos são registrados e têm a causa raiz avaliada. Não acumule Sprints sem homologar.</p></details>
+        <details><summary>Implantação: a entrega</summary><p>O Gerente de Produto decide o momento. O time interage com qualidade, operações e infraestrutura, e o produto passa para a operação e a sustentação.</p></details>
+    </article>
+
+    <article class="tut" id="ta-artefatos">
+        <h3>5. Artefatos</h3>
+        <p>Os artefatos dão transparência: mostram o que falta, o que está em andamento e o que já foi feito. Cada um tem um <strong>compromisso</strong>, que serve para medir o progresso.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Artefato</th><th>O que é</th><th>Responsável</th><th>Compromisso</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Backlog do Produto</td><td>Lista ordenada de tudo o que o produto precisa</td><td>Product Owner</td><td>Meta do Produto</td></tr>
+                <tr><td class="res">Sprint Backlog</td><td>Itens escolhidos para a Sprint e o plano para entregá-los</td><td>Time de Desenvolvimento</td><td>Meta da Sprint</td></tr>
+                <tr><td class="res">Incremento</td><td>Soma do que ficou pronto, somado às entregas anteriores e utilizável</td><td>Time de Desenvolvimento</td><td>Definição de Pronto</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tamanho dos itens do backlog</h4>
+        <div class="tut-formula">Tema → Épico → História de usuário → Tarefa</div>
+        <p>Um <strong>tema</strong> reúne épicos com o mesmo objetivo; um <strong>épico</strong> reúne histórias relacionadas; a <strong>história</strong> cabe numa Sprint; as <strong>tarefas</strong> são os passos técnicos no Sprint Backlog.</p>
+        <h4>O backlog é vivo</h4>
+        <p>Ele muda com o produto e com o mercado. No <strong>refinamento</strong>, os itens do topo são detalhados, divididos e estimados antes da Sprint Planning.</p>
+    </article>
+
+    <article class="tut" id="ta-historias">
+        <h3>6. Histórias de usuário</h3>
+        <p>Descrevem uma necessidade do ponto de vista de quem usa, em linguagem simples:</p>
+        <div class="tut-formula">Como [tipo de usuário], eu quero [ação], para que [benefício].</div>
+        <h4>Boas histórias são INVEST</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Letra</th><th>Característica</th><th>Pergunta de conferência</th></tr></thead>
+            <tbody>
+                <tr><td class="res">I</td><td>Independente</td><td>Dá para desenvolver sem esperar outra?</td></tr>
+                <tr><td class="res">N</td><td>Negociável</td><td>O time ainda pode discutir os detalhes?</td></tr>
+                <tr><td class="res">V</td><td>Valiosa</td><td>Quem ganha o quê com ela?</td></tr>
+                <tr><td class="res">E</td><td>Estimável</td><td>O time entende o bastante para estimar?</td></tr>
+                <tr><td class="res">S</td><td>Pequena (<em>small</em>)</td><td>Cabe numa Sprint, com folga?</td></tr>
+                <tr><td class="res">T</td><td>Testável</td><td>Como provar que ficou pronta?</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Critérios de aceitação</h4>
+        <p>São as condições que a história precisa cumprir. Exemplo: <em>“Como usuário do sistema de compras, eu quero filtrar produtos por preço, para que eu encontre ofertas mais rapidamente”</em>.</p>
+        <ul>
+            <li>O filtro aceita preço mínimo e máximo.</li>
+            <li>O resultado mostra apenas produtos dentro da faixa.</li>
+            <li>O filtro funciona no computador e no celular.</li>
+        </ul>
+        <p>No BDD, o critério vira um cenário testável: <strong>Dado</strong> que há produtos de R$ 50 e R$ 200, <strong>quando</strong> filtro até R$ 100, <strong>então</strong> vejo só o de R$ 50.</p>
+        <h4>Da história fraca à boa</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Fraca</th><th>Problema</th><th>Melhor</th></tr></thead>
+            <tbody>
+                <tr><td>Criar a tabela de favoritos no banco</td><td>É tarefa técnica, sem usuário nem valor</td><td>Como cliente, quero salvar favoritos, para que eu os compre depois</td></tr>
+                <tr><td>Quero cadastrar, pagar e rastrear pedidos</td><td>São várias histórias juntas</td><td>Uma história para cada ação</td></tr>
+                <tr><td>O sistema deve ser rápido</td><td>Não é testável</td><td>A busca responde em até 2 segundos</td></tr>
+            </tbody>
+        </table></div>
+        <p>Escreva a sua no <a href="#tutorial-agil" data-ir="ta-gerador">gerador de histórias</a>.</p>
+    </article>
+
+    <article class="tut" id="ta-pronto">
+        <h3>7. Prioridade e Definição de Pronto</h3>
+        <h4>MoSCoW: o que entra primeiro</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Categoria</th><th>Significado</th><th>Numa loja virtual</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Must have</td><td>Obrigatório: sem ele não há entrega</td><td>Finalizar a compra</td></tr>
+                <tr><td class="res">Should have</td><td>Importante, mas há como contornar</td><td>Filtrar por preço</td></tr>
+                <tr><td class="res">Could have</td><td>Desejável, se sobrar tempo</td><td>Lista de favoritos</td></tr>
+                <tr><td class="res">Won’t have</td><td>Fica fora desta vez</td><td>Programa de pontos</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Definição de Pronto (Definition of Done, DoD)</h4>
+        <p>É o acordo sobre o que “pronto” quer dizer, criado na primeira Sprint. Evita retrabalho e interpretações diferentes. Um exemplo:</p>
+        <ul>
+            <li>Código revisado por outra pessoa e integrado.</li>
+            <li>Testes automatizados passando.</li>
+            <li>Critérios de aceitação conferidos.</li>
+            <li>Documentação atualizada.</li>
+            <li>Publicado no ambiente de homologação.</li>
+        </ul>
+        <h4>Não confunda</h4>
+        <p>Os <strong>critérios de aceitação</strong> são de uma história só; a <strong>Definição de Pronto</strong> vale para todas. Um item que não cumpre a DoD não entra no incremento: volta ao Backlog do Produto.</p>
+    </article>
+
+    <article class="tut" id="ta-eventos">
+        <h3>8. Cerimônias (eventos)</h3>
+        <p>A <strong>Sprint</strong> é o ciclo que contém todos os outros eventos. Quando uma termina, a próxima começa, sem pausa.</p>
+        <ol class="agil-fluxo">
+            <li><strong>Planning</strong><span>O que e como fazer</span><em>Sprint Backlog</em></li>
+            <li><strong>Daily</strong><span>Ajustar o plano, todo dia</span><em>Plano das próximas 24&nbsp;h</em></li>
+            <li><strong>Review</strong><span>Mostrar e ouvir</span><em>Backlog ajustado</em></li>
+            <li><strong>Retrospective</strong><span>Melhorar o processo</span><em>Plano de melhorias</em></li>
+        </ol>
+        <p class="calc-note">↻ Depois da retrospectiva, começa a próxima Sprint.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Evento</th><th>Quando</th><th>Máximo (1 mês)</th><th>Em 2 semanas</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Sprint Planning</td><td>Primeiro dia</td><td>8 h</td><td>4 h</td></tr>
+                <tr><td class="res">Daily Scrum</td><td>Todo dia, na mesma hora e local</td><td>15 min</td><td>15 min</td></tr>
+                <tr><td class="res">Sprint Review</td><td>No fim da Sprint</td><td>4 h</td><td>2 h</td></tr>
+                <tr><td class="res">Sprint Retrospective</td><td>Depois da Review</td><td>3 h</td><td>1 h 30 min</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Sprint</h4>
+        <ul>
+            <li>No MEC, dura de 2 a 4 semanas, e uma release tem no máximo 4 Sprints. Mantenha a mesma duração, para não distorcer a velocidade.</li>
+            <li>Escopo que muda muito pede Sprints curtas; contexto estável aceita as mais longas.</li>
+            <li>Só o PO pode cancelar, e apenas se a meta perder o sentido.</li>
+            <li>Exemplo: Sprint de 2 semanas com a meta “o usuário entra no aplicativo com a própria conta”.</li>
+        </ul>
+        <h4>Sprint Planning</h4>
+        <ul>
+            <li><strong>Por quê:</strong> a Meta da Sprint, que explica o valor do ciclo.</li>
+            <li><strong>O quê:</strong> o PO apresenta as prioridades e o time escolhe o que cabe na sua capacidade.</li>
+            <li><strong>Como:</strong> o time divide os itens em tarefas.</li>
+        </ul>
+        <h4>Daily Scrum</h4>
+        <ul>
+            <li>É do time para o time: não é prestação de contas ao PO ou ao Scrum Master.</li>
+            <li>Formato clássico: o que fiz, o que farei e o que me impede.</li>
+            <li>Discussões técnicas ficam para depois, só com os envolvidos.</li>
+        </ul>
+        <h4>Sprint Review</h4>
+        <ul>
+            <li>Demonstre o produto funcionando e compare o planejado com o realizado.</li>
+            <li>Traga o cliente: sem ele, é só uma demonstração interna.</li>
+            <li>Diga o que não foi entregue e ajuste o backlog.</li>
+        </ul>
+        <h4>Sprint Retrospective</h4>
+        <ul>
+            <li>O que funcionou, o que não funcionou e o que melhorar.</li>
+            <li>Saia com <strong>poucas ações concretas</strong>, com responsável e prazo, e confira-as na próxima.</li>
+            <li>Mantenha um ambiente seguro para a sinceridade e varie a dinâmica.</li>
+        </ul>
+        <h4>Erros comuns</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+            <tbody>
+                <tr><td>Planning interminável</td><td>Backlog sem refinamento</td><td>Refinar antes, durante a Sprint</td></tr>
+                <tr><td>Sprint nunca termina o previsto</td><td>Time assume mais do que pode</td><td>Usar a velocidade média e as ausências</td></tr>
+                <tr><td>Daily de 40 minutos</td><td>Problemas resolvidos na reunião</td><td>Anotar e tratar depois</td></tr>
+                <tr><td>Retrospectiva repetitiva</td><td>Melhorias vagas ou fora do alcance do time</td><td>Uma ação por vez, com responsável</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="ta-poker">
+        <h3>9. Planning Poker</h3>
+        <p>Técnica para estimar o esforço em grupo, com voto simultâneo. Usa cartas inspiradas na sequência de Fibonacci: quanto maior o item, maior a incerteza, e por isso maiores os intervalos.</p>
+        <div class="agil-cartas" role="img" aria-label="Cartas 0, 1, 2, 3, 5, 8, 13 e 21"><span>0</span><span>1</span><span>2</span><span>3</span><span>5</span><span>8</span><span>13</span><span>21</span></div>
+        <ol>
+            <li>O PO apresenta a história e o time tira as dúvidas.</li>
+            <li>Cada um escolhe a sua carta <strong>em silêncio</strong>.</li>
+            <li>Todos revelam <strong>ao mesmo tempo</strong>.</li>
+            <li>Quem votou no menor e no maior valor explica os motivos.</li>
+            <li>Nova rodada, até chegar a um consenso aceitável.</li>
+        </ol>
+        <h4>Exemplo</h4>
+        <p>Votos 3, 3, 5 e 13. Quem votou 13 lembra que falta integrar com o sistema de pagamento; quem votou 3 não sabia. Na segunda rodada: 8, 8, 8 e 8. O ganho principal foi a conversa. <strong>Não tire a média</strong> dos votos: ela (6) esconderia a informação que faltava.</p>
+        <h4>Pontos não são horas</h4>
+        <p>Os pontos comparam itens entre si (esforço, complexidade e incerteza) e só valem dentro do mesmo time. Não compare a velocidade de times diferentes.</p>
+    </article>
+
+    <article class="tut" id="ta-metricas">
+        <h3>10. Métricas</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Métrica</th><th>O que mede</th><th>Para que serve</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Velocidade</td><td>Pontos prontos por Sprint</td><td>Prever quantas Sprints faltam</td></tr>
+                <tr><td class="res">Lead time</td><td>Do pedido até a entrega</td><td>O tempo que o cliente espera</td></tr>
+                <tr><td class="res">Cycle time</td><td>Do início do trabalho até a conclusão</td><td>O tempo que o time leva</td></tr>
+                <tr><td class="res">WIP</td><td>Itens em andamento ao mesmo tempo</td><td>Achar gargalos e excesso de trabalho aberto</td></tr>
+                <tr><td class="res">Burndown</td><td>Trabalho restante ao longo do tempo</td><td>Ver se a meta está em risco</td></tr>
+            </tbody>
+        </table></div>
+        <div class="tut-formula">Sprints = ⌈pontos do backlog ÷ velocidade média⌉ &nbsp;|&nbsp; Cycle time médio = WIP médio ÷ itens concluídos por dia</div>
+        <p>A segunda fórmula é a <strong>Lei de Little</strong>, válida para um fluxo estável. Com 12 itens abertos e 2 concluídos por dia, cada um leva em média 6 dias. Com 6 abertos e o mesmo ritmo, leva 3: <strong>limitar o WIP acelera a entrega</strong>.</p>
+        <p>Só conta na velocidade o que cumpriu a Definição de Pronto. Uma história de 8 pontos “90% feita” vale 0 nesta Sprint.</p>
+    </article>
+
+    <article class="tut" id="ta-matriz">
+        <h3>11. Quem faz o quê</h3>
+        <p><strong>R</strong> = responsável por conduzir · <strong>P</strong> = participa · <strong>F</strong> = facilita · <strong>O</strong> = opcional · <strong>—</strong> = não se aplica</p>
+        <div class="mat-wrap"><table class="prob-table agil-matriz">
+            <thead><tr><th>Atividade</th><th>PO</th><th>SM</th><th>Time</th><th>Interessados</th></tr></thead>
+            <tbody>
+                <tr><td>Visão do Produto</td><td>R</td><td>F</td><td>P</td><td>P</td></tr>
+                <tr><td>Backlog do Produto (ordem e conteúdo)</td><td>R</td><td>F</td><td>P</td><td>P</td></tr>
+                <tr><td>Meta da Sprint</td><td>R</td><td>F</td><td>R</td><td>—</td></tr>
+                <tr><td>Estimativas</td><td>P</td><td>F</td><td>R</td><td>—</td></tr>
+                <tr><td>Sprint Backlog</td><td>P</td><td>F</td><td>R</td><td>—</td></tr>
+                <tr><td>Daily Scrum</td><td>O</td><td>F</td><td>R</td><td>—</td></tr>
+                <tr><td>Incremento e testes</td><td>P</td><td>F</td><td>R</td><td>—</td></tr>
+                <tr><td>Sprint Review</td><td>R</td><td>F</td><td>P</td><td>P</td></tr>
+                <tr><td>Retrospectiva</td><td>P</td><td>F</td><td>P</td><td>—</td></tr>
+                <tr><td>Homologação e aceite</td><td>R</td><td>F</td><td>P</td><td>P</td></tr>
+                <tr><td>Decisão de implantar</td><td>R</td><td>F</td><td>P</td><td>P</td></tr>
+                <tr><td>Remoção de impedimentos</td><td>P</td><td>R</td><td>P</td><td>P</td></tr>
+                <tr><td>Cancelar a Sprint</td><td>R</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+        </table></div>
+        <p class="calc-note">Quadro didático, montado a partir das responsabilidades descritas nos capítulos anteriores. Não é a matriz oficial do MEC: consulte-a no documento citado nas referências.</p>
+    </article>
+
+    <article class="tut" id="ta-guia">
+        <h3>12. MEC e Guia do Scrum: o que muda</h3>
+        <p>A metodologia do MEC adapta o Scrum. Em provas e certificações, veja qual das duas fontes a questão usa:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Assunto</th><th>Metodologia do MEC</th><th>Guia do Scrum (2020)</th></tr></thead>
+            <tbody>
+                <tr><td>Duração da Sprint</td><td>2 a 4 semanas</td><td>1 mês ou menos (1 semana é possível)</td></tr>
+                <tr><td>Tamanho do time</td><td>3 a 9 desenvolvedores; 5 a 11 pessoas</td><td>Normalmente 10 pessoas ou menos, no total</td></tr>
+                <tr><td>Nomes</td><td>Papéis e Time de Desenvolvimento</td><td>Responsabilidades e <em>Developers</em></td></tr>
+                <tr><td>Reuniões</td><td>Cerimônias</td><td>Eventos (são 5, contando a Sprint)</td></tr>
+                <tr><td>Artefatos</td><td>4, com a Definição de Pronto</td><td>3; a Definição de Pronto é o compromisso do Incremento</td></tr>
+                <tr><td>Daily</td><td>3 perguntas clássicas</td><td>Formato livre, com foco na Meta da Sprint</td></tr>
+                <tr><td>Entrega</td><td>Homologação e Termo de Aceite</td><td>Pode ser entregue antes do fim da Sprint; a Review não é uma barreira para liberar</td></tr>
+                <tr><td>Fases, histórias, pontos, MoSCoW e Planning Poker</td><td>Fazem parte ou são sugeridos</td><td>Não são citados: são práticas complementares</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="ta-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <details><summary>1. Um backlog tem 120 pontos e as últimas Sprints entregaram 21, 18 e 24. Quantas Sprints faltam?</summary><p>Velocidade média = (21 + 18 + 24) ÷ 3 = 21. Então 120 ÷ 21 ≈ 5,71 → <strong>6 Sprints</strong>. No pior ritmo (18), 120 ÷ 18 ≈ 6,67 → 7; no melhor (24), 5. Informe a faixa: de 5 a 7 Sprints.</p></details>
+        <details><summary>2. Cinco pessoas, Sprint de 2 semanas, 3 dias de ausência no total e 6 h de foco por dia. Qual é a capacidade?</summary><p>5 × 10 − 3 = 47 dias de trabalho; 47 × 6 = <strong>282 horas</strong>.</p></details>
+        <details><summary>3. No meio da Sprint, um diretor pede uma funcionalidade nova ao desenvolvedor. O que fazer?</summary><p>Encaminhar ao <strong>PO</strong>, que avalia e ordena o pedido no backlog. Se for urgente, PO e time renegociam o escopo sem pôr em risco a Meta da Sprint.</p></details>
+        <details><summary>4. Uma história ficou sem os testes exigidos na Definição de Pronto. Ela pode ser apresentada na Review como concluída?</summary><p><strong>Não.</strong> Ela não faz parte do incremento e volta ao Backlog do Produto para nova ordenação. Os pontos não entram na velocidade.</p></details>
+        <details><summary>5. Quem pode cancelar uma Sprint, e quando?</summary><p>Somente o <strong>Product Owner</strong>, se a Meta da Sprint perder o sentido.</p></details>
+        <details><summary>6. Certo ou errado: o Scrum Master distribui as tarefas na Daily.</summary><p><strong>Errado.</strong> O time é auto-organizado: decide quem faz o quê, quando e como. O Scrum Master ajuda a remover impedimentos.</p></details>
+    </article>
+
+    <article class="tut" id="ta-planejador">
+        <h3>⏱ Planejador da Sprint</h3>
+        <p>Calcula quantas Sprints faltam, a capacidade do time e a duração máxima de cada evento.</p>
+        <div class="calc-grid">
+            <label>Backlog (pontos) <input type="text" id="ag-backlog" inputmode="decimal" value="120"></label>
+            <label>Velocidades anteriores <input type="text" id="ag-vel" value="21; 18; 24" placeholder="21; 18; 24"></label>
+            <label>Duração da Sprint <select id="ag-semanas"><option value="1">1 semana</option><option value="2" selected>2 semanas</option><option value="3">3 semanas</option><option value="4">4 semanas</option></select></label>
+            <label>Início (opcional) <input type="date" id="ag-inicio"></label>
+            <label>Desenvolvedores <input type="text" id="ag-pessoas" inputmode="numeric" value="5"></label>
+            <label>Ausências (dias, no total) <input type="text" id="ag-ausencias" inputmode="decimal" value="3"></label>
+            <label>Horas de foco por dia <input type="text" id="ag-horas" inputmode="decimal" value="6"></label>
+        </div>
+        <div class="calc-out" id="ag-out" aria-live="polite"></div>
+        <p class="calc-note">Considera 5 dias úteis por semana: some os feriados às ausências (um feriado com 5 pessoas = 5 dias). É uma previsão, não uma promessa: refaça a conta a cada Sprint.</p>
+    </article>
+
+    <article class="tut red-esquema" id="ta-gerador">
+        <h3>✎ Gerador de histórias de usuário</h3>
+        <p>Preencha os campos: o cartão é montado embaixo, com uma revisão pelos critérios INVEST. O texto fica guardado neste aparelho.</p>
+        <div class="calc-grid red-plano">
+            <label>Como <input type="text" id="ah-como" placeholder="tipo de usuário"></label>
+            <label>Eu quero <input type="text" id="ah-quero" placeholder="ação ou funcionalidade"></label>
+            <label class="red-plano-tema">Para que <input type="text" id="ah-para" placeholder="benefício esperado"></label>
+            <label class="red-plano-tema">Critérios de aceitação (um por linha) <textarea id="ah-criterios" rows="4"></textarea></label>
+            <label>Estimativa (pontos) <select id="ah-pontos"><option value="">Sem estimativa</option><option>1</option><option>2</option><option>3</option><option>5</option><option>8</option><option>13</option><option>21</option></select></label>
+            <label>Prioridade (MoSCoW) <select id="ah-moscow"><option value="">Sem prioridade</option><option>Must have (obrigatório)</option><option>Should have (importante)</option><option>Could have (desejável)</option><option>Won’t have (fora desta vez)</option></select></label>
+        </div>
+        <div class="agil-cartao" id="ah-cartao"></div>
+        <h4>Revisão</h4>
+        <div id="ah-revisao" aria-live="polite"></div>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="ah-copiar">Copiar a história</button>
+            <button type="button" class="btn-ghost" id="ah-exemplo">Ver exemplo</button>
+            <button type="button" class="btn-ghost" id="ah-limpar">Limpar</button>
+        </div>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> BRASIL. Ministério da Educação. <em>Metodologia ágil de desenvolvimento de software</em>, versão 1.1, dez. 2022. Disponível em: <a href="https://www.gov.br/mec/pt-br/acesso-a-informacao/institucional/estrutura-organizacional/orgaos-especificos-singulares/secretaria-executiva/stic/documentos/mdsagil_mec_v1-1_dez22.pdf" target="_blank" rel="noopener">gov.br/mec (PDF)</a>. SCHWABER, Ken; SUTHERLAND, Jeff. <em>O Guia do Scrum</em>, 2020. Disponível em: <a href="https://scrumguides.org/" target="_blank" rel="noopener">scrumguides.org</a>. <em>Manifesto para Desenvolvimento Ágil de Software</em>, 2001. Disponível em: <a href="https://agilemanifesto.org/iso/ptbr/manifesto.html" target="_blank" rel="noopener">agilemanifesto.org</a>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

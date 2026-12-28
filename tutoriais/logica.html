@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-logica, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Lógica</h2>
+    <p class="lead">Proposições, conectivos, tabelas-verdade, prioridade dos operadores em programas, leis do cálculo proposicional, negações, argumentos, circuitos com interruptores, portas lógicas e quantificadores — com as técnicas para resolver <strong>no papel</strong>, como nas provas de concursos, e como conferir tudo na ferramenta <a href="#logica">Lógica proposicional</a>.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-logica" data-ir="tl-proposicoes">1. Proposições e princípios</a>
+        <a href="#tutorial-logica" data-ir="tl-conectivos">2. Conectivos</a>
+        <a href="#tutorial-logica" data-ir="tl-tabela">3. Construindo a tabela-verdade</a>
+        <a href="#tutorial-logica" data-ir="tl-prioridade">4. Prioridade e expressões em programas</a>
+        <a href="#tutorial-logica" data-ir="tl-valor">5. Valor lógico de uma expressão</a>
+        <a href="#tutorial-logica" data-ir="tl-tauto">6. Tautologia, contradição, implicação e equivalência</a>
+        <a href="#tutorial-logica" data-ir="tl-equiv">7. Leis do cálculo proposicional</a>
+        <a href="#tutorial-logica" data-ir="tl-negacao">8. Negação de proposições</a>
+        <a href="#tutorial-logica" data-ir="tl-argumentos">9. Argumentos e o método do fluxograma</a>
+        <a href="#tutorial-logica" data-ir="tl-circuitos">10. Circuitos com interruptores</a>
+        <a href="#tutorial-logica" data-ir="tl-portas">11. Portas lógicas e soma de produtos</a>
+        <a href="#tutorial-logica" data-ir="tl-quant">12. Sentenças abertas e quantificadores</a>
+        <a href="#tutorial-logica" data-ir="tl-papel">13. Resolvendo sem ferramenta</a>
+        <a href="#tutorial-logica" data-ir="tl-app">14. Com a ferramenta do MathAcs</a>
+        <a href="#tutorial-logica" data-ir="tl-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="tl-proposicoes">
+        <h3>1. Proposições e princípios</h3>
+        <h4>Conceito</h4>
+        <p><strong>Proposição</strong> é toda sentença declarativa, afirmativa, que expressa um pensamento de sentido completo e à qual se pode atribuir um, e só um, <strong>valor lógico</strong>: <strong>verdadeiro (V)</strong> ou <strong>falso (F)</strong>. A lógica é a base da computação: no hardware, nas portas lógicas (passa ou não passa corrente); no software, nas condições dos programas. A álgebra criada por <strong>George Boole</strong> (1815–1864) é o sistema de operadores, regras e teoremas por trás disso.</p>
+        <ul>
+            <li>São proposições: “A Lua é quadrada” (F), “A neve é branca” (V), “(e<sup>π</sup>)² ≠ e<sup>2π</sup>” (F), “sen π = 1” (F).</li>
+            <li><strong>Não</strong> são: perguntas (“Os réus foram condenados?”), exclamações e ordens (“Venha à nossa festa!”), sentenças abertas (“x + 2 = 5”, “Ele é médico” — depende de quem é x ou ele) e paradoxos (“Esta frase é falsa”).</li>
+        </ul>
+        <h4>Princípios fundamentais</h4>
+        <ul>
+            <li><strong>Identidade</strong>: todo objeto é idêntico a si mesmo (a = a).</li>
+            <li><strong>Não contradição</strong>: uma proposição não pode ser V e F ao mesmo tempo.</li>
+            <li><strong>Terceiro excluído</strong>: toda proposição ou é V ou é F, não há terceiro caso.</li>
+        </ul>
+        <p>Proposições <strong>simples</strong> (atômicas, os “átomos”) não contêm outra proposição e são indicadas por letras minúsculas (p, q, r…). As <strong>compostas</strong> (moleculares) têm pelo menos dois átomos ligados por <strong>conectivos</strong> e são indicadas por maiúsculas (P, Q, R…). O valor lógico de P escreve-se V(P).</p>
+    </article>
+
+    <article class="tut" id="tl-conectivos">
+        <h3>2. Conectivos</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conectivo</th><th>Símbolo</th><th>Leitura</th><th>É verdadeira quando…</th></tr></thead>
+            <tbody>
+                <tr><td>Negação</td><td>¬p (~p)</td><td>não p; não é verdade que p</td><td>p é falsa (inverte o valor)</td></tr>
+                <tr><td>Conjunção</td><td>p ∧ q</td><td>p e q; p, mas q; p, porém q</td><td>as duas são V (basta uma F para ser F)</td></tr>
+                <tr><td>Disjunção inclusiva</td><td>p ∨ q</td><td>p ou q</td><td>pelo menos uma é V (só é F se as duas forem F)</td></tr>
+                <tr><td>Disjunção exclusiva</td><td>p ⊻ q</td><td>ou p ou q (mas não ambos)</td><td>exatamente uma é V (valores diferentes)</td></tr>
+                <tr><td>Condicional</td><td>p → q</td><td>se p, então q; quando p, q; p implica q</td><td>sempre, <strong>exceto</strong> quando p é V e q é F</td></tr>
+                <tr><td>Bicondicional</td><td>p ↔ q</td><td>p se e somente se q</td><td>p e q têm o mesmo valor</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tabela-verdade de todos os conectivos</h4>
+        <div class="mat-wrap"><table class="prob-table lg-tab">
+            <thead><tr><th>p</th><th>q</th><th>¬p</th><th>p ∧ q</th><th>p ∨ q</th><th>p ⊻ q</th><th>p → q</th><th>p ↔ q</th></tr></thead>
+            <tbody>
+                <tr><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                <tr><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td></tr>
+                <tr><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td></tr>
+                <tr><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+            </tbody>
+        </table></div>
+        <h4>A condicional em detalhe</h4>
+        <p>“Se chover, levo o guarda-chuva” só é <strong>quebrada</strong> se chover (V) e eu não levar (F). Se não chover, a promessa não foi testada — a condicional é V qualquer que seja o resto. Macete: <strong>V → F = F</strong>; o resto é V.</p>
+        <p>Outras formas de dizer p → q: “q, se p”; “p somente se q”; “p é condição <strong>suficiente</strong> para q”; “q é condição <strong>necessária</strong> para p”; “todo p é q”.</p>
+        <p>A partir de p → q obtêm-se a <strong>recíproca</strong> q → p, a <strong>contrária</strong> (ou inversa) ¬p → ¬q e a <strong>contrapositiva</strong> (contrarrecíproca) ¬q → ¬p — só esta última é equivalente a p → q. Já p ↔ q se lê “p é condição necessária <strong>e</strong> suficiente para q”.</p>
+        <h4>Outros símbolos usados</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Operação</th><th>Símbolos</th><th>Na álgebra de Boole (0 e 1)</th></tr></thead>
+            <tbody>
+                <tr><td>Negação (NOT)</td><td>¬p, ~p, p'</td><td><span class="lg-bar">p</span> (barra em cima)</td></tr>
+                <tr><td>Conjunção (AND)</td><td>p ∧ q, p &amp; q, p and q</td><td>p · q — “multiplicação lógica”</td></tr>
+                <tr><td>Disjunção (OR)</td><td>p ∨ q, p or q</td><td>p + q — “adição lógica” (1 + 1 = 1)</td></tr>
+                <tr><td>Disjunção exclusiva (XOR)</td><td>p ⊻ q</td><td>p ⊕ q</td></tr>
+                <tr><td>Condicional</td><td>p → q, p ⊃ q (ferradura)</td><td><span class="lg-bar">p</span> + q</td></tr>
+                <tr><td>Bicondicional</td><td>p ↔ q</td><td>p·q + <span class="lg-bar">p</span>·<span class="lg-bar">q</span></td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="tl-tabela">
+        <h3>3. Construindo a tabela-verdade</h3>
+        <h4>Número de linhas</h4>
+        <p>Com n proposições simples diferentes há <strong>2ⁿ linhas</strong>: 2 proposições → 4 linhas, 3 → 8, 4 → 16.</p>
+        <h4>Preenchendo as colunas</h4>
+        <p>Ocupe as colunas da esquerda para a direita, de cima para baixo, com <strong>grupos de 2ⁿ / 2ⁱ valores V seguidos de 2ⁿ / 2ⁱ valores F</strong> na i-ésima coluna (i vai de 1 a n). Com 3 proposições: 1ª coluna 2³/2¹ = 4 V e 4 F; 2ª coluna 2³/2² = 2 V e 2 F; 3ª coluna 2³/2³ = 1 V e 1 F. É o mesmo que percorrer o <strong>diagrama de árvore</strong>: p se divide em V e F, cada ramo se divide de novo em q = V e q = F, e assim por diante. Depois resolva de dentro para fora: primeiro os parênteses e as negações, depois os conectivos na ordem de precedência.</p>
+        <div class="tut-formula">Ordem (da mais forte para a mais fraca): ¬ &nbsp;→&nbsp; ∧ &nbsp;→&nbsp; ∨ e ⊻ &nbsp;→&nbsp; → &nbsp;→&nbsp; ↔ &nbsp;(na dúvida, use parênteses)</div>
+        <h4>Exemplo: p ∨ ¬q</h4>
+        <div class="mat-wrap"><table class="prob-table lg-tab">
+            <thead><tr><th>p</th><th>q</th><th>¬q</th><th>p ∨ ¬q</th></tr></thead>
+            <tbody>
+                <tr><td class="lg-v">V</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td></tr>
+                <tr><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+                <tr><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-f">F</td><td class="lg-f">F</td></tr>
+                <tr><td class="lg-f">F</td><td class="lg-f">F</td><td class="lg-v">V</td><td class="lg-v">V</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="tl-prioridade">
+        <h3>4. Prioridade e expressões em programas</h3>
+        <h4>Prioridade dos conectivos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ordem</th><th>Conectivo</th><th>Símbolos</th></tr></thead>
+            <tbody>
+                <tr><td>1º</td><td>NÃO</td><td>¬, ~, NOT, ', barra</td></tr>
+                <tr><td>2º</td><td>E</td><td>∧, AND, ·</td></tr>
+                <tr><td>3º</td><td>OU</td><td>∨, OR, +</td></tr>
+                <tr><td>4º</td><td>XOR</td><td>⊻, ⊕</td></tr>
+                <tr><td>5º</td><td>SE…, ENTÃO…</td><td>→</td></tr>
+                <tr><td>6º</td><td>…SE, E SOMENTE SE…</td><td>↔</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Parênteses</strong> mudam a prioridade; operações de mesma prioridade são feitas da esquerda para a direita. Assim, p ∧ q → r ∨ s significa (p ∧ q) → (r ∨ s).</p>
+        <h4>Em linguagens de programação</h4>
+        <p>Num programa (Python, por exemplo) a ordem é: <strong>aritméticos</strong> (**, depois *, /, //, %, depois +, −) &gt; <strong>relacionais</strong> (&lt;, &gt;, &lt;=, &gt;=, ==, !=) &gt; <strong>not</strong> &gt; <strong>and</strong> &gt; <strong>or</strong>. A potência é associativa à direita: <code>1 + 2**3**2</code> = 1 + 2⁹ = <strong>513</strong>.</p>
+        <p>Ex.: com x = 2, y = 3, z = 0,5, <code>not x + z &lt; y or x + x * z &gt;= y and True</code>:</p>
+        <div class="tut-formula">¬(2 + 0,5 &lt; 3) ∨ (2 + 2·0,5 ≥ 3 ∧ V) = ¬(2,5 &lt; 3) ∨ (3 ≥ 3 ∧ V) = ¬V ∨ (V ∧ V) = F ∨ V = <strong>V</strong></div>
+        <p>Trocando o <code>True</code> final por <code>False</code>: F ∨ (V ∧ F) = F ∨ F = <strong>F</strong>. Outro: <code>(38 + 16) * 12 / (2 * (2**3))</code> = 54·12 / 16 = 648 / 16 = <strong>40,5</strong>; e (2⁵·2⁴)·2 / 2⁸ = 2¹⁰ / 2⁸ = <strong>4</strong> (em Python de verdade, use parênteses: colchetes <code>[ ]</code> criariam uma lista).</p>
+    </article>
+
+    <article class="tut" id="tl-valor">
+        <h3>5. Valor lógico de uma expressão</h3>
+        <p>Conhecidos os valores das proposições simples, <strong>substitua</strong> cada letra pelo seu valor e resolva de dentro para fora, respeitando parênteses e prioridades.</p>
+        <h4>Exemplo: controle de acesso</h4>
+        <p>p: “o usuário inseriu a senha correta”; q: “está num dispositivo confiável”. O acesso é concedido se (p ∧ q) ∨ ¬p for V. Sem a senha (p = F) num dispositivo confiável (q = V): (F ∧ V) ∨ ¬F = F ∨ V = <strong>V</strong> — o sistema concede o acesso (e revela uma falha de projeto!).</p>
+        <h4>Exemplo: alerta de servidores</h4>
+        <p>O alerta dispara se (¬p ∨ q) ∧ (p ∨ ¬q) for V (p: servidor principal online; q: backup ativado). Com p = F e q = V: (V ∨ V) ∧ (F ∨ F) = V ∧ F = <strong>F</strong> (sem alerta). Com p = V e q = V: (F ∨ V) ∧ (V ∨ F) = V ∧ V = <strong>V</strong> (alerta disparado).</p>
+        <h4>Exemplo: script de segurança</h4>
+        <p>Executa se (p → q) ∧ (¬q ∨ r) for V. Houve acesso suspeito (p = V), o firewall não bloqueou (q = F) e um log foi criado (r = V): (V → F) ∧ (V ∨ V) = F ∧ V = <strong>F</strong> — o script não é executado.</p>
+        <h4>Proposições matemáticas</h4>
+        <p>Primeiro calcule cada proposição simples. Ex.: p: [(a³·b²)²]³ = a¹⁸·b¹² (V, pois (a⁶b⁴)³ = a¹⁸b¹²) e q: (a³b⁻²)⁻² / (a⁻⁴b³)³ = a⁶/b⁻³ (F, pois dá a⁻⁶b⁴ / a⁻¹²b⁹ = a⁶/b⁵). Então p ∧ q = V ∧ F = <strong>F</strong>. Outro: p: (−30 − 5⁰ + (−2)²) / (0·(−3)⁰ + (−3)³) = −27/−27 = 1 (V) e q: √2500 / ∛8000 = 50/20 = 5/2 ≠ 5/3 (F): p ↔ q = <strong>F</strong>.</p>
+        <h4>Descobrindo os valores (o caminho inverso)</h4>
+        <p>Se (p ∧ q ↔ r ∨ s) = F e (¬r ∧ ¬s) = V: da conjunção V, ¬r = V e ¬s = V, logo r = F e s = F; então r ∨ s = F, e o bicondicional F exige p ∧ q = V, logo p = V e q = V. Assim p → r ∧ s = V → F = <strong>F</strong>.</p>
+        <p>Se p ∧ (q ∨ r) = V e (p ∨ r → q) = F: a condicional F exige p ∨ r = V e q = F; a conjunção V exige p = V e q ∨ r = V, logo r = V. Resposta: <strong>V(p) = V, V(q) = F, V(r) = V</strong>.</p>
+        <h4>Expressões com 0 e 1</h4>
+        <p>Na álgebra de Boole, com A = 0, B = 0, C = 1, D = 1, E = 1: S = [(D + <span class="lg-bar">(A + B)·C</span>)·E] = [(1 + <span class="lg-bar">0·1</span>)·1] = [(1 + 1)·1] = <strong>1</strong> (lembre: 1 + 1 = 1).</p>
+    </article>
+
+    <article class="tut" id="tl-tauto">
+        <h3>6. Tautologia, contradição, implicação e equivalência</h3>
+        <ul>
+            <li><strong>Tautologia</strong>: V em todas as linhas, quaisquer que sejam os valores das simples. Ex.: p ∨ ¬p; (p ∧ ¬q) → (p ↔ ¬q).</li>
+            <li><strong>Contradição</strong>: F em todas as linhas. Ex.: p ∧ ¬p; (p ∨ q) ∧ (¬p ∧ ¬q).</li>
+            <li><strong>Contingência</strong>: na última coluna aparecem V e F. Ex.: p → q; (p ∧ ¬q) → (¬p ∨ q).</li>
+        </ul>
+        <h4>Implicação lógica (⇒) e equivalência lógica (⇔)</h4>
+        <p>O símbolo → é uma <strong>operação</strong> entre proposições; ⇒ e ⇔ indicam uma <strong>relação</strong> entre elas.</p>
+        <ul>
+            <li><strong>P implica Q</strong> (P ⇒ Q) quando a condicional P → Q é tautologia: sempre que P é V, Q também é (nunca ocorre a linha V – F). Ex.: (p ∧ q) ⇒ (p ∨ q); p ⇒ (q ∨ p); (¬p ∧ q) ⇒ ¬p.</li>
+            <li><strong>P é equivalente a Q</strong> (P ⇔ Q) quando a bicondicional P ↔ Q é tautologia: as duas tabelas são idênticas (nunca V–F nem F–V na mesma linha). Ex.: ¬(p → q) ⇔ (p ∧ ¬q).</li>
+        </ul>
+        <h4>Sem montar a tabela inteira</h4>
+        <p>Para provar que algo é tautologia, tente torná-lo <strong>falso</strong>. Ex.: p ∧ r → q ∧ r, sabendo que p → q = V. Para a condicional ser F seria preciso p ∧ r = V (p = V, r = V) e q ∧ r = F (então q = F). Mas aí p → q = V → F = F, contrariando o dado. Logo p ∧ r → q ∧ r = <strong>V</strong>.</p>
+        <p>Também dá para simplificar com as leis do próximo capítulo: ¬[p ∨ ¬(p ∧ q)] = ¬[p ∨ ¬p ∨ ¬q] = ¬[V ∨ ¬q] = ¬V = <strong>F</strong>: é sempre falsa (contradição), e a tabela teria 2² = 4 linhas.</p>
+    </article>
+
+    <article class="tut" id="tl-equiv">
+        <h3>7. Leis do cálculo proposicional</h3>
+        <p>Algumas equivalências, pela importância e pelo uso, são chamadas <strong>leis</strong>. Todas se verificam pela tabela-verdade (a bicondicional entre os dois lados é tautologia) e servem para <strong>simplificar</strong> expressões, condições de programas e circuitos.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Lei</th><th>Equivalências</th></tr></thead>
+            <tbody>
+                <tr><td>Comutativa</td><td>p ∨ q ⇔ q ∨ p &nbsp;·&nbsp; p ∧ q ⇔ q ∧ p</td></tr>
+                <tr><td>Associativa</td><td>(p ∨ q) ∨ r ⇔ p ∨ (q ∨ r) &nbsp;·&nbsp; (p ∧ q) ∧ r ⇔ p ∧ (q ∧ r)</td></tr>
+                <tr><td>Absorção</td><td>p ∨ (p ∧ q) ⇔ p &nbsp;·&nbsp; p ∧ (p ∨ q) ⇔ p</td></tr>
+                <tr><td>Idempotente</td><td>p ∨ p ⇔ p &nbsp;·&nbsp; p ∧ p ⇔ p</td></tr>
+                <tr><td>Distributiva</td><td>p ∨ (q ∧ r) ⇔ (p ∨ q) ∧ (p ∨ r) &nbsp;·&nbsp; p ∧ (q ∨ r) ⇔ (p ∧ q) ∨ (p ∧ r)</td></tr>
+                <tr><td>De Morgan</td><td>¬(p ∨ q) ⇔ ¬p ∧ ¬q &nbsp;·&nbsp; ¬(p ∧ q) ⇔ ¬p ∨ ¬q</td></tr>
+                <tr><td>Dupla negação</td><td>¬¬p ⇔ p</td></tr>
+                <tr><td>Meio excluído</td><td>p ∨ ¬p ⇔ V</td></tr>
+                <tr><td>Contradição</td><td>p ∧ ¬p ⇔ F &nbsp;·&nbsp; ¬F ⇔ V</td></tr>
+                <tr><td>Identidade (neutro e absorvente)</td><td>p ∨ V ⇔ V &nbsp;·&nbsp; p ∨ F ⇔ p &nbsp;·&nbsp; p ∧ V ⇔ p &nbsp;·&nbsp; p ∧ F ⇔ F</td></tr>
+                <tr><td>Condicional</td><td>p → q ⇔ ¬p ∨ q ⇔ ¬(p ∧ ¬q) ⇔ ¬q → ¬p (contrapositiva)</td></tr>
+                <tr><td>Negação da condicional</td><td>¬(p → q) ⇔ p ∧ ¬q</td></tr>
+                <tr><td>Bicondicional</td><td>p ↔ q ⇔ (p → q) ∧ (q → p) ⇔ (p ∧ q) ∨ (¬p ∧ ¬q)</td></tr>
+                <tr><td>Negação da bicondicional</td><td>¬(p ↔ q) ⇔ (¬p ∧ q) ∨ (p ∧ ¬q) ⇔ p ⊻ q</td></tr>
+                <tr><td>Exportação</td><td>(p ∧ q) → r ⇔ p → (q → r)</td></tr>
+            </tbody>
+        </table></div>
+        <p>Na álgebra de Boole (com 0 e 1) as mesmas leis aparecem assim: A + 1 = 1, A + 0 = A, A·1 = A, A·0 = 0, A + A = A, A·A = A, A + <span class="lg-bar">A</span> = 1, A·<span class="lg-bar">A</span> = 0, A + A·B = A, A + <span class="lg-bar">A</span>·B = A + B e (A + B)·(A + C) = A + B·C.</p>
+        <h4>Simplificando</h4>
+        <ul>
+            <li>(p ∨ q) ∧ ¬p = (p ∧ ¬p) ∨ (q ∧ ¬p) = F ∨ (q ∧ ¬p) = <strong>q ∧ ¬p</strong>.</li>
+            <li>(¬p ∧ ¬q) ∨ ¬(p ∨ ¬q) = (¬p ∧ ¬q) ∨ (¬p ∧ q) = ¬p ∧ (¬q ∨ q) = ¬p ∧ V = <strong>¬p</strong>.</li>
+            <li>¬[¬p ∨ ¬(¬p ∨ q)] = p ∧ (¬p ∨ q) = (p ∧ ¬p) ∨ (p ∧ q) = <strong>p ∧ q</strong>.</li>
+            <li>(p ∧ q) ∨ (p ∧ ¬q) ∨ (¬p ∧ ¬q) = p ∨ (¬p ∧ ¬q) = (p ∨ ¬p) ∧ (p ∨ ¬q) = <strong>p ∨ ¬q</strong>.</li>
+            <li>~[p → (q ∧ ¬r)] = ¬[¬p ∨ (q ∧ ¬r)] = p ∧ ¬(q ∧ ¬r) = <strong>p ∧ (¬q ∨ r)</strong>.</li>
+            <li>(p ∧ q) ∨ (¬p ∨ ¬q) = (p ∧ q) ∨ ¬(p ∧ q) = <strong>V</strong>: tautologia (o algoritmo sempre retorna “verdadeiro”).</li>
+            <li>(p ∨ q) ∧ (¬p ∧ ¬q) = (p ∨ q) ∧ ¬(p ∨ q) = <strong>F</strong>: contradição (a condição nunca é verdadeira).</li>
+            <li>(p → q) e (¬q → ¬p): ¬p ∨ q e ¬(¬q) ∨ ¬p = q ∨ ¬p — <strong>equivalentes</strong>.</li>
+        </ul>
+        <h4>Simplificando condições de programas</h4>
+        <p><code>SE NOT (IDADE &gt; 21 OR SEXO = F) OR NOT (IDADE &gt; 21) AND SEXO = F</code>: com p = IDADE &gt; 21 e q = SEXO = F, fica ¬(p ∨ q) ∨ (¬p ∧ q) = (¬p ∧ ¬q) ∨ (¬p ∧ q) = ¬p ∧ (¬q ∨ q) = <strong>¬p</strong>, ou seja, <code>SE IDADE ≤ 21</code>.</p>
+        <p><code>(NOT (A &gt; 10) AND NOT (B = 'SIM')) OR (A &gt; 10 AND NOT (B = 'SIM'))</code> = (¬p ∧ ¬q) ∨ (p ∧ ¬q) = ¬q ∧ (¬p ∨ p) = <strong>¬q</strong>: <code>SE B ≠ "SIM"</code>.</p>
+        <p><code>(eh_admin OR tem_permissao) AND (eh_admin OR NOT tem_permissao OR recurso_publico)</code> = p ∨ (q ∧ (¬q ∨ r)) = p ∨ ((q ∧ ¬q) ∨ (q ∧ r)) = <strong>p ∨ (q ∧ r)</strong>.</p>
+        <p><code>(ALFA = 3 AND DELTA = 1) OR (ALFA = 3 AND (NOT(DELTA = 1) AND BETA = 5))</code> = p ∧ (q ∨ (¬q ∧ r)) = p ∧ ((q ∨ ¬q) ∧ (q ∨ r)) = <strong>p ∧ (q ∨ r)</strong>: <code>SE ALFA = 3 AND (DELTA = 1 OR BETA = 5)</code>.</p>
+        <p><code>NOT (A AND B) OR NOT (A AND C)</code> = ¬A ∨ ¬B ∨ ¬A ∨ ¬C = ¬A ∨ ¬B ∨ ¬C = <strong>¬(A ∧ B ∧ C)</strong>: o acesso é negado se pelo menos uma das condições falhar.</p>
+        <h4>Exemplo em português</h4>
+        <p>“Se chove, a rua fica molhada” é equivalente a “Se a rua não está molhada, então não choveu” (contrapositiva) e a “Não chove ou a rua fica molhada”.</p>
+        <p><strong>Atenção</strong>: a <em>recíproca</em> (q → p: “se a rua está molhada, choveu”) e a <em>inversa</em> (¬p → ¬q: “se não chove, a rua não fica molhada”) <strong>não</strong> são equivalentes a p → q — é a pegadinha mais comum.</p>
+    </article>
+
+    <article class="tut" id="tl-negacao">
+        <h3>8. Negação de proposições</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Proposição</th><th>Negação</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td>p ∧ q</td><td>¬p ∨ ¬q</td><td>“Estudo e trabalho” → “Não estudo ou não trabalho”</td></tr>
+                <tr><td>p ∨ q</td><td>¬p ∧ ¬q</td><td>“Vou ao cinema ou ao teatro” → “Não vou ao cinema e não vou ao teatro”</td></tr>
+                <tr><td>p → q</td><td>p ∧ ¬q</td><td>“Se estudo, passo” → “Estudo e não passo”</td></tr>
+                <tr><td>p ↔ q</td><td>p ⊻ q</td><td>“Saio se e somente se fizer sol” → “Ou saio ou faz sol”</td></tr>
+                <tr><td>p ⊻ q</td><td>p ↔ q</td><td>“Ou João ou Maria viaja” → “João viaja se e somente se Maria viaja”</td></tr>
+                <tr><td>Todo A é B</td><td>Algum A não é B</td><td>“Todo aluno passou” → “Algum aluno não passou”</td></tr>
+                <tr><td>Algum A é B</td><td>Nenhum A é B</td><td>“Algum gato é preto” → “Nenhum gato é preto”</td></tr>
+                <tr><td>Nenhum A é B</td><td>Algum A é B</td><td>“Nenhum político é honesto” → “Algum político é honesto”</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Pegadinhas</h4>
+        <ul>
+            <li>A negação de “todo” <strong>não</strong> é “nenhum”: basta <em>um</em> contraexemplo.</li>
+            <li>A negação de uma condicional <strong>não</strong> é outra condicional: é uma conjunção (“e”).</li>
+            <li>A negação de “João é alto” é “João não é alto” — não “João é baixo” (ele pode ser de altura média).</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tl-argumentos">
+        <h3>9. Argumentos e o método do fluxograma</h3>
+        <h4>Conceito</h4>
+        <p>Um <strong>argumento</strong> é um conjunto de <strong>premissas</strong> P₁, P₂, … que leva a uma <strong>conclusão</strong> C. Ele é <strong>válido</strong> quando, sempre que todas as premissas são V, a conclusão também é V — ou seja, quando (P₁ ∧ P₂ ∧ …) → C é tautologia. A validade depende só da <strong>forma</strong>, não de o conteúdo ser verdadeiro.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Forma</th><th>Premissas</th><th>Conclusão</th><th></th></tr></thead>
+            <tbody>
+                <tr><td>Modus ponens</td><td>p → q; p</td><td>q</td><td class="ok">válido</td></tr>
+                <tr><td>Modus tollens</td><td>p → q; ¬q</td><td>¬p</td><td class="ok">válido</td></tr>
+                <tr><td>Silogismo hipotético</td><td>p → q; q → r</td><td>p → r</td><td class="ok">válido</td></tr>
+                <tr><td>Silogismo disjuntivo</td><td>p ∨ q; ¬p</td><td>q</td><td class="ok">válido</td></tr>
+                <tr><td>Dilema construtivo</td><td>p → q; r → s; p ∨ r</td><td>q ∨ s</td><td class="ok">válido</td></tr>
+                <tr><td>Simplificação / adição</td><td>p ∧ q &nbsp;/&nbsp; p</td><td>p &nbsp;/&nbsp; p ∨ q</td><td class="ok">válido</td></tr>
+                <tr><td>Afirmar o consequente</td><td>p → q; q</td><td>p</td><td class="calc-err">falácia</td></tr>
+                <tr><td>Negar o antecedente</td><td>p → q; ¬p</td><td>¬q</td><td class="calc-err">falácia</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Testando no papel: método da conclusão falsa</h4>
+        <p>Suponha a conclusão <strong>F</strong> e todas as premissas <strong>V</strong>. Se der para preencher sem contradição, achou um contraexemplo: o argumento é <strong>inválido</strong>. Se aparecer uma contradição, é <strong>válido</strong>.</p>
+        <p>Ex.: “p → q; q; logo p”. Faça p = F (conclusão falsa) e q = V: p → q = V e q = V. Premissas V e conclusão F, sem contradição → <strong>inválido</strong>.</p>
+        <h4>Método do fluxograma</h4>
+        <p>Uma alternativa às tabelas: (1) considere todas as <strong>premissas verdadeiras</strong>; (2) aplique as definições dos conectivos para descobrir, passo a passo, os valores das proposições simples e, por fim, o da conclusão. Se a conclusão sai V sem ambiguidade, o argumento é <strong>válido</strong>; se o valor da conclusão não pode ser determinado (pode ser V <em>ou</em> F) ou aparece uma contradição, o argumento é <strong>falho</strong>.</p>
+        <ul>
+            <li>“Se chover, a grama fica molhada. Está chovendo.” p → q = V e p = V ⇒ V → q = V ⇒ <strong>q = V</strong>: a grama está molhada (válido).</li>
+            <li>“Se a senha for correta ou o cartão válido, o acesso é liberado. A senha está errada. O cartão é válido.” (p ∨ q) → r = V com p = F e q = V ⇒ (F ∨ V) → r = V ⇒ V → r = V ⇒ <strong>r = V</strong>: acesso liberado.</li>
+            <li>“Se o alarme disparar, a polícia é chamada. A polícia não foi chamada.” ¬q = V ⇒ q = F; p → F = V ⇒ <strong>p = F</strong>: o alarme não disparou (modus tollens).</li>
+            <li>Provar ¬p a partir de a → p e ¬a: a = F, e F → p é V tanto com p = V quanto com p = F. O valor de ¬p fica indeterminado: <strong>argumento falho</strong>.</li>
+            <li>p → q e ¬(¬p ∨ q): da 2ª, ¬p ∨ q = F, logo p = V e q = F; mas então p → q = V → F = F, contrariando a 1ª premissa: contradição, <strong>argumento falho</strong>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tl-circuitos">
+        <h3>10. Circuitos com interruptores</h3>
+        <p>Um <strong>interruptor</strong> ligado a um ponto de um circuito assume um de dois estados: <strong>fechado (1)</strong>, deixando a corrente passar, ou <strong>aberto (0)</strong>, interrompendo-a. Em 1938, <strong>Claude E. Shannon</strong> mostrou, na sua dissertação de mestrado no MIT, como a álgebra de Boole descreve circuitos de relés — a base dos circuitos digitais.</p>
+        <ul>
+            <li><strong>Série</strong> (um depois do outro): a corrente só passa se os dois estiverem fechados → <strong>p ∧ q</strong> (p · q).</li>
+            <li><strong>Paralelo</strong> (lado a lado): passa se pelo menos um estiver fechado → <strong>p ∨ q</strong> (p + q).</li>
+            <li><strong>Misto</strong>: série e paralelo juntos. Ex.: p e q em série, os dois em paralelo com r → C = (p ∧ q) ∨ r.</li>
+            <li><strong>~p</strong>: interruptor ligado “ao contrário” — fica fechado quando p está aberto.</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table lg-tab">
+            <thead><tr><th>p</th><th>q</th><th>r</th><th>p · q</th><th>(p · q) + r</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>1</td><td>1</td><td>1</td><td class="lg-v">1</td></tr>
+                <tr><td>1</td><td>1</td><td>0</td><td>1</td><td class="lg-v">1</td></tr>
+                <tr><td>1</td><td>0</td><td>1</td><td>0</td><td class="lg-v">1</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td class="lg-f">0</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td class="lg-v">1</td></tr>
+                <tr><td>0</td><td>1</td><td>0</td><td>0</td><td class="lg-f">0</td></tr>
+                <tr><td>0</td><td>0</td><td>1</td><td>0</td><td class="lg-v">1</td></tr>
+                <tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="lg-f">0</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Simplificando circuitos</h4>
+        <p>Escreva a expressão do circuito, simplifique com as leis do capítulo 7 e redesenhe com menos interruptores:</p>
+        <ul>
+            <li>p · (<span class="lg-bar">p</span> + q · p) = p·<span class="lg-bar">p</span> + p·p·q = 0 + p·q = <strong>p · q</strong> (dois interruptores em série).</li>
+            <li>[(p + <span class="lg-bar">p</span>) · q] + (<span class="lg-bar">p</span> + s) = [1 · q] + <span class="lg-bar">p</span> + s = <strong>q + <span class="lg-bar">p</span> + s</strong> (três em paralelo).</li>
+            <li>(p + <span class="lg-bar">q</span>) · (<span class="lg-bar">p</span> + q) = p·<span class="lg-bar">p</span> + <span class="lg-bar">q</span>·<span class="lg-bar">p</span> + p·q + <span class="lg-bar">q</span>·q = <strong><span class="lg-bar">q</span>·<span class="lg-bar">p</span> + p·q</strong> (não fica menor: é o p ↔ q).</li>
+            <li>p · [(q · <span class="lg-bar">p</span>) + (s · <span class="lg-bar">q</span>)] = p·q·<span class="lg-bar">p</span> + p·s·<span class="lg-bar">q</span> = 0 + <strong>p · s · <span class="lg-bar">q</span></strong>.</li>
+            <li>[(a·b) + (<span class="lg-bar">a</span>·b)] + (<span class="lg-bar">a</span>·<span class="lg-bar">b</span>) = b·(a + <span class="lg-bar">a</span>) + <span class="lg-bar">a</span>·<span class="lg-bar">b</span> = b + <span class="lg-bar">a</span>·<span class="lg-bar">b</span> = (b + <span class="lg-bar">a</span>)·(b + <span class="lg-bar">b</span>) = <strong>b + <span class="lg-bar">a</span></strong>.</li>
+            <li>[(<span class="lg-bar">p</span> + q) + p] · [(<span class="lg-bar">p</span> + q) + <span class="lg-bar">p</span>] = [1 + q] · [<span class="lg-bar">p</span> + q] = <strong><span class="lg-bar">p</span> + q</strong> — o mesmo que [(p → q) ∨ p] ∧ [(p → q) ∨ ¬p].</li>
+            <li>[(q + <span class="lg-bar">p</span>)·r] + (p·<span class="lg-bar">q</span>) = [(q + <span class="lg-bar">p</span>) + p·<span class="lg-bar">q</span>]·[p·<span class="lg-bar">q</span> + r] = 1·[p·<span class="lg-bar">q</span> + r] = <strong>p·<span class="lg-bar">q</span> + r</strong>.</li>
+            <li>p · {[(<span class="lg-bar">p</span>·q) + q] + [<span class="lg-bar">q</span> + p]} = p · {q + <span class="lg-bar">q</span> + p} = p · 1 = <strong>p</strong>.</li>
+            <li>[[(r + s) + (<span class="lg-bar">r</span> + <span class="lg-bar">s</span>)]·<span class="lg-bar">s</span>] + r·(p + <span class="lg-bar">r</span>) = [1·<span class="lg-bar">s</span>] + r·p + r·<span class="lg-bar">r</span> = <strong><span class="lg-bar">s</span> + r·p</strong>.</li>
+            <li>[((<span class="lg-bar">r</span>·<span class="lg-bar">p</span>) + <span class="lg-bar">p</span>)·q] + (p·<span class="lg-bar">q</span>) = <strong>(<span class="lg-bar">p</span>·q) + (p·<span class="lg-bar">q</span>)</strong> (absorção: <span class="lg-bar">r</span>·<span class="lg-bar">p</span> + <span class="lg-bar">p</span> = <span class="lg-bar">p</span>).</li>
+        </ul>
+        <p>Quando o circuito tem uma chave que, ao ser acionada, desvia a corrente (a chave “¬”), ela nega o trecho que a comanda. Ex.: A e C em série comandando a chave ¬, e B e D em paralelo até a lâmpada → <strong>¬(A · C) · (B + D)</strong>; A, B e C em paralelo e D comandando a chave ¬ → <strong>(A ∨ B ∨ C) ∧ ¬D</strong>. Já A·B, A·C e B·C em três ramos paralelos acendem a lâmpada quando <strong>pelo menos dois</strong> interruptores estão fechados.</p>
+    </article>
+
+    <article class="tut" id="tl-portas">
+        <h3>11. Portas lógicas e soma de produtos</h3>
+        <p>As <strong>portas lógicas</strong> são circuitos eletrônicos que fazem as operações lógicas. A eletrônica digital trabalha com dois níveis: <strong>0</strong> (ausência de tensão) e <strong>1</strong> (presença de tensão). Cada porta pode ter várias entradas, mas só <strong>uma saída</strong>.</p>
+        <div class="mat-wrap"><table class="prob-table lg-tab">
+            <thead><tr><th>A</th><th>B</th><th>NOT A</th><th>AND A·B</th><th>OR A+B</th><th>NAND <span class="lg-bar">A·B</span></th><th>NOR <span class="lg-bar">A+B</span></th><th>XOR A⊕B</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+                <tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+                <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+            </tbody>
+        </table></div>
+        <p>Símbolos: NOT é um triângulo com uma bolinha na saída; AND tem a frente arredondada (forma de “D”); OR tem a frente em ponta e a entrada curva; NAND e NOR são AND e OR com a bolinha (inversor) na saída; XOR é um OR com uma curva a mais na entrada. Uma bolinha numa <strong>entrada</strong> significa que aquela entrada é negada.</p>
+        <h4>Do circuito para a expressão (e vice-versa)</h4>
+        <p>Escreva a saída de cada porta, da esquerda para a direita. Ex.: A e B numa AND, ligada a uma OR com C → <strong>S = A·B + C</strong>. Com A = 0, B = 1, C = 1, D = 1, o circuito S = <span class="lg-bar">A</span>·B·C·<span class="lg-bar">A + D</span> dá 1·1·1·<span class="lg-bar">1</span> = 1·0 = <strong>0</strong>. O circuito (<span class="lg-bar">A</span>·B) + (A·<span class="lg-bar">B</span>) tem tabela 0, 1, 1, 0: é o <strong>XOR</strong>.</p>
+        <h4>Da tabela-verdade para o circuito: soma de produtos</h4>
+        <ol>
+            <li>Para cada linha com saída <strong>1</strong>, escreva um produto (AND) com todas as variáveis: a que vale 0 entra negada. Esse produto é um <strong>mintermo</strong>.</li>
+            <li>Some (OR) os produtos: é a <strong>soma de produtos canônica</strong> (forma normal disjuntiva).</li>
+            <li>Simplifique com as leis (ou pelo método de Quine-McCluskey / mapa de Karnaugh) e desenhe o circuito com menos portas.</li>
+        </ol>
+        <p><strong>Exemplo (cofre eletrônico)</strong>: a trava S = 1 nas linhas 010, 011 e 110. S = <span class="lg-bar">A</span>·B·<span class="lg-bar">C</span> + <span class="lg-bar">A</span>·B·C + A·B·<span class="lg-bar">C</span> = <span class="lg-bar">A</span>·B·(<span class="lg-bar">C</span> + C) + A·B·<span class="lg-bar">C</span> = <span class="lg-bar">A</span>·B + A·B·<span class="lg-bar">C</span> = B·(<span class="lg-bar">A</span> + A·<span class="lg-bar">C</span>) = B·(<span class="lg-bar">A</span> + <span class="lg-bar">C</span>) = <strong>B·<span class="lg-bar">A</span> + B·<span class="lg-bar">C</span></strong> — usa-se <span class="lg-bar">A</span> + A·<span class="lg-bar">C</span> = <span class="lg-bar">A</span> + <span class="lg-bar">C</span> (se <span class="lg-bar">A</span> = 1, dá 1; se <span class="lg-bar">A</span> = 0, sobra <span class="lg-bar">C</span>).</p>
+        <p><strong>Exemplo (sistema digital)</strong>: S = 1 nas linhas 001, 011, 101, 110, 111. Agrupando: <span class="lg-bar">A</span>·C·(<span class="lg-bar">B</span> + B) + A·C·(<span class="lg-bar">B</span> + B) + A·B·<span class="lg-bar">C</span> = <span class="lg-bar">A</span>·C + A·C + A·B·<span class="lg-bar">C</span> = C + A·B·<span class="lg-bar">C</span> = <strong>C + A·B</strong>.</p>
+        <p><strong>Exemplo (tabela 0, 1, 1, 1, 0, 0, 0, 1)</strong>: F = 1 nas linhas 001, 010, 011 e 111 → F = <span class="lg-bar">A</span>·<span class="lg-bar">B</span>·C + <span class="lg-bar">A</span>·B·<span class="lg-bar">C</span> + <span class="lg-bar">A</span>·B·C + A·B·C, que simplifica para <strong><span class="lg-bar">A</span>·C + <span class="lg-bar">A</span>·B + B·C</strong>.</p>
+        <p>Outros: (A + B)·(A + C) = A·A + A·C + A·B + B·C = A·(1 + C + B) + B·C = <strong>A + B·C</strong>; <span class="lg-bar">A·B</span>·<span class="lg-bar">B + C</span> = (<span class="lg-bar">A</span> + <span class="lg-bar">B</span>)·<span class="lg-bar">B</span>·<span class="lg-bar">C</span> = <span class="lg-bar">A</span>·<span class="lg-bar">B</span>·<span class="lg-bar">C</span> + <span class="lg-bar">B</span>·<span class="lg-bar">C</span> = <span class="lg-bar">B</span>·<span class="lg-bar">C</span>·(<span class="lg-bar">A</span> + 1) = <strong><span class="lg-bar">B</span>·<span class="lg-bar">C</span></strong>; A·B + A·(B + C) + (B + C)·B = <strong>B + A·C</strong>; <span class="lg-bar">A·B</span> + <span class="lg-bar">A + C</span> = <span class="lg-bar">A</span> + <span class="lg-bar">B</span> + <span class="lg-bar">A</span>·<span class="lg-bar">C</span> = <strong><span class="lg-bar">A</span> + <span class="lg-bar">B</span></strong>.</p>
+    </article>
+
+    <article class="tut" id="tl-quant">
+        <h3>12. Sentenças abertas e quantificadores</h3>
+        <h4>Sentenças abertas</h4>
+        <p>Há frases declarativas que não dá para dizer se são V ou F, porque dependem de uma variável: x² − 2x + 1 = 0, x + y = 10, “x é um país”. São as <strong>sentenças abertas</strong> (funções proposicionais), escritas P(x). O <strong>conjunto-verdade</strong> de P(x) num universo U é o conjunto dos valores de x que a tornam verdadeira. Ex.: em U = ℤ, x² − 2x + 1 = 0 tem conjunto-verdade {1}.</p>
+        <h4>Os quantificadores</h4>
+        <p>Os quantificadores transformam uma sentença aberta numa <strong>proposição</strong> (com valor V ou F):</p>
+        <ul>
+            <li><strong>Universal ∀</strong> (“para todo”, “qualquer que seja”): ∀x ∈ U, P(x) é V se P vale para <em>todos</em> os elementos de U. Basta um contraexemplo para ser F. Ex.: ∀x ∈ ℕ, x &gt; 10 é <strong>F</strong> (x = 0); ∀n ∈ ℕ, n + 4 &gt; 3 é <strong>V</strong>.</li>
+            <li><strong>Existencial ∃</strong> (“existe”, “para algum”): ∃x ∈ U | P(x) é V se pelo menos um elemento serve. Ex.: ∃x ∈ ℕ | x é ímpar é <strong>V</strong>; ∃x ∈ ℤ | x + 1 = 0 é V (x = −1).</li>
+            <li><strong>Existência e unicidade ∃!</strong> (ou ∃|): “existe um único x”. Ex.: ∃!x ∈ ℕ | x² = 4 é V (só x = 2); ∃!x ∈ ℕ | −1 &lt; x &lt; 1 é V (x = 0); em A = {0, …, 6}, ∃!x | x² − 5x + 6 = 0 é <strong>F</strong> (x = 2 e x = 3).</li>
+        </ul>
+        <p>Em U = {1, 3, 5, 7}: ∃x | x + 2 = 7 é V (x = 5) e ∀x, x + 2 ≤ 7 é F (x = 7 dá 9).</p>
+        <h4>Negação: troque o símbolo e negue o predicado</h4>
+        <div class="tut-formula">¬[∀x, P(x)] ⇔ ∃x, ¬P(x) &nbsp;|&nbsp; ¬[∃x, P(x)] ⇔ ∀x, ¬P(x)</div>
+        <ul>
+            <li>¬(∀x, x − 1 ≥ 5) ⇔ ∃x, x − 1 &lt; 5.</li>
+            <li>¬(∃x ∈ U | x + 2 = 7) ⇔ ∀x ∈ U, x + 2 ≠ 7; ¬(∀x ∈ U, x + 2 ≤ 7) ⇔ ∃x ∈ U | x + 2 &gt; 7.</li>
+            <li>¬(∃x, x² = 1 → x ≠ 0) ⇔ ∀x, x² = 1 ∧ x = 0 (lembre que ¬(p → q) ⇔ p ∧ ¬q).</li>
+            <li>¬[(∃x, P(x)) ∧ (∀x, Q(x))] ⇔ (∀x, ¬P(x)) ∨ (∃x, ¬Q(x)).</li>
+            <li>¬[(∃x, P(x)) → (∀x, ¬Q(x))] ⇔ (∃x, P(x)) ∧ (∃x, Q(x)).</li>
+            <li>Φ = [∀x (P(x) → ∃y (Q(x, y) ∧ ∀z (Q(x, z) → R(z))))] ∧ ∃x P(x) tem negação ¬Φ ⇔ ∃x (P(x) ∧ ∀y (¬Q(x, y) ∨ ∃z (Q(x, z) ∧ ¬R(z)))) ∨ ∀x ¬P(x).</li>
+        </ul>
+        <h4>Quadro-resumo (proposições categóricas)</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Afirmativa</th><th>Negativa</th></tr></thead>
+            <tbody>
+                <tr><td>Universal</td><td><strong>Todo A é B</strong>: ∀x (A(x) → B(x)) — A dentro de B</td><td><strong>Nenhum A é B</strong>: ¬∃x (A(x) ∧ B(x)) — círculos separados</td></tr>
+                <tr><td>Particular</td><td><strong>Algum A é B</strong>: ∃x (A(x) ∧ B(x)) — os círculos se cruzam</td><td><strong>Algum A não é B</strong>: ∃x (A(x) ∧ ¬B(x)) — há elemento de A fora de B</td></tr>
+            </tbody>
+        </table></div>
+        <p>“Todo A é B” e “Algum A não é B” são a negação uma da outra; o mesmo vale para “Nenhum A é B” e “Algum A é B”.</p>
+        <h4>Quantificadores e conectivos juntos</h4>
+        <p>Com A = {0, 1, …, 6}: “∃x ∈ A, x + 2 &lt; 8 → ∀x ∈ A, (x + 3)/2 ∈ A” = V → F = <strong>F</strong> (para x = 0, 3/2 ∉ A). “∃x ∈ A, 2<sup>x−4</sup> = 1/4 ∧ ∃x ∈ A, 3<sup>x+2</sup> = 72” = V (x = 2) ∧ F (3<sup>x</sup> = 8 não tem x inteiro) = <strong>F</strong>. “∃!x ∈ A, 125<sup>x+2</sup> = 1 ↔ ¬∃x ∈ A, 9<sup>x+3</sup> = 27<sup>x</sup>” = F ↔ F (x = 6 serve, então a negação é F) = <strong>V</strong>.</p>
+        <h4>Vários quantificadores num universo finito</h4>
+        <p>Leia da esquerda para a direita e teste os valores. Em U = {1, 2, 3}:</p>
+        <ul>
+            <li>(∀x)(∃y) x² &lt; y + 1: para x = 2 seria preciso y &gt; 3 — nenhum y serve. <strong>F</strong>.</li>
+            <li>(∀x)(∃y) x² + y² &lt; 12: com y = 1 dá 2, 5 e 10, todos &lt; 12. <strong>V</strong>.</li>
+            <li>(∀z)(∃x)(∃y) x² + y² &lt; z²: para z = 1 seria preciso x² + y² &lt; 1, mas x² + y² ≥ 2. <strong>F</strong>.</li>
+        </ul>
+        <p>Nos inteiros, 2x² − 5x + 2 = 0 tem raízes ½ e 2; só 2 é inteiro. Então ∀x P(x) é F (x = 3), ∀x ¬P(x) é F (x = 2), ∃x P(x) é V (x = 2) e ∃x ¬P(x) é V (x = 3). Em A = {1, 2, 3, 4}, ∃x | 2x² + x = 15 é <strong>F</strong> (as raízes são −3 e 5/2).</p>
+        <h4>Diagramas: argumentos com todo, algum e nenhum</h4>
+        <p>“Todo médico é estudioso. Algum estudioso é rico. Logo, algum médico é rico.” Desenhe médicos dentro de estudiosos e os ricos cruzando os estudiosos <em>fora</em> dos médicos: as premissas valem e a conclusão não. <strong>Inválido</strong>.</p>
+        <p>“Todo médico é estudioso. Nenhum estudioso é preguiçoso. Logo, nenhum médico é preguiçoso.” Médicos ficam dentro de estudiosos, que não tocam os preguiçosos: <strong>válido</strong>.</p>
+        <p>Diagramas também contam elementos: se 80% leem o jornal A, 60% o B e todos leem pelo menos um, (80 − x) + x + (60 − x) = 100 ⇒ <strong>x = 40%</strong> leem os dois. Se 10 gostam de matemática, 16 de física, 5 das duas e 8 não responderam: 5 + 5 + 11 + 8 = <strong>29 alunos</strong>.</p>
+    </article>
+
+    <article class="tut" id="tl-papel">
+        <h3>13. Resolvendo sem ferramenta (técnica das provas)</h3>
+        <p>Nas questões em que “todas as afirmações são verdadeiras”, não monte tabela: <strong>comece pela proposição simples</strong> (ou por uma conjunção) e vá propagando os valores.</p>
+        <ul>
+            <li><strong>Conjunção V</strong> → as duas partes são V.</li>
+            <li><strong>Disjunção V</strong> com uma parte F → a outra é V.</li>
+            <li><strong>Condicional V</strong> com antecedente V → consequente V (modus ponens).</li>
+            <li><strong>Condicional V</strong> com consequente F → antecedente F (modus tollens).</li>
+            <li>Condicional V com antecedente F ou consequente V → <strong>não conclui nada</strong> sobre a outra parte.</li>
+        </ul>
+        <h4>Exemplo</h4>
+        <p>São verdadeiras: (1) “Se Ana vai à festa, Bia vai.” (2) “Se Bia vai, Caio não vai.” (3) “Caio vai.”</p>
+        <ol>
+            <li>De (3): Caio vai = V, então “Caio não vai” = F.</li>
+            <li>Em (2), o consequente é F → o antecedente é F: <strong>Bia não vai</strong>.</li>
+            <li>Em (1), o consequente (“Bia vai”) é F → <strong>Ana não vai</strong>.</li>
+        </ol>
+        <h4>Questões de verdade e mentira</h4>
+        <p>Quando alguém mente e os outros falam a verdade, <strong>suponha</strong> que um deles mente e veja se as falas ficam coerentes; se houver contradição, troque o suspeito. Procure duas falas que se contradizem: uma delas é a mentira.</p>
+    </article>
+
+    <article class="tut" id="tl-app">
+        <h3>14. Com a ferramenta do MathAcs</h3>
+        <p>Na <a href="#logica">Lógica proposicional</a>, digite com os botões de símbolos ou pelo teclado: <code>~</code> não, <code>^</code> e, <code>v</code> ou, <code>xor</code> ou… ou, <code>-&gt;</code> se… então, <code>&lt;-&gt;</code> se e somente se, <code>nand</code> e <code>nor</code>. Também valem as palavras <code>e</code>, <code>ou</code> e <code>não</code>, a notação booleana (<code>A·B + A'</code>) e as constantes V/F ou 1/0. Marque “Mostrar 1 e 0” para ver tudo em álgebra de Boole.</p>
+        <ul>
+            <li><strong>Tabela-verdade</strong>: todas as colunas intermediárias, a classificação (tautologia, contradição ou contingência), a negação pelas leis de De Morgan, a contrapositiva, a recíproca e a contrária (quando é uma condicional), a forma simplificada e a forma normal disjuntiva.</li>
+            <li><strong>Valor lógico</strong>: toque em cada letra para escolher V ou F e veja a substituição e a resolução passo a passo, de dentro para fora — como nas resoluções do caderno.</li>
+            <li><strong>Equivalência</strong>: compara duas proposições linha a linha e diz se são equivalentes (⇔), se uma é a negação da outra ou se uma implica a outra (⇒).</li>
+            <li><strong>Argumento</strong>: uma premissa por linha e a conclusão. Destaca em verde as linhas com todas as premissas V e em vermelho os contraexemplos, e mostra o que o método do fluxograma consegue determinar.</li>
+            <li><strong>Circuitos e portas</strong>: a partir de uma expressão ou de uma tabela-verdade (toque na saída de cada linha), dá a soma de produtos canônica e a simplificada (Quine-McCluskey), conta as portas e desenha o circuito com portas lógicas e com interruptores em série e paralelo.</li>
+            <li><strong>Quantificadores</strong>: informe o universo (ex.: <code>1, 2, 3</code> ou <code>-10..10</code>), os quantificadores (<code>∀x ∃y</code>) e o predicado (<code>x² + y² &lt; 12</code>): diz se é V ou F, dá o contraexemplo ou a testemunha, o conjunto-verdade e a negação. Sem quantificador, calcula o conjunto-verdade da sentença aberta.</li>
+        </ul>
+        <p>A parte de <strong>ponto flutuante</strong> (representação, arredondamento e erros) está em <a href="#bases" data-ir="ponto-flutuante">Bases numéricas</a> e no <a href="#tutorial" data-ir="tut-flutuante">Tutorial de Matemática</a>.</p>
+        <p>Dica de estudo: resolva primeiro no papel e use a ferramenta para conferir. Ela aceita até 7 proposições simples (128 linhas).</p>
+    </article>
+
+    <article class="tut" id="tl-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <details><summary>1. Quantas linhas tem a tabela-verdade de (p ∧ q) → (r ∨ s)?</summary><p>4 proposições simples: 2⁴ = <strong>16 linhas</strong>.</p></details>
+        <details><summary>2. Se p é V e q é F, qual o valor de (p → q) ∨ ¬p?</summary><p>p → q = V → F = F; ¬p = F. F ∨ F = <strong>F</strong>.</p></details>
+        <details><summary>3. Qual a negação de “Se estudo, então passo”?</summary><p>¬(p → q) ≡ p ∧ ¬q: <strong>“Estudo e não passo”</strong>.</p></details>
+        <details><summary>4. Qual a negação de “Pedro é médico ou Ana é dentista”?</summary><p>De Morgan: <strong>“Pedro não é médico e Ana não é dentista”</strong>.</p></details>
+        <details><summary>5. Qual frase é equivalente a “Se não chove, vou à praia”?</summary><p>¬p → q ≡ ¬q → p (contrapositiva): <strong>“Se não vou à praia, então chove”</strong>. Também ≡ p ∨ q: “Chove ou vou à praia”.</p></details>
+        <details><summary>6. Qual a negação de “Todos os alunos passaram”?</summary><p><strong>“Algum aluno não passou”</strong> (pelo menos um). “Nenhum aluno passou” está errado.</p></details>
+        <details><summary>7. p → (q → p) é tautologia, contradição ou contingência?</summary><p>Só seria F com p = V e q → p = F, mas com p = V a condicional q → p é V. Nunca é F: <strong>tautologia</strong>.</p></details>
+        <details><summary>8. “Se João estuda, é aprovado. João não foi aprovado. Logo, João não estudou.” É válido?</summary><p>É o <strong>modus tollens</strong> (p → q; ¬q ⊢ ¬p): <strong>válido</strong>.</p></details>
+        <details><summary>9. “Se chover, a festa é cancelada. A festa foi cancelada. Logo, choveu.” É válido?</summary><p><strong>Inválido</strong>: é a falácia de afirmar o consequente. A festa pode ter sido cancelada por outro motivo (p = F, q = V deixa as premissas V e a conclusão F).</p></details>
+        <details><summary>10. São verdadeiras: “Se Lia é engenheira, Rui é médico”, “Rui não é médico ou Téo é advogado” e “Téo não é advogado”. O que se conclui?</summary><p>Téo não é advogado (V) → na disjunção, “Téo é advogado” é F, então “Rui não é médico” é V. Na condicional, o consequente “Rui é médico” é F, então o antecedente é F: <strong>Lia não é engenheira e Rui não é médico</strong>.</p></details>
+                            <details><summary>11. Ricardo, Rogério e Renato são médico, professor e músico (um de cada). Ou Ricardo é médico, ou Renato é médico; ou Ricardo é professor, ou Rogério é músico; ou Renato é músico, ou Rogério é músico; ou Rogério é professor, ou Renato é professor. Quem é o quê?</summary><p>Se Ricardo é médico, Renato não é; na 2ª, Ricardo não é professor, logo Rogério é músico; a 3ª fica V; na 4ª, Rogério não é professor, logo Renato é professor. <strong>Ricardo = médico, Rogério = músico, Renato = professor</strong> — todas as afirmações ficam V.</p></details>
+        <details><summary>12. Ou A = B, ou B = C, mas não ambas. Se B = D, então A = D. Ora, B = D. Logo: a) C = D b) B ≠ A c) C = A d) B ≠ C e) D ≠ A</summary><p>B = D (V) → A = D (modus ponens), logo A = B = D. Na disjunção exclusiva, A = B é V, então B = C é F: <strong>d) B ≠ C</strong>.</p></details>
+        <details><summary>13. A negação de “2/3 ≤ x ≤ 5/3 ou −1 &lt; x &lt; 1” é…</summary><p>¬(p ∨ q) ⇔ ¬p ∧ ¬q: a interseção de “x &lt; 2/3 ou x &gt; 5/3” com “x ≤ −1 ou x ≥ 1” dá <strong>x ≤ −1 ou x &gt; 5/3</strong>.</p></details>
+        <details><summary>14. “X &gt; Q e Z &lt; Y”; “X &gt; Y e Q &gt; Y, se e somente se Y ≥ Z”; “R ≠ Q, se e somente se Y = X”. Todas V. Logo: a) X &gt; Y &gt; Q &gt; Z b) X &gt; R &gt; Y &gt; Z c) Z &lt; Y &lt; X &lt; R d) X &gt; Q &gt; Z &gt; R e) Q &lt; X &lt; Z &lt; Y</summary><p>Da 1ª, Z &lt; Y, então Y ≥ Z é V e (X &gt; Y ∧ Q &gt; Y) é V. Como X &gt; Y, Y = X é F, logo R ≠ Q é F: R = Q. Ordem: Z &lt; Y &lt; Q = R &lt; X — <strong>b) X &gt; R &gt; Y &gt; Z</strong>.</p></details>
+        <details><summary>15. Se M = 2x + 3y, então M = 4p + 3r. Se M = 4p + 3r, então M = 2w − 3r. M = 2x + 3y ou M = 0. Se M = 0, então M + H = 1. Ora, M + H ≠ 1. Logo…</summary><p>M + H ≠ 1 → (modus tollens) M ≠ 0 → (disjunção) M = 2x + 3y → M = 4p + 3r → <strong>M = 2w − 3r</strong>.</p></details>
+        <details><summary>16. Num fluxograma, A ← V e B ← F. Enquanto (A → B) for F, faz X ← ¬A ∨ B e troca para A ← F, B ← V. Quando A → B for V, Y ← [(A ∧ ¬B) → B]. Y tem o valor de qual opção? a) B → A b) (A ∨ B) ↔ ¬B c) ¬A ∧ ¬B d) (A → ¬B) ↔ B e) A ∧ B</summary><p>V → F = F, então A = F e B = V; agora F → V = V e Y = (F ∧ F) → V = <strong>V</strong>. Com A = F, B = V: a) V → F = F; b) V ↔ F = F; c) V ∧ F = F; d) (F → F) ↔ V = V; e) F. Resposta: <strong>d</strong>.</p></details>
+        <details><summary>17. p = V, q = F, r = F. P = (p ∧ q → r) ∨ (¬p ↔ q ∨ ¬r). Se P = F, Q = [(¬p → s) ∧ ¬p] → p; senão Q = ¬((p ∨ (q → ¬r)) ∧ (¬p ∨ r → ¬q)) e R = ¬p ∧ [¬t → (u ∧ s)]. Ache Q ∧ R e P ∧ ¬R → ¬Q.</summary><p>P = (F → F) ∨ … = V, então segue o ramo “não”: Q = ¬(V ∧ (F → V)) = ¬V = F e R = F ∧ … = F. <strong>Q ∧ R = F</strong> e P ∧ ¬R → ¬Q = (V ∧ V) → V = <strong>V</strong>.</p></details>
+        <details><summary>18. Ao completar a tabela de ¬R, ¬R → P, P ∧ Q e (¬R → P) ↔ (P ∧ Q) para P, Q, R, quantos V há nas três últimas colunas?</summary><p>¬R → P: V, V, V, V, V, F, V, F (6); P ∧ Q: V, V, F, F, F, F, F, F (2); bicondicional: V, V, F, F, F, V, F, V (4). Total: <strong>12</strong>.</p></details>
+        <details><summary>19. Com x = 1, y = 0, z = 0, w = 1, k = 1, qual o valor de X = ¬((x ∧ y) ↔ (y ⊻ z)) → ((k ∨ x) ∧ (¬y → w))?</summary><p>¬(0 ↔ 0) → (1 ∧ 1) = ¬1 → 1 = 0 → 1 = <strong>1 (V)</strong>. Entre I. x → z = 0, II. y → w = 1, III. k ∧ w ∧ ¬x = 0, IV. (w → z) ↔ x = 0 e V. z ∨ ¬w = 0, tem o mesmo valor a <strong>II</strong>.</p></details>
+        <details><summary>20. p: ⁵√(31 + ⁶√(10 − √(83 − √4))) = 3 e q: (8⁻²·4³)⁻¹ = 1. Qual o valor de p ∨ q?</summary><p>√4 = 2, √81 = 9, ⁶√1 = 1, ⁵√32 = 2 ≠ 3: p = F. (2⁻⁶·2⁶)⁻¹ = (2⁰)⁻¹ = 1: q = V. <strong>p ∨ q = V</strong>.</p></details>
+        <details><summary>21. Qual proposição tem a tabela V, V, V, F (para pq = VV, VF, FV, FF)? a) p ∨ ¬(p ∧ q) b) p ∨ (p ∧ ¬q) c) (p → q) → ¬(p ∧ ¬q) d) p ∨ (q ↔ ¬p) e) p ↔ q</summary><p>a) e c) são sempre V; b) é V, V, F, F; e) é V, F, F, V; d) dá V, V, V, F. Resposta: <strong>d</strong> (equivale a p ∨ q).</p></details>
+        <details><summary>22. Considerando todos os valores de A e B, qual é sempre F? a) (A ∨ B) ∨ (¬A ∧ ¬B) b) [A ∧ ¬B] ∧ [¬A ∨ B] c) [A ∧ ¬B] ∨ (A ∧ B) d) [A ∧ ¬B] ∨ A e) A ∧ [¬B ∨ A]</summary><p>Em b), A ∧ ¬B é a negação de ¬A ∨ B; a conjunção de algo com sua negação é contradição: <strong>b</strong>. (a é tautologia; c, d e e equivalem a A.)</p></details>
+        <details><summary>23. Com o conectivo ⊗ definido por V⊗V = F, V⊗F = F, F⊗V = V, F⊗F = F, construa S = ((p ∧ q) ⊗ (p ↔ q)) → (p ⊗ q) ∨ ¬p.</summary><p>Como p ⊗ q ⇔ ¬p ∧ q: (p ∧ q) ⊗ (p ↔ q) = F, F, F, V; (p ⊗ q) ∨ ¬p = F, F, V, V; S = V, V, V, V — <strong>tautologia</strong>. (Confira na ferramenta escrevendo ⊗ como ¬a ∧ b.)</p></details>
+        <details><summary>24. Sejam p: “Marcos é alto” e q: “Marcos é elegante”. Traduza: a) Marcos não é nem alto nem elegante; b) Marcos é alto ou é baixo e elegante.</summary><p>a) <strong>¬p ∧ ¬q</strong>; b) <strong>p ∨ (¬p ∧ q)</strong> (que se simplifica em p ∨ q).</p></details>
+        <details><summary>25. Com p = V e q = F: A = p ∧ (¬p ∨ q) e B = ¬p ∨ ¬q. Quanto vale Y = (A → B) ∧ (¬B → ¬A)?</summary><p>A = V ∧ (F ∨ F) = F; B = F ∨ V = V. Y = (F → V) ∧ (F → V) = <strong>V</strong>.</p></details>
+        <details><summary>26. Em U = {1, 2, 3}, (∀x)(∃y) x² &lt; y + 1 é V ou F? E qual a sua negação?</summary><p><strong>F</strong>: para x = 2 seria preciso y &gt; 3. Negação: <strong>(∃x)(∀y) x² ≥ y + 1</strong> — que é V (x = 2 ou x = 3).</p></details>
+    </article>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

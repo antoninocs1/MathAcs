@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-banco, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Banco de Dados e SQL</h2>
+    <p class="lead">Do conceito de dado às consultas com junções e subconsultas, passando pelo modelo relacional, normalização, transações, permissões, gatilhos e procedimentos. Os exemplos com <strong>▶ Executar</strong> rodam aqui mesmo, sem instalar nada e sem internet.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-banco" data-ir="tb-conceitos">1. Dado, informação e SGBD</a>
+        <a href="#tutorial-banco" data-ir="tb-projeto">2. Projeto</a>
+        <a href="#tutorial-banco" data-ir="tb-tipos">3. Tipos de banco</a>
+        <a href="#tutorial-banco" data-ir="tb-relacional">4. Modelo relacional</a>
+        <a href="#tutorial-banco" data-ir="tb-exemplo">5. O banco de exemplo</a>
+        <a href="#tutorial-banco" data-ir="tb-chaves">6. Chaves e integridade</a>
+        <a href="#tutorial-banco" data-ir="tb-normalizacao">7. Normalização</a>
+        <a href="#tutorial-banco" data-ir="tb-algebra">8. Álgebra relacional</a>
+        <a href="#tutorial-banco" data-ir="tb-sql">9. A linguagem SQL</a>
+        <a href="#tutorial-banco" data-ir="tb-ddl">10. DDL</a>
+        <a href="#tutorial-banco" data-ir="tb-dml">11. DML e transações</a>
+        <a href="#tutorial-banco" data-ir="tb-select">12. SELECT e WHERE</a>
+        <a href="#tutorial-banco" data-ir="tb-grupos">13. Agregação e GROUP BY</a>
+        <a href="#tutorial-banco" data-ir="tb-joins">14. Junções (JOIN)</a>
+        <a href="#tutorial-banco" data-ir="tb-sub">15. Subconsultas</a>
+        <a href="#tutorial-banco" data-ir="tb-visoes">16. Visões (VIEW)</a>
+        <a href="#tutorial-banco" data-ir="tb-dcl">17. Permissões</a>
+        <a href="#tutorial-banco" data-ir="tb-triggers">18. Gatilhos e procedimentos</a>
+        <a href="#tutorial-banco" data-ir="tb-praticas">19. SGBDs e boas práticas</a>
+        <a href="#tutorial-banco" data-ir="tb-exercicios" class="tut-toc-destaque">✎ Exercícios com correção</a>
+        <a href="#tutorial-banco" data-ir="tb-lab" class="tut-toc-destaque">▶ Laboratório SQL</a>
+    </nav>
+
+    <article class="tut" id="tb-conceitos">
+        <h3>1. Dado, informação e SGBD</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>O que é</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Dado</td><td>Valor bruto, sem contexto</td><td>(11) 98765-4321</td></tr>
+                <tr><td class="res">Informação</td><td>Dado interpretado, com significado</td><td>O telefone da Viviane é (11) 98765-4321</td></tr>
+                <tr><td class="res">Conhecimento</td><td>Uso da informação para compreender e decidir</td><td>Viviane mora em São Paulo e atende à noite: ligue depois das 19 h</td></tr>
+            </tbody>
+        </table></div>
+        <p>Numa pesquisa eleitoral, a resposta de uma pessoa é um dado; o percentual de cada candidato é uma informação.</p>
+        <h4>Banco de dados e SGBD</h4>
+        <p>Um <strong>banco de dados</strong> é uma coleção de dados relacionados, organizada para atender a vários usuários e aplicações. O <strong>SGBD</strong> (Sistema Gerenciador de Banco de Dados) é o programa que o define, consulta e protege: MySQL, PostgreSQL, Oracle e SQL Server são SGBDs.</p>
+        <h4>O que o SGBD faz</h4>
+        <ul>
+            <li><strong>Métodos de acesso:</strong> encontra os dados depressa, com índices.</li>
+            <li><strong>Integridade:</strong> recusa dados que violam as regras.</li>
+            <li><strong>Segurança:</strong> controla quem pode ver e alterar.</li>
+            <li><strong>Concorrência:</strong> permite vários usuários ao mesmo tempo sem conflito.</li>
+            <li><strong>Independência de dados:</strong> o armazenamento muda sem quebrar os programas.</li>
+            <li><strong>Recuperação:</strong> restaura os dados depois de uma falha.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tb-projeto">
+        <h3>2. Abstração e projeto</h3>
+        <h4>Níveis de abstração</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nível</th><th>Descreve</th><th>Quem usa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Visões (externo)</td><td>A parte dos dados que cada usuário vê</td><td>Usuários e aplicações</td></tr>
+                <tr><td class="res">Lógico</td><td>Quais dados existem e como se relacionam</td><td>Desenvolvedores e DBA</td></tr>
+                <tr><td class="res">Físico</td><td>Como os dados são gravados: arquivos e índices</td><td>DBA e o próprio SGBD</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Do problema às tabelas</h4>
+        <ol class="agil-fluxo">
+            <li><strong>Requisitos</strong><span>O que guardar e para quem</span><em>Regras do negócio</em></li>
+            <li><strong>Conceitual</strong><span>Entidades e relacionamentos</span><em>Diagrama ER</em></li>
+            <li><strong>Lógico</strong><span>Tabelas, colunas e chaves</span><em>Esquema relacional</em></li>
+            <li><strong>Físico</strong><span>Tipos e índices do SGBD</span><em>Script SQL</em></li>
+        </ol>
+        <p>Depois do projeto vêm a implementação, a carga ou conversão dos dados, a adaptação das aplicações, os testes, a operação e o monitoramento.</p>
+        <p><strong>Não confunda:</strong> o modelo <strong>conceitual</strong> (diagrama ER) não depende de tecnologia. O modelo <strong>relacional</strong>, com tabelas e chaves, já é um modelo <strong>lógico</strong>.</p>
+        <h4>Do diagrama às tabelas</h4>
+        <ul>
+            <li><strong>1:N</strong> (um departamento, vários empregados): a chave estrangeira fica no lado N.</li>
+            <li><strong>N:N</strong> (empregados e projetos): cria-se uma tabela de ligação, como <code>trabalhaem</code>.</li>
+            <li><strong>1:1</strong>: a chave estrangeira fica em um dos lados, com <code>UNIQUE</code>.</li>
+        </ul>
+        <p><strong>Aprofunde:</strong> <a href="#tutorial-modelagem" data-ir="mo-fases">Tutorial de Modelagem de Dados</a>, com diagramas ER e oito casos resolvidos.</p>
+    </article>
+
+    <article class="tut" id="tb-tipos">
+        <h3>3. Tipos de banco de dados</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Estrutura</th><th>Exemplos</th><th>Combina com</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Relacional</td><td>Tabelas ligadas por chaves; consulta em SQL</td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>Dados estruturados que exigem consistência</td></tr>
+                <tr><td class="res">Documentos (NoSQL)</td><td>Documentos parecidos com JSON</td><td>MongoDB</td><td>Formatos que variam muito</td></tr>
+                <tr><td class="res">Chave-valor (NoSQL)</td><td>Uma chave leva a um valor</td><td>Redis</td><td>Cache e sessões</td></tr>
+                <tr><td class="res">Colunas largas (NoSQL)</td><td>Linhas distribuídas por partições</td><td>Cassandra</td><td>Grande volume de gravações</td></tr>
+                <tr><td class="res">Grafos (NoSQL)</td><td>Nós e ligações</td><td>Neo4j</td><td>Redes e recomendações</td></tr>
+                <tr><td class="res">Orientado a objetos</td><td>Objetos, com herança</td><td>ObjectDB</td><td>Aplicações orientadas a objetos</td></tr>
+                <tr><td class="res">Hierárquico</td><td>Árvore: cada registro tem um só pai</td><td>IBM IMS</td><td>Sistemas legados de bancos</td></tr>
+                <tr><td class="res">Rede</td><td>Registros com vários pais</td><td>IDMS</td><td>Sistemas legados</td></tr>
+            </tbody>
+        </table></div>
+        <p>A mesma consulta em dois mundos, clientes com mais de 30 anos:</p>
+        <pre class="sql-code">-- Relacional (SQL)
+SELECT * FROM clientes WHERE idade &gt; 30;
+
+-- MongoDB
+db.clientes.find({ idade: { $gt: 30 } });</pre>
+    </article>
+
+    <article class="tut" id="tb-relacional">
+        <h3>4. Modelo relacional</h3>
+        <p>Proposto por E. F. Codd em 1970, organiza os dados em <strong>relações</strong>, que vemos como tabelas.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Termo formal</th><th>No dia a dia</th><th>Em <code>empregado</code></th></tr></thead>
+            <tbody>
+                <tr><td class="res">Relação</td><td>Tabela</td><td>empregado</td></tr>
+                <tr><td class="res">Tupla</td><td>Linha, registro</td><td>(111, 'Maria Souza', …)</td></tr>
+                <tr><td class="res">Atributo</td><td>Coluna, campo</td><td>salario</td></tr>
+                <tr><td class="res">Domínio</td><td>Valores permitidos numa coluna</td><td>Números com 2 casas decimais</td></tr>
+                <tr><td class="res">Grau</td><td>Quantidade de colunas</td><td>8</td></tr>
+                <tr><td class="res">Cardinalidade</td><td>Quantidade de linhas</td><td>11</td></tr>
+            </tbody>
+        </table></div>
+        <h4>A definição matemática</h4>
+        <div class="tut-formula">r(R) ⊆ dom(A₁) × dom(A₂) × … × dom(Aₙ)</div>
+        <p>Uma relação é um <strong>subconjunto do produto cartesiano</strong> dos domínios. Com dom(matrícula) = {1001, 1002}, dom(nome) = {João, Maria} e dom(idade) = {18, 19}, há 2 × 2 × 2 = 8 tuplas possíveis. A tabela guarda só as verdadeiras:</p>
+        <div class="tut-formula">r(Aluno) = {(1001, João, 18), (1002, Maria, 19)} &nbsp;→&nbsp; grau 3, cardinalidade 2</div>
+        <h4>Consequências</h4>
+        <ul>
+            <li>Não há duas colunas com o mesmo nome na mesma relação.</li>
+            <li>Como é um conjunto, a relação <strong>não tem tuplas repetidas nem ordem</strong>. As tabelas SQL são mais flexíveis: aceitam repetição se não houver chave, e só garantem a ordem com <code>ORDER BY</code>.</li>
+            <li>Cada valor é <strong>atômico</strong>: um telefone por campo, não uma lista.</li>
+            <li><strong>NULL</strong> indica valor ausente ou desconhecido. Não é zero nem texto vazio.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tb-exemplo">
+        <h3>5. O banco de exemplo</h3>
+        <p>Todos os exemplos e exercícios usam estas cinco tabelas de uma empresa. <strong>PK</strong> é chave primária e <strong>FK</strong>, chave estrangeira.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tabela</th><th>Colunas</th><th>PK</th><th>FK</th></tr></thead>
+            <tbody>
+                <tr><td class="res">departamento</td><td>cod, nome, localizacao, matgerente</td><td>cod</td><td>matgerente → empregado</td></tr>
+                <tr><td class="res">empregado</td><td>matricula, nome, bairro, funcao, salario, comissao, dataadm, coddepart</td><td>matricula</td><td>coddepart → departamento</td></tr>
+                <tr><td class="res">projeto</td><td>cod, nome, situacao, coddepart</td><td>cod</td><td>coddepart → departamento</td></tr>
+                <tr><td class="res">trabalhaem</td><td>matricula, codproj, papel, horas</td><td>matricula + codproj</td><td>matricula → empregado; codproj → projeto</td></tr>
+                <tr><td class="res">dependente</td><td>matricula, num, nome, sexo, parentesco</td><td>matricula + num</td><td>matricula → empregado</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="sql-code" data-rodar>SELECT * FROM empregado;</pre>
+        <p>Repare: Pedro Rocha não tem departamento, Marketing não tem empregados e nem todos têm comissão. Esses casos fazem diferença nas consultas.</p>
+    </article>
+
+    <article class="tut" id="tb-chaves">
+        <h3>6. Chaves e integridade</h3>
+        <ul>
+            <li><strong>Chave candidata:</strong> identifica cada linha sem sobras (matrícula, CPF).</li>
+            <li><strong>Chave primária (PK):</strong> a candidata escolhida. É única e não aceita NULL.</li>
+            <li><strong>Chave composta:</strong> usa mais de uma coluna, como em <code>trabalhaem</code>.</li>
+            <li><strong>Chave estrangeira (FK):</strong> aponta para a chave de outra tabela.</li>
+        </ul>
+        <h4>As restrições</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Integridade</th><th>Garante que</th><th>Em SQL</th></tr></thead>
+            <tbody>
+                <tr><td class="res">De domínio</td><td>O valor é do tipo e da faixa certos</td><td>Tipo, NOT NULL, DEFAULT, CHECK</td></tr>
+                <tr><td class="res">De entidade</td><td>Cada linha é única e identificável</td><td>PRIMARY KEY (e UNIQUE para as outras candidatas)</td></tr>
+                <tr><td class="res">Referencial</td><td>A FK aponta para uma linha que existe</td><td>FOREIGN KEY … REFERENCES</td></tr>
+            </tbody>
+        </table></div>
+        <p>Uma FK pode ser NULL, se a coluna permitir. Para que todo pedido tenha um cliente, declare a FK também como <code>NOT NULL</code>.</p>
+        <p>Execute e veja o banco recusar um departamento que não existe:</p>
+        <pre class="sql-code" data-rodar>INSERT INTO empregado (matricula, nome, salario, coddepart)
+VALUES (130, 'Rui Barros', 2000, 99);</pre>
+        <h4>Ao excluir ou alterar a linha referenciada</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ação (ON DELETE / ON UPDATE)</th><th>Efeito nas linhas que apontam para ela</th></tr></thead>
+            <tbody>
+                <tr><td class="res">NO ACTION / RESTRICT</td><td>Impede a operação (é o padrão)</td></tr>
+                <tr><td class="res">CASCADE</td><td>Exclui ou atualiza junto</td></tr>
+                <tr><td class="res">SET NULL</td><td>A FK passa a ser NULL</td></tr>
+                <tr><td class="res">SET DEFAULT</td><td>A FK recebe o valor padrão</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Cuidado com CASCADE:</strong> se <code>empregado.coddepart</code> usar <code>ON DELETE CASCADE</code>, excluir um departamento apaga todos os seus empregados. Ali, <code>SET NULL</code> ou o padrão são mais seguros. CASCADE combina com itens que não existem sozinhos, como dependentes ou itens de um pedido.</p>
+    </article>
+
+    <article class="tut" id="tb-normalizacao">
+        <h3>7. Normalização</h3>
+        <p>Divide as tabelas para que cada fato fique guardado <strong>uma vez só</strong>. Sem isso surgem anomalias: mudar o nome de um departamento exige alterar várias linhas, e apagar o último empregado apaga também o departamento.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Forma</th><th>Regra</th><th>Exemplo de problema</th><th>Solução</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1FN</td><td>Valores atômicos, sem listas nem grupos repetidos</td><td>telefones = '9999-1111, 9999-2222'</td><td>Tabela telefone, uma linha para cada</td></tr>
+                <tr><td class="res">2FN</td><td>1FN, e nada depende só de parte da chave composta</td><td>nome do projeto dentro de trabalhaem</td><td>O nome vai para projeto</td></tr>
+                <tr><td class="res">3FN</td><td>2FN, e nenhuma coluna comum depende de outra coluna comum</td><td>nome do departamento dentro de empregado</td><td>O nome vai para departamento</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Para lembrar:</strong> cada coluna depende da chave (1FN), da chave inteira (2FN) e de nada além da chave (3FN).</p>
+        <p><strong>Aprofunde:</strong> as <a href="#tutorial-modelagem" data-ir="mo-anomalias">formas normais uma a uma</a> e o <a href="#tutorial-modelagem" data-ir="df-lab">analisador de normalização</a>.</p>
+    </article>
+
+    <article class="tut" id="tb-algebra">
+        <h3>8. Álgebra relacional</h3>
+        <p>É a base teórica do SQL: cada operação recebe relações e devolve outra relação.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Operação</th><th>Notação</th><th>O que faz</th><th>Em SQL</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Seleção</td><td>σ<sub>salario &gt; 3000</sub>(Empregado)</td><td>Filtra <strong>linhas</strong></td><td>WHERE</td></tr>
+                <tr><td class="res">Projeção</td><td>π<sub>nome, salario</sub>(Empregado)</td><td>Escolhe <strong>colunas</strong></td><td>SELECT DISTINCT</td></tr>
+                <tr><td class="res">Produto cartesiano</td><td>R × S</td><td>Combina tudo com tudo</td><td>CROSS JOIN</td></tr>
+                <tr><td class="res">Junção</td><td>R ⨝<sub>condição</sub> S</td><td>Combina as linhas relacionadas</td><td>JOIN … ON</td></tr>
+                <tr><td class="res">União</td><td>R ∪ S</td><td>Linhas de uma ou de outra</td><td>UNION</td></tr>
+                <tr><td class="res">Interseção</td><td>R ∩ S</td><td>Linhas presentes nas duas</td><td>INTERSECT</td></tr>
+                <tr><td class="res">Diferença</td><td>R − S</td><td>Linhas de R que não estão em S</td><td>EXCEPT (MINUS no Oracle)</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Pegadinha:</strong> o comando <code>SELECT</code> do SQL faz a <strong>projeção</strong>; a <strong>seleção</strong> da álgebra é o <code>WHERE</code>. União, interseção e diferença exigem o mesmo número de colunas, com tipos compatíveis.</p>
+        <p>Nome e salário de quem ganha mais de 3000: π<sub>nome, salario</sub>(σ<sub>salario &gt; 3000</sub>(Empregado))</p>
+        <pre class="sql-code" data-rodar>SELECT DISTINCT nome, salario
+FROM empregado
+WHERE salario &gt; 3000;</pre>
+        <p>Diferença: matrículas de empregados que não têm dependentes.</p>
+        <pre class="sql-code" data-rodar>SELECT matricula FROM empregado
+EXCEPT
+SELECT matricula FROM dependente;</pre>
+        <p><strong>Aprofunde:</strong> <a href="#tutorial-algebra" data-ir="al-intro">Tutorial de Álgebra Relacional</a>, com calculadora e otimização de consultas.</p>
+    </article>
+
+    <article class="tut" id="tb-sql">
+        <h3>9. A linguagem SQL</h3>
+        <p>SQL (<em>Structured Query Language</em>) é a linguagem padrão dos bancos relacionais. Seus comandos se dividem em grupos:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Grupo</th><th>Para que serve</th><th>Comandos</th></tr></thead>
+            <tbody>
+                <tr><td class="res">DDL<br><small>Definition</small></td><td>Definir a estrutura</td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
+                <tr><td class="res">DML<br><small>Manipulation</small></td><td>Alterar os dados</td><td>INSERT, UPDATE, DELETE</td></tr>
+                <tr><td class="res">DQL<br><small>Query</small></td><td>Consultar os dados</td><td>SELECT</td></tr>
+                <tr><td class="res">DCL<br><small>Control</small></td><td>Controlar as permissões</td><td>GRANT, REVOKE</td></tr>
+                <tr><td class="res">DTL ou TCL<br><small>Transaction</small></td><td>Controlar as transações</td><td>BEGIN, COMMIT, ROLLBACK</td></tr>
+            </tbody>
+        </table></div>
+        <p>Em provas, alguns autores incluem o <code>SELECT</code> na DML. A sigla mais usada para transações é TCL (<em>Transaction Control Language</em>).</p>
+        <h4>CRUD: as quatro operações de todo sistema</h4>
+        <div class="tut-formula">Create → INSERT &nbsp;|&nbsp; Read → SELECT &nbsp;|&nbsp; Update → UPDATE &nbsp;|&nbsp; Delete → DELETE</div>
+        <h4>Tipos de dados</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Categoria</th><th>Tipos</th><th>Observação</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Inteiros</td><td>SMALLINT, INTEGER, BIGINT</td><td>TINYINT existe no MySQL e no SQL Server</td></tr>
+                <tr><td class="res">Decimais exatos</td><td>DECIMAL(10,2)</td><td>10 dígitos no total, 2 depois da vírgula. <strong>Use para dinheiro</strong></td></tr>
+                <tr><td class="res">Aproximados</td><td>FLOAT, DOUBLE PRECISION</td><td>Têm erro de arredondamento: não use para dinheiro</td></tr>
+                <tr><td class="res">Texto</td><td>CHAR(n), VARCHAR(n)</td><td>CHAR tem tamanho fixo (UF, sexo); VARCHAR, variável</td></tr>
+                <tr><td class="res">Data e hora</td><td>DATE, TIME, TIMESTAMP</td><td>Escreva a data como 'AAAA-MM-DD'</td></tr>
+                <tr><td class="res">Lógico</td><td>BOOLEAN</td><td>No SQL Server, BIT</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Aspas:</strong> textos e datas vão entre aspas <strong>simples</strong> (<code>'Silva'</code>). Aspas duplas são para nomes de colunas e apelidos; só o MySQL, na configuração padrão, as aceita em textos.</p>
+    </article>
+
+    <article class="tut" id="tb-ddl">
+        <h3>10. DDL: criar e alterar tabelas</h3>
+        <pre class="sql-code">CREATE DATABASE empresa;
+USE empresa;   -- MySQL e SQL Server
+
+CREATE TABLE departamento (
+    cod         INT PRIMARY KEY,
+    nome        VARCHAR(30) NOT NULL UNIQUE,
+    localizacao VARCHAR(30),
+    matgerente  INT
+);
+
+CREATE TABLE empregado (
+    matricula INT PRIMARY KEY,
+    nome      VARCHAR(50) NOT NULL,
+    bairro    VARCHAR(30),
+    funcao    VARCHAR(30) DEFAULT 'Auxiliar',
+    salario   DECIMAL(10,2) NOT NULL,
+    comissao  DECIMAL(10,2),
+    dataadm   DATE,
+    coddepart INT,
+    CONSTRAINT ck_salario CHECK (salario &gt; 0),
+    CONSTRAINT fk_emp_dep FOREIGN KEY (coddepart)
+        REFERENCES departamento (cod)
+        ON DELETE SET NULL
+);
+
+-- O gerente é um empregado: a FK só pode ser criada
+-- depois que as duas tabelas existem.
+ALTER TABLE departamento
+    ADD CONSTRAINT fk_dep_ger FOREIGN KEY (matgerente)
+        REFERENCES empregado (matricula);</pre>
+        <p>Dê nome às restrições (<code>CONSTRAINT ck_salario</code>): a mensagem de erro fica clara e é fácil removê-las depois.</p>
+        <h4>Alterar</h4>
+        <pre class="sql-code">ALTER TABLE empregado ADD email VARCHAR(80);
+ALTER TABLE empregado DROP COLUMN email;
+ALTER TABLE departamento DROP CONSTRAINT fk_dep_ger;
+
+-- Restrição que compara duas colunas da mesma linha
+ALTER TABLE entrega ADD CHECK (datasaida &lt;= datachegada);
+
+-- Mudar o tipo varia de um SGBD para outro
+ALTER TABLE empregado MODIFY nome VARCHAR(80);            -- MySQL e Oracle
+ALTER TABLE empregado ALTER COLUMN nome TYPE VARCHAR(80); -- PostgreSQL
+ALTER TABLE empregado ALTER COLUMN nome VARCHAR(80);      -- SQL Server</pre>
+        <h4>DELETE, TRUNCATE ou DROP?</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Comando</th><th>O que apaga</th><th>Aceita WHERE?</th><th>A tabela continua?</th></tr></thead>
+            <tbody>
+                <tr><td class="res">DELETE</td><td>As linhas escolhidas</td><td>Sim</td><td>Sim</td></tr>
+                <tr><td class="res">TRUNCATE</td><td>Todas as linhas, de uma vez</td><td>Não</td><td>Sim, vazia</td></tr>
+                <tr><td class="res">DROP TABLE</td><td>As linhas e a estrutura</td><td>Não</td><td>Não</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="tb-dml">
+        <h3>11. DML e transações</h3>
+        <h4>INSERT</h4>
+        <pre class="sql-code" data-rodar>INSERT INTO empregado (matricula, nome, funcao, salario, coddepart)
+VALUES (130, 'Carla Souza', 'Analista', 2800, 5),
+       (131, 'Rui Barros', 'Auxiliar', 1300, 5);
+
+SELECT matricula, nome, comissao, coddepart
+FROM empregado
+WHERE coddepart = 5;</pre>
+        <p>Informe sempre a lista de colunas: o comando continua certo se a tabela ganhar outra coluna. O que ficou de fora recebe o valor padrão ou NULL.</p>
+        <h4>UPDATE e DELETE</h4>
+        <pre class="sql-code" data-rodar>UPDATE empregado
+SET salario = salario * 1.1
+WHERE coddepart = 3;
+
+DELETE FROM dependente
+WHERE matricula = 111 AND num = 2;
+
+SELECT nome, salario FROM empregado WHERE coddepart = 3;</pre>
+        <p><strong>Sem WHERE, o comando atinge a tabela inteira.</strong> Antes de alterar, faça um <code>SELECT</code> com a mesma condição para ver quais linhas serão afetadas.</p>
+        <h4>Transações</h4>
+        <p>Uma transação reúne comandos que valem todos ou nenhum. Numa transferência, não se pode debitar de uma conta sem creditar na outra. As garantias são conhecidas como <strong>ACID</strong>:</p>
+        <ul>
+            <li><strong>Atomicidade:</strong> tudo ou nada.</li>
+            <li><strong>Consistência:</strong> as regras valem antes e depois.</li>
+            <li><strong>Isolamento:</strong> uma transação não atrapalha a outra.</li>
+            <li><strong>Durabilidade:</strong> o que foi confirmado não se perde.</li>
+        </ul>
+        <pre class="sql-code" data-rodar>BEGIN;
+DELETE FROM trabalhaem;
+SELECT COUNT(*) AS durante FROM trabalhaem;
+ROLLBACK;
+SELECT COUNT(*) AS depois FROM trabalhaem;</pre>
+        <p><strong>Aprofunde:</strong> <a href="#tutorial-transacoes" data-ir="tx-conceito">Transações e Controle de Concorrência</a>.</p>
+    </article>
+
+    <article class="tut" id="tb-select">
+        <h3>12. SELECT e WHERE</h3>
+        <pre class="sql-code">SELECT   colunas            -- o que mostrar
+FROM     tabelas            -- de onde
+WHERE    condição           -- quais linhas
+GROUP BY colunas            -- como agrupar
+HAVING   condição do grupo  -- quais grupos
+ORDER BY colunas;           -- em que ordem</pre>
+        <h4>Colunas, apelidos e contas</h4>
+        <pre class="sql-code" data-rodar>SELECT nome AS empregado,
+       salario,
+       salario * 1.2 AS com_aumento,
+       ROUND(salario / 30, 2) AS por_dia
+FROM empregado;</pre>
+        <pre class="sql-code" data-rodar>SELECT DISTINCT bairro FROM empregado;</pre>
+        <h4>Operadores do WHERE</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Operador</th><th>Exemplo</th><th>Significado</th></tr></thead>
+            <tbody>
+                <tr><td class="res">= &lt;&gt; &gt; &lt; &gt;= &lt;=</td><td>salario &gt;= 2500</td><td>Comparação (&lt;&gt; é “diferente”)</td></tr>
+                <tr><td class="res">BETWEEN</td><td>coddepart BETWEEN 1 AND 3</td><td>Na faixa, <strong>incluindo os extremos</strong></td></tr>
+                <tr><td class="res">IN</td><td>matricula IN (111, 115)</td><td>Está na lista</td></tr>
+                <tr><td class="res">LIKE</td><td>nome LIKE 'Mar%'</td><td>% = qualquer sequência; _ = um caractere</td></tr>
+                <tr><td class="res">IS NULL</td><td>comissao IS NULL</td><td>Valor ausente</td></tr>
+                <tr><td class="res">AND, OR, NOT</td><td>a AND (b OR c)</td><td>AND vem antes de OR: use parênteses</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="sql-code" data-rodar>SELECT nome, bairro, salario
+FROM empregado
+WHERE nome LIKE 'Mar%'
+  AND salario NOT BETWEEN 1000 AND 2600
+ORDER BY salario DESC;</pre>
+        <h4>A armadilha do NULL</h4>
+        <p>Comparar com NULL não dá verdadeiro nem falso: dá <strong>desconhecido</strong>, e o WHERE só aceita o verdadeiro. Por isso <code>comissao = NULL</code> nunca funciona, e quem não tem comissão fica fora das duas consultas abaixo:</p>
+        <pre class="sql-code" data-rodar>SELECT nome, comissao FROM empregado WHERE comissao &gt;= 300;
+SELECT nome, comissao FROM empregado WHERE NOT (comissao &gt;= 300);</pre>
+        <p>Use <code>COALESCE</code> para trocar o NULL por outro valor. Sem ele, salário + NULL resulta em NULL.</p>
+        <pre class="sql-code" data-rodar>SELECT nome,
+       salario + comissao AS errado,
+       salario + COALESCE(comissao, 0) AS certo
+FROM empregado;</pre>
+    </article>
+
+    <article class="tut" id="tb-grupos">
+        <h3>13. Agregação e GROUP BY</h3>
+        <pre class="sql-code" data-rodar>SELECT COUNT(*) AS empregados,
+       COUNT(comissao) AS com_comissao,
+       SUM(salario) AS total,
+       ROUND(AVG(salario), 2) AS media,
+       MIN(salario) AS menor,
+       MAX(salario) AS maior
+FROM empregado;</pre>
+        <p><code>COUNT(*)</code> conta linhas; <code>COUNT(coluna)</code> conta só os valores não nulos. <code>SUM</code>, <code>AVG</code>, <code>MIN</code> e <code>MAX</code> também ignoram NULL.</p>
+        <h4>Um resultado por grupo</h4>
+        <pre class="sql-code" data-rodar>SELECT funcao, COUNT(*) AS quantidade, AVG(salario) AS media
+FROM empregado
+WHERE coddepart IS NOT NULL
+GROUP BY funcao
+HAVING COUNT(*) &gt;= 2
+ORDER BY media DESC;</pre>
+        <ul>
+            <li><strong>WHERE</strong> filtra as linhas <strong>antes</strong> de agrupar; <strong>HAVING</strong> filtra os grupos <strong>depois</strong>.</li>
+            <li>Toda coluna do SELECT deve estar no GROUP BY ou dentro de uma função de agregação.</li>
+            <li>Agrupe também pela chave (<code>GROUP BY d.cod, d.nome</code>): só pelo nome, dois homônimos virariam um grupo só.</li>
+        </ul>
+        <h4>A ordem em que o banco processa</h4>
+        <div class="tut-formula">FROM e JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</div>
+        <p>É por isso que um apelido criado no SELECT funciona no ORDER BY, mas não no WHERE.</p>
+    </article>
+
+    <article class="tut" id="tb-joins">
+        <h3>14. Junções (JOIN)</h3>
+        <p>Combinam linhas de tabelas diferentes, em geral ligando a FK de uma à PK da outra.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Resultado</th><th>Linhas no exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">INNER JOIN</td><td>Só os pares que combinam</td><td>10</td></tr>
+                <tr><td class="res">LEFT JOIN</td><td>Os pares e as sobras da esquerda</td><td>11: entra Pedro, sem departamento</td></tr>
+                <tr><td class="res">RIGHT JOIN</td><td>Os pares e as sobras da direita</td><td>11: entra Marketing, sem empregados</td></tr>
+                <tr><td class="res">FULL JOIN</td><td>Os pares e todas as sobras</td><td>12</td></tr>
+                <tr><td class="res">CROSS JOIN</td><td>Todas as combinações</td><td>11 × 5 = 55</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="sql-code" data-rodar>SELECT e.nome AS empregado, d.nome AS departamento
+FROM empregado e
+FULL JOIN departamento d ON d.cod = e.coddepart;</pre>
+        <p>Troque <code>FULL</code> por <code>INNER</code>, <code>LEFT</code> ou <code>RIGHT</code> no laboratório e compare. O MySQL não tem FULL JOIN: una um LEFT e um RIGHT com <code>UNION</code>.</p>
+        <h4>Três ou mais tabelas</h4>
+        <pre class="sql-code" data-rodar>SELECT d.nome AS departamento, e.nome AS empregado, p.nome AS projeto
+FROM departamento d
+JOIN empregado e ON e.coddepart = d.cod
+JOIN trabalhaem t ON t.matricula = e.matricula
+JOIN projeto p ON p.cod = t.codproj
+ORDER BY d.nome, e.nome;</pre>
+        <h4>Uma tabela com ela mesma</h4>
+        <p>Pares de colegas do mesmo bairro. O <code>&lt;</code> evita repetir o par invertido:</p>
+        <pre class="sql-code" data-rodar>SELECT a.nome, b.nome AS vizinho, a.bairro
+FROM empregado a
+JOIN empregado b ON b.bairro = a.bairro
+                AND a.matricula &lt; b.matricula;</pre>
+        <h4>O que não combinou</h4>
+        <pre class="sql-code" data-rodar>SELECT d.nome
+FROM departamento d
+LEFT JOIN empregado e ON e.coddepart = d.cod
+WHERE e.matricula IS NULL;</pre>
+        <p><strong>Erro comum:</strong> num LEFT JOIN, uma condição sobre a tabela da direita no <code>WHERE</code> (como <code>e.salario &gt; 1000</code>) elimina as linhas com NULL e o transforma num INNER JOIN. Para manter as sobras, ponha a condição no <code>ON</code>.</p>
+    </article>
+
+    <article class="tut" id="tb-sub">
+        <h3>15. Subconsultas</h3>
+        <p>Um SELECT dentro de outro comando.</p>
+        <h4>Devolve um valor</h4>
+        <pre class="sql-code" data-rodar>SELECT nome, salario
+FROM empregado
+WHERE salario = (SELECT MIN(salario) FROM empregado);</pre>
+        <h4>Devolve uma lista: IN, ANY e ALL</h4>
+        <pre class="sql-code" data-rodar>SELECT nome, salario
+FROM empregado
+WHERE salario &gt; ALL (SELECT salario
+                     FROM empregado
+                     WHERE coddepart = 2);</pre>
+        <p><code>&gt; ALL</code> é maior que todos (que o maior); <code>&gt; ANY</code> é maior que pelo menos um (que o menor). <code>= ANY</code> equivale a <code>IN</code>. O SQLite não tem ANY nem ALL: use MAX ou MIN.</p>
+        <h4>Testa a existência: EXISTS</h4>
+        <pre class="sql-code" data-rodar>SELECT e.nome
+FROM empregado e
+WHERE EXISTS (SELECT 1
+              FROM dependente d
+              WHERE d.matricula = e.matricula);</pre>
+        <p>Esta é uma subconsulta <strong>correlacionada</strong>: usa <code>e.matricula</code>, da consulta de fora. Outro exemplo, quem ganha mais que a média do próprio departamento:</p>
+        <pre class="sql-code" data-rodar>SELECT e.nome, e.salario, e.coddepart
+FROM empregado e
+WHERE e.salario &gt; (SELECT AVG(x.salario)
+                   FROM empregado x
+                   WHERE x.coddepart = e.coddepart);</pre>
+        <h4>A armadilha do NOT IN</h4>
+        <p>Quais departamentos não têm empregados? A resposta é Marketing, mas a primeira consulta não devolve <strong>nada</strong>:</p>
+        <pre class="sql-code" data-rodar>SELECT nome FROM departamento
+WHERE cod NOT IN (SELECT coddepart FROM empregado);
+
+SELECT d.nome FROM departamento d
+WHERE NOT EXISTS (SELECT 1 FROM empregado e
+                  WHERE e.coddepart = d.cod);</pre>
+        <p>Pedro Rocha tem <code>coddepart</code> NULL. Com um NULL na lista, o banco não consegue afirmar que 5 está fora dela. Prefira <code>NOT EXISTS</code>, ou filtre com <code>WHERE coddepart IS NOT NULL</code>.</p>
+    </article>
+
+    <article class="tut" id="tb-visoes">
+        <h3>16. Visões (VIEW)</h3>
+        <p>Uma visão é uma consulta com nome, usada como se fosse uma tabela. Ela não guarda dados: a consulta roda a cada uso. Serve para simplificar consultas longas e para mostrar só parte dos dados.</p>
+        <pre class="sql-code" data-rodar>CREATE VIEW infodepart (departamento, empregados, total) AS
+SELECT d.nome, COUNT(e.matricula), COALESCE(SUM(e.salario), 0)
+FROM departamento d
+LEFT JOIN empregado e ON e.coddepart = d.cod
+GROUP BY d.cod, d.nome;
+
+SELECT * FROM infodepart WHERE total &gt; 5000;</pre>
+        <h4>Alterar dados por uma visão</h4>
+        <p>Em geral, só é possível em visões simples: uma tabela, sem agregação, DISTINCT ou GROUP BY. <code>WITH CHECK OPTION</code> impede gravar uma linha que a própria visão não mostraria:</p>
+        <pre class="sql-code">CREATE VIEW maiores_salarios AS
+SELECT matricula, nome, salario
+FROM empregado
+WHERE salario &gt; 3000
+WITH CHECK OPTION;
+
+INSERT INTO maiores_salarios VALUES (140, 'Lia', 3500); -- aceita
+INSERT INTO maiores_salarios VALUES (141, 'Edu', 2000); -- recusada: 2000 não é &gt; 3000</pre>
+        <p>A primeira inserção só funciona porque as colunas obrigatórias da tabela (matrícula, nome e salário) estão na visão.</p>
+    </article>
+
+    <article class="tut" id="tb-dcl">
+        <h3>17. Permissões (GRANT e REVOKE)</h3>
+        <p>No início, só o dono do objeto e os administradores têm acesso. Conceda o <strong>mínimo necessário</strong> a cada usuário.</p>
+        <pre class="sql-code">GRANT SELECT, INSERT ON empregado TO alan;
+GRANT SELECT ON departamento TO alan WITH GRANT OPTION; -- alan pode repassar
+GRANT UPDATE (salario) ON empregado TO rh;              -- só uma coluna
+
+REVOKE INSERT ON empregado FROM alan;
+REVOKE ALL ON empregado FROM PUBLIC;                    -- PUBLIC = todos</pre>
+        <ul>
+            <li>Ao revogar de quem recebeu <code>WITH GRANT OPTION</code>, as permissões que essa pessoa repassou também podem cair. No Oracle isso é automático; no PostgreSQL e no SQL Server é preciso escrever <code>CASCADE</code>.</li>
+            <li>Para não expor salários, crie uma visão sem essa coluna e dê acesso só a ela.</li>
+            <li>Com muitos usuários, dê as permissões a <strong>papéis</strong> (<code>CREATE ROLE</code>) e os papéis às pessoas.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tb-triggers">
+        <h3>18. Gatilhos e procedimentos</h3>
+        <p>São programas guardados no banco. A linguagem muda: PL/SQL no Oracle, T-SQL no SQL Server, PL/pgSQL no PostgreSQL. Os exemplos abaixo são do <strong>Oracle</strong>.</p>
+        <h4>Gatilho (trigger): roda sozinho quando algo acontece</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Quando roda</th><th>Uso típico</th></tr></thead>
+            <tbody>
+                <tr><td class="res">BEFORE</td><td>Antes da operação</td><td>Validar ou completar valores</td></tr>
+                <tr><td class="res">AFTER</td><td>Depois da operação</td><td>Auditoria</td></tr>
+                <tr><td class="res">INSTEAD OF</td><td>No lugar da operação</td><td>Permitir gravar por uma visão</td></tr>
+            </tbody>
+        </table></div>
+        <p>Auditoria: registra cada mudança de salário.</p>
+        <pre class="sql-code">CREATE TABLE audit_salario (
+    matricula NUMBER(6),
+    data      DATE,
+    sal_novo  NUMBER(10,2),
+    sal_velho NUMBER(10,2)
+);
+
+CREATE OR REPLACE TRIGGER audit_sal
+AFTER UPDATE OF salario ON empregado
+FOR EACH ROW                       -- uma vez por linha alterada
+BEGIN
+    INSERT INTO audit_salario (matricula, data, sal_novo, sal_velho)
+    VALUES (:OLD.matricula, SYSDATE, :NEW.salario, :OLD.salario);
+END;</pre>
+        <p><code>:OLD</code> é a linha antes da mudança e <code>:NEW</code>, depois. No INSERT só existe <code>:NEW</code>; no DELETE, só <code>:OLD</code>.</p>
+        <details><summary>Gravar por uma visão com INSTEAD OF</summary>
+        <pre class="sql-code">CREATE VIEW emp_dep AS
+SELECT e.matricula, e.nome, e.salario, d.nome AS departamento
+FROM empregado e
+JOIN departamento d ON d.cod = e.coddepart;
+
+CREATE TRIGGER ins_emp_dep
+INSTEAD OF INSERT ON emp_dep
+FOR EACH ROW
+BEGIN
+    INSERT INTO empregado (matricula, nome, salario, coddepart)
+    VALUES (:NEW.matricula, :NEW.nome, :NEW.salario,
+            (SELECT cod FROM departamento WHERE nome = :NEW.departamento));
+END;</pre>
+        </details>
+        <details><summary>Cuidado com totais mantidos por gatilho</summary><p>Um gatilho <code>AFTER INSERT</code> que soma o salário em <code>departamento.totalsal</code> parece funcionar, mas o total fica errado: começa em 0 mesmo com empregados já cadastrados e ignora UPDATE, DELETE e mudança de departamento. Quase sempre é melhor calcular com uma visão, como a <code>infodepart</code> do <a href="#tutorial-banco" data-ir="tb-visoes">capítulo 16</a>.</p></details>
+        <h4>Procedimento (stored procedure): roda quando é chamado</h4>
+        <pre class="sql-code">CREATE OR REPLACE PROCEDURE reajusta_salario (
+    p_depart IN NUMBER,
+    p_fator  IN NUMBER
+) AS
+BEGIN
+    UPDATE empregado
+    SET salario = salario * p_fator
+    WHERE coddepart = p_depart;
+END reajusta_salario;
+/
+
+BEGIN
+    reajusta_salario(3, 1.2);  -- 20% para a Informática
+    COMMIT;                    -- quem chama decide se confirma
+END;
+/</pre>
+        <ul>
+            <li><strong>Vantagens:</strong> reúso, menos tráfego na rede e controle de acesso (dá-se permissão para executar, não para alterar a tabela).</li>
+            <li><strong>Cuidados:</strong> a regra fica escondida no banco, é mais difícil de testar e não funciona igual em outro SGBD.</li>
+            <li>Evite <code>COMMIT</code> dentro do procedimento: ele confirmaria também o que o chamador ainda pode querer desfazer.</li>
+        </ul>
+        <details><summary>Mostrar a data atual</summary>
+        <pre class="sql-code">SET SERVEROUTPUT ON   -- no SQL*Plus e no SQL Developer, para ver a saída
+
+CREATE OR REPLACE PROCEDURE data_atual AS
+BEGIN
+    -- 'DL' = data por extenso, no idioma da sessão
+    DBMS_OUTPUT.PUT_LINE('Hoje é ' || TO_CHAR(SYSDATE, 'DL'));
+END data_atual;
+/</pre>
+        </details>
+        <details><summary>Gerar pedidos de reposição</summary>
+        <pre class="sql-code">CREATE OR REPLACE PROCEDURE processa_pedido AS
+BEGIN
+    INSERT INTO pedido (codigo, nome, quantidade)
+    SELECT codigo, nome, saldominimo - saldo   -- o que falta para o mínimo
+    FROM produto
+    WHERE saldo &lt; saldominimo;
+END processa_pedido;
+/</pre>
+        <p>Chamado duas vezes, ele repete os pedidos: num sistema real, verifique antes se já há um pedido aberto.</p></details>
+    </article>
+
+    <article class="tut" id="tb-praticas">
+        <h3>19. Diferenças entre SGBDs e boas práticas</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Recurso</th><th>MySQL</th><th>PostgreSQL</th><th>SQL Server</th><th>Oracle</th></tr></thead>
+            <tbody>
+                <tr><td>Primeiras 5 linhas</td><td>LIMIT 5</td><td>LIMIT 5</td><td>TOP 5</td><td>FETCH FIRST 5 ROWS ONLY</td></tr>
+                <tr><td>Número automático</td><td>AUTO_INCREMENT</td><td>IDENTITY ou SERIAL</td><td>IDENTITY(1,1)</td><td>IDENTITY (12c+)</td></tr>
+                <tr><td>Juntar textos</td><td>CONCAT(a, b)</td><td>a || b</td><td>a + b</td><td>a || b</td></tr>
+                <tr><td>Data e hora atuais</td><td>NOW()</td><td>NOW()</td><td>GETDATE()</td><td>SYSDATE</td></tr>
+                <tr><td>Diferença</td><td>EXCEPT (8.0.31+)</td><td>EXCEPT</td><td>EXCEPT</td><td>MINUS</td></tr>
+                <tr><td>Ver a tabela</td><td>SHOW CREATE TABLE t</td><td>\d t (no psql)</td><td>sp_help t</td><td>DESC t</td></tr>
+                <tr><td>CREATE DOMAIN</td><td>Não</td><td>Sim</td><td>CREATE TYPE</td><td>Só no 23ai</td></tr>
+            </tbody>
+        </table></div>
+        <p>Os operadores <code>!&gt;</code> e <code>!&lt;</code> e os curingas <code>[ ]</code> e <code>[^ ]</code> do LIKE são do SQL Server. Oracle trata texto vazio como NULL.</p>
+        <h4>Boas práticas</h4>
+        <ul>
+            <li>Liste as colunas em vez de usar <code>SELECT *</code> nos programas.</li>
+            <li>Use <code>JOIN … ON</code>, não vírgulas com a condição no WHERE: assim é difícil esquecer a ligação.</li>
+            <li>Dê apelidos curtos às tabelas e qualifique as colunas.</li>
+            <li>JOIN e subconsulta costumam ter desempenho parecido: escolha a mais legível e, em dúvida, veja o plano com <code>EXPLAIN</code>.</li>
+            <li>Crie índices nas colunas muito usadas em junções e filtros. Eles aceleram a leitura, mas custam na gravação.</li>
+            <li>Escreva <code>dataadm &gt;= '2000-01-01'</code> em vez de <code>YEAR(dataadm) &gt;= 2000</code>: a função na coluna impede o uso de um índice comum.</li>
+            <li>Nos programas, use <strong>parâmetros</strong>. Montar o SQL juntando textos digitados pelo usuário permite <strong>injeção de SQL</strong>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tb-exercicios">
+        <h3>✎ Exercícios com correção</h3>
+        <p>Escreva a consulta e confira. O que vale é o <strong>resultado</strong>: qualquer solução equivalente é aceita. As respostas ficam guardadas neste aparelho. <span id="sql-progresso" class="sql-progresso"></span></p>
+        <label class="sql-rotulo" for="sql-desafio">Exercício</label>
+        <select id="sql-desafio" class="sql-area"></select>
+        <p id="sql-enunciado" class="sql-enunciado"></p>
+        <label class="sql-rotulo" for="sql-resposta">Sua consulta</label>
+        <textarea id="sql-resposta" class="sql-area sql-editor" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="SELECT …"></textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="sql-conferir">Conferir</button>
+            <button type="button" class="btn-ghost" id="sql-solucao">Ver solução</button>
+            <button type="button" class="btn-ghost" id="sql-anterior">← Anterior</button>
+            <button type="button" class="btn-ghost" id="sql-proximo">Próximo →</button>
+        </div>
+        <div id="sql-correcao" class="sql-saida-livre" aria-live="polite"></div>
+        <p><strong>Quer mais?</strong> Há outros 43 exercícios, em sete bancos, nos <a href="#tutorial-casos" data-ir="ec-exercicios">Estudos de Caso em SQL</a>.</p>
+    </article>
+
+    <article class="tut" id="tb-lab">
+        <h3>▶ Laboratório SQL</h3>
+        <p>Experimente à vontade no <a href="#tutorial-banco" data-ir="tb-exemplo">banco de exemplo</a>. As alterações valem até recarregar a página ou restaurar o banco. Toque numa tabela para ver os dados:</p>
+        <div class="red-acoes" id="sql-tabelas"></div>
+        <label class="sql-rotulo" for="sql-texto">Comandos (separe por ponto e vírgula)</label>
+        <textarea id="sql-texto" class="sql-area sql-editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off">SELECT d.nome, COUNT(*) AS empregados
+FROM departamento d
+JOIN empregado e ON e.coddepart = d.cod
+GROUP BY d.cod, d.nome
+ORDER BY empregados DESC;</textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="sql-rodar">▶ Executar</button>
+            <button type="button" class="btn-ghost" id="sql-restaurar">↺ Restaurar o banco</button>
+            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+        </div>
+        <div id="sql-out" class="sql-saida-livre" aria-live="polite"></div>
+        <details><summary>O que o laboratório aceita</summary><p>SELECT com JOIN (INNER, LEFT, RIGHT, FULL e CROSS), WHERE, GROUP BY, HAVING, ORDER BY, LIMIT/OFFSET, DISTINCT, CASE, subconsultas, IN, EXISTS, ANY, ALL, UNION, INTERSECT e EXCEPT; INSERT, UPDATE, DELETE; CREATE VIEW e DROP VIEW; BEGIN, COMMIT e ROLLBACK. Funções: COUNT, SUM, AVG, MIN, MAX, COALESCE, ROUND, ABS, UPPER, LOWER, LENGTH, SUBSTR, YEAR, MONTH e CURRENT_DATE. É um interpretador didático, feito para este tutorial: CREATE TABLE, gatilhos, procedimentos e permissões precisam de um SGBD de verdade. A divisão entre inteiros mantém as casas decimais (5 / 2 = 2,5), como no MySQL e no Oracle; no PostgreSQL e no SQL Server daria 2.</p></details>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> CODD, E. F. <em>A Relational Model of Data for Large Shared Data Banks</em>. Communications of the ACM, 1970. DATE, C. J. <em>Introdução a Sistemas de Bancos de Dados</em>. Elsevier, 2004. ELMASRI, R.; NAVATHE, S. <em>Sistemas de Banco de Dados</em>. Pearson, 2005. <em>Introdução a Banco de Dados</em> (fascículo), eduCAPES: <a href="https://educapes.capes.gov.br/bitstream/capes/564494/2/FASCICULO_Introducao_Banco_Dados_30_08.pdf" target="_blank" rel="noopener">PDF</a>. UNIVESP, <em>Introdução a Banco de Dados</em>: <a href="https://apps.univesp.br/novotec/introducao-a-banco-de-dados/" target="_blank" rel="noopener">apps.univesp.br</a>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

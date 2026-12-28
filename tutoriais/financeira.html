@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-financeira, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Matemática Financeira</h2>
+    <p class="lead">Do conceito de juros às tabelas de financiamento e à análise de investimentos — com fórmulas, exemplos resolvidos e onde usar cada cálculo no MathAcs.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-financeira" data-ir="tf-conceitos">1. Conceitos básicos</a>
+        <a href="#tutorial-financeira" data-ir="tf-simples">2. Juros simples</a>
+        <a href="#tutorial-financeira" data-ir="tf-compostos">3. Juros compostos</a>
+        <a href="#tutorial-financeira" data-ir="tf-taxas">4. Taxas</a>
+        <a href="#tutorial-financeira" data-ir="tf-desconto">5. Descontos</a>
+        <a href="#tutorial-financeira" data-ir="tf-series">6. Séries de pagamentos</a>
+        <a href="#tutorial-financeira" data-ir="tf-amortizacao">7. Sistemas de amortização</a>
+        <a href="#tutorial-financeira" data-ir="tf-investimentos">8. VPL, TIR e payback</a>
+        <a href="#tutorial-financeira" data-ir="tf-algoritmos">9. Como o MathAcs calcula</a>
+        <a href="#tutorial-financeira" data-ir="tf-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="tf-conceitos">
+        <h3>1. Conceitos básicos</h3>
+        <h4>Conceito</h4>
+        <p>A matemática financeira estuda o <strong>valor do dinheiro no tempo</strong>: R$ 100 hoje valem mais que R$ 100 daqui a um ano, porque podem render juros nesse período.</p>
+        <ul>
+            <li><strong>Capital (C ou PV)</strong>: o valor na data inicial (valor presente).</li>
+            <li><strong>Juros (J)</strong>: a remuneração do capital.</li>
+            <li><strong>Taxa (i)</strong>: juros por período, em % (2% a.m. = 0,02 por mês). Nas fórmulas, use sempre a forma decimal.</li>
+            <li><strong>Prazo (n)</strong>: número de períodos, <strong>na mesma unidade da taxa</strong>.</li>
+            <li><strong>Montante (M ou FV)</strong>: capital mais juros, M = C + J (valor futuro).</li>
+        </ul>
+        <p>No comércio e nos bancos usa-se o <strong>ano comercial</strong>: mês de 30 dias e ano de 360 dias. Siglas: a.d., a.m., a.b., a.t., a.s., a.a. (ao dia, mês, bimestre, trimestre, semestre, ano).</p>
+        <h4>Diagrama de fluxo de caixa</h4>
+        <p>Uma linha do tempo com as entradas (setas para cima) e saídas (setas para baixo) de dinheiro em cada data. Só se pode somar ou comparar valores que estejam na <strong>mesma data</strong> — para isso eles são “levados” para frente (capitalização) ou para trás (desconto) com a taxa de juros.</p>
+    </article>
+
+    <article class="tut" id="tf-simples">
+        <h3>2. Juros simples</h3>
+        <h4>Conceito</h4>
+        <p>Os juros de cada período são calculados <strong>sempre sobre o capital inicial</strong>. O montante cresce em linha reta (progressão aritmética).</p>
+        <div class="tut-formula">J = C·i·n &nbsp;|&nbsp; M = C·(1 + i·n) &nbsp;|&nbsp; C = M ÷ (1 + i·n) &nbsp;|&nbsp; i = (M/C − 1) ÷ n &nbsp;|&nbsp; n = (M/C − 1) ÷ i</div>
+        <h4>Exemplo</h4>
+        <p>R$ 1.000 a 2% a.m. por 12 meses: J = 1.000 × 0,02 × 12 = R$ 240; M = R$ 1.240. Com prazo em dias e taxa mensal, converta: 45 dias = 1,5 mês.</p>
+        <h4>Onde aparece</h4>
+        <p>Juros de mora de boletos, operações de curtíssimo prazo e descontos de duplicatas.</p>
+        <h4>No MathAcs</h4>
+        <p><a href="#financeira">Matemática financeira</a> → <strong>Juros simples</strong>: escolha o que calcular (montante, capital, taxa ou prazo) e as unidades da taxa e do prazo.</p>
+    </article>
+
+    <article class="tut" id="tf-compostos">
+        <h3>3. Juros compostos</h3>
+        <h4>Conceito</h4>
+        <p>Os juros de cada período são somados ao capital e passam a render juros também — <strong>juros sobre juros</strong>. O montante cresce em progressão geométrica (curva exponencial). É o regime usado em aplicações, empréstimos e financiamentos.</p>
+        <h4>Desenvolvimento</h4>
+        <p>Após 1 período: C(1 + i). Após 2: C(1 + i)(1 + i) = C(1 + i)². Após n: C(1 + i)ⁿ. Isolando cada incógnita (com logaritmo para o prazo):</p>
+        <div class="tut-formula">M = C·(1 + i)ⁿ &nbsp;|&nbsp; C = M ÷ (1 + i)ⁿ &nbsp;|&nbsp; i = (M/C)<sup>1/n</sup> − 1 &nbsp;|&nbsp; n = ln(M/C) ÷ ln(1 + i)</div>
+        <h4>Exemplo</h4>
+        <p>R$ 1.000 a 2% a.m. por 12 meses: M = 1.000 × 1,02¹² = 1.000 × 1,268242 = <strong>R$ 1.268,24</strong> (R$ 28,24 a mais que nos juros simples). Para dobrar o capital a 2% a.m.: n = ln 2 ÷ ln 1,02 ≈ 35 meses.</p>
+        <h4>Simples × compostos</h4>
+        <p>Para prazos menores que 1 período os juros simples rendem mais; para prazos maiores, os compostos. Em exatamente 1 período, são iguais.</p>
+        <h4>No MathAcs</h4>
+        <p><strong>Juros compostos</strong>: além do resultado, mostra a evolução período a período e o gráfico comparando com os juros simples.</p>
+    </article>
+
+    <article class="tut" id="tf-taxas">
+        <h3>4. Taxas</h3>
+        <h4>Proporcional (juros simples)</h4>
+        <p>Basta multiplicar ou dividir pelo número de períodos: 2% a.m. é proporcional a 24% a.a.</p>
+        <h4>Equivalente (juros compostos)</h4>
+        <p>Duas taxas são equivalentes se produzem o mesmo montante no mesmo prazo:</p>
+        <div class="tut-formula">(1 + i<sub>ano</sub>) = (1 + i<sub>mês</sub>)¹² &nbsp;|&nbsp; em geral: i<sub>q</sub> = (1 + i<sub>t</sub>)<sup>q/t</sup> − 1 (q e t em dias)</div>
+        <p>1% a.m. equivale a 1,01¹² − 1 = <strong>12,68% a.a.</strong> (e não 12%).</p>
+        <h4>Nominal × efetiva</h4>
+        <p>Uma taxa <strong>nominal</strong> é dada num período mas capitalizada em outro, por exemplo “12% ao ano capitalizados mensalmente”. A taxa realmente aplicada é a proporcional ao período de capitalização (12% ÷ 12 = 1% a.m.); a <strong>efetiva</strong> anual é 1,01¹² − 1 = 12,68% a.a.</p>
+        <h4>Taxa real (fórmula de Fisher)</h4>
+        <div class="tut-formula">(1 + aparente) = (1 + real)·(1 + inflação) &nbsp;⇒&nbsp; real = (1 + aparente) ÷ (1 + inflação) − 1</div>
+        <p>Uma aplicação que rendeu 12% num ano com inflação de 4,5% teve ganho real de 1,12 ÷ 1,045 − 1 = <strong>7,18%</strong> (não 7,5%).</p>
+        <h4>No MathAcs</h4>
+        <p>Aba <strong>Taxas</strong>: equivalente e proporcional para todos os períodos, nominal → efetiva e taxa real.</p>
+    </article>
+
+    <article class="tut" id="tf-desconto">
+        <h3>5. Descontos</h3>
+        <h4>Conceito</h4>
+        <p>Descontar é antecipar um valor futuro: um título de valor nominal <strong>N</strong> (valor de face, no vencimento) é resgatado antes por um valor atual <strong>A</strong> menor. O desconto é D = N − A.</p>
+        <div class="tut-formula">Comercial simples (por fora): D = N·d·n, A = N·(1 − d·n) &nbsp;|&nbsp; Racional simples (por dentro): A = N ÷ (1 + i·n) &nbsp;|&nbsp; Racional composto: A = N ÷ (1 + i)ⁿ &nbsp;|&nbsp; Comercial composto: A = N·(1 − d)ⁿ</div>
+        <p>O desconto <strong>comercial</strong> (bancário) é calculado sobre o valor nominal — por isso é maior que o racional, que é calculado sobre o valor atual. A taxa efetiva que o cliente paga num desconto comercial é i = (N/A − 1) ÷ n, maior que a taxa anunciada.</p>
+        <h4>Exemplo</h4>
+        <p>Duplicata de R$ 10.000, 4 meses antes do vencimento, a 3% a.m.: comercial D = 10.000 × 0,03 × 4 = R$ 1.200 → A = R$ 8.800; racional A = 10.000 ÷ 1,12 = R$ 8.928,57. A taxa efetiva do desconto comercial é (10.000/8.800 − 1) ÷ 4 = 3,41% a.m.</p>
+        <h4>No MathAcs</h4>
+        <p>Aba <strong>Descontos</strong>: as quatro modalidades lado a lado.</p>
+    </article>
+
+    <article class="tut" id="tf-series">
+        <h3>6. Séries de pagamentos (prestações)</h3>
+        <h4>Conceito</h4>
+        <p>Uma sequência de pagamentos iguais (PMT) em períodos iguais. Na série <strong>postecipada</strong> (0 + n) a 1ª parcela é paga 1 período depois da compra; na <strong>antecipada</strong> (1 + n), no ato — como uma entrada igual às parcelas.</p>
+        <h4>Desenvolvimento</h4>
+        <p>O valor presente é a soma de cada parcela trazida para a data 0: PMT/(1 + i) + PMT/(1 + i)² + … + PMT/(1 + i)ⁿ. É a soma de uma progressão geométrica, que dá o fator a. Levando cada depósito para a data n, sai o fator s.</p>
+        <div class="tut-formula">PV = PMT·[1 − (1 + i)⁻ⁿ] ÷ i &nbsp;|&nbsp; FV = PMT·[(1 + i)ⁿ − 1] ÷ i &nbsp;|&nbsp; n = −ln(1 − PV·i/PMT) ÷ ln(1 + i) &nbsp;|&nbsp; antecipada: multiplique PV e FV por (1 + i)</div>
+        <h4>Exemplos</h4>
+        <ul>
+            <li>Financiar R$ 5.000 em 12 parcelas a 2% a.m.: PMT = 5.000 × 0,02 ÷ (1 − 1,02⁻¹²) = <strong>R$ 472,80</strong>. Total pago R$ 5.673,58; juros R$ 673,58.</li>
+            <li>Depositar R$ 500 por mês durante 12 meses a 2% a.m.: FV = 500 × (1,02¹² − 1) ÷ 0,02 = <strong>R$ 6.706,04</strong>.</li>
+            <li>A <strong>taxa embutida</strong> num parcelamento não tem fórmula fechada: é achada por tentativas até que o valor presente das parcelas iguale o preço à vista.</li>
+        </ul>
+        <h4>No MathAcs</h4>
+        <p>Aba <strong>Prestações</strong>: prestação, valor à vista, valor futuro, depósito necessário, número de parcelas e taxa, com ou sem entrada.</p>
+    </article>
+
+    <article class="tut" id="tf-amortizacao">
+        <h3>7. Sistemas de amortização: Price e SAC</h3>
+        <h4>Conceito</h4>
+        <p>Cada prestação tem duas partes: os <strong>juros</strong> do período (taxa × saldo devedor) e a <strong>amortização</strong>, que reduz a dívida. Prestação = juros + amortização.</p>
+        <h4>Tabela Price (sistema francês)</h4>
+        <p>Prestações <strong>iguais</strong>, calculadas como na série postecipada. No começo a maior parte é juros; a amortização cresce com o tempo.</p>
+        <div class="tut-formula">PMT = PV·i ÷ [1 − (1 + i)⁻ⁿ] &nbsp;|&nbsp; Jₖ = i·Saldoₖ₋₁ &nbsp;|&nbsp; Aₖ = PMT − Jₖ &nbsp;|&nbsp; Saldoₖ = Saldoₖ₋₁ − Aₖ</div>
+        <h4>SAC (sistema de amortização constante)</h4>
+        <p>Amortizações <strong>iguais</strong>: A = PV ÷ n. Os juros caem a cada mês, então as prestações diminuem (em progressão aritmética de razão A·i). Usado em financiamentos imobiliários.</p>
+        <div class="tut-formula">A = PV ÷ n &nbsp;|&nbsp; Jₖ = i·Saldoₖ₋₁ &nbsp;|&nbsp; Pₖ = A + Jₖ &nbsp;|&nbsp; total de juros = i·PV·(n + 1) ÷ 2</div>
+        <h4>Exemplo</h4>
+        <p>R$ 100.000 em 12 meses a 1% a.m. Price: prestação fixa de R$ 8.884,88; juros totais R$ 6.618,55. SAC: amortização de R$ 8.333,33; 1ª prestação R$ 9.333,33, última R$ 8.416,67; juros totais R$ 6.500,00. O SAC paga menos juros porque o saldo cai mais rápido — em troca, as primeiras parcelas são maiores.</p>
+        <h4>No MathAcs</h4>
+        <p>Aba <strong>Price e SAC</strong>: as planilhas completas e o gráfico das prestações dos dois sistemas.</p>
+    </article>
+
+    <article class="tut" id="tf-investimentos">
+        <h3>8. Análise de investimentos: VPL, TIR e payback</h3>
+        <h4>Valor presente líquido (VPL)</h4>
+        <p>Traz todos os fluxos para a data 0 com a <strong>taxa mínima de atratividade</strong> (TMA, o rendimento que se exige do dinheiro) e soma. VPL &gt; 0: o projeto rende mais que a TMA (aceitar); VPL &lt; 0: rejeitar.</p>
+        <div class="tut-formula">VPL = Σ CFₜ ÷ (1 + TMA)ᵗ, t = 0, 1, …, n</div>
+        <h4>Taxa interna de retorno (TIR)</h4>
+        <p>É a taxa que torna o VPL igual a zero — a rentabilidade do próprio projeto. Se TIR &gt; TMA, o projeto é atraente. Com mais de uma troca de sinal no fluxo pode haver mais de uma TIR; nesse caso, decida pelo VPL.</p>
+        <h4>Payback</h4>
+        <p>Tempo até o acumulado dos fluxos ficar positivo. O <strong>payback descontado</strong> usa os valores presentes, então é sempre maior que o simples.</p>
+        <h4>Exemplo</h4>
+        <p>Investimento de R$ 10.000 com retornos de 3.000, 4.000, 4.000 e 3.000, TMA de 10%: VPL = 2.727,27 + 3.305,79 + 3.005,26 + 2.049,04 − 10.000 = <strong>R$ 1.087,36</strong>; TIR = <strong>14,90%</strong>; payback simples = 2,75 anos. Projeto viável.</p>
+        <h4>No MathAcs</h4>
+        <p>Aba <strong>VPL e TIR</strong>: VPL, TIR, paybacks, índice de lucratividade, a tabela e o gráfico do VPL em função da taxa.</p>
+    </article>
+
+    <article class="tut" id="tf-algoritmos">
+        <h3>9. Como o MathAcs calcula</h3>
+        <ul>
+            <li><strong>Unidades</strong>: taxa e prazo podem estar em unidades diferentes; o prazo é convertido para a unidade da taxa pelo ano comercial (mês = 30 dias, ano = 360 dias). Nos juros compostos, prazos fracionários usam a convenção exponencial (1 + i)ⁿ.</li>
+            <li><strong>Taxa de uma série e TIR</strong>: não têm fórmula fechada; são achadas por <strong>bisseção</strong> (divide o intervalo ao meio 200 vezes), o que dá precisão total da máquina e nunca diverge.</li>
+            <li><strong>Amortização</strong>: a última parcela zera o saldo exatamente, sem resíduo de arredondamento.</li>
+            <li><strong>Gráficos</strong>: SVG desenhado no próprio navegador, sem bibliotecas.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tf-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <details><summary>1. Qual o montante de R$ 2.500 aplicados a juros simples de 1,5% a.m. por 8 meses?</summary><p>M = 2.500 × (1 + 0,015 × 8) = 2.500 × 1,12 = R$ 2.800.</p></details>
+        <details><summary>2. Quanto aplicar hoje, a 1% a.m. (compostos), para ter R$ 10.000 em 2 anos?</summary><p>C = 10.000 ÷ 1,01²⁴ = 10.000 ÷ 1,269735 = R$ 7.875,66.</p></details>
+        <details><summary>3. Em quanto tempo um capital triplica a 3% a.m. (compostos)?</summary><p>n = ln 3 ÷ ln 1,03 = 1,0986 ÷ 0,02956 ≈ 37,2 meses.</p></details>
+        <details><summary>4. Qual a taxa mensal equivalente a 26,82% ao ano?</summary><p>i = 1,2682<sup>1/12</sup> − 1 = 2% a.m.</p></details>
+        <details><summary>5. Um produto custa R$ 1.200 à vista ou 1 + 5 parcelas de R$ 220. Qual a taxa de juros?</summary><p>Pagando a entrada, financiam-se 1.200 − 220 = 980 em 5 parcelas de 220: 220 × a(i, 5) = 980 → i ≈ 3,98% a.m. Na aba Prestações: “Taxa de juros embutida”, com entrada, PV = 1.200, PMT = 220 e n = 6.</p></details>
+        <details><summary>6. Um título de R$ 5.000 é descontado 60 dias antes do vencimento a 2,5% a.m. (desconto comercial simples). Quanto se recebe?</summary><p>n = 2 meses: D = 5.000 × 0,025 × 2 = 250 → A = R$ 4.750.</p></details>
+        <details><summary>7. Financiamento de R$ 50.000 em 10 parcelas a 1,5% a.m. Qual a 1ª prestação na Price e no SAC?</summary><p>Price: 50.000 × 0,015 ÷ (1 − 1,015⁻¹⁰) = R$ 5.421,71 (todas iguais). SAC: amortização 5.000 + juros 750 = R$ 5.750 na 1ª, caindo R$ 75 por mês.</p></details>
+        <details><summary>8. Um investimento de R$ 20.000 rende R$ 6.000 por ano durante 5 anos. Vale a pena com TMA de 12% a.a.?</summary><p>VPL = −20.000 + 6.000 × [1 − 1,12⁻⁵] ÷ 0,12 = −20.000 + 6.000 × 3,6048 = R$ 1.628,66 &gt; 0 → sim. TIR ≈ 15,24% a.a., acima da TMA.</p></details>
+    </article>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

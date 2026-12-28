@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.010**
+**Versão 1.011**
 
 ## Ferramentas
 
@@ -49,7 +49,17 @@ npm start          # ou: node server.js
 # abra http://localhost:8080
 ```
 
-Não há dependências para instalar — o `server.js` usa só o Node.js.
+Não há dependências para instalar — o `server.js` usa só o Node.js. Por segurança, ele só atende o próprio computador; para testar no
+celular, na mesma rede, defina a variável de ambiente `HOST=0.0.0.0`. O `index.html` também abre direto, com dois cliques.
+
+## Testes
+
+```bash
+npm test           # Node 22 ou mais novo
+```
+
+Conferem os números exatos, a equação, os sistemas, os juros, o gabarito de todos os exercícios (SQL, álgebra relacional e Portugol),
+o servidor local e a organização dos arquivos: ids, links internos, lista do modo offline e versão.
 
 ## Nova versão
 
@@ -57,7 +67,7 @@ Não há dependências para instalar — o `server.js` usa só o Node.js.
 npm run versao            # 1.000 -> 1.001 (ou: npm run versao -- 1.100)
 ```
 
-Atualiza a versão do rodapé (`hub/hub.js`), o cache do PWA (`sw.js`) e os `?v=` dos arquivos.
+Atualiza a versão do rodapé (`hub/hub.js`), o cache do PWA (`sw.js`), os `?v=` dos arquivos, este README e o `package.json`.
 Os ícones PNG do PWA são gerados por `npm run icones` (Python com Pillow), com o mesmo desenho de `assets/mathacs.svg`.
 
 ## Publicar (GitHub Pages)
@@ -74,12 +84,14 @@ ponha o servidor e o código do novo em `FLAG_COUNTER`, no `hub/hub.js` (`"s05/Y
 ## Estrutura
 
 ```
-index.html             # app: menu, início, ferramentas, tutorial, sobre, nos apoie
+index.html             # app: menu, início, ferramentas, sobre, nos apoie
+tutoriais/             # texto dos 16 tutoriais, um arquivo por página, carregado só ao abrir
 hub/hub.css            # estilos do menu (modelo SSena/DinoGames)
 hub/mathacs.css        # estilos das ferramentas (calculadora, matrizes, gráficos, bits…)
 hub/hub.js             # menu, páginas, tema, PWA, versão e contador de acessos
+hub/carregador.js      # busca o texto dos tutoriais e liga as partes interativas
 hub/icons.js           # ícones SVG e o logo
-hub/numeros.js         # frações exatas (BigInt), leitura/formatação pt-BR, gráfico SVG, campos salvos
+hub/numeros.js         # frações exatas (BigInt), leitura/formatação pt-BR, gráfico SVG, campos salvos, cartões e abas
 hub/calculadora.js     # calculadora científica (analisador de expressões, sem eval)
 hub/operacoes.js       # operações com a e b
 hub/regra3.js          # razão, proporção, regra de três simples e composta e divisão proporcional
@@ -110,6 +122,7 @@ hub/pontoflutuante.js  # aritmética de ponto flutuante F(β, t, m, M) e erros d
 hub/conversoes.js      # conversões de unidades
 assets/                # logo, ícones do PWA e logos dos outros apps
 scripts/               # bump-version.js e gen-icons.py
+tests/                 # testes automáticos (npm test)
 sw.js                  # service worker (offline)
 ```
 

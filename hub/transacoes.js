@@ -186,8 +186,6 @@
 
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
-    const pagina = $("page-tutorial-transacoes");
-    if (!pagina) return;
 
     const grafo = ({ nos, adj, ciclo: c }) => {
         const L = 300, A = nos.length < 3 ? 120 : 230, raio = nos.length < 2 ? 0 : nos.length < 3 ? 80 : 82;
@@ -229,16 +227,18 @@
             <h4>Com bloqueio em duas fases estrito</h4>
             <div class="mat-wrap"><table class="prob-table"><thead><tr><th>Operação</th><th>O que acontece</th></tr></thead><tbody>${r.sim.passos.map((p) => `<tr class="tx-${p.tipo}"><td class="res">${p.op}</td><td>${p.acao}.</td></tr>`).join("")}</tbody></table></div>`;
     };
-    const campo = $("tx-texto"), out = $("tx-out");
-    const executar = () => (out.innerHTML = mostrar(rodar(campo.value)));
-    M.persist(["tx-texto"]);
-    $("tx-rodar").addEventListener("click", executar);
-    campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); executar(); } });
-    const abrir = (s) => { campo.value = s; M.store.set("campo:tx-texto", s); executar(); };
-    [["Atualização perdida", "R1(X) R2(X) W1(X) W2(X) C1 C2"], ["Leitura suja", "R1(X) W1(X) R2(X) W2(X) C2 A1"], ["Não repetível", "R1(X) R2(X) W2(X) C2 R1(X) C1"], ["Serializável", "R1(X) W1(X) R2(X) W2(X) R1(Y) W1(Y) C1 R2(Y) W2(Y) C2"], ["Impasse", "R1(X) R2(Y) W1(Y) W2(X) C1 C2"], ["Três transações", "R1(X) W2(X) R3(Y) W1(Y) W3(Z) R2(Z) C1 C2 C3"]]
-        .forEach(([nome, s]) => $("tx-exemplos").append(UI.botao(nome, "btn-ghost", () => abrir(s))));
-    pagina.querySelectorAll("[data-escala]").forEach((el) => {
-        const b = UI.botao("▶ Analisar", "btn-ghost", () => { abrir(el.dataset.escala); $("tx-lab").scrollIntoView({ behavior: "smooth", block: "start" }); });
-        el.append(" ", b);
+    M.aoCarregar("tutorial-transacoes", (pagina) => {
+        const campo = $("tx-texto"), out = $("tx-out");
+        const executar = () => (out.innerHTML = mostrar(rodar(campo.value)));
+        M.persist(["tx-texto"]);
+        $("tx-rodar").addEventListener("click", executar);
+        campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); executar(); } });
+        const abrir = (s) => { campo.value = s; M.store.set("campo:tx-texto", s); executar(); };
+        [["Atualização perdida", "R1(X) R2(X) W1(X) W2(X) C1 C2"], ["Leitura suja", "R1(X) W1(X) R2(X) W2(X) C2 A1"], ["Não repetível", "R1(X) R2(X) W2(X) C2 R1(X) C1"], ["Serializável", "R1(X) W1(X) R2(X) W2(X) R1(Y) W1(Y) C1 R2(Y) W2(Y) C2"], ["Impasse", "R1(X) R2(Y) W1(Y) W2(X) C1 C2"], ["Três transações", "R1(X) W2(X) R3(Y) W1(Y) W3(Z) R2(Z) C1 C2 C3"]]
+            .forEach(([nome, s]) => $("tx-exemplos").append(UI.botao(nome, "btn-ghost", () => abrir(s))));
+        pagina.querySelectorAll("[data-escala]").forEach((el) => {
+            const b = UI.botao("▶ Analisar", "btn-ghost", () => { abrir(el.dataset.escala); $("tx-lab").scrollIntoView({ behavior: "smooth", block: "start" }); });
+            el.append(" ", b);
+        });
     });
 })();

@@ -76,7 +76,7 @@
     const nomeF = (S) => `F(${S.b}, ${S.t}, ${S.m}, ${S.M})`.replace(/-/g, "−");
     const bitsExp = (S) => Math.max(1, Math.max(Math.abs(S.m), Math.abs(S.M)).toString(2).length);
     const mantTxt = (dig) => `0,${dig.map((x) => DIG[x]).join("")}`;
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const palavra = (S, neg, dig, e) => {
         const k = bitsExp(S);
         const eb = Math.abs(e).toString(2).padStart(k, "0");

@@ -39,7 +39,7 @@
         ["Médias", "x̄ = Σx ÷ n · ȳ = Σy ÷ n", "a reta sempre passa por (x̄; ȳ)"],
     ];
 
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
 
     const classeR = (r) => {
         const a = Math.abs(r);

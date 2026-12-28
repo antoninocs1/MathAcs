@@ -63,7 +63,6 @@
     if (typeof document === "undefined") return;
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("sql-texto")) return;
 
     // ---------- Exibição ----------
     const PALAVRAS = new Set([...SQL.RESERVADAS, ...("table database use domain alter add column constraint primary foreign key references unique check default cascade restrict no action modify truncate grant revoke to public option trigger before after instead of for each row procedure function replace call execute declare returns begin end commit rollback transaction savepoint if int integer smallint tinyint decimal numeric float double precision char varchar date time timestamp boolean bit varying number count sum avg min max coalesce auto_increment identity generated always show start set").split(" ")]);
@@ -195,7 +194,9 @@
     SQL.ui = { colorir, mostrar, botao, laboratorio, exemplos, exercicios, exerciciosSQL };
 
     // ---------- Página do tutorial ----------
-    const lab = laboratorio("sql", SQL.ESQUEMA, "tb-lab");
-    exemplos($("page-tutorial-banco"), () => SQL.ESQUEMA, lab.abrir);
-    exerciciosSQL("sql", DESAFIOS);
+    M.aoCarregar("tutorial-banco", (pagina) => {
+        const lab = laboratorio("sql", SQL.ESQUEMA, "tb-lab");
+        exemplos(pagina, () => SQL.ESQUEMA, lab.abrir);
+        exerciciosSQL("sql", DESAFIOS);
+    });
 })();

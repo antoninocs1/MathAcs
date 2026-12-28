@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-algebra, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Álgebra Relacional e Processamento de Consultas</h2>
+    <p class="lead">As operações por trás de toda consulta SQL e o caminho que o banco percorre para executá-la: tradução, otimização e plano de execução. As expressões rodam aqui mesmo, com o <strong>passo a passo</strong> de cada resultado intermediário.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-algebra" data-ir="al-intro">1. Introdução</a>
+        <a href="#tutorial-algebra" data-ir="al-selecao">2. Seleção e projeção</a>
+        <a href="#tutorial-algebra" data-ir="al-conjuntos">3. Conjuntos</a>
+        <a href="#tutorial-algebra" data-ir="al-juncao">4. Junções</a>
+        <a href="#tutorial-algebra" data-ir="al-divisao">5. Divisão e agrupamento</a>
+        <a href="#tutorial-algebra" data-ir="al-caso">6. Estudo de caso</a>
+        <a href="#tutorial-algebra" data-ir="al-processamento">7. Processamento</a>
+        <a href="#tutorial-algebra" data-ir="al-otimizacao">8. Otimização</a>
+        <a href="#tutorial-algebra" data-ir="al-plano">9. Plano de execução</a>
+        <a href="#tutorial-algebra" data-ir="al-exercicios" class="tut-toc-destaque">✎ Exercícios com correção</a>
+        <a href="#tutorial-algebra" data-ir="al-lab" class="tut-toc-destaque">▶ Calculadora</a>
+    </nav>
+
+    <article class="tut" id="al-intro">
+        <h3>1. O que é a álgebra relacional</h3>
+        <p>A álgebra relacional, proposta por Edgar Codd em 1970, é um conjunto de operações que recebem relações (tabelas) e devolvem <strong>outra relação</strong>. Como a saída tem a mesma natureza da entrada, dá para encaixar uma operação dentro da outra.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Operação</th><th>Símbolo</th><th>O que faz</th><th>Em SQL</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Seleção</td><td>σ</td><td>Escolhe linhas</td><td><code>WHERE</code></td></tr>
+                <tr><td class="res">Projeção</td><td>π</td><td>Escolhe colunas</td><td><code>SELECT DISTINCT</code></td></tr>
+                <tr><td class="res">Renomeação</td><td>ρ</td><td>Troca nomes</td><td><code>AS</code></td></tr>
+                <tr><td class="res">União, interseção, diferença</td><td>∪ ∩ −</td><td>Combina relações compatíveis</td><td><code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code></td></tr>
+                <tr><td class="res">Produto cartesiano</td><td>×</td><td>Todas as combinações</td><td><code>CROSS JOIN</code></td></tr>
+                <tr><td class="res">Junção</td><td>⨝</td><td>Combina linhas relacionadas</td><td><code>JOIN</code></td></tr>
+                <tr><td class="res">Divisão</td><td>÷</td><td>Quem tem todos</td><td><code>NOT EXISTS</code> duplo</td></tr>
+                <tr><td class="res">Agrupamento</td><td>γ</td><td>Resume grupos</td><td><code>GROUP BY</code></td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Diferença importante:</strong> a relação é um <strong>conjunto</strong>, portanto sem linhas repetidas e sem ordem. O SQL trabalha com listas e só elimina repetições quando se pede <code>DISTINCT</code>. σ, π, ρ, ∪, − e × bastam para construir ⨝, ∩ e ÷; γ é uma extensão.</p>
+        <h4>As relações desta página</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Relação</th><th>Atributos</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Clientes</td><td>ClienteID, Nome, Cidade</td></tr>
+                <tr><td class="res">Pedidos</td><td>PedidoID, ClienteID, ProdutoID, FuncionarioID, DataPedido, Valor</td></tr>
+                <tr><td class="res">Produtos</td><td>ProdutoID, Produto, Categoria</td></tr>
+                <tr><td class="res">Funcionarios</td><td>FuncionarioID, Nome, Cargo</td></tr>
+                <tr><td class="res">Pagamentos</td><td>PagamentoID, PedidoID, DataPagamento, ValorPago</td></tr>
+                <tr><td class="res">Habilidades</td><td>Pessoa, Curso</td></tr>
+                <tr><td class="res">Exigidos</td><td>Curso</td></tr>
+            </tbody>
+        </table></div>
+        <p>Escreva a condição ou os atributos entre colchetes e a relação entre parênteses: <code>σ[condição](Relação)</code>.</p>
+    </article>
+
+    <article class="tut" id="al-selecao">
+        <h3>2. Seleção e projeção</h3>
+        <h4>Seleção (σ): linhas</h4>
+        <pre class="sql-code" data-algebra>σ[Cidade = 'Salvador'](Clientes)</pre>
+        <p>Junte condições com ∧ (e), ∨ (ou) e ¬ (não). Num intervalo, decida se os limites entram: com <code>≥</code> e <code>≤</code>, o pedido de 1500 aparece; com <code>&gt;</code> e <code>&lt;</code>, não.</p>
+        <pre class="sql-code" data-algebra>σ[Valor ≥ 1500 ∧ Valor ≤ 2500](Pedidos)</pre>
+        <p>A seleção mantém todas as colunas, e o resultado nunca tem mais linhas que a entrada. A ordem de duas seleções não importa: σ<a href="σ[b](R" target="_blank" rel="noopener">a</a>) = σ<a href="R" target="_blank" rel="noopener">a ∧ b</a>.</p>
+        <h4>Projeção (π): colunas</h4>
+        <pre class="sql-code" data-algebra>π[Nome, Cidade](Clientes)</pre>
+        <p>Ao tirar colunas, linhas diferentes podem ficar iguais. Como é um conjunto, só uma fica. Salvador tem dois clientes, mas aparece uma vez:</p>
+        <pre class="sql-code" data-algebra>π[Cidade](Clientes)</pre>
+        <p><strong>Repetido é a linha inteira.</strong> (Maria, Ativo) e (Maria, Inativo) são linhas diferentes, e as duas permanecem.</p>
+        <h4>Combinando</h4>
+        <pre class="sql-code" data-algebra>π[Nome](σ[Cidade ≠ 'Salvador'](Clientes))</pre>
+        <p>Cuidado com a ordem: <code>σ[Cidade ≠ 'Salvador'](π[Nome](Clientes))</code> dá erro, porque a cidade já foi descartada pela projeção.</p>
+    </article>
+
+    <article class="tut" id="al-conjuntos">
+        <h3>3. União, interseção e diferença</h3>
+        <p>As três exigem relações <strong>compatíveis</strong>: a mesma quantidade de atributos, com domínios correspondentes. <code>Clientes ∪ Pedidos</code> não existe; projete antes o que as duas têm em comum.</p>
+        <p>Quem é cliente <strong>ou</strong> funcionário, sem repetir:</p>
+        <pre class="sql-code" data-algebra>π[Nome](Clientes) ∪ π[Nome](Funcionarios)</pre>
+        <p>Nomes que aparecem <strong>nas duas</strong> relações:</p>
+        <pre class="sql-code" data-algebra>π[Nome](Clientes) ∩ π[Nome](Funcionarios)</pre>
+        <p>Clientes <strong>sem</strong> pedidos:</p>
+        <pre class="sql-code" data-algebra>π[ClienteID](Clientes) − π[ClienteID](Pedidos)</pre>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Propriedade</th><th>∪</th><th>∩</th><th>−</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Comutativa: A ∘ B = B ∘ A</td><td>Sim</td><td>Sim</td><td><strong>Não</strong></td></tr>
+                <tr><td class="res">Associativa</td><td>Sim</td><td>Sim</td><td><strong>Não</strong></td></tr>
+                <tr><td class="res">Pela diferença</td><td></td><td>A ∩ B = A − (A − B)</td><td></td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Nome igual não quer dizer mesma pessoa.</strong> O João cliente e o João funcionário podem ser duas pessoas. Num banco real, compare CPFs.</p>
+    </article>
+
+    <article class="tut" id="al-juncao">
+        <h3>4. Produto, junção e renomeação</h3>
+        <h4>Produto cartesiano (×)</h4>
+        <p>Combina cada linha de uma com cada linha da outra. Com 5 clientes e 3 funcionários, são 15 linhas, quase todas sem sentido.</p>
+        <pre class="sql-code" data-algebra>Clientes × Funcionarios</pre>
+        <h4>Junção com condição</h4>
+        <p>É um produto seguido de seleção: R ⨝[c] S = σ<a href="R × S" target="_blank" rel="noopener">c</a>. As duas colunas comparadas aparecem no resultado.</p>
+        <pre class="sql-code" data-algebra>Pedidos ⨝[Pedidos.ProdutoID = Produtos.ProdutoID] Produtos</pre>
+        <h4>Junção natural (⨝)</h4>
+        <p>Iguala <strong>todos</strong> os atributos de mesmo nome e deixa só uma cópia deles.</p>
+        <pre class="sql-code" data-algebra>π[Nome, Valor](Clientes ⨝ Pedidos)</pre>
+        <p><strong>A armadilha da junção natural.</strong> Clientes e Funcionarios têm, as duas, um atributo <code>Nome</code>. Ao juntar as três relações, o nome do cliente é comparado com o do funcionário, e só sobra o pedido de Ana, atendido por outra Ana:</p>
+        <pre class="sql-code" data-algebra>Clientes ⨝ Pedidos ⨝ Funcionarios</pre>
+        <h4>Renomeação (ρ)</h4>
+        <p>Resolve o conflito trocando o nome antes de juntar:</p>
+        <pre class="sql-code" data-algebra>π[Nome, Funcionario, Valor](Clientes ⨝ Pedidos ⨝ ρ[Nome→Funcionario](Funcionarios))</pre>
+        <p>Também permite juntar uma relação <strong>com ela mesma</strong>. Pares de clientes da mesma cidade:</p>
+        <pre class="sql-code" data-algebra>ρ[A](Clientes) ⨝[A.Cidade = B.Cidade ∧ A.ClienteID &lt; B.ClienteID] ρ[B](Clientes)</pre>
+        <h4>Junção externa (⟕)</h4>
+        <p>Mantém as linhas da esquerda que não encontram par, completando com nulo. Carla aparece mesmo sem pedidos:</p>
+        <pre class="sql-code" data-algebra>π[Nome, PedidoID](Clientes ⟕ Pedidos)</pre>
+    </article>
+
+    <article class="tut" id="al-divisao">
+        <h3>5. Divisão e agrupamento</h3>
+        <h4>Divisão (÷)</h4>
+        <p>Responde a perguntas com <strong>todos</strong>: quem tem todos os cursos exigidos?</p>
+        <pre class="sql-code" data-algebra>Habilidades ÷ Exigidos</pre>
+        <p>Bia tem SQL e Java (e mais um), Davi tem os dois, e a Caio falta Java. Usando só as operações básicas, R ÷ S é: todas as pessoas, menos aquelas para quem <strong>falta</strong> algum par.</p>
+        <pre class="sql-code" data-algebra>π[Pessoa](Habilidades) − π[Pessoa]((π[Pessoa](Habilidades) × Exigidos) − Habilidades)</pre>
+        <h4>Agrupamento (γ)</h4>
+        <p>Antes do ponto e vírgula vão os atributos do grupo; depois, as funções COUNT, SUM, AVG, MIN e MAX.</p>
+        <pre class="sql-code" data-algebra>γ[Categoria; COUNT(*)→Pedidos, SUM(Valor)→Total](Pedidos ⨝ Produtos)</pre>
+        <p>Uma seleção aplicada depois do γ faz o papel do <code>HAVING</code>:</p>
+        <pre class="sql-code" data-algebra>σ[Total &gt; 2500](γ[Categoria; SUM(Valor)→Total](Pedidos ⨝ Produtos))</pre>
+    </article>
+
+    <article class="tut" id="al-caso">
+        <h3>6. Estudo de caso com cinco relações</h3>
+        <p>O mesmo pedido, em português, em álgebra e em SQL.</p>
+        <p><strong>1. Cliente, produto e valor de cada pedido pago</strong></p>
+        <pre class="sql-code" data-algebra>π[Nome, Produto, ValorPago](Clientes ⨝ Pedidos ⨝ Produtos ⨝ Pagamentos)</pre>
+        <pre class="sql-code">SELECT DISTINCT c.Nome, p.Produto, g.ValorPago
+FROM Clientes c
+JOIN Pedidos pe ON pe.ClienteID = c.ClienteID
+JOIN Produtos p ON p.ProdutoID = pe.ProdutoID
+JOIN Pagamentos g ON g.PedidoID = pe.PedidoID;</pre>
+        <p><strong>2. Pedidos ainda sem pagamento, com o nome do cliente</strong></p>
+        <pre class="sql-code" data-algebra>π[PedidoID, Nome]((π[PedidoID](Pedidos) − π[PedidoID](Pagamentos)) ⨝ Pedidos ⨝ Clientes)</pre>
+        <p><strong>3. Produtos nunca vendidos</strong></p>
+        <pre class="sql-code" data-algebra>π[Produto]((π[ProdutoID](Produtos) − π[ProdutoID](Pedidos)) ⨝ Produtos)</pre>
+        <p><strong>4. Total vendido por funcionário, incluindo só quem vendeu</strong></p>
+        <pre class="sql-code" data-algebra>γ[Nome; SUM(Valor)→Total](Funcionarios ⨝ Pedidos)</pre>
+        <p>O nome do produto só pode aparecer no resultado se a relação Produtos entrar na expressão: Pedidos tem apenas o código.</p>
+    </article>
+
+    <article class="tut" id="al-processamento">
+        <h3>7. Como o SGBD processa uma consulta</h3>
+        <p>O SQL diz <strong>o que</strong> se quer, não <strong>como</strong> buscar. Quem decide o caminho é o processador de consultas:</p>
+        <ol class="agil-fluxo">
+            <li><strong>Análise</strong><span>Confere a sintaxe, as tabelas, as colunas e as permissões</span></li>
+            <li><strong>Tradução</strong><span>Monta a árvore de álgebra relacional</span></li>
+            <li><strong>Otimização</strong><span>Reescreve a árvore e compara custos</span></li>
+            <li><strong>Execução</strong><span>Roda o plano escolhido e devolve as linhas</span></li>
+        </ol>
+        <h4>Tradução em árvore</h4>
+        <p>As folhas são as tabelas, e cada nó interno é uma operação. A execução vai de baixo para cima.</p>
+        <pre class="sql-code">SELECT DISTINCT c.Nome
+FROM Clientes c
+JOIN Pedidos p ON p.ClienteID = c.ClienteID
+WHERE c.Cidade = 'Salvador' AND p.Valor &gt; 2000;</pre>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 420 235" style="width:420px" role="img" aria-label="Árvore inicial: projeção sobre seleção sobre junção de Clientes e Pedidos"><line x1="210" y1="20" x2="210" y2="80"/><line x1="210" y1="80" x2="210" y2="140"/><line x1="210" y1="140" x2="120" y2="205"/><line x1="210" y1="140" x2="300" y2="205"/><rect class="er-ent" x="178" y="6" width="64" height="28" rx="14"/><text x="210" y="24">π Nome</text><rect class="er-ent" x="70" y="66" width="280" height="28" rx="14"/><text x="210" y="84">σ Cidade = &#x27;Salvador&#x27; ∧ Valor &gt; 2000</text><rect class="er-ent" x="160" y="126" width="100" height="28" rx="14"/><text x="210" y="144">⨝ ClienteID</text><rect class="er-ent" x="81" y="191" width="78" height="28" rx="14"/><text x="120" y="209">Clientes</text><rect class="er-ent" x="265" y="191" width="70" height="28" rx="14"/><text x="300" y="209">Pedidos</text></svg></div></figure>
+        <h4>Vale a pena otimizar?</h4>
+        <p>Seja Tx o tempo de escolher uma boa estratégia mais o de executá-la, e Ty o tempo de executar a consulta sem otimizar. Compensa quando Tx < Ty. Em consultas grandes, a diferença costuma ser enorme. Como o número de planos possíveis cresce muito rápido, o otimizador também limita o tempo que gasta procurando.</p>
+    </article>
+
+    <article class="tut" id="al-otimizacao">
+        <h3>8. Otimização por transformação</h3>
+        <p>Duas expressões <strong>equivalentes</strong> dão sempre o mesmo resultado, mas o custo pode ser muito diferente. O otimizador usa regras como estas:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Regra</th><th>Ideia</th></tr></thead>
+            <tbody>
+                <tr><td class="res">σ<a href="R" target="_blank" rel="noopener">a ∧ b</a> = σ<a href="σ[b](R" target="_blank" rel="noopener">a</a>)</td><td>Separar as condições para empurrar cada uma</td></tr>
+                <tr><td class="res">σ<a href="R ⨝ S" target="_blank" rel="noopener">a</a> = σ<a href="R" target="_blank" rel="noopener">a</a> ⨝ S, se <em>a</em> só usa R</td><td><strong>Descer a seleção:</strong> filtrar antes de juntar</td></tr>
+                <tr><td class="res">π descendo, mantendo as colunas da junção</td><td><strong>Descer a projeção:</strong> carregar menos colunas</td></tr>
+                <tr><td class="res">R ⨝ S = S ⨝ R e (R ⨝ S) ⨝ T = R ⨝ (S ⨝ T)</td><td><strong>Reordenar as junções:</strong> as menores primeiro</td></tr>
+                <tr><td class="res">σ<a href="R × S" target="_blank" rel="noopener">c</a> = R ⨝[c] S</td><td>Trocar produto por junção</td></tr>
+            </tbody>
+        </table></div>
+        <p>A comutatividade de × e ⨝ vale a menos da ordem das colunas. A árvore anterior, transformada:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 520 290" style="width:520px" role="img" aria-label="Árvore otimizada: as seleções e projeções descem para antes da junção"><line x1="260" y1="20" x2="260" y2="75"/><line x1="260" y1="75" x2="130" y2="135"/><line x1="260" y1="75" x2="390" y2="135"/><line x1="130" y1="135" x2="130" y2="195"/><line x1="390" y1="135" x2="390" y2="195"/><line x1="130" y1="195" x2="130" y2="260"/><line x1="390" y1="195" x2="390" y2="260"/><rect class="er-ent" x="228" y="6" width="64" height="28" rx="14"/><text x="260" y="24">π Nome</text><rect class="er-ent" x="210" y="61" width="100" height="28" rx="14"/><text x="260" y="79">⨝ ClienteID</text><rect class="er-ent" x="59" y="121" width="142" height="28" rx="14"/><text x="130" y="139">π ClienteID, Nome</text><rect class="er-ent" x="340" y="121" width="100" height="28" rx="14"/><text x="390" y="139">π ClienteID</text><rect class="er-ent" x="44" y="181" width="172" height="28" rx="14"/><text x="130" y="199">σ Cidade = &#x27;Salvador&#x27;</text><rect class="er-ent" x="330" y="181" width="120" height="28" rx="14"/><text x="390" y="199">σ Valor &gt; 2000</text><rect class="er-ent" x="91" y="246" width="78" height="28" rx="14"/><text x="130" y="264">Clientes</text><rect class="er-ent" x="355" y="246" width="70" height="28" rx="14"/><text x="390" y="264">Pedidos</text></svg></div></figure>
+        <p>Confira os dois jeitos na calculadora e compare o tamanho das relações intermediárias:</p>
+        <pre class="sql-code" data-algebra>π[Nome](σ[Cidade = 'Salvador' ∧ Valor &gt; 2000](Clientes ⨝ Pedidos))</pre>
+        <pre class="sql-code" data-algebra>π[Nome](π[ClienteID, Nome](σ[Cidade = 'Salvador'](Clientes)) ⨝ π[ClienteID](σ[Valor &gt; 2000](Pedidos)))</pre>
+        <p><strong>Quanto se ganha?</strong> Suponha 10.000 clientes, 500 deles em Salvador, e 100.000 pedidos, 2.000 acima do valor. Juntando primeiro, passam 100.000 linhas pela junção. Filtrando antes, a junção recebe 500 e 2.000.</p>
+        <p><strong>Cuidado com a junção externa:</strong> em R ⟕ S, uma condição sobre S não pode simplesmente descer. No <code>WHERE</code>, ela elimina as linhas sem par; no <code>ON</code>, não.</p>
+    </article>
+
+    <article class="tut" id="al-plano">
+        <h3>9. Plano de execução e EXPLAIN</h3>
+        <p>Com a árvore definida, falta escolher <strong>como</strong> fazer cada operação. O SGBD compara os custos com base em estatísticas: número de linhas, valores distintos e índices disponíveis.</p>
+        <h4>Como chegar às linhas</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Acesso</th><th>Quando compensa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Varredura completa</td><td>Tabela pequena, ou quando a condição pega boa parte das linhas</td></tr>
+                <tr><td class="res">Índice</td><td>Condição seletiva, que pega poucas linhas</td></tr>
+                <tr><td class="res">Só o índice</td><td>Todas as colunas pedidas estão no índice</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Algoritmos de junção</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Algoritmo</th><th>Como funciona</th><th>Bom para</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Laços aninhados</td><td>Para cada linha de uma tabela, procura na outra</td><td>Entrada externa pequena e índice na interna</td></tr>
+                <tr><td class="res">Hash</td><td>Monta uma tabela hash com a menor e percorre a maior</td><td>Igualdade em tabelas grandes sem índice</td></tr>
+                <tr><td class="res">Ordenação e fusão</td><td>Ordena as duas e percorre em paralelo</td><td>Entradas já ordenadas</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Ver o plano</h4>
+        <pre class="sql-code">EXPLAIN
+SELECT c.nome, p.total
+FROM clientes c
+JOIN pedidos p ON p.id_cliente = c.id_cliente
+WHERE c.cidade = 'Salvador';</pre>
+        <p><code>EXPLAIN</code> mostra o plano <strong>estimado</strong>, sem executar. <code>EXPLAIN ANALYZE</code>, no MySQL 8 e no PostgreSQL, <strong>executa</strong> a consulta e mostra os tempos reais: cuidado ao usá-lo com <code>UPDATE</code> ou <code>DELETE</code> no PostgreSQL.</p>
+        <h4>Como ajudar o otimizador</h4>
+        <ul>
+            <li>Crie índices nas colunas usadas em junções e filtros seletivos. Cada índice também deixa as gravações mais lentas.</li>
+            <li>Não aplique função na coluna filtrada: troque <code>YEAR(data) = 2025</code> por <code>data &gt;= '2025-01-01' AND data &lt; '2026-01-01'</code>.</li>
+            <li>Peça só as colunas necessárias, em vez de <code>*</code>.</li>
+            <li>Mantenha as estatísticas em dia (<code>ANALYZE TABLE</code> no MySQL, <code>ANALYZE</code> no PostgreSQL).</li>
+            <li>Meça antes e depois. Índice criado por palpite pode nem ser usado.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="al-exercicios">
+        <h3>✎ Exercícios com correção</h3>
+        <p>Vale qualquer expressão que chegue ao mesmo resultado. Seu progresso fica salvo neste aparelho.</p>
+        <label class="sql-rotulo" for="ex-alg-desafio">Exercício</label>
+        <select id="ex-alg-desafio" class="sql-area"></select>
+        <p id="ex-alg-enunciado" class="sql-enunciado"></p>
+        <label class="sql-rotulo" for="ex-alg-resposta">Sua expressão</label>
+        <textarea id="ex-alg-resposta" class="sql-area sql-editor" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="red-acoes alg-teclas" id="ex-alg-teclas" aria-label="Símbolos"></div>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="ex-alg-conferir">Conferir</button>
+            <button type="button" class="btn-ghost" id="ex-alg-solucao">Ver uma solução</button>
+            <button type="button" class="btn-ghost" id="ex-alg-anterior">← Anterior</button>
+            <button type="button" class="btn-ghost" id="ex-alg-proximo">Próximo →</button>
+            <span class="sql-progresso" id="ex-alg-progresso"></span>
+        </div>
+        <div id="ex-alg-correcao" class="sql-saida-livre" aria-live="polite"></div>
+    </article>
+
+    <article class="tut" id="al-lab">
+        <h3>▶ Calculadora de álgebra relacional</h3>
+        <p>Toque numa relação para vê-la, ou nos símbolos para montar a expressão:</p>
+        <div class="red-acoes" id="alg-tabelas"></div>
+        <label class="sql-rotulo" for="alg-texto">Expressão</label>
+        <textarea id="alg-texto" class="sql-area sql-editor" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off">π[Nome, Valor](σ[Valor ≥ 1500](Clientes ⨝ Pedidos))</textarea>
+        <div class="red-acoes alg-teclas" id="alg-teclas" aria-label="Símbolos"></div>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="alg-rodar">▶ Calcular</button>
+            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também calcula</span>
+        </div>
+        <div id="alg-out" class="sql-saida-livre" aria-live="polite"></div>
+        <details><summary>Como escrever sem os símbolos</summary><p>Use <code>sel</code> (σ), <code>proj</code> (π), <code>ren</code> (ρ), <code>grupo</code> (γ), <code>junta</code> (⨝), <code>juntaesq</code> (⟕), <code>uniao</code>, <code>inter</code>, <code>menos</code>, <code>vezes</code>, <code>div</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code> e <code>-&gt;</code>. Exemplo: <code>proj[Nome](Clientes junta Pedidos)</code>. A ordem de cálculo é: primeiro ×, ⨝, ⟕ e ÷; depois ∩; por último ∪ e −. Na dúvida, use parênteses.</p></details>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> CODD, E. F. <em>A Relational Model of Data for Large Shared Data Banks</em>. Communications of the ACM, 1970. ELMASRI, R.; NAVATHE, S. <em>Sistemas de Banco de Dados</em>. Pearson, 2018. SILBERSCHATZ, A.; KORTH, H.; SUDARSHAN, S. <em>Sistema de Banco de Dados</em>. GEN LTC, 2020. MySQL 8.4 Reference Manual, capítulo <em>Optimization</em>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

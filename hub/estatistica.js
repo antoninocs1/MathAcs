@@ -289,7 +289,7 @@
     // ==================== Página Estatística ====================
     if (!$("es-out")) return;
 
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
     const casas = () => Number($(aba === "tabela" ? "et-casas" : "es-casas").value);
     const fx = (x, c = casas()) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
 
@@ -310,20 +310,10 @@
 
     // ----- Abas -----
     const ABAS = ["brutos", "tabela", "cv"];
-    let aba = M.store.get("es:aba", "brutos");
-    const mostrarAba = (nome) => {
-        aba = ABAS.includes(nome) ? nome : "brutos";
-        M.store.set("es:aba", aba);
-        ABAS.forEach((a) => ($(`es-${a}`).hidden = a !== aba));
-        $("es-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "brutos";
+    const mostrarAba = M.abas("es", ABAS, "brutos", (nome) => {
+        aba = nome;
         render();
-    };
-    $("es-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ----- Montagem da distribuição de frequências a partir dos dados brutos -----
@@ -766,5 +756,5 @@
     if (!$("es-dados").value.trim()) $("es-dados").value = EXEMPLOS.ex1;
     montarTab();
     montarCV();
-    mostrarAba(aba);
+    mostrarAba();
 })();

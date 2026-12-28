@@ -22,24 +22,14 @@
         return f instanceof Frac ? f : null;
     };
     const nome = (id, def) => esc($(id).value.trim() || def);
-    const card = (rot, val, nota = "") => `<div class="res-card"><span>${rot}</span><strong>${val}${nota ? `<span class="calc-note">${nota}</span>` : ""}</strong></div>`;
+    const card = M.card;
 
     // ----- Abas -----
     const ABAS = ["proporcao", "simples", "composta", "divisao"];
-    let aba = M.store.get("r3:aba", "simples");
-    const mostrarAba = (n) => {
-        aba = ABAS.includes(n) ? n : "simples";
-        M.store.set("r3:aba", aba);
-        ABAS.forEach((a) => ($(`r3-${a}`).hidden = a !== aba));
-        $("r3-modo").querySelectorAll("button").forEach((b) => {
-            b.classList.toggle("active", b.dataset.modo === aba);
-            b.setAttribute("aria-selected", String(b.dataset.modo === aba));
-        });
+    let aba = "simples";
+    const mostrarAba = M.abas("r3", ABAS, "simples", (nome) => {
+        aba = nome;
         render();
-    };
-    $("r3-modo").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-modo]");
-        if (b) mostrarAba(b.dataset.modo);
     });
 
     // ==================== Simples ====================
@@ -414,5 +404,5 @@
         });
     }));
 
-    mostrarAba(aba);
+    mostrarAba();
 })();

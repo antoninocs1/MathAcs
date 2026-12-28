@@ -1,9 +1,8 @@
 // Tutorial de Metodologia Ágil: planejador da Sprint (previsão, capacidade e duração dos eventos)
 // e gerador de histórias de usuário. Os campos ficam no localStorage (MATHACS.persist).
-(() => {
+window.MATHACS.aoCarregar("tutorial-agil", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("ag-out")) return;
 
     // ---------- Planejador da Sprint ----------
     const CAMPOS = ["ag-backlog", "ag-vel", "ag-semanas", "ag-inicio", "ag-pessoas", "ag-ausencias", "ag-horas"];
@@ -166,4 +165,4 @@
     $("ah-limpar").addEventListener("click", () => podeTrocar() && preencher({}));
     $("ah-copiar").addEventListener("click", (ev) => M.copiar(textoHistoria(), ev.currentTarget));
     desenhar();
-})();
+});

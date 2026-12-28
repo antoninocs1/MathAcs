@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-transacoes, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Transações e Controle de Concorrência</h2>
+    <p class="lead">Como o banco mantém os dados certos quando muita gente grava ao mesmo tempo e quando a energia cai no meio do caminho. Inclui um <strong>analisador de escalonamentos</strong> com grafo de precedência, detecção de anomalias e simulação de bloqueios.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-transacoes" data-ir="tx-conceito">1. Transação</a>
+        <a href="#tutorial-transacoes" data-ir="tx-estados">2. Estados</a>
+        <a href="#tutorial-transacoes" data-ir="tx-log">3. Log e recuperação</a>
+        <a href="#tutorial-transacoes" data-ir="tx-problemas">4. Problemas</a>
+        <a href="#tutorial-transacoes" data-ir="tx-escalonamentos">5. Escalonamentos</a>
+        <a href="#tutorial-transacoes" data-ir="tx-serial">6. Serializabilidade</a>
+        <a href="#tutorial-transacoes" data-ir="tx-bloqueios">7. Bloqueios e 2PL</a>
+        <a href="#tutorial-transacoes" data-ir="tx-deadlock">8. Impasse</a>
+        <a href="#tutorial-transacoes" data-ir="tx-outras">9. Outras técnicas</a>
+        <a href="#tutorial-transacoes" data-ir="tx-isolamento">10. Níveis de isolamento</a>
+        <a href="#tutorial-transacoes" data-ir="tx-exercicios" class="tut-toc-destaque">✎ Exercícios resolvidos</a>
+        <a href="#tutorial-transacoes" data-ir="tx-lab" class="tut-toc-destaque">▶ Analisador</a>
+    </nav>
+
+    <article class="tut" id="tx-conceito">
+        <h3>1. O que é uma transação</h3>
+        <p>Uma transação é um conjunto de operações que valem como <strong>uma só</strong>: ou todas acontecem, ou nenhuma. O exemplo clássico é a transferência. Tirar R$ 100 de uma conta e a energia cair antes de pôr na outra faria o dinheiro sumir.</p>
+        <pre class="sql-code">START TRANSACTION;
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;
+COMMIT;      -- confirma as duas
+-- ou ROLLBACK, para desfazer as duas</pre>
+        <p>Na teoria, basta olhar para duas operações sobre um item X (uma linha, uma página ou uma tabela):</p>
+        <ul>
+            <li><strong>READ(X):</strong> traz X do disco para a memória, se ainda não estiver lá, e copia o valor para a transação.</li>
+            <li><strong>WRITE(X):</strong> altera X na memória. A gravação no disco pode vir depois: o sistema decide quando.</li>
+        </ul>
+        <h4>ACID</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Propriedade</th><th>Garante</th><th>Quem cuida</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><strong>A</strong>tomicidade</td><td>Tudo ou nada</td><td>Recuperação (UNDO)</td></tr>
+                <tr><td class="res"><strong>C</strong>onsistência</td><td>As regras do banco valem antes e depois</td><td>Restrições do banco e a própria aplicação</td></tr>
+                <tr><td class="res"><strong>I</strong>solamento</td><td>Uma transação não vê a outra pela metade</td><td>Controle de concorrência</td></tr>
+                <tr><td class="res"><strong>D</strong>urabilidade</td><td>O que foi confirmado sobrevive a uma queda</td><td>Log e REDO</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Boas práticas</h4>
+        <ul>
+            <li>Transações curtas: não espere o usuário clicar com uma transação aberta.</li>
+            <li>Trate o erro com <code>ROLLBACK</code> e tente de novo quando for impasse.</li>
+            <li>Acesse as tabelas sempre na mesma ordem.</li>
+            <li>Saiba se a conexão está em <em>autocommit</em>. No MySQL, cada comando isolado confirma sozinho, a não ser que se abra uma transação.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="tx-estados">
+        <h3>2. Estados de uma transação</h3>
+        <ol class="agil-fluxo">
+            <li><strong>Ativa</strong><span>Executando leituras e escritas</span></li>
+            <li><strong>Em efetivação</strong><span>Terminou a última operação, mas ainda pode falhar</span></li>
+            <li><strong>Efetivada</strong><span>COMMIT gravado no log</span></li>
+        </ol>
+        | De | Para | Quando |
+        | Ativa | Falha | Erro, impasse, violação de regra ou `ROLLBACK` |
+        | Em efetivação | Falha | Uma verificação final não passa, ou o log não pode ser gravado |
+        | Falha | Abortada | Tudo o que ela fez foi desfeito |
+        | Abortada | Ativa (de novo) | O programa reinicia a transação |
+        Uma transação efetivada não pode mais ser desfeita. Para voltar atrás, faz-se outra, **compensatória**: um estorno.
+        ### Tipos de falha
+        - **Da transação:** divisão por zero, saldo insuficiente, impasse.
+        - **Do sistema:** queda de energia ou travamento. Perde-se a memória; o disco permanece.
+        - **Do disco:** exige restaurar uma **cópia de segurança** e reaplicar o log. O log guardado no mesmo disco não ajuda.
+    </article>
+
+    <article class="tut" id="tx-log">
+        <h3>3. Log e recuperação</h3>
+        <p>O log registra cada alteração em sequência, num arquivo que só cresce:</p>
+        <pre class="sql-code">&lt;T1, início&gt;
+&lt;T1, conta1, 500, 400&gt;     item, valor antigo, valor novo
+&lt;T1, conta2, 200, 300&gt;
+&lt;T1, commit&gt;</pre>
+        <p><strong>Regra do log adiantado (WAL):</strong> o registro do log vai para o disco <strong>antes</strong> do dado alterado, e o <code>COMMIT</code> só é dado como certo depois que o log está no disco. Assim é possível:</p>
+        <ul>
+            <li><strong>UNDO:</strong> repor o valor antigo de quem não terminou.</li>
+            <li><strong>REDO:</strong> refazer com o valor novo o que foi confirmado e não chegou ao disco.</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Técnica</th><th>Quando grava no banco</th><th>Na recuperação</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Modificação adiada</td><td>Só depois do <code>COMMIT</code></td><td>Só REDO</td></tr>
+                <tr><td class="res">Modificação imediata</td><td>A qualquer momento, mesmo antes do <code>COMMIT</code></td><td>UNDO e REDO</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Checkpoint</h4>
+        <p>De tempos em tempos, o sistema grava no disco as páginas alteradas e anota no log quem estava ativo. Na volta de uma queda, não é preciso reler o log inteiro.</p>
+        <pre class="sql-code">&lt;T1, início&gt;  &lt;T1, X, 10, 20&gt;  &lt;T1, commit&gt;
+&lt;T2, início&gt;  &lt;T2, Y, 5, 7&gt;
+&lt;checkpoint, ativas: T2&gt;
+&lt;T2, commit&gt;
+&lt;T3, início&gt;  &lt;T3, Z, 1, 2&gt;
+*** queda ***</pre>
+        <details><summary>O que acontece com T1, T2 e T3?</summary>
+            <div class="mat-wrap"><table class="prob-table">
+                <thead><tr><th>Transação</th><th>Ação</th><th>Motivo</th></tr></thead>
+                <tbody>
+                    <tr><td class="res">T1</td><td>Nada</td><td>Confirmou antes do checkpoint: já está no disco</td></tr>
+                    <tr><td class="res">T2</td><td>REDO</td><td>Estava ativa no checkpoint, mas confirmou antes da queda</td></tr>
+                    <tr><td class="res">T3</td><td>UNDO</td><td>Não confirmou</td></tr>
+                </tbody>
+            </table></div>
+            <p>Estar ativa no checkpoint <strong>não</strong> significa ser desfeita. O que decide é ter ou não o <code>commit</code> no log.</p>
+        </details>
+    </article>
+
+    <article class="tut" id="tx-problemas">
+        <h3>4. Problemas da concorrência</h3>
+        <p>Executar uma transação de cada vez seria seguro, mas lento: enquanto uma espera o disco, outra poderia trabalhar. Intercalar sem controle traz estes problemas.</p>
+        <p><strong>Notação:</strong> R1(X) é a transação 1 lendo X; W1(X), escrevendo; C1, confirmando; A1, abortando.</p>
+        <h4>Atualização perdida</h4>
+        <p>X vale 100. T1 quer somar 50 e T2, tirar 30. O certo é 120, mas o resultado é 70:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tempo</th><th>T1</th><th>T2</th><th>X</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1</td><td>R1(X) lê 100</td><td></td><td>100</td></tr>
+                <tr><td class="res">2</td><td></td><td>R2(X) lê 100</td><td>100</td></tr>
+                <tr><td class="res">3</td><td>W1(X) grava 150</td><td></td><td>150</td></tr>
+                <tr><td class="res">4</td><td></td><td>W2(X) grava 70</td><td><strong>70</strong></td></tr>
+            </tbody>
+        </table></div>
+        <p class="tx-ex" data-escala="R1(X) R2(X) W1(X) W2(X) C1 C2"><code>R1(X) R2(X) W1(X) W2(X) C1 C2</code></p>
+        <h4>Leitura suja</h4>
+        <p>T2 usa um valor que T1 escreveu e depois desfez:</p>
+        <p class="tx-ex" data-escala="R1(X) W1(X) R2(X) W2(X) C2 A1"><code>R1(X) W1(X) R2(X) W2(X) C2 A1</code></p>
+        <h4>Leitura não repetível</h4>
+        <p>T1 lê X duas vezes e encontra valores diferentes, porque T2 alterou no meio:</p>
+        <p class="tx-ex" data-escala="R1(X) R2(X) W2(X) C2 R1(X) C1"><code>R1(X) R2(X) W2(X) C2 R1(X) C1</code></p>
+        <h4>Leitura fantasma</h4>
+        <p>T1 repete uma consulta <strong>por condição</strong>, como "pedidos de hoje", e aparece uma linha nova, inserida por T2. Bloquear as linhas lidas não resolve, porque a linha nova ainda não existia.</p>
+        <details><summary>Como evitar a atualização perdida em SQL</summary>
+            <p>Prefira calcular <strong>no próprio UPDATE</strong>, em vez de ler na aplicação, somar e gravar:</p>
+        <pre class="sql-code">UPDATE conta SET saldo = saldo - 30 WHERE id = 1 AND saldo &gt;= 30;</pre>
+            <p>Se precisar ler antes, bloqueie a linha com <code>SELECT … FOR UPDATE</code> ou use uma coluna de versão: <code>UPDATE … SET versao = 8 WHERE id = 1 AND versao = 7</code>. Zero linhas alteradas significa que alguém passou na frente.</p>
+        </details>
+    </article>
+
+    <article class="tut" id="tx-escalonamentos">
+        <h3>5. Escalonamentos e recuperação</h3>
+        <p>Um <strong>escalonamento</strong> é a ordem em que as operações de várias transações acontecem. Dentro de cada transação, a ordem original é mantida. É <strong>serial</strong> quando uma só começa depois que a outra termina.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Classe</th><th>Exige</th><th>Evita</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Recuperável</td><td>T2 só confirma depois de T1, se leu algo de T1</td><td>Ter de desfazer o que já foi confirmado</td></tr>
+                <tr><td class="res">Sem aborto em cascata</td><td>Só ler o que já foi confirmado</td><td>Um aborto arrastar outros</td></tr>
+                <tr><td class="res">Estrito</td><td>Só ler <strong>ou sobrescrever</strong> o que já foi confirmado</td><td>UNDO errado ao repor o valor antigo</td></tr>
+            </tbody>
+        </table></div>
+        <p>Cada classe contém a seguinte: todo estrito é sem cascata, e todo sem cascata é recuperável.</p>
+        <p>Não estrito, mas sem cascata: ninguém lê dado sujo, mas T2 sobrescreve o valor de T1 antes da confirmação.</p>
+        <p class="tx-ex" data-escala="W1(X) W2(X) C1 C2"><code>W1(X) W2(X) C1 C2</code></p>
+    </article>
+
+    <article class="tut" id="tx-serial">
+        <h3>6. Serializabilidade</h3>
+        <p>Um escalonamento intercalado é aceito como correto se tiver o mesmo efeito de <strong>algum</strong> serial. O teste mais usado é o de <strong>conflito</strong>.</p>
+        <p>Duas operações estão em conflito quando são de transações <strong>diferentes</strong>, usam o <strong>mesmo item</strong> e <strong>pelo menos uma escreve</strong>: R-W, W-R e W-W. Trocar a ordem delas pode mudar o resultado.</p>
+        <h4>Grafo de precedência</h4>
+        <ol>
+            <li>Um nó para cada transação confirmada.</li>
+            <li>Uma seta Ti → Tj quando uma operação de Ti vem antes de outra de Tj em conflito com ela.</li>
+            <li><strong>Sem ciclo:</strong> é serializável em conflito, e a ordem das setas dá a ordem serial. <strong>Com ciclo:</strong> não é.</li>
+        </ol>
+        <p>Serializável, equivalente a T1 e depois T2:</p>
+        <p class="tx-ex" data-escala="R1(X) W1(X) R2(X) W2(X) R1(Y) W1(Y) C1 R2(Y) W2(Y) C2"><code>R1(X) W1(X) R2(X) W2(X) R1(Y) W1(Y) C1 R2(Y) W2(Y) C2</code></p>
+        <p><strong>Serializável não quer dizer recuperável.</strong> O teste do grafo não olha os <code>COMMIT</code>. O exemplo abaixo tem o grafo sem ciclo, mas T2 confirma antes de T3, de quem leu Z:</p>
+        <p class="tx-ex" data-escala="R1(X) W2(X) R3(Y) W1(Y) W3(Z) R2(Z) C1 C2 C3"><code>R1(X) W2(X) R3(Y) W1(Y) W3(Z) R2(Z) C1 C2 C3</code></p>
+        <p>O SGBD não monta esse grafo a cada comando. Ele adota um <strong>protocolo</strong> que só deixa passar escalonamentos corretos, como os dos próximos capítulos.</p>
+    </article>
+
+    <article class="tut" id="tx-bloqueios">
+        <h3>7. Bloqueios e 2PL</h3>
+        <p>Antes de usar um item, a transação pede um bloqueio ao gerente de bloqueios, que mantém em memória uma tabela com os donos e a fila de espera de cada item.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pedido ↓ / Já existe →</th><th>Nenhum</th><th>S (outra transação)</th><th>X (outra transação)</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><strong>S</strong>, compartilhado, para ler</td><td>Concede</td><td>Concede</td><td>Espera</td></tr>
+                <tr><td class="res"><strong>X</strong>, exclusivo, para escrever</td><td>Concede</td><td>Espera</td><td>Espera</td></tr>
+            </tbody>
+        </table></div>
+        <p>Quem já tem S e quer escrever pede a <strong>promoção</strong> para X. Ela só é concedida se ninguém mais tiver S naquele item.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Passo</th><th>Operação</th><th>Resultado</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1</td><td>T1 pede S em D</td><td>Concedido</td></tr>
+                <tr><td class="res">2</td><td>T2 pede S em D</td><td>Concedido: dois leitores</td></tr>
+                <tr><td class="res">3</td><td>T3 pede X em D</td><td>Espera por T1 e T2</td></tr>
+                <tr><td class="res">4</td><td>T1 libera D</td><td>T3 <strong>continua</strong> esperando: T2 ainda tem S</td></tr>
+                <tr><td class="res">5</td><td>T2 libera D</td><td>T3 recebe X</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Bloqueio em duas fases (2PL)</h4>
+        <p>Bloquear não basta: é preciso saber quando soltar. No 2PL, a transação tem uma fase de <strong>crescimento</strong>, em que só obtém bloqueios, e uma de <strong>encolhimento</strong>, em que só libera. Isso garante a serializabilidade, mas não evita impasses.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Variante</th><th>Libera</th><th>Garante também</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Básico</td><td>Depois de obter o último</td><td></td></tr>
+                <tr><td class="res">Estrito</td><td>Os X, só no fim da transação</td><td>Escalonamentos estritos</td></tr>
+                <tr><td class="res">Rigoroso</td><td>Todos, só no fim</td><td>O mesmo, com implementação mais simples</td></tr>
+                <tr><td class="res">Conservador</td><td>Obtém todos <strong>antes</strong> de começar</td><td>Ausência de impasse</td></tr>
+            </tbody>
+        </table></div>
+        <p>Na prática e no analisador desta página, S e X são mantidos até o fim, como no rigoroso, que também é estrito.</p>
+        <h4>Granularidade</h4>
+        <p>Pode-se bloquear a linha, a página ou a tabela. Bloqueio fino permite mais gente trabalhando; bloqueio grosso custa menos para administrar.</p>
+    </article>
+
+    <article class="tut" id="tx-deadlock">
+        <h3>8. Impasse (deadlock)</h3>
+        <p>Duas transações esperam uma pela outra, e nenhuma anda:</p>
+        <pre class="sql-code">-- Sessão 1                                       -- Sessão 2
+START TRANSACTION;                                START TRANSACTION;
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+                                                  UPDATE conta SET saldo = saldo - 50 WHERE id = 2;
+UPDATE conta SET saldo = saldo + 100 WHERE id = 2;  -- espera
+                                                  UPDATE conta SET saldo = saldo + 50 WHERE id = 1;  -- impasse</pre>
+        <p class="tx-ex" data-escala="R1(X) R2(Y) W1(Y) W2(X) C1 C2"><code>R1(X) R2(Y) W1(Y) W2(X) C1 C2</code></p>
+        <p>O SGBD mantém um <strong>grafo de espera</strong>: Ti → Tj quando Ti espera por Tj. Um ciclo é um impasse. Ele escolhe uma <strong>vítima</strong>, desfaz o que ela fez e devolve um erro. A aplicação deve <strong>repetir</strong> a transação.</p>
+        <h4>Prevenção por idade</h4>
+        <p>Cada transação recebe uma marca de tempo ao começar, e a menor é a mais antiga. Quando Ti pede algo que está com Tj:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Esquema</th><th>Ti é mais antiga</th><th>Ti é mais nova</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Wait-die (espera ou morre)</td><td>Ti espera</td><td>Ti aborta</td></tr>
+                <tr><td class="res">Wound-wait (fere ou espera)</td><td>Tj aborta</td><td>Ti espera</td></tr>
+            </tbody>
+        </table></div>
+        <p>Nos dois, só há espera num sentido da idade, então não se forma ciclo, e quem aborta é sempre a mais nova. Ao recomeçar, ela <strong>mantém a marca original</strong>: envelhece e uma hora passa.</p>
+        <p>Outra opção é o <strong>tempo limite</strong>: quem espera demais aborta. É simples, mas às vezes aborta quem não estava em impasse.</p>
+        <p><strong>Na aplicação:</strong> transações curtas, índices adequados (sem eles, um <code>UPDATE</code> pode bloquear muito mais linhas) e a mesma ordem de acesso. Na transferência, atualize sempre primeiro a conta de menor número.</p>
+    </article>
+
+    <article class="tut" id="tx-outras">
+        <h3>9. Timestamp, otimista e MVCC</h3>
+        <h4>Ordenação por marca de tempo</h4>
+        <p>Sem bloqueios. Cada item guarda a marca da última transação que o leu e da última que o escreveu. Se uma transação antiga chega tarde, querendo ler o que uma mais nova já escreveu ou escrever o que uma mais nova já leu, ela aborta e recomeça com uma marca <strong>nova</strong>. Não há impasse, mas pode haver muitos recomeços.</p>
+        <h4>Validação (otimista)</h4>
+        <ol>
+            <li><strong>Leitura:</strong> trabalha em cópias privadas.</li>
+            <li><strong>Validação:</strong> confere se alguém confirmou algo que entra em conflito.</li>
+            <li><strong>Escrita:</strong> aplica as mudanças, ou descarta tudo e recomeça.</li>
+        </ol>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Pessimista (bloqueios)</th><th>Otimista (validação)</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Supõe que o conflito é</td><td>Provável</td><td>Raro</td></tr>
+                <tr><td class="res">Custo</td><td>Espera e impasse</td><td>Trabalho jogado fora ao falhar</td></tr>
+                <tr><td class="res">Bom para</td><td>Muita escrita nos mesmos dados</td><td>Muita leitura, pouco conflito</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Várias versões (MVCC)</h4>
+        <p>Cada escrita cria uma <strong>nova versão</strong> da linha. Quem lê recebe uma versão confirmada e coerente com o seu momento. Resultado: <strong>leitura não bloqueia escrita, nem escrita bloqueia leitura</strong>. Dois que escrevem na mesma linha ainda disputam. PostgreSQL, Oracle e MySQL (InnoDB) usam MVCC; no SQL Server, é opcional. O custo é guardar e limpar as versões antigas.</p>
+    </article>
+
+    <article class="tut" id="tx-isolamento">
+        <h3>10. Níveis de isolamento em SQL</h3>
+        <p>Isolamento total custa desempenho. O padrão SQL define quatro níveis e diz o que cada um <strong>pode</strong> deixar passar:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nível</th><th>Leitura suja</th><th>Não repetível</th><th>Fantasma</th></tr></thead>
+            <tbody>
+                <tr><td class="res">READ UNCOMMITTED</td><td>Possível</td><td>Possível</td><td>Possível</td></tr>
+                <tr><td class="res">READ COMMITTED</td><td>Não</td><td>Possível</td><td>Possível</td></tr>
+                <tr><td class="res">REPEATABLE READ</td><td>Não</td><td>Não</td><td>Possível</td></tr>
+                <tr><td class="res">SERIALIZABLE</td><td>Não</td><td>Não</td><td>Não</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="sql-code">-- MySQL: vale para a próxima transação da sessão
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+SELECT saldo FROM conta WHERE id = 1;
+UPDATE conta SET saldo = saldo - 100 WHERE id = 1;
+COMMIT;</pre>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Banco</th><th>Nível padrão</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Padrão SQL</td><td>SERIALIZABLE</td></tr>
+                <tr><td class="res">MySQL (InnoDB)</td><td>REPEATABLE READ</td></tr>
+                <tr><td class="res">PostgreSQL, Oracle e SQL Server</td><td>READ COMMITTED</td></tr>
+            </tbody>
+        </table></div>
+        <ul>
+            <li>O modo de acesso é <code>READ ONLY</code> ou <code>READ WRITE</code>. Não existe "somente escrita".</li>
+            <li>Os nomes são iguais, mas o comportamento varia. O PostgreSQL trata READ UNCOMMITTED como READ COMMITTED e, em REPEATABLE READ, também não deixa passar fantasmas.</li>
+            <li>Em SERIALIZABLE, prepare o programa para repetir a transação quando o banco recusar.</li>
+        </ul>
+        <details><summary>Tratar o erro num programa com SQL embutido</summary>
+            <p>O padrão antigo usa <code>SQLCODE</code>: <strong>0</strong> é sucesso, <strong>negativo</strong> é erro e <strong>100</strong> é "nenhuma linha". Desfazer quando <code>SQLCODE &lt;= 0</code> é um engano comum, porque desfaz também o que deu certo. O teste correto é <code>&lt; 0</code>. E limite as tentativas: um "tente de novo" sem limite pode nunca acabar.</p>
+        </details>
+    </article>
+
+    <article class="tut" id="tx-exercicios">
+        <h3>✎ Exercícios resolvidos</h3>
+        <p>Resolva no papel e confira no analisador.</p>
+        <details><summary>1. S1 = R1(A) R2(B) W1(A) R2(A) W2(B) C1 C2 é serializável? É recuperável?</summary>
+            <p>Conflito: W1(A) antes de R2(A), então T1 → T2. Não há ciclo: é serializável, equivalente a T1, T2. T2 leu A de T1 e confirmou depois: é recuperável. Mas leu antes de C1, portanto pode haver aborto em cascata.</p>
+            <p class="tx-ex" data-escala="R1(A) R2(B) W1(A) R2(A) W2(B) C1 C2"><code>R1(A) R2(B) W1(A) R2(A) W2(B) C1 C2</code></p>
+        </details>
+        <details><summary>2. S2 = R1(X) W2(X) W1(X) C1 C2 é serializável?</summary>
+            <p>R1(X) antes de W2(X) dá T1 → T2. W2(X) antes de W1(X) dá T2 → T1. Há ciclo: não é serializável em conflito. A atualização de T2 se perde.</p>
+            <p class="tx-ex" data-escala="R1(X) W2(X) W1(X) C1 C2"><code>R1(X) W2(X) W1(X) C1 C2</code></p>
+        </details>
+        <details><summary>3. Quantas ordens seriais existem para quatro transações?</summary>
+            <p>4! = 24. Um escalonamento serializável precisa equivaler a pelo menos uma.</p>
+        </details>
+        <details><summary>4. T5 (mais antiga) pede um item que está com T9. O que acontece em cada esquema?</summary>
+            <p>Em wait-die, T5 espera, porque é mais antiga. Em wound-wait, T5 "fere" T9: T9 aborta e T5 segue. Se fosse T9 pedindo um item de T5: em wait-die, T9 aborta; em wound-wait, T9 espera.</p>
+        </details>
+        <details><summary>5. Qual nível de isolamento usar num relatório longo que precisa de números coerentes entre si?</summary>
+            <p>Com MVCC, REPEATABLE READ e <code>READ ONLY</code>: todas as consultas enxergam o mesmo momento do banco, sem bloquear quem grava. Em READ COMMITTED, cada consulta veria um momento diferente, e os totais poderiam não fechar.</p>
+        </details>
+    </article>
+
+    <article class="tut" id="tx-lab">
+        <h3>▶ Analisador de escalonamentos</h3>
+        <p>Escreva as operações na ordem em que acontecem: <code>R1(X)</code> leitura, <code>W1(X)</code> escrita, <code>C1</code> confirmação, <code>A1</code> aborto.</p>
+        <div class="red-acoes" id="tx-exemplos"></div>
+        <label class="sql-rotulo" for="tx-texto">Escalonamento</label>
+        <textarea id="tx-texto" class="sql-area sql-editor" rows="2" spellcheck="false" autocomplete="off">R1(X) R2(X) W1(X) W2(X) C1 C2</textarea>
+        <div class="red-acoes"><button type="button" class="btn-primary" id="tx-rodar">▶ Analisar</button></div>
+        <div id="tx-out" class="sql-saida-livre" aria-live="polite"></div>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> BERNSTEIN, P.; HADZILACOS, V.; GOODMAN, N. <em>Concurrency Control and Recovery in Database Systems</em>. Addison-Wesley, 1987. GRAY, J.; REUTER, A. <em>Transaction Processing</em>. Morgan Kaufmann, 1992. ELMASRI, R.; NAVATHE, S. <em>Sistemas de Banco de Dados</em>. Pearson, 2018. MySQL 8.4 Reference Manual, <em>InnoDB Locking and Transaction Model</em>. PostgreSQL Documentation, <em>Concurrency Control</em>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>
