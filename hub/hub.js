@@ -35,9 +35,9 @@
         { id: "eletricidade", title: "Eletricidade (básica)", page: "Eletricidade básica", icon: "raio", color: "#84cc16",
             desc: "Lei de Ohm e potência, associação de resistores e capacitores, código de cores, consumo em kWh e custo na conta de luz." },
         { id: "bases", title: "Bases numéricas", icon: "binario", color: "#22c55e",
-            desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2 e operações bit a bit." },
+            desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2, operações bit a bit e ponto flutuante." },
         { id: "logica", title: "Lógica (proposicional)", page: "Lógica proposicional", icon: "logica", color: "#0ea5e9",
-            desc: "Tabela-verdade, tautologia e contradição, negação (De Morgan), equivalências e validade de argumentos." },
+            desc: "Tabela-verdade, valor lógico passo a passo, equivalências, argumentos, circuitos e portas lógicas e quantificadores." },
         { id: "conversoes", title: "Conversões (de unidades)", icon: "regua", color: "#ef4444",
             desc: "Temperatura (°C, °F, K, °Ra, °Ré), comprimento, área, volume, massa, tempo, velocidade, pressão, energia e mais." },
     ];
@@ -51,6 +51,14 @@
         "tutorial-regra3": { el: $("page-tutorial-regra3"), title: "Tutorial de Razão, Proporção e Regra de Três" },
         "tutorial-logica": { el: $("page-tutorial-logica"), title: "Tutorial de Lógica" },
         "tutorial-redacao": { el: $("page-tutorial-redacao"), title: "Tutorial de Redação" },
+        "tutorial-agil": { el: $("page-tutorial-agil"), title: "Tutorial de Metodologia Ágil" },
+        "tutorial-banco": { el: $("page-tutorial-banco"), title: "Tutorial de Banco de Dados e SQL" },
+        "tutorial-modelagem": { el: $("page-tutorial-modelagem"), title: "Tutorial de Modelagem de Dados e Normalização" },
+        "tutorial-algebra": { el: $("page-tutorial-algebra"), title: "Tutorial de Álgebra Relacional e Processamento de Consultas" },
+        "tutorial-transacoes": { el: $("page-tutorial-transacoes"), title: "Tutorial de Transações e Controle de Concorrência" },
+        "tutorial-casos": { el: $("page-tutorial-casos"), title: "Estudos de Caso em SQL" },
+        "tutorial-arquitetura": { el: $("page-tutorial-arquitetura"), title: "Tutorial de Arquitetura de Computadores" },
+        "tutorial-api": { el: $("page-tutorial-api"), title: "Tutorial de API REST com Kotlin e Spring Boot" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
         apoie: { el: $("page-apoie"), title: "Nos apoie" },
     };
@@ -58,7 +66,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.007";
+    const APP_VERSION = "1.008";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -153,7 +161,15 @@
         const link = event.target.closest("[data-ir]");
         if (!link) return;
         event.preventDefault();
-        $(link.dataset.ir)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const alvo = $(link.dataset.ir);
+        const href = link.getAttribute("href");
+        // Alvo em outra página (escondida): abre a página e depois rola até a seção.
+        if (alvo?.closest("[hidden]") && href?.startsWith("#")) {
+            location.hash = href;
+            setTimeout(() => alvo.scrollIntoView({ block: "start" }), 80);
+            return;
+        }
+        alvo?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     // ---------- Menu lateral ----------
@@ -330,10 +346,13 @@
 
     const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isAndroid = /android/i.test(navigator.userAgent);
+    const appUrl = location.origin + location.pathname;
     const isStandalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
     const syncInstall = () => {
-        const hide = isStandalone();
+        // Aberto como arquivo (file:) o navegador não instala: o botão não aparece.
+        const hide = isStandalone() || location.protocol === "file:";
         installBtns.forEach((btn) => (btn.hidden = hide));
         installBox.hidden = hide;
     };
@@ -343,13 +362,34 @@
             ? `<li>Toque no botão <strong>Compartilhar</strong> <span aria-hidden="true">⎋</span> do Safari.</li>
                <li>Escolha <strong>Adicionar à Tela de Início</strong>.</li>
                <li>Confirme em <strong>Adicionar</strong>.</li>`
+            : isAndroid
+            ? `<li>Toque em <strong>Abrir no Chrome</strong>, aqui embaixo.</li>
+               <li>No Chrome, toque de novo em <strong>Instalar</strong> (a setinha no topo) ou no menu <strong>⋮</strong> → <strong>Adicionar à tela inicial</strong>.</li>
+               <li>Confirme em <strong>Instalar</strong>.</li>`
             : `<li>Abra o menu do navegador (<strong>⋮</strong> ou <strong>…</strong>).</li>
                <li>Escolha <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
                <li>Confirme a instalação.</li>`;
-        $("install-note").textContent = isIos ? "" : "Se a opção não aparecer, use o Chrome, Edge ou Samsung Internet com o site aberto em HTTPS.";
+        $("install-note").textContent = isIos ? "" : isAndroid
+            ? "Se há um ✕ no canto de cima, o MathAcs está aberto dentro de outro app (WhatsApp, por exemplo), e ali o Android não deixa instalar. Se o botão não funcionar, copie o link e cole no Chrome."
+            : "Se a opção não aparecer, use o Chrome, Edge ou Samsung Internet com o site aberto em HTTPS.";
+        // Android: abre este mesmo endereço no Chrome, saindo da janela de dentro de outro app.
+        const chrome = $("install-chrome");
+        chrome.hidden = $("install-copy").hidden = !isAndroid;
+        $("install-copy").textContent = "Copiar o link";
+        $("install-ok").className = isAndroid ? "btn-ghost" : "btn-primary";
+        if (isAndroid) chrome.href = `intent://${appUrl.replace(/^https?:\/\//, "")}#Intent;scheme=${location.protocol.slice(0, -1)};package=com.android.chrome;end`;
         installModal.hidden = false;
-        $("install-ok").focus();
+        (isAndroid ? chrome : $("install-ok")).focus();
     };
+    $("install-copy").addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(appUrl);
+            $("install-copy").textContent = "Link copiado";
+        } catch {
+            // Alguns apps bloqueiam a cópia: mostra o endereço para copiar à mão.
+            $("install-note").textContent = `Não foi possível copiar. O endereço é: ${appUrl}`;
+        }
+    });
     const closeInstallSteps = () => (installModal.hidden = true);
     $("install-ok").addEventListener("click", closeInstallSteps);
     installModal.addEventListener("click", (event) => event.target === installModal && closeInstallSteps());
@@ -381,17 +421,41 @@
     syncInstall();
 
     // ---------- Contador de acessos (Abacus, sem cadastro) ----------
+    // Só no site publicado: abrir no computador não conta visita.
+    const isPublished = location.protocol !== "file:" && !["localhost", "127.0.0.1"].includes(location.hostname);
     const countVisit = async () => {
-        if (location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1") return;
+        if (!isPublished) return;
         try {
             const res = await fetch("https://abacus.jasoncameron.dev/hit/mathacs-app/visits", { cache: "no-store" });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const count = Number((await res.json()).value) || 1;
             $("visit-count-label").textContent = count === 1 ? "1 acesso registrado" : `${count.toLocaleString("pt-BR")} acessos registrados`;
             $("visit-counter").hidden = false;
+            $("visitas").hidden = false;
         } catch (err) {
             console.warn("[MathAcs] Contador de acessos indisponível:", err.message);
         }
+    };
+
+    // ---------- Flag Counter (visitantes por país) ----------
+    // Servidor e código do contador do MathAcs, criado em flagcounter.com. Estão no endereço
+    // que o site fornece: https://s05.flagcounter.com/more/AbCd/ -> "s05/AbCd".
+    // Não repita o do EvangLar (s05/2GiF): os visitantes dos dois sites se misturariam.
+    // Vazio, o quadro não aparece.
+    const FLAG_COUNTER = "";
+    const flagCounter = () => {
+        if (!FLAG_COUNTER || !isPublished) return;
+        const [server, code] = FLAG_COUNTER.split("/");
+        const base = `https://${server}.flagcounter.com`;
+        const box = $("flag-counter");
+        const img = box.querySelector("img");
+        box.querySelectorAll("a").forEach((a) => (a.href = `${base}/more/${code}/`));
+        // Só aparece quando a imagem chega (sem internet, continua oculto).
+        img.addEventListener("load", () => {
+            box.hidden = false;
+            $("visitas").hidden = false;
+        }, { once: true });
+        img.src = `${base}/count2/${code}/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/`;
     };
 
     // ---------- Letreiro (lembrança do n7 em Delphi) ----------
@@ -409,4 +473,5 @@
     // As ferramentas carregam depois deste arquivo: abre a página quando todas estiverem prontas.
     window.addEventListener("DOMContentLoaded", route);
     countVisit();
+    flagCounter();
 })();

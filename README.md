@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.007**
+**Versão 1.008**
 
 ## Ferramentas
 
@@ -23,11 +23,13 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Probabilidade | Normal (P(X < a), > a, entre, inversa, intervalo central) com a área no gráfico, garantia e lucro esperado, binomial, Poisson e análise combinatória exata (BigInt) |
 | Matemática financeira | Juros simples e compostos (qualquer incógnita), taxas equivalente/proporcional/nominal/real, descontos, prestações (PMT, PV, FV, n, taxa), Price e SAC, VPL, TIR e payback |
 | Eletricidade básica | Lei de Ohm e potência (com duas grandezas calcula as outras), associação de resistores e capacitores com divisor de tensão, código de cores (nos dois sentidos), consumo em kWh e custo, múltiplos e submúltiplos |
-| Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo e operações bit a bit |
-| Lógica proposicional | Tabela-verdade com colunas intermediárias, tautologia/contradição/contingência, negação por De Morgan, contrapositiva, forma normal disjuntiva, equivalência entre duas proposições e validade de argumentos (premissas ⊢ conclusão) |
+| Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo, operações bit a bit e aritmética de ponto flutuante F(β, t, m, M): normalização, arredondamento/truncamento, overflow/underflow, erros absoluto e relativo e palavra de bits do modelo hipotético (nos dois sentidos) |
+| Lógica proposicional | Tabela-verdade com colunas intermediárias, tautologia/contradição/contingência, negação por De Morgan, contrapositiva, forma normal disjuntiva e simplificada, valor lógico passo a passo, equivalência e implicação entre duas proposições, validade de argumentos (premissas ⊢ conclusão, com o método do fluxograma), circuitos com interruptores e portas lógicas (NOT, AND, OR, NAND, NOR, XOR; soma de produtos e simplificação por Quine-McCluskey, a partir de expressão ou tabela) e quantificadores ∀, ∃, ∃! em universo finito (conjunto-verdade, contraexemplo e negação) |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
-Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Sobre**, **Nos apoie** (PIX)
+Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Tutorial de Metodologia Ágil** com Scrum (valores, papéis, fases, artefatos, cerimônias, histórias, Planning Poker e métricas, com planejador de Sprint e gerador de histórias), **Tutorial de Banco de Dados e SQL** (modelo relacional, normalização, álgebra relacional, DDL, DML, consultas, junções, subconsultas, visões, permissões, gatilhos e procedimentos, com exercícios corrigidos e laboratório SQL offline), **Sobre**, **Nos apoie** (PIX)
+
+Trilha de computação: **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
 e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
@@ -61,6 +63,13 @@ Os ícones PNG do PWA são gerados por `npm run icones` (Python com Pillow), com
 Todos os caminhos são relativos: ative em *Settings → Pages → Deploy from a branch → main / (root)*
 e o app fica em `https://antoninocs1.github.io/MathAcs/`.
 
+## Visitantes (Flag Counter)
+
+O cartão **Visitantes** da tela inicial junta o contador de acessos e o quadro de visitantes por país. Os dois só
+aparecem e só contam no site publicado. Para ligar o quadro, crie um contador em [flagcounter.com](https://flagcounter.com/)
+e ponha o servidor e o código dele em `FLAG_COUNTER`, no `hub/hub.js`
+(`https://s05.flagcounter.com/more/AbCd/` vira `"s05/AbCd"`). Vazio, o quadro não aparece.
+
 ## Estrutura
 
 ```
@@ -82,8 +91,18 @@ hub/probabilidade.js   # normal, garantia, binomial, Poisson e combinatória
 hub/financeira.js      # matemática financeira
 hub/eletricidade.js    # eletricidade básica
 hub/redacao.js         # esquema-resumo interativo do tutorial de redação
+hub/agil.js            # planejador de Sprint e gerador de histórias do tutorial de metodologia ágil
+hub/sqlmini.js         # mini-interpretador SQL em memória e banco de exemplo
+hub/banco.js           # exemplos executáveis, exercícios corrigidos e laboratório do tutorial de banco de dados
+hub/casos.js           # sete bancos, exercícios e scripts MySQL dos estudos de caso
+hub/algebra.js         # calculadora de álgebra relacional com passo a passo
+hub/modelagem.js       # analisador de dependências funcionais e formas normais
+hub/transacoes.js      # analisador de escalonamentos e simulação de bloqueios
+hub/arquitetura.js     # portas lógicas interativas e simulador de CPU
+hub/tutoriais.js       # cores de código e botão de copiar dos tutoriais
 hub/bases.js           # bases numéricas e bits
-hub/logica.js          # lógica proposicional (tabela-verdade, equivalência, argumentos)
+hub/logica.js          # lógica proposicional (tabela-verdade, valoração, equivalência, argumentos, circuitos, quantificadores)
+hub/pontoflutuante.js  # aritmética de ponto flutuante F(β, t, m, M) e erros de arredondamento
 hub/conversoes.js      # conversões de unidades
 assets/                # logo, ícones do PWA e logos dos outros apps
 scripts/               # bump-version.js e gen-icons.py
