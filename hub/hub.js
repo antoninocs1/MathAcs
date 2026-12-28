@@ -71,7 +71,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.012";
+    const APP_VERSION = "1.013";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -302,24 +302,22 @@
         feedback.classList.add("show");
     });
 
-    // ---------- Limpar cookies/cache e carregar a versão atual ----------
+    // ---------- Limpar o cache e carregar a versão atual ----------
+    // Só o que é do MathAcs: PCF, DinoGames, MathAcs, SSena e EvangLar ficam no mesmo endereço e dividem caches e cookies.
     const clearCacheAndReload = async () => {
-        if (!confirm("Limpar cookies/cache deste navegador e recarregar a versão atual?\n(Os campos preenchidos continuam salvos.)")) return;
+        if (!confirm("Limpar o cache do MathAcs e recarregar a versão atual?\n(Os campos preenchidos continuam salvos.)")) return;
         try {
-            document.cookie.split(";").forEach((cookie) => {
-                const name = cookie.split("=")[0].trim();
-                if (name) document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
-            });
             if (window.caches) {
                 const keys = await caches.keys();
-                await Promise.all(keys.map((key) => caches.delete(key)));
+                await Promise.all(keys.filter((key) => key.startsWith("mathacs-")).map((key) => caches.delete(key)));
             }
             if ("serviceWorker" in navigator) {
                 const regs = await navigator.serviceWorker.getRegistrations();
-                await Promise.all(regs.map((reg) => reg.unregister()));
+                const escopo = new URL("./", location.href).href;
+                await Promise.all(regs.filter((reg) => reg.scope === escopo).map((reg) => reg.unregister()));
             }
         } catch (err) {
-            console.warn("[MathAcs] Falha ao limpar cache/cookies:", err);
+            console.warn("[MathAcs] Falha ao limpar o cache:", err);
         } finally {
             const url = new URL(window.location.href);
             url.searchParams.set("refresh", Date.now().toString());

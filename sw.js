@@ -1,6 +1,6 @@
 // Service worker do MathAcs: deixa o app disponível offline e permite instalar como app.
 // "npm run versao" aumenta VERSION para que os usuários recebam a atualização.
-const VERSION = "1.012";
+const VERSION = "1.013";
 const CACHE_VERSION = `mathacs-v${VERSION}`;
 
 const APP_FILES = [
@@ -97,10 +97,11 @@ self.addEventListener("install", (event) => {
     );
 });
 
+// Apaga só as versões antigas do MathAcs: os outros apps do mesmo endereço dividem este armazenamento.
 self.addEventListener("activate", (event) => {
     event.waitUntil(
         caches.keys()
-            .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))))
+            .then((keys) => Promise.all(keys.filter((key) => key.startsWith("mathacs-") && key !== CACHE_VERSION).map((key) => caches.delete(key))))
             .then(() => self.clients.claim())
     );
 });
