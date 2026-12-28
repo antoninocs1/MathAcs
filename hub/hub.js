@@ -66,7 +66,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.008";
+    const APP_VERSION = "1.009";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -439,23 +439,23 @@
 
     // ---------- Flag Counter (visitantes por país) ----------
     // Servidor e código do contador do MathAcs, criado em flagcounter.com. Estão no endereço
-    // que o site fornece: https://s05.flagcounter.com/more/AbCd/ -> "s05/AbCd".
+    // que o site fornece: https://s05.flagcounter.com/count2/Y09x/... -> "s05/Y09x".
     // Não repita o do EvangLar (s05/2GiF): os visitantes dos dois sites se misturariam.
     // Vazio, o quadro não aparece.
-    const FLAG_COUNTER = "";
+    const FLAG_COUNTER = "s05/Y09x";
     const flagCounter = () => {
         if (!FLAG_COUNTER || !isPublished) return;
         const [server, code] = FLAG_COUNTER.split("/");
         const base = `https://${server}.flagcounter.com`;
         const box = $("flag-counter");
         const img = box.querySelector("img");
-        box.querySelectorAll("a").forEach((a) => (a.href = `${base}/more/${code}/`));
+        box.querySelectorAll("a").forEach((a) => (a.href = `https://info.flagcounter.com/${code}`));
         // Só aparece quando a imagem chega (sem internet, continua oculto).
         img.addEventListener("load", () => {
             box.hidden = false;
             $("visitas").hidden = false;
         }, { once: true });
-        img.src = `${base}/count2/${code}/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/`;
+        img.src = `${base}/count2/${code}/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_1/pageviews_1/flags_0/percent_0/`;
     };
 
     // ---------- Letreiro (lembrança do n7 em Delphi) ----------

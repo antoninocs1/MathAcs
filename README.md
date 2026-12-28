@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.008**
+**Versão 1.009**
 
 ## Ferramentas
 
@@ -66,9 +66,8 @@ e o app fica em `https://antoninocs1.github.io/MathAcs/`.
 ## Visitantes (Flag Counter)
 
 O cartão **Visitantes** da tela inicial junta o contador de acessos e o quadro de visitantes por país. Os dois só
-aparecem e só contam no site publicado. Para ligar o quadro, crie um contador em [flagcounter.com](https://flagcounter.com/)
-e ponha o servidor e o código dele em `FLAG_COUNTER`, no `hub/hub.js`
-(`https://s05.flagcounter.com/more/AbCd/` vira `"s05/AbCd"`). Vazio, o quadro não aparece.
+aparecem e só contam no site publicado. O contador do MathAcs é o [Y09x](https://info.flagcounter.com/Y09x). Para trocar,
+ponha o servidor e o código do novo em `FLAG_COUNTER`, no `hub/hub.js` (`"s05/Y09x"`). Vazio, o quadro não aparece.
 
 ## Estrutura
 
