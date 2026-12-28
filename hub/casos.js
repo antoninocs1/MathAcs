@@ -425,23 +425,25 @@
     });
 
     // ---------- Ferramenta SQL: o laboratório com todos os bancos ----------
-    const TODOS = { tutorial: { nome: "Empresa (do tutorial)", esquema: SQL.ESQUEMA }, ...BANCOS };
-    const banco = $("fsql-banco"), campo = $("fsql-texto");
-    banco.innerHTML = Object.entries(TODOS).map(([id, b]) => `<option value="${id}">${b.nome}</option>`).join("");
-    const ultimo = M.store.get("fsql-banco", "tutorial");
-    banco.value = Object.hasOwn(TODOS, ultimo) ? ultimo : "tutorial";
-    const labSql = SQL.ui.laboratorio("fsql", TODOS[banco.value].esquema, "page-sql");
-    const verBanco = () => {
-        $("fsql-estrutura").innerHTML = estrutura(TODOS[banco.value].esquema);
-        $("fsql-script").hidden = !BANCOS[banco.value];
-    };
-    banco.addEventListener("change", () => {
-        M.store.set("fsql-banco", banco.value);
-        labSql.trocar(TODOS[banco.value].esquema);
+    M.aoCarregar("sql", () => {
+        const TODOS = { tutorial: { nome: "Empresa (do tutorial)", esquema: SQL.ESQUEMA }, ...BANCOS };
+        const banco = $("fsql-banco"), campo = $("fsql-texto");
+        banco.innerHTML = Object.entries(TODOS).map(([id, b]) => `<option value="${id}">${b.nome}</option>`).join("");
+        const ultimo = M.store.get("fsql-banco", "tutorial");
+        banco.value = Object.hasOwn(TODOS, ultimo) ? ultimo : "tutorial";
+        const labSql = SQL.ui.laboratorio("fsql", TODOS[banco.value].esquema, "page-sql");
+        const verBanco = () => {
+            $("fsql-estrutura").innerHTML = estrutura(TODOS[banco.value].esquema);
+            $("fsql-script").hidden = !BANCOS[banco.value];
+        };
+        banco.addEventListener("change", () => {
+            M.store.set("fsql-banco", banco.value);
+            labSql.trocar(TODOS[banco.value].esquema);
+            verBanco();
+            $("fsql-tabelas").firstElementChild.click();
+        });
+        $("fsql-script").addEventListener("click", (ev) => M.copiar(script(banco.value), ev.currentTarget));
         verBanco();
-        $("fsql-tabelas").firstElementChild.click();
+        if (!campo.value.trim()) campo.value = `SELECT * FROM ${Object.keys(TODOS[banco.value].esquema)[0]};`;
     });
-    $("fsql-script").addEventListener("click", (ev) => M.copiar(script(banco.value), ev.currentTarget));
-    verBanco();
-    if (!campo.value.trim()) campo.value = `SELECT * FROM ${Object.keys(TODOS[banco.value].esquema)[0]};`;
 })();

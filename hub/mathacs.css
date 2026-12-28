@@ -2247,6 +2247,23 @@ details.legenda {
     margin: -2px 0 12px;
 }
 
+.btn-pdf {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-pdf span {
+    width: 18px;
+    height: 18px;
+}
+
+.btn-pdf svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .sql-barra .btn-ghost {
     padding: 6px 12px;
     font-size: 0.82rem;

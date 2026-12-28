@@ -2,11 +2,10 @@
 // Decimal/Hexadecimal/Binário do n7, ampliada). Exata (frações com BigInt): aceita negativos, parte
 // fracionária (com detecção de dízima periódica) e números de qualquer tamanho.
 // Mais: quadro de bits (complemento de 2), passo a passo e operações bit a bit.
-(() => {
+window.MATHACS.aoCarregar("bases", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const { Frac } = M;
-    if (!$("b-dec")) return;
 
     const DIG = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
     const MAXFRAC = 32; // casas fracionárias mostradas nos campos
@@ -264,4 +263,4 @@
     atualizar(null);
     $("b-dec").value = escrever(atual, 10).txt;
     ops();
-})();
+});

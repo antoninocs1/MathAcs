@@ -2,10 +2,9 @@
 // (x = ± 0,d1d2…dt × β^e, d1 ≠ 0, m ≤ e ≤ M), arredondamento ou truncamento, overflow e underflow,
 // erros absoluto e relativo, limites do sistema e a palavra binária do "modelo hipotético"
 // (sinal da mantissa | mantissa | sinal do expoente | expoente). Contas exatas com BigInt.
-(() => {
+window.MATHACS.aoCarregar("bases", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("pf-x")) return;
 
     const DIG = "0123456789ABCDEF";
     const abs = (a) => (a < 0n ? -a : a);
@@ -239,4 +238,4 @@
     M.persist(ids);
     ids.forEach((id) => $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", tudo));
     tudo();
-})();
+});

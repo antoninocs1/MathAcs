@@ -71,7 +71,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.011";
+    const APP_VERSION = "1.012";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
@@ -137,13 +137,14 @@
         title.textContent = page.title;
         document.title = name === "home" ? "MathAcs" : `${page.title} · MathAcs`;
         page.el.scrollTop = 0;
-        // Tutoriais: o texto vem de tutoriais/*.html na primeira vez.
-        window.MATHACS.carregar(name);
         // Cada página tem a cor da sua ferramenta no destaque (--accent).
         if (page.tool) page.el.style.setProperty("--accent", page.tool.color);
         // Botão da casinha no topo: só fora da tela inicial.
         $("btn-inicio").hidden = name === "home";
-        document.dispatchEvent(new CustomEvent("mathacs-pagina", { detail: name }));
+        // Na primeira vez o texto vem de ferramentas/*.html ou tutoriais/*.html; o aviso só sai com a página pronta e ainda aberta.
+        window.MATHACS.carregar(name).then((pronta) => {
+            if (pronta && !page.el.hidden) document.dispatchEvent(new CustomEvent("mathacs-pagina", { detail: name }));
+        });
     };
 
     const updateActiveLinks = (activeKey) => {

@@ -1,9 +1,8 @@
 // Conversões de unidades. Temperatura com as 5 escalas do n7 (Celsius, Fahrenheit, Kelvin, Rankine, Réaumur)
 // e mais grandezas. Cada unidade tem o fator para a unidade-base (SI); temperatura usa fórmulas afins.
-(() => {
+window.MATHACS.aoCarregar("conversoes", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("cv-cat")) return;
 
     const CATS = {
         temperatura: {
@@ -144,4 +143,4 @@
         $("cv-valor").dispatchEvent(new Event("input"));
     });
     render();
-})();
+});

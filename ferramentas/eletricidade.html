@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #eletricidade, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Eletricidade</span>
+    <h2>Eletricidade básica</h2>
+    <p class="lead">Lei de Ohm e potência (informe duas grandezas e veja as outras), associação de resistores e capacitores com divisor de tensão, código de cores, consumo em <strong>kWh</strong> e custo na conta de luz, e conversão de múltiplos (k, M, m, µ, n…).</p>
+    <div class="seg" role="tablist" id="el-modo">
+        <button type="button" data-modo="ohm" role="tab">Lei de Ohm e potência</button>
+        <button type="button" data-modo="assoc" role="tab">Associação</button>
+        <button type="button" data-modo="cores" role="tab">Código de cores</button>
+        <button type="button" data-modo="consumo" role="tab">Consumo (kWh)</button>
+        <button type="button" data-modo="multiplos" role="tab">Múltiplos</button>
+    </div>
+
+    <div id="el-ohm">
+        <div class="formula small-formula">V = R·I &nbsp;|&nbsp; P = V·I = R·I² = V²/R</div>
+        <div class="calc-grid">
+            <label>Conheço
+                <select id="oh-par">
+                    <option value="VI">Tensão V e corrente I</option>
+                    <option value="VR">Tensão V e resistência R</option>
+                    <option value="IR">Corrente I e resistência R</option>
+                    <option value="PV">Potência P e tensão V</option>
+                    <option value="PI">Potência P e corrente I</option>
+                    <option value="PR">Potência P e resistência R</option>
+                </select>
+            </label>
+            <label id="oh-v-lab">Tensão V <span class="in-unit"><input type="text" id="oh-v" value="12" inputmode="decimal"><select id="oh-vu" data-pref="V"></select></span></label>
+            <label id="oh-i-lab">Corrente I <span class="in-unit"><input type="text" id="oh-i" value="20" inputmode="decimal"><select id="oh-iu" data-pref="A" data-sel="m"></select></span></label>
+            <label id="oh-r-lab">Resistência R <span class="in-unit"><input type="text" id="oh-r" value="470" inputmode="decimal"><select id="oh-ru" data-pref="Ω"></select></span></label>
+            <label id="oh-p-lab">Potência P <span class="in-unit"><input type="text" id="oh-p" value="60" inputmode="decimal"><select id="oh-pu" data-pref="W"></select></span></label>
+        </div>
+        <div class="calc-out" id="oh-out"></div>
+        <div class="plot-box" id="oh-graf"></div>
+    </div>
+
+    <div id="el-assoc" hidden>
+        <div class="calc-grid">
+            <label>Componentes
+                <select id="as-tipo"><option value="r">Resistores (Ω)</option><option value="c">Capacitores (F)</option></select>
+            </label>
+            <label>Ligação
+                <select id="as-lig"><option value="serie">Série</option><option value="paralelo">Paralelo</option></select>
+            </label>
+            <label>Tensão aplicada (V) <input type="text" id="as-v" value="12" inputmode="decimal"></label>
+        </div>
+        <label class="area-label" for="as-lista" id="as-lista-lab">Valores separados por ponto e vírgula (aceita prefixos: 4k7, 2,2k, 1M, 470)</label>
+        <textarea id="as-lista" class="calc-area" rows="2" spellcheck="false">1k; 2,2k; 4k7</textarea>
+        <div class="calc-out" id="as-out"></div>
+    </div>
+
+    <div id="el-cores" hidden>
+        <div class="calc-grid">
+            <label>Número de faixas
+                <select id="cr-nf"><option value="4">4 faixas (2 algarismos)</option><option value="5">5 faixas (3 algarismos)</option></select>
+            </label>
+            <label>1ª faixa <select id="cr-f1" data-cor="dig" data-sel="1"></select></label>
+            <label>2ª faixa <select id="cr-f2" data-cor="dig" data-sel="0"></select></label>
+            <label id="cr-f3-lab">3ª faixa <select id="cr-f3" data-cor="dig" data-sel="0"></select></label>
+            <label>Multiplicador <select id="cr-mult" data-cor="mult" data-sel="2"></select></label>
+            <label>Tolerância <select id="cr-tol" data-cor="tol" data-sel="5"></select></label>
+        </div>
+        <div class="calc-out" id="cr-out"></div>
+        <section class="calc-box">
+            <h3>Do valor para as cores</h3>
+            <div class="calc-grid">
+                <label>Resistência <span class="in-unit"><input type="text" id="cr-valor" value="4,7" inputmode="decimal"><select id="cr-valu" data-pref="Ω" data-sel="k"></select></span></label>
+            </div>
+            <div class="calc-out" id="cr-out2"></div>
+        </section>
+    </div>
+
+    <div id="el-consumo" hidden>
+        <div class="calc-grid">
+            <label>Tarifa (R$ por kWh, com impostos) <input type="text" id="cs-tarifa" value="0,95" inputmode="decimal"></label>
+        </div>
+        <label class="area-label" for="cs-lista">Um aparelho por linha: nome; potência (W); horas de uso por dia; dias por mês; quantidade</label>
+        <textarea id="cs-lista" class="calc-area" rows="7" spellcheck="false">Chuveiro elétrico; 5500; 0,5; 30; 1
+Geladeira; 150; 10; 30; 1
+Televisão; 100; 5; 30; 1
+Lâmpada LED; 9; 6; 30; 6
+Ferro de passar; 1000; 1; 8; 1
+Ar-condicionado; 1200; 8; 30; 1</textarea>
+        <div class="calc-out" id="cs-out"></div>
+    </div>
+
+    <div id="el-multiplos" hidden>
+        <div class="calc-grid">
+            <label>Valor <input type="text" id="mu-v" value="0,047" inputmode="decimal"></label>
+            <label>Prefixo <select id="mu-p" data-pref="" data-sel="µ"></select></label>
+            <label>Grandeza
+                <select id="mu-g">
+                    <option value="F">Capacitância (F)</option>
+                    <option value="Ω">Resistência (Ω)</option>
+                    <option value="V">Tensão (V)</option>
+                    <option value="A">Corrente (A)</option>
+                    <option value="W">Potência (W)</option>
+                    <option value="Wh">Energia (Wh)</option>
+                    <option value="Hz">Frequência (Hz)</option>
+                    <option value="H">Indutância (H)</option>
+                </select>
+            </label>
+        </div>
+        <div class="calc-out" id="mu-out"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

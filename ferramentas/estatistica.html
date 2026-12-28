@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #estatistica, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Estatística</span>
+    <h2>Estatística descritiva</h2>
+    <p class="lead">Cole ou digite os dados: o MathAcs monta o <strong>rol</strong>, a <strong>distribuição de frequências</strong> (regra de Sturges), o histograma e calcula médias, mediana, moda, quartis, variância, desvio padrão, coeficiente de variação, assimetria e curtose.</p>
+    <div class="seg" role="tablist" id="es-modo">
+        <button type="button" data-modo="brutos" role="tab">Dados brutos</button>
+        <button type="button" data-modo="tabela" role="tab">Tabela de frequências</button>
+        <button type="button" data-modo="cv" role="tab">Comparar dispersão (CV)</button>
+    </div>
+
+    <div id="es-brutos">
+        <div class="calc-grid">
+            <label>Exemplos
+                <select id="es-exemplo">
+                    <option value="">Escolha…</option>
+                    <option value="ex1">48 amostras (valores decimais)</option>
+                    <option value="ex2">60 valores inteiros de 0 a 8</option>
+                    <option value="ex3">26 valores de 11 a 17</option>
+                    <option value="tracao">Resistência à tração de 100 peças (KSI)</option>
+                    <option value="ex6">30 valores de 2 a 57</option>
+                    <option value="energia">Consumo de energia em 12 meses (kWh)</option>
+                    <option value="prova">153 medições de tração (com especificação)</option>
+                </select>
+            </label>
+            <label>Distribuição
+                <select id="es-tipo">
+                    <option value="auto">Automática</option>
+                    <option value="classes">Por classes (intervalos)</option>
+                    <option value="valores">Por valores</option>
+                </select>
+            </label>
+            <label>Intervalo das classes
+                <select id="es-fecha">
+                    <option value="esq" title="Inclui o limite inferior e exclui o superior">l |— L</option>
+                    <option value="dir" title="Exclui o limite inferior e inclui o superior">l —| L</option>
+                </select>
+            </label>
+            <label>Nº de classes k <input type="text" id="es-k" inputmode="numeric" placeholder="Sturges"></label>
+            <label>Amplitude h <input type="text" id="es-h" inputmode="decimal" placeholder="automática"></label>
+            <label>1ª classe começa em <input type="text" id="es-ini" inputmode="decimal" placeholder="automático"></label>
+            <label>LIE (especificação) <input type="text" id="es-lie" inputmode="decimal" placeholder="opcional"></label>
+            <label>LSE (especificação) <input type="text" id="es-lse" inputmode="decimal" placeholder="opcional"></label>
+            <label>Casas decimais
+                <select id="es-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option><option>8</option></select>
+            </label>
+        </div>
+        <label class="area-label" for="es-dados">Dados <button type="button" class="btn-ghost btn-mini" id="es-limpar">Limpar</button></label>
+        <textarea id="es-dados" class="calc-area" rows="5" spellcheck="false" placeholder="Ex.: 12 15,5 9 21 …"></textarea>
+        <p class="calc-note">Separe os valores por espaço, ponto e vírgula ou quebra de linha; a vírgula é o separador decimal. Dá para colar uma coluna ou um bloco de células de uma planilha. Campos em branco usam o cálculo automático.</p>
+        <div class="calc-out" id="es-out"></div>
+    </div>
+
+    <div id="es-tabela" hidden>
+        <div class="calc-grid">
+            <label>Tipo de tabela
+                <select id="et-tipo"><option value="classes">Classes</option><option value="valores">Valores (xi)</option></select>
+            </label>
+            <label>Número de linhas <select id="et-n"></select></label>
+            <label>Intervalo das classes
+                <select id="et-fecha">
+                    <option value="esq" title="Inclui o limite inferior e exclui o superior">l |— L</option>
+                    <option value="dir" title="Exclui o limite inferior e inclui o superior">l —| L</option>
+                </select>
+            </label>
+            <label>Exemplos
+                <select id="et-exemplo">
+                    <option value="">Escolha…</option>
+                    <option value="lotes">Áreas de 400 lotes (m²)</option>
+                    <option value="salarios">Salários de 100 funcionários</option>
+                    <option value="valores">Valores de 0 a 8 (por valores)</option>
+                </select>
+            </label>
+            <label>Consultar valor x <input type="text" id="et-x" inputmode="decimal" placeholder="ex.: 750"></label>
+            <label>Percentil (%) <input type="text" id="et-p" inputmode="decimal" placeholder="ex.: 90"></label>
+            <label>Casas decimais
+                <select id="et-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option></select>
+            </label>
+        </div>
+        <div class="mat-wrap"><table class="mat-input" id="et-grid"></table></div>
+        <div class="calc-out" id="et-out"></div>
+    </div>
+
+    <div id="es-cv" hidden>
+        <div class="calc-grid">
+            <label>Número de grupos <select id="ec-n"></select></label>
+        </div>
+        <div class="mat-wrap"><table class="mat-input" id="ec-grid"></table></div>
+        <div class="calc-out" id="ec-out"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

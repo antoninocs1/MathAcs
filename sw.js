@@ -1,6 +1,6 @@
 // Service worker do MathAcs: deixa o app disponível offline e permite instalar como app.
 // "npm run versao" aumenta VERSION para que os usuários recebam a atualização.
-const VERSION = "1.011";
+const VERSION = "1.012";
 const CACHE_VERSION = `mathacs-v${VERSION}`;
 
 const APP_FILES = [
@@ -9,6 +9,7 @@ const APP_FILES = [
     "manifest.webmanifest",
     "hub/hub.css",
     "hub/mathacs.css",
+    "hub/impressao.css",
     "hub/icons.js",
     "hub/numeros.js",
     "hub/carregador.js",
@@ -41,6 +42,23 @@ const APP_FILES = [
     "hub/listas.js",
     "hub/algoritmos.js",
     "hub/tutoriais.js",
+    "hub/pdf.js",
+    "ferramentas/algoritmos.html",
+    "ferramentas/bases.html",
+    "ferramentas/calculadora.html",
+    "ferramentas/conversoes.html",
+    "ferramentas/correlacao.html",
+    "ferramentas/eletricidade.html",
+    "ferramentas/equacao.html",
+    "ferramentas/estatistica.html",
+    "ferramentas/financeira.html",
+    "ferramentas/interpolacao.html",
+    "ferramentas/logica.html",
+    "ferramentas/operacoes.html",
+    "ferramentas/probabilidade.html",
+    "ferramentas/regra3.html",
+    "ferramentas/sistemas.html",
+    "ferramentas/sql.html",
     "tutoriais/agil.html",
     "tutoriais/algebra.html",
     "tutoriais/algoritmos.html",
@@ -69,7 +87,7 @@ const APP_FILES = [
 ];
 
 // O app pede estes arquivos com ?v=: guardados com o mesmo endereço, não ficam em dobro no cache.
-const withVersion = (file) => (/^(hub|tutoriais)\//.test(file) ? `${file}?v=${VERSION}` : file);
+const withVersion = (file) => (/^(hub|ferramentas|tutoriais)\//.test(file) ? `${file}?v=${VERSION}` : file);
 
 self.addEventListener("install", (event) => {
     event.waitUntil(

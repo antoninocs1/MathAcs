@@ -1,10 +1,9 @@
 // Matemática financeira: juros simples e compostos (calcula qualquer incógnita), taxas (proporcional,
 // equivalente, nominal × efetiva, real), descontos, séries de pagamentos (prestação, valor presente e futuro,
 // número de parcelas e taxa), sistemas de amortização Price e SAC e fluxo de caixa (VPL, TIR e payback).
-(() => {
+window.MATHACS.aoCarregar("financeira", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("fi-modo")) return;
 
     const card = M.card;
     const moeda = (x) => (Number.isFinite(x) ? (x < 0 ? "−" : "") + "R$ " + Math.abs(x).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—");
@@ -406,4 +405,4 @@
     M.persist(ids);
     ids.forEach((id) => $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", render));
     mostrarAba();
-})();
+});

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #operacoes, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Operações</span>
+    <h2>Operações com dois números</h2>
+    <p class="lead">Informe <strong>a</strong> e <strong>b</strong> e veja todas as operações de uma vez: as do n7 (soma, potência, “% de”, raiz, div e mod) e mais MDC, MMC, logaritmo, porcentagens e médias.</p>
+    <div class="calc-grid">
+        <label>a <input type="text" id="op-a" value="12" inputmode="decimal"></label>
+        <label>b <input type="text" id="op-b" value="8" inputmode="decimal"></label>
+        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="op-troca">⇄ Trocar a e b</button></label>
+    </div>
+    <div class="calc-out" id="op-out"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

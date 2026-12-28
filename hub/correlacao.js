@@ -1,11 +1,10 @@
 // Correlação linear de Pearson e regressão linear simples (mínimos quadrados):
 // tabela de somas, r, r², teste t de significância, retas y em função de x e x em função de y,
 // previsão e gráfico de dispersão com a reta.
-(() => {
+window.MATHACS.aoCarregar("correlacao", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const E = M.est;
-    if (!$("co-out") || !E) return;
 
     const EXEMPLOS = {
         massa: { nx: "Idade", ny: "Massa muscular", x: "71 64 43 67 56 73 68 56 76 65 45 58 45 53 49 78 73 68", y: "82 91 100 68 87 73 78 80 65 84 116 76 97 100 105 77 73 78", prev: "60" },
@@ -141,4 +140,4 @@
         ["co-nx", "co-ny", "co-x", "co-y", "co-prev"].forEach((id) => $(id).dispatchEvent(new Event("input")));
     });
     render();
-})();
+});

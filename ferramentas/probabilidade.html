@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #probabilidade, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Probabilidade</span>
+    <h2>Probabilidade</h2>
+    <p class="lead">Distribuição <strong>normal</strong> (probabilidades e valor para um percentual), <strong>garantia e lucro esperado</strong>, distribuições <strong>binomial</strong> e de <strong>Poisson</strong> e <strong>análise combinatória</strong>.</p>
+    <div class="seg" role="tablist" id="pb-modo">
+        <button type="button" data-modo="normal" role="tab">Normal</button>
+        <button type="button" data-modo="garantia" role="tab">Garantia e lucro esperado</button>
+        <button type="button" data-modo="binomial" role="tab">Binomial e Poisson</button>
+        <button type="button" data-modo="contagem" role="tab">Análise combinatória</button>
+    </div>
+
+    <div id="pb-normal">
+        <div class="calc-grid">
+            <label>Exemplos
+                <select id="nm-exemplo">
+                    <option value="">Escolha…</option>
+                    <option value="lig1">Ligações (μ 8 min, σ 2): menos de 5 min</option>
+                    <option value="lig2">Ligações: mais de 9,5 min</option>
+                    <option value="lig3">Ligações: entre 7 e 10 min</option>
+                    <option value="lig4">Ligações: duração de 75% delas</option>
+                    <option value="qi">QI (μ 100, σ 15): 95% central</option>
+                </select>
+            </label>
+            <label>Média μ <input type="text" id="nm-mu" value="8" inputmode="decimal"></label>
+            <label>Desvio padrão σ <input type="text" id="nm-s" value="2" inputmode="decimal"></label>
+            <label>Calcular
+                <select id="nm-tipo">
+                    <option value="menor">P(X &lt; a)</option>
+                    <option value="maior">P(X &gt; a)</option>
+                    <option value="entre">P(a &lt; X &lt; b)</option>
+                    <option value="fora">P(X &lt; a ou X &gt; b)</option>
+                    <option value="inversa">Valor x com p% abaixo</option>
+                    <option value="inversa-sup">Valor x com p% acima</option>
+                    <option value="central">Intervalo central com p%</option>
+                </select>
+            </label>
+            <label id="nm-a-lab"><span id="nm-a-txt">a</span> <input type="text" id="nm-a" value="5" inputmode="decimal"></label>
+            <label id="nm-b-lab" hidden>b (limite superior) <input type="text" id="nm-b" value="10" inputmode="decimal"></label>
+            <label id="nm-p-lab" hidden>Probabilidade p (%) <input type="text" id="nm-p" value="75" inputmode="decimal"></label>
+        </div>
+        <div class="calc-out" id="nm-out"></div>
+        <div class="plot-box" id="nm-graf"></div>
+    </div>
+
+    <div id="pb-garantia" hidden>
+        <p class="calc-note">A vida útil de cada produto segue a distribuição normal. Quem falha antes do fim da garantia é trocado e dá prejuízo; os demais dão lucro.</p>
+        <div class="calc-grid">
+            <label>Número de produtos <select id="ga-n"></select></label>
+            <label>Máx. de trocas desejado (%) <input type="text" id="ga-max" inputmode="decimal" value="1"></label>
+        </div>
+        <div class="mat-wrap"><table class="mat-input" id="ga-grid"></table></div>
+        <div class="calc-out" id="ga-out"></div>
+    </div>
+
+    <div id="pb-binomial" hidden>
+        <div class="calc-grid">
+            <label>Distribuição
+                <select id="bi-dist"><option value="binomial">Binomial (n tentativas)</option><option value="poisson">Poisson (ocorrências)</option></select>
+            </label>
+            <label id="bi-n-lab">Tentativas n <input type="text" id="bi-n" value="10" inputmode="numeric"></label>
+            <label id="bi-p-lab">Probabilidade de sucesso p <input type="text" id="bi-p" value="0,5" inputmode="decimal"></label>
+            <label id="bi-l-lab" hidden>Média λ <input type="text" id="bi-l" value="3" inputmode="decimal"></label>
+            <label>Calcular
+                <select id="bi-tipo">
+                    <option value="igual">P(X = k)</option>
+                    <option value="ate">P(X ≤ k)</option>
+                    <option value="menor">P(X &lt; k)</option>
+                    <option value="pelo">P(X ≥ k)</option>
+                    <option value="maior">P(X &gt; k)</option>
+                    <option value="entre">P(k ≤ X ≤ k₂)</option>
+                </select>
+            </label>
+            <label>k <input type="text" id="bi-k" value="5" inputmode="numeric"></label>
+            <label id="bi-k2-lab" hidden>k₂ <input type="text" id="bi-k2" value="7" inputmode="numeric"></label>
+        </div>
+        <div class="calc-out" id="bi-out"></div>
+        <div class="plot-box" id="bi-graf"></div>
+    </div>
+
+    <div id="pb-contagem" hidden>
+        <div class="calc-grid">
+            <label>n (total de elementos) <input type="text" id="ct-n" value="10" inputmode="numeric"></label>
+            <label>p (elementos escolhidos) <input type="text" id="ct-p" value="3" inputmode="numeric"></label>
+            <label>Etapas (princípio multiplicativo) <input type="text" id="ct-etapas" value="26; 25; 10; 10; 10; 10" title="Quantidade de opções de cada etapa, separadas por ponto e vírgula"></label>
+            <label>Repetições (permutação) <input type="text" id="ct-reps" value="3; 2" title="Ex.: ARARA tem A repetido 3 vezes e R 2 vezes: 3; 2"></label>
+        </div>
+        <div class="calc-out" id="ct-out"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

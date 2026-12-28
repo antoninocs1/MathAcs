@@ -1,11 +1,10 @@
 // Equação do 2º grau (do n7 em Delphi: pelos coeficientes a, b, c ou pelas raízes x' e x''),
 // com raízes exatas quando racionais, raízes complexas, vértice, forma fatorada, biquadrada e gráfico.
 // Correção em relação ao n7: lá era (-b ± √Δ)/2*a (divide por 2 e multiplica por a); aqui é (−b ± √Δ)/(2a).
-(() => {
+window.MATHACS.aoCarregar("equacao", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const { Frac } = M;
-    if (!$("eq-out")) return;
 
     M.persist(["eq-a", "eq-b", "eq-c", "eq-ra", "eq-r1", "eq-r2"]);
     let modo = M.store.get("eq:modo", "coef");
@@ -232,4 +231,4 @@
     });
     ["eq-a", "eq-b", "eq-c", "eq-ra", "eq-r1", "eq-r2"].forEach((id) => $(id).addEventListener("input", render));
     render();
-})();
+});

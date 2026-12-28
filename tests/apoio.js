@@ -3,53 +3,64 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { Documento, Evento } = require("./pagina");
 
 const RAIZ = path.join(__dirname, "..");
 const ler = (arquivo) => fs.readFileSync(path.join(RAIZ, arquivo), "utf8");
+const rodar = (ctx, modulos) => modulos.forEach((m) => vm.runInContext(ler(`hub/${m}.js`), ctx, { filename: `hub/${m}.js` }));
 
-/** Módulos que funcionam sem página (interpretadores e corretores): devolve o global deles. */
+/** Seções do index.html cujo texto fica num arquivo à parte. */
+const secoes = () => [...ler("index.html").matchAll(/<section[^>]*\sid="page-([\w-]+)"[^>]*\sdata-arquivo="([^"]+)"/g)]
+    .map(([, id, arquivo]) => ({ id, arquivo }));
+
+/** Módulos que funcionam sem página (interpretadores e corretores): devolve os globais deles. */
 const semPagina = (...modulos) => {
     const ctx = vm.createContext({});
-    modulos.forEach((m) => vm.runInContext(ler(`hub/${m}.js`), ctx, { filename: `hub/${m}.js` }));
+    rodar(ctx, modulos);
     return ctx;
 };
 
-/**
- * Página mínima para as ferramentas: um elemento falso para cada id do index.html, com o valor inicial.
- * Só tem o que as ferramentas testadas usam. A tabela de coeficientes dos sistemas é lida do HTML gerado.
- */
-const comPagina = (...modulos) => {
-    const elementos = new Map();
-    const novo = (id, value = "") => {
-        const ouvintes = {};
-        return {
-            id, value, innerHTML: "", hidden: false, dataset: {}, selectedOptions: [{ textContent: "" }],
-            classList: { add() {}, remove() {}, toggle() {} },
-            setAttribute() {},
-            addEventListener: (tipo, fn) => (ouvintes[tipo] ??= []).push(fn),
-            disparar: (tipo, ev = {}) => (ouvintes[tipo] || []).forEach((fn) => fn(ev)),
-            querySelectorAll: () => [],
-            querySelector(seletor) {
-                const [, i, j] = /data-i="(\d+)"\]\[data-j="(\d+)"/.exec(seletor);
-                return { value: new RegExp(`data-i="${i}" data-j="${j}" value="([^"]*)"`).exec(this.innerHTML)[1] };
-            },
-        };
-    };
-    for (const [tag, id] of ler("index.html").matchAll(/<\w+[^>]*\sid="([^"]+)"[^>]*>/g)) {
-        elementos.set(id, novo(id, /\svalue="([^"]*)"/.exec(tag)?.[1]));
-    }
-    const document = {
-        getElementById: (id) => elementos.get(id) ?? null,
-        querySelectorAll: () => [],
-        addEventListener() {},
-    };
-    const ctx = vm.createContext({ document });
+/** Abre a página de uma ferramenta com os módulos dados e devolve atalhos para usá-la como uma pessoa usaria. */
+const comPagina = (pagina, ...modulos) => {
+    const parte = secoes().find((s) => s.id === pagina);
+    const inteira = new Documento(ler("index.html"));
+    // Só a página testada fica no documento.
+    const document = new Documento("");
+    const el = inteira.getElementById(`page-${pagina}`);
+    if (parte) el.innerHTML = ler(parte.arquivo).replace(/<script>[\s\S]*?<\/script>/g, "");
+    el.hidden = false;
+    document.append(el);
+
+    const naJanela = {};
+    const ctx = vm.createContext({
+        document, Event: Evento, setTimeout, location: { hash: "" }, confirm: () => true,
+        matchMedia: () => ({ matches: false }),
+        addEventListener: (tipo, fn) => (naJanela[tipo] ??= []).push(fn),
+    });
     ctx.window = ctx;
-    ["numeros", ...modulos].forEach((m) => vm.runInContext(ler(`hub/${m}.js`), ctx, { filename: `hub/${m}.js` }));
-    return { M: ctx.MATHACS, $: (id) => elementos.get(id) };
+    rodar(ctx, ["numeros"]);
+    // No app, quem faz isto é o hub/carregador.js, depois de buscar o arquivo.
+    const acoes = [];
+    ctx.MATHACS.aoCarregar = (p, fn) => p === pagina && acoes.push(fn);
+    ctx.MATHACS.carregar = () => Promise.resolve(true);
+    rodar(ctx, modulos);
+    acoes.forEach((fn) => fn(el));
+
+    const $ = (id) => document.getElementById(id) ?? (() => { throw new Error(`sem #${id}`); })();
+    return {
+        M: ctx.MATHACS, $, document, janela: ctx,
+        /** Dispara um evento da janela (beforeprint, afterprint…). */
+        avisar: (tipo) => (naJanela[tipo] || []).forEach((fn) => fn()),
+        /** Preenche os campos ({ id: valor }) e avisa a ferramenta. */
+        preencher: (campos) => Object.entries(campos).forEach(([id, v]) => {
+            const campo = $(id);
+            if (typeof v === "boolean") campo.checked = v; else campo.value = v;
+            if (campo.tag === "select" && campo.value !== String(v)) throw new Error(`#${id} não tem a opção ${v}`);
+            campo.dispatchEvent(new Evento(campo.tag === "select" || typeof v === "boolean" ? "change" : "input"));
+        }),
+        clicar: (seletor) => (document.querySelector(seletor) ?? (() => { throw new Error(`sem ${seletor}`); })()).click(),
+        texto: (id) => $(id).innerHTML.replace(/<[^>]*>/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim(),
+    };
 };
 
-/** Texto do HTML, sem as marcações e com espaços simples. */
-const texto = (html) => html.replace(/<[^>]*>/g, " ").replace(/&nbsp;|\s+/g, " ").trim();
-
-module.exports = { RAIZ, ler, semPagina, comPagina, texto };
+module.exports = { RAIZ, ler, secoes, semPagina, comPagina };

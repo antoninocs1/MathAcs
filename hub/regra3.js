@@ -4,10 +4,9 @@
 //  - regra de três simples e composta: tabela com as setas (direta ↓↓, inversa ↓↑), proporção e passo a passo;
 //  - divisão em partes direta/inversamente proporcionais (um ou dois critérios) e regra de sociedade.
 // Tudo com frações exatas (BigInt), sem erro de arredondamento.
-(() => {
+window.MATHACS.aoCarregar("regra3", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("r3-modo")) return;
 
     const { Frac } = M;
     const esc = M.esc;
@@ -405,4 +404,4 @@
     }));
 
     mostrarAba();
-})();
+});

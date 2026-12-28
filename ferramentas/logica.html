@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #logica, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Lógica</span>
+    <h2>Lógica proposicional</h2>
+    <p class="lead">Tabela-verdade com todas as colunas intermediárias, <strong>tautologia</strong>, <strong>contradição</strong> ou <strong>contingência</strong>, negação pelas leis de De Morgan, <strong>valor lógico passo a passo</strong>, <strong>equivalência</strong> e <strong>implicação</strong>, <strong>validade de argumentos</strong>, <strong>circuitos</strong> com interruptores e <strong>portas lógicas</strong> (soma de produtos e simplificação) e <strong>quantificadores</strong> (∀, ∃, ∃!). Veja o <a href="#tutorial-logica">tutorial</a>.</p>
+    <div class="seg" role="tablist" id="lg-modo">
+        <button type="button" data-modo="tabela" role="tab">Tabela-verdade</button>
+        <button type="button" data-modo="valor" role="tab">Valor lógico</button>
+        <button type="button" data-modo="equiv" role="tab">Equivalência</button>
+        <button type="button" data-modo="arg" role="tab">Argumento (validade)</button>
+        <button type="button" data-modo="circ" role="tab">Circuitos e portas</button>
+        <button type="button" data-modo="quant" role="tab">Quantificadores</button>
+    </div>
+
+    <div id="lg-teclas">
+    <div class="lg-teclas" aria-label="Inserir símbolo">
+        <button type="button" class="btn-ghost btn-mini" data-ins="¬" title="Negação: não (~ ou !)">¬ não</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ∧ " title="Conjunção: e (^ ou &amp;)">∧ e</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ∨ " title="Disjunção: ou (v ou |)">∨ ou</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ⊻ " title="Disjunção exclusiva: ou… ou… (xor)">⊻ ou… ou</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" → " title="Condicional: se… então (->)">→ se… então</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ↔ " title="Bicondicional: se e somente se (&lt;->)">↔ se e só se</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ↑ " title="NAND: não-e (nand)">↑ nand</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=" ↓ " title="NOR: não-ou (nor)">↓ nor</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins="(">(</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins=")">)</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins="p">p</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins="q">q</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins="r">r</button>
+        <button type="button" class="btn-ghost btn-mini" data-ins="s">s</button>
+    </div>
+    <p class="calc-note">Pelo teclado: <code>~</code>, <code>!</code> ou <code>'</code> depois da letra (não), <code>^</code>, <code>&amp;</code> ou <code>·</code> (e), <code>v</code>, <code>|</code> ou <code>+</code> (ou), <code>xor</code> ou <code>⊕</code> (ou… ou), <code>-&gt;</code> (se… então), <code>&lt;-&gt;</code> (se e somente se), <code>nand</code> e <code>nor</code>. Proposições: uma letra cada (p, q, r, A, B…), menos <code>e</code> e <code>v</code>; <code>V</code>/<code>1</code> e <code>F</code>/<code>0</code> são as constantes. Ordem: ¬, ∧, ∨/⊻, →, ↔ (na dúvida, use parênteses).</p>
+    <label class="check lg-bin"><input type="checkbox" id="lg-bin"> Mostrar 1 e 0 (álgebra booleana) em vez de V e F</label>
+    </div>
+
+    <div id="lg-tabela">
+        <div class="calc-grid lg-grid">
+            <label>Proposição <input type="text" id="lg-exp" value="(p ∧ q) → r" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t1">Contrapositiva (tautologia)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t2">p ∧ ¬p (contradição)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t3">(p ∧ q) → r</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t4">(p ∧ ¬q) → (p ↔ ¬q)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-t5">(¬r → p) ↔ (p ∧ q)</button>
+        </p>
+        <div class="calc-out" id="lg-t-out"></div>
+    </div>
+
+    <div id="lg-valor" hidden>
+        <div class="calc-grid lg-grid">
+            <label>Proposição <input type="text" id="lg-v-exp" value="(p ∧ q) ∨ ¬p" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <div class="lg-vals" id="lg-v-vars" aria-label="Valores das proposições"></div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-v1">Acesso ao sistema</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-v2">Alerta dos servidores</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-v3">Script de segurança</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-v4">p = F, q = V</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-v5">Cinco proposições</button>
+        </p>
+        <div class="calc-out" id="lg-v-out"></div>
+    </div>
+
+    <div id="lg-equiv" hidden>
+        <div class="calc-grid lg-grid">
+            <label>1ª proposição <input type="text" id="lg-e1" value="¬(p ∧ q)" spellcheck="false" autocomplete="off"></label>
+            <label>2ª proposição <input type="text" id="lg-e2" value="¬p ∨ ¬q" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e1">De Morgan</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e2">Condicional × recíproca</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e3">Negação da condicional</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e4">Implicação (p ∧ q ⇒ p ∨ q)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-e5">Simplificação</button>
+        </p>
+        <div class="calc-out" id="lg-e-out"></div>
+    </div>
+
+    <div id="lg-arg" hidden>
+        <label class="area-label" for="lg-prem">Premissas (uma por linha)</label>
+        <textarea id="lg-prem" class="calc-area" rows="3" spellcheck="false">p → q
+q → r</textarea>
+        <div class="calc-grid lg-grid">
+            <label>Conclusão <input type="text" id="lg-conc" value="p → r" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a1">Modus ponens</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a2">Silogismo hipotético</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a3">Falácia (afirmar o consequente)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a4">Senha ou cartão</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-a5">Falácia (negar o antecedente)</button>
+        </p>
+        <div class="calc-out" id="lg-a-out"></div>
+    </div>
+
+    <div id="lg-circ" hidden>
+        <div class="calc-grid lg-grid">
+            <label>Montar a partir de
+                <select id="lg-c-fonte"><option value="exp">uma expressão</option><option value="tab">uma tabela-verdade (saída S)</option></select>
+            </label>
+        </div>
+        <div id="lg-c-expbox">
+            <div class="calc-grid lg-grid">
+                <label>Expressão <input type="text" id="lg-c-exp" value="p ∧ (¬p ∨ (q ∧ p))" spellcheck="false" autocomplete="off"></label>
+            </div>
+        </div>
+        <div id="lg-c-tabbox" hidden>
+            <div class="calc-grid lg-grid">
+                <label>Entradas
+                    <select id="lg-c-n"><option value="2">2 (A, B)</option><option value="3" selected>3 (A, B, C)</option><option value="4">4 (A, B, C, D)</option></select>
+                </label>
+            </div>
+            <div id="lg-c-grade"></div>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c1">p·(p̄ + q·p)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c2">(a·b) + (ā·b) + (ā·b̄)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c3">NAND e NOR</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c4">(A + B)·(A + C)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c5">Cofre eletrônico (tabela)</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-c6">Sistema digital (tabela)</button>
+        </p>
+        <div class="calc-out" id="lg-c-out"></div>
+    </div>
+
+    <div id="lg-quant" hidden>
+        <div class="lg-teclas" aria-label="Inserir símbolo">
+            <button type="button" class="btn-ghost btn-mini" data-ins="∀" title="Para todo (A)">∀ para todo</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins="∃" title="Existe (E)">∃ existe</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins="∃!" title="Existe um único (E!)">∃! existe um único</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" ∧ ">∧ e</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" ∨ ">∨ ou</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins="¬">¬ não</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" → ">→</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" ≠ ">≠</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" ≤ ">≤</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins=" ≥ ">≥</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins="²">x²</button>
+            <button type="button" class="btn-ghost btn-mini" data-ins="√">√</button>
+        </div>
+        <div class="calc-grid lg-grid">
+            <label>Universo U <input type="text" id="lg-q-u" value="1, 2, 3" spellcheck="false" autocomplete="off" placeholder="1, 2, 3 ou -5..5"></label>
+            <label>Quantificadores <input type="text" id="lg-q-pre" value="∀x ∃y" spellcheck="false" autocomplete="off" placeholder="∀x ∃y (vazio = sentença aberta)"></label>
+            <label>Predicado P(x, y…) <input type="text" id="lg-q-pred" value="x² + y² &lt; 12" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p class="calc-note">Universo: valores separados por vírgula (decimais com ponto) ou por <code>;</code>, e intervalos de inteiros como <code>-5..5</code>. Quantificadores: <code>∀x</code>, <code>∃x</code>, <code>∃!x</code> (ou <code>A x</code>, <code>E x</code>, <code>E! x</code>), da esquerda para a direita. Predicado: contas (<code>+ − * / ^ √ mod</code>, <code>2x</code>), comparações (<code>= ≠ &lt; &gt; ≤ ≥</code>, também <code>-1 &lt; x &lt; 1</code>) e conectivos (∧ ∨ ¬ → ↔, ou <code>e</code>, <code>ou</code>, <code>não</code>). Sem quantificador, mostra o conjunto-verdade da sentença aberta.</p>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q1">∀x ∃y: x² &lt; y + 1</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q2">∀x ∃y: x² + y² &lt; 12</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q3">∀z ∃x ∃y: x² + y² &lt; z²</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q4">∃!x: x² − 5x + 6 = 0</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q5">∃x ∈ Z: 2x² − 5x + 2 = 0</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q6">∀x: x + 2 ≤ 7</button>
+            <button type="button" class="btn-ghost btn-mini" data-lg-ex="lg-ex-q7">Conjunto-verdade</button>
+        </p>
+        <div class="calc-out" id="lg-q-out"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

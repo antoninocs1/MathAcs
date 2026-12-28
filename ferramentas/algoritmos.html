@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #algoritmos, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Algoritmos</span>
+    <h2>Algoritmos em Portugol</h2>
+    <p class="lead">Escreva, execute e depure algoritmos na sintaxe do VisuAlg, sem instalar nada e sem internet. O <strong>teste de mesa</strong> sai pronto. Para aprender, veja o <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a> e os <a href="#tutorial-algoritmos" data-ir="pgl-exercicios">exercícios com correção</a>.</p>
+
+    <article class="tut" id="pgl-lab">
+        <h3>Laboratório</h3>
+        <p>Escreva o seu algoritmo e execute tudo de uma vez ou <strong>um passo por vez</strong>, vendo a linha atual, as variáveis e o teste de mesa. Para começar, abra um exemplo:</p>
+        <div class="red-acoes" id="pgl-exemplos"></div>
+        <label class="sql-rotulo" for="pgl-texto">Algoritmo</label>
+        <textarea id="pgl-texto" class="sql-area sql-editor" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <label class="sql-rotulo" for="pgl-entradas">Entradas prontas, uma por linha (opcional: se faltar alguma, o programa pergunta)</label>
+        <textarea id="pgl-entradas" class="sql-area sql-editor" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="pgl-rodar">▶ Executar</button>
+            <button type="button" class="btn-ghost" id="pgl-passo">Próximo passo</button>
+            <button type="button" class="btn-ghost" id="pgl-reiniciar">↺ Reiniciar</button>
+            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+        </div>
+        <div id="pgl-out" class="sql-saida-livre"></div>
+        <details><summary>O que o laboratório aceita</summary><p>Os comandos do tutorial, com ou sem acento: VAR, CONST, ESCREVA, ESCREVAL, LEIA, SE, ESCOLHA (com CASO 1 ATE 5), ENQUANTO, REPITA, PARA, INTERROMPA, LIMPATELA, FUNCAO, PROCEDIMENTO e RETORNE, além das <a href="#tutorial-algoritmos" data-ir="pgl-sub">funções prontas</a>, de LOG, LOGN, SEN, COS e TAN (em radianos) e de PI. Na comparação de textos, maiúsculas e minúsculas são iguais. É um interpretador didático, feito para o MathAcs: arquivos, registros e cores ficam de fora, e pode haver pequenas diferenças em relação ao VisuAlg.</p></details>
+    </article>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

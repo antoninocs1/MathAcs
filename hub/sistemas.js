@@ -1,11 +1,10 @@
 // Sistemas de equações lineares (2 a 8 incógnitas) com frações exatas (BigInt).
 // Métodos com passo a passo: prático (multiplicação em cruz, sem frações), Gauss com multiplicadores,
 // Gauss-Jordan e regra de Cramer. Sempre: classificação (SPD/SPI/SI), determinante e verificação.
-(() => {
+window.MATHACS.aoCarregar("sistemas", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const { Frac } = M;
-    if (!$("sl-grid")) return;
 
     const MAX = 8;
     const grid = $("sl-grid");
@@ -335,4 +334,4 @@
 
     montarGrid();
     render();
-})();
+});

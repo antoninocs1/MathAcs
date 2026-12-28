@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #financeira, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Financeira</span>
+    <h2>Matemática financeira</h2>
+    <p class="lead">Juros simples e compostos (calcula o que faltar), conversão de taxas, descontos, prestações e financiamentos, tabelas <strong>Price</strong> e <strong>SAC</strong> e análise de investimentos (<strong>VPL</strong> e <strong>TIR</strong>). Taxas em %; ano comercial de 360 dias.</p>
+    <div class="seg" role="tablist" id="fi-modo">
+        <button type="button" data-modo="simples" role="tab">Juros simples</button>
+        <button type="button" data-modo="compostos" role="tab">Juros compostos</button>
+        <button type="button" data-modo="taxas" role="tab">Taxas</button>
+        <button type="button" data-modo="desconto" role="tab">Descontos</button>
+        <button type="button" data-modo="series" role="tab">Prestações</button>
+        <button type="button" data-modo="amortizacao" role="tab">Price e SAC</button>
+        <button type="button" data-modo="fluxo" role="tab">VPL e TIR</button>
+    </div>
+
+    <div id="fi-simples">
+        <div class="formula small-formula">J = C·i·n &nbsp;|&nbsp; M = C·(1 + i·n)</div>
+        <div class="calc-grid">
+            <label>Calcular
+                <select id="js-calc"><option value="m">Montante M</option><option value="c">Capital C</option><option value="i">Taxa i</option><option value="n">Prazo n</option></select>
+            </label>
+            <label id="js-c-lab">Capital C (R$) <input type="text" id="js-c" value="1000" inputmode="decimal"></label>
+            <label id="js-m-lab">Montante M (R$) <input type="text" id="js-m" value="1300" inputmode="decimal"></label>
+            <label id="js-i-lab">Taxa i (%) <input type="text" id="js-i" value="2" inputmode="decimal"></label>
+            <label>Período da taxa <select id="js-iu" data-periodo="mes"></select></label>
+            <label id="js-n-lab">Prazo n <input type="text" id="js-n" value="12" inputmode="decimal"></label>
+            <label>Unidade do prazo <select id="js-nu" data-periodo="mes" data-plural="1"></select></label>
+        </div>
+        <div class="calc-out" id="js-out"></div>
+        <div class="plot-box" id="js-graf"></div>
+    </div>
+
+    <div id="fi-compostos" hidden>
+        <div class="formula small-formula">M = C·(1 + i)ⁿ &nbsp;|&nbsp; J = M − C</div>
+        <div class="calc-grid">
+            <label>Calcular
+                <select id="jc-calc"><option value="m">Montante M</option><option value="c">Capital C (valor presente)</option><option value="i">Taxa i</option><option value="n">Prazo n</option></select>
+            </label>
+            <label id="jc-c-lab">Capital C (R$) <input type="text" id="jc-c" value="1000" inputmode="decimal"></label>
+            <label id="jc-m-lab">Montante M (R$) <input type="text" id="jc-m" value="2000" inputmode="decimal"></label>
+            <label id="jc-i-lab">Taxa i (%) <input type="text" id="jc-i" value="2" inputmode="decimal"></label>
+            <label>Período da taxa <select id="jc-iu" data-periodo="mes"></select></label>
+            <label id="jc-n-lab">Prazo n <input type="text" id="jc-n" value="12" inputmode="decimal"></label>
+            <label>Unidade do prazo <select id="jc-nu" data-periodo="mes" data-plural="1"></select></label>
+        </div>
+        <div class="calc-out" id="jc-out"></div>
+        <div class="plot-box" id="jc-graf"></div>
+    </div>
+
+    <div id="fi-taxas" hidden>
+        <section class="calc-box">
+            <h3>Taxa equivalente e proporcional</h3>
+            <div class="calc-grid">
+                <label>Taxa (%) <input type="text" id="tx-i" value="1" inputmode="decimal"></label>
+                <label>De <select id="tx-de" data-periodo="mes"></select></label>
+                <label>Para <select id="tx-para" data-periodo="ano"></select></label>
+            </div>
+            <div class="calc-out" id="tx-out1"></div>
+        </section>
+        <section class="calc-box">
+            <h3>Taxa nominal → taxa efetiva</h3>
+            <div class="calc-grid">
+                <label>Taxa nominal (%) <input type="text" id="tx-nom" value="12" inputmode="decimal"></label>
+                <label>Período da taxa <select id="tx-nomu" data-periodo="ano"></select></label>
+                <label>Capitalização <select id="tx-cap" data-periodo="mes"></select></label>
+            </div>
+            <div class="calc-out" id="tx-out2"></div>
+        </section>
+        <section class="calc-box">
+            <h3>Taxa real (descontando a inflação)</h3>
+            <div class="calc-grid">
+                <label>Taxa aparente (%) <input type="text" id="tx-ap" value="12" inputmode="decimal"></label>
+                <label>Inflação no período (%) <input type="text" id="tx-inf" value="4,5" inputmode="decimal"></label>
+            </div>
+            <div class="calc-out" id="tx-out3"></div>
+        </section>
+    </div>
+
+    <div id="fi-desconto" hidden>
+        <div class="calc-grid">
+            <label>Valor nominal N (R$) <input type="text" id="dc-n" value="10000" inputmode="decimal"></label>
+            <label>Taxa de desconto (%) <input type="text" id="dc-i" value="3" inputmode="decimal"></label>
+            <label>Período da taxa <select id="dc-iu" data-periodo="mes"></select></label>
+            <label>Prazo até o vencimento <input type="text" id="dc-p" value="4" inputmode="decimal"></label>
+            <label>Unidade do prazo <select id="dc-nu" data-periodo="mes" data-plural="1"></select></label>
+        </div>
+        <div class="calc-out" id="dc-out"></div>
+    </div>
+
+    <div id="fi-series" hidden>
+        <div class="formula small-formula">PV = PMT·[1 − (1 + i)⁻ⁿ] ÷ i &nbsp;|&nbsp; FV = PMT·[(1 + i)ⁿ − 1] ÷ i</div>
+        <div class="calc-grid">
+            <label>Calcular
+                <select id="se-calc">
+                    <option value="pmt">Prestação (do valor financiado)</option>
+                    <option value="pv">Valor à vista / financiado</option>
+                    <option value="fv">Valor futuro de depósitos</option>
+                    <option value="dep">Depósito para juntar um valor</option>
+                    <option value="n">Número de prestações</option>
+                    <option value="i">Taxa de juros embutida</option>
+                </select>
+            </label>
+            <label>Tipo
+                <select id="se-tipo"><option value="post">Sem entrada (0 + n)</option><option value="ant">Com entrada (1 + n)</option></select>
+            </label>
+            <label id="se-pv-lab">Valor presente PV (R$) <input type="text" id="se-pv" value="5000" inputmode="decimal"></label>
+            <label id="se-pmt-lab">Prestação PMT (R$) <input type="text" id="se-pmt" value="500" inputmode="decimal"></label>
+            <label id="se-fv-lab">Valor futuro FV (R$) <input type="text" id="se-fv" value="10000" inputmode="decimal"></label>
+            <label id="se-i-lab">Taxa por período (%) <input type="text" id="se-i" value="2" inputmode="decimal"></label>
+            <label id="se-n-lab">Número de períodos n <input type="text" id="se-n" value="12" inputmode="decimal"></label>
+        </div>
+        <div class="calc-out" id="se-out"></div>
+    </div>
+
+    <div id="fi-amortizacao" hidden>
+        <div class="calc-grid">
+            <label>Valor financiado (R$) <input type="text" id="am-pv" value="100000" inputmode="decimal"></label>
+            <label>Taxa por período (%) <input type="text" id="am-i" value="1" inputmode="decimal"></label>
+            <label>Número de parcelas <input type="text" id="am-n" value="12" inputmode="numeric"></label>
+            <label>Sistema
+                <select id="am-sist"><option value="ambos">Comparar Price e SAC</option><option value="price">Tabela Price</option><option value="sac">SAC</option></select>
+            </label>
+        </div>
+        <div class="calc-out" id="am-out"></div>
+        <div class="plot-box" id="am-graf"></div>
+    </div>
+
+    <div id="fi-fluxo" hidden>
+        <div class="calc-grid">
+            <label>Taxa mínima de atratividade TMA (%) <input type="text" id="fc-tma" value="10" inputmode="decimal"></label>
+        </div>
+        <label class="area-label" for="fc-cf">Fluxo de caixa: CF₀ (investimento, negativo); CF₁; CF₂; …</label>
+        <textarea id="fc-cf" class="calc-area" rows="2" spellcheck="false">-10000; 3000; 4000; 4000; 3000</textarea>
+        <div class="calc-out" id="fc-out"></div>
+        <div class="plot-box" id="fc-graf"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

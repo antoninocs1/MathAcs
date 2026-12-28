@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.011**
+**Versão 1.012**
 
 ## Ferramentas
 
@@ -28,6 +28,8 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Algoritmos (Portugol) | Laboratório no estilo VisuAlg: executa tudo ou passo a passo, mostra as variáveis, monta o teste de mesa e explica os erros |
 | Laboratório SQL | Oito bancos de exemplo em memória, com a estrutura das tabelas, consultas e alterações, e script para o MySQL |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
+
+Todos os tutoriais têm o botão **Salvar em PDF**.
 
 Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Tutorial de Metodologia Ágil** com Scrum (valores, papéis, fases, artefatos, cerimônias, histórias, Planning Poker e métricas, com planejador de Sprint e gerador de histórias), **Tutorial de Banco de Dados e SQL** (modelo relacional, normalização, álgebra relacional, DDL, DML, consultas, junções, subconsultas, visões, permissões, gatilhos e procedimentos, com exercícios corrigidos e laboratório SQL offline), **Sobre**, **Nos apoie** (PIX)
 
@@ -58,7 +60,7 @@ celular, na mesma rede, defina a variável de ambiente `HOST=0.0.0.0`. O `index.
 npm test           # Node 22 ou mais novo
 ```
 
-Conferem os números exatos, a equação, os sistemas, os juros, o gabarito de todos os exercícios (SQL, álgebra relacional e Portugol),
+Conferem os números exatos, as 16 ferramentas com resultados conhecidos, o PDF dos tutoriais, o gabarito de todos os exercícios (SQL, álgebra relacional e Portugol),
 o servidor local e a organização dos arquivos: ids, links internos, lista do modo offline e versão.
 
 ## Nova versão
@@ -84,12 +86,14 @@ ponha o servidor e o código do novo em `FLAG_COUNTER`, no `hub/hub.js` (`"s05/Y
 ## Estrutura
 
 ```
-index.html             # app: menu, início, ferramentas, sobre, nos apoie
+index.html             # app: menu, início, sobre, nos apoie
+ferramentas/           # campos e botões das 16 ferramentas, um arquivo por página, carregado só ao abrir
 tutoriais/             # texto dos 16 tutoriais, um arquivo por página, carregado só ao abrir
 hub/hub.css            # estilos do menu (modelo SSena/DinoGames)
 hub/mathacs.css        # estilos das ferramentas (calculadora, matrizes, gráficos, bits…)
+hub/impressao.css      # folha impressa e PDF
 hub/hub.js             # menu, páginas, tema, PWA, versão e contador de acessos
-hub/carregador.js      # busca o texto dos tutoriais e liga as partes interativas
+hub/carregador.js      # busca o texto das ferramentas e dos tutoriais e liga as partes interativas
 hub/icons.js           # ícones SVG e o logo
 hub/numeros.js         # frações exatas (BigInt), leitura/formatação pt-BR, gráfico SVG, campos salvos, cartões e abas
 hub/calculadora.js     # calculadora científica (analisador de expressões, sem eval)
@@ -116,6 +120,7 @@ hub/portugol.js        # interpretador de Portugol (VisuAlg) passo a passo, com 
 hub/listas.js          # listas de exercícios do curso, com casos de teste e soluções
 hub/algoritmos.js      # exemplos executáveis, exercícios corrigidos e laboratório do tutorial de algoritmos
 hub/tutoriais.js       # cores de código, botão de copiar e “anterior/próximo” dos tutoriais
+hub/pdf.js             # botão “Salvar em PDF” dos tutoriais
 hub/bases.js           # bases numéricas e bits
 hub/logica.js          # lógica proposicional (tabela-verdade, valoração, equivalência, argumentos, circuitos, quantificadores)
 hub/pontoflutuante.js  # aritmética de ponto flutuante F(β, t, m, M) e erros de arredondamento

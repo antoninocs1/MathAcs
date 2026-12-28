@@ -1,9 +1,8 @@
 // Operações com dois números (a e b): as do n7 em Delphi (+, −, ×, ÷, elevado a, % de, raiz, 1/x elevado a,
 // div e mod) e mais MDC, MMC (com o algoritmo de Euclides passo a passo), logaritmo, porcentagens e médias.
-(() => {
+window.MATHACS.aoCarregar("operacoes", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("op-a")) return;
 
     M.persist(["op-a", "op-b"]);
 
@@ -87,4 +86,4 @@
         $("op-b").dispatchEvent(new Event("input"));
     });
     render();
-})();
+});

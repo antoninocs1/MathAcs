@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { comPagina } = require("./apoio");
 
-const { M } = comPagina();
+const { M } = comPagina("operacoes");
 const { Frac } = M;
 const fr = (t) => Frac.parse(t).toFracString();
 

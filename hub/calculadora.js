@@ -2,11 +2,10 @@
 // A expressão é lida por um analisador recursivo (sem eval), com estas precedências:
 //   soma/subtração < multiplicação/divisão/mod (e multiplicação implícita: 2π, 3(4+1)) < sinal
 //   < potência ^ (associativa à direita) < sufixos ! % ² ³
-(() => {
+window.MATHACS.aoCarregar("calculadora", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const exprEl = $("sci-expr");
-    if (!exprEl) return;
 
     // ---------- Funções matemáticas ----------
     const G = 7;
@@ -393,4 +392,4 @@
     mostrarFlags();
     renderHist();
     preview();
-})();
+});

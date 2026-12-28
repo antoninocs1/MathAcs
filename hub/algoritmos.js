@@ -133,73 +133,80 @@
     const mesaAberta = (m, aberta) => (m.teste.length ? `<details class="pgl-det"${aberta ? " open" : ""}><summary>Teste de mesa (${m.teste.length} ${m.teste.length === 1 ? "linha" : "linhas"})</summary>${testeMesa(m)}</details>` : "");
     const resultado = (r, aberta = false) => `${r.m ? console_(r.m) : ""}${r.erro ? `<p class="calc-err">${M.esc(r.erro)}</p>` : ""}${r.falta ? `<p class="calc-err">O programa espera mais um valor, para ${M.esc(r.m.pedido.nome)}.</p>` : ""}${r.m ? mesaAberta(r.m, aberta) : ""}`;
 
-    // ---------- Laboratório ----------
-    const campo = $("pgl-texto"), entradas = $("pgl-entradas"), out = $("pgl-out");
-    let m = null, fila = [], erro = "", mesa = false;
-    const listaEntradas = (s) => (s.trim() ? s.replace(/\n+$/, "").split("\n") : []);
-    const desenhar = () => {
-        if (!m) { out.innerHTML = erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""; return; }
-        const p = m.pedido, vars = m.variaveis();
-        out.innerHTML = `
-            <div class="cpu-painel">
-                <div><h4>Programa</h4><div class="mat-wrap"><ol class="cpu-prog pgl-prog">${m.prog.fontes.map((l, k) => `<li${k + 1 === m.linha && !m.fim ? ' class="cpu-atual" aria-current="step"' : ""}><code>${colorir(l) || " "}</code></li>`).join("")}</ol></div></div>
-                <div><h4>Tela</h4>${console_(m)}
-                    ${p ? `<form id="pgl-form" class="pgl-form"><label for="pgl-valor">${M.esc(p.nome)} (${p.tipo})</label><input id="pgl-valor" class="sql-area" autocomplete="off" autocapitalize="off"${p.tipo === "inteiro" || p.tipo === "real" ? ' inputmode="text"' : ""}><button type="submit" class="btn-primary">Enter</button></form>` : ""}
-                    ${p?.erro ? `<p class="calc-err">${M.esc(p.erro)}</p>` : ""}${erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""}
-                    <h4>Variáveis</h4><div class="cpu-celulas">${vars.map(([n, v]) => `<span><b>${M.esc(n)}</b>${M.esc(v) || '""'}</span>`).join("") || "nenhuma"}</div>
-                    ${m.fim && !erro ? '<p class="sql-msg">✔ O programa terminou.</p>' : ""}</div>
-            </div>
-            ${mesaAberta(m, mesa)}`;
-        out.querySelector(".pgl-det")?.addEventListener("toggle", (ev) => (mesa = ev.target.open));
-        const lista = out.querySelector(".pgl-prog"), atual = lista.querySelector(".cpu-atual");
-        if (atual) lista.parentElement.scrollTop = Math.max(0, atual.offsetTop - lista.offsetTop - 120);
-        const tela = out.querySelector(".pgl-tela");
-        tela.scrollTop = tela.scrollHeight;
-        $("pgl-form")?.addEventListener("submit", (ev) => {
-            ev.preventDefault();
-            const v = $("pgl-valor").value;
-            tentar(() => { m.responder(v); if (!passoAPasso) ateParar(); });
+    // ---------- Laboratório (página da ferramenta) ----------
+    let preencher;
+    /** Leva um algoritmo para o laboratório, também a partir do tutorial. */
+    const abrir = async (texto, ent = "") => {
+        location.hash = "#algoritmos";
+        if (await M.carregar("algoritmos")) preencher(texto, ent);
+    };
+    M.aoCarregar("algoritmos", () => {
+        const campo = $("pgl-texto"), entradas = $("pgl-entradas"), out = $("pgl-out");
+        let m = null, fila = [], erro = "", mesa = false;
+        const listaEntradas = (s) => (s.trim() ? s.replace(/\n+$/, "").split("\n") : []);
+        const desenhar = () => {
+            if (!m) { out.innerHTML = erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""; return; }
+            const p = m.pedido, vars = m.variaveis();
+            out.innerHTML = `
+                <div class="cpu-painel">
+                    <div><h4>Programa</h4><div class="mat-wrap"><ol class="cpu-prog pgl-prog">${m.prog.fontes.map((l, k) => `<li${k + 1 === m.linha && !m.fim ? ' class="cpu-atual" aria-current="step"' : ""}><code>${colorir(l) || " "}</code></li>`).join("")}</ol></div></div>
+                    <div><h4>Tela</h4>${console_(m)}
+                        ${p ? `<form id="pgl-form" class="pgl-form"><label for="pgl-valor">${M.esc(p.nome)} (${p.tipo})</label><input id="pgl-valor" class="sql-area" autocomplete="off" autocapitalize="off"${p.tipo === "inteiro" || p.tipo === "real" ? ' inputmode="text"' : ""}><button type="submit" class="btn-primary">Enter</button></form>` : ""}
+                        ${p?.erro ? `<p class="calc-err">${M.esc(p.erro)}</p>` : ""}${erro ? `<p class="calc-err">${M.esc(erro)}</p>` : ""}
+                        <h4>Variáveis</h4><div class="cpu-celulas">${vars.map(([n, v]) => `<span><b>${M.esc(n)}</b>${M.esc(v) || '""'}</span>`).join("") || "nenhuma"}</div>
+                        ${m.fim && !erro ? '<p class="sql-msg">✔ O programa terminou.</p>' : ""}</div>
+                </div>
+                ${mesaAberta(m, mesa)}`;
+            out.querySelector(".pgl-det")?.addEventListener("toggle", (ev) => (mesa = ev.target.open));
+            const lista = out.querySelector(".pgl-prog"), atual = lista.querySelector(".cpu-atual");
+            if (atual) lista.parentElement.scrollTop = Math.max(0, atual.offsetTop - lista.offsetTop - 120);
+            const tela = out.querySelector(".pgl-tela");
+            tela.scrollTop = tela.scrollHeight;
+            $("pgl-form")?.addEventListener("submit", (ev) => {
+                ev.preventDefault();
+                const v = $("pgl-valor").value;
+                tentar(() => { m.responder(v); if (!passoAPasso) ateParar(); });
+            });
+            $("pgl-valor")?.focus({ preventScroll: true });
+        };
+        let passoAPasso = false;
+        /** Um passo; se o programa pede um valor e há entradas prontas, usa a próxima. */
+        const andar = () => {
+            if (m.pedido && fila.length && !m.pedido.erro) return m.responder(fila.shift());
+            return m.passo();
+        };
+        const ateParar = () => { while (!m.fim) { if (andar() === "leia" && (!fila.length || m.pedido.erro)) break; } };
+        const tentar = (f) => {
+            erro = "";
+            try {
+                if (!m || m.fim) { m = null; m = A.criar(campo.value); fila = listaEntradas(entradas.value); }
+                f();
+            } catch (e) {
+                if (!(e instanceof A.ErroAlg)) throw e;
+                erro = e.message;
+            }
+            desenhar();
+        };
+        const zerar = () => { m = null; erro = ""; out.innerHTML = ""; };
+        const executar = () => { passoAPasso = false; if (m && !m.passos) m = null; tentar(ateParar); };
+        preencher = (texto, ent) => {
+            campo.value = texto;
+            entradas.value = ent;
+            M.store.set("campo:pgl-texto", texto);
+            M.store.set("campo:pgl-entradas", ent);
+            zerar();
+        };
+        M.persist(["pgl-texto", "pgl-entradas"]);
+        if (!campo.value.trim()) { campo.value = PRONTOS["MDC de Euclides"].t; entradas.value = PRONTOS["MDC de Euclides"].e; }
+        [campo, entradas].forEach((c) => {
+            c.addEventListener("input", zerar);
+            c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); zerar(); executar(); } });
         });
-        $("pgl-valor")?.focus({ preventScroll: true });
-    };
-    let passoAPasso = false;
-    /** Um passo; se o programa pede um valor e há entradas prontas, usa a próxima. */
-    const andar = () => {
-        if (m.pedido && fila.length && !m.pedido.erro) return m.responder(fila.shift());
-        return m.passo();
-    };
-    const ateParar = () => { while (!m.fim) { if (andar() === "leia" && (!fila.length || m.pedido.erro)) break; } };
-    const tentar = (f) => {
-        erro = "";
-        try {
-            if (!m || m.fim) { m = null; m = A.criar(campo.value); fila = listaEntradas(entradas.value); }
-            f();
-        } catch (e) {
-            if (!(e instanceof A.ErroAlg)) throw e;
-            erro = e.message;
-        }
-        desenhar();
-    };
-    const zerar = () => { m = null; erro = ""; out.innerHTML = ""; };
-    const executar = () => { passoAPasso = false; if (m && !m.passos) m = null; tentar(ateParar); };
-    const abrir = (texto, ent = "") => {
-        campo.value = texto;
-        entradas.value = ent;
-        M.store.set("campo:pgl-texto", texto);
-        M.store.set("campo:pgl-entradas", ent);
-        zerar();
-        location.hash = "#algoritmos"; // o laboratório fica na página da ferramenta
-    };
-    M.persist(["pgl-texto", "pgl-entradas"]);
-    if (!campo.value.trim()) { campo.value = PRONTOS["MDC de Euclides"].t; entradas.value = PRONTOS["MDC de Euclides"].e; }
-    [campo, entradas].forEach((c) => {
-        c.addEventListener("input", zerar);
-        c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); zerar(); executar(); } });
+        $("pgl-rodar").addEventListener("click", executar);
+        $("pgl-passo").addEventListener("click", () => { passoAPasso = true; tentar(() => { andar(); }); });
+        $("pgl-reiniciar").addEventListener("click", zerar);
+        $("pgl-exemplos").append(...Object.entries(PRONTOS).map(([n, x]) => UI.botao(n, "btn-ghost", () => abrir(x.t, x.e))));
     });
-    $("pgl-rodar").addEventListener("click", executar);
-    $("pgl-passo").addEventListener("click", () => { passoAPasso = true; tentar(() => { andar(); }); });
-    $("pgl-reiniciar").addEventListener("click", zerar);
-    $("pgl-exemplos").append(...Object.entries(PRONTOS).map(([n, x]) => UI.botao(n, "btn-ghost", () => abrir(x.t, x.e))));
 
     M.aoCarregar("tutorial-algoritmos", (pagina) => {
         // ---------- Exemplos do tutorial ----------

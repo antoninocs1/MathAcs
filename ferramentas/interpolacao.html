@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #interpolacao, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Interpolação</span>
+    <h2>Interpolação polinomial (Newton)</h2>
+    <p class="lead">Informe os pontos (x, y) conhecidos e os valores de x que quer estimar. O MathAcs monta a tabela de <strong>diferenças divididas</strong>, o polinômio interpolador de Newton, a forma expandida e o gráfico.</p>
+    <div class="formula small-formula">P(x) = a₀ + a₁(x − x₁) + a₂(x − x₁)(x − x₂) + … + aₙ(x − x₁)(x − x₂)…(x − xₙ)</div>
+    <div class="calc-grid">
+        <label>Quantidade de pontos
+            <select id="ip-n"></select>
+        </label>
+        <label>Interpolar em x = <input type="text" id="ip-x" value="1,6" title="Vários valores separados por ponto e vírgula: 1,6; 2,1"></label>
+        <label>Casas decimais
+            <select id="ip-casas"><option>2</option><option>4</option><option selected>6</option><option>8</option><option>10</option><option>15</option><option>20</option></select>
+        </label>
+        <label>Exemplos
+            <select id="ip-exemplo">
+                <option value="">Escolha…</option>
+                <option value="planilha">Planilha (P(1,6))</option>
+                <option value="quadrado">y = x² (3 pontos)</option>
+                <option value="seno">sen(x) em graus</option>
+                <option value="runge">Runge: 1/(1 + 25x²)</option>
+            </select>
+        </label>
+    </div>
+    <div class="mat-wrap"><table class="mat-input" id="ip-grid"></table></div>
+    <div class="calc-out" id="ip-out"></div>
+    <div class="plot-box" id="ip-graf"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

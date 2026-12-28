@@ -4,16 +4,16 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { RAIZ, ler } = require("./apoio");
+const { RAIZ, ler, ...apoio } = require("./apoio");
 
 const index = ler("index.html");
-const secoes = [...index.matchAll(/<section[^>]*\sid="page-([\w-]+)"[^>]*\sdata-arquivo="([^"]+)"/g)].map(([, id, arquivo]) => ({ id, arquivo }));
+const secoes = apoio.secoes();
 const todos = (re, html) => [...html.matchAll(re)].map((m) => m[1]);
 const ids = (html) => todos(/\sid="([^"]+)"/g, html);
 
-test("cada tutorial tem um arquivo e uma seção", () => {
-    assert.deepEqual(secoes.map((s) => s.arquivo).sort(), fs.readdirSync(path.join(RAIZ, "tutoriais")).map((f) => `tutoriais/${f}`).sort());
-    // Sem esta linha o tutorial não abre quando o app é usado como arquivo.
+test("cada ferramenta e cada tutorial tem um arquivo e uma seção", () => {
+    assert.deepEqual(secoes.map((s) => s.arquivo).sort(), ["ferramentas", "tutoriais"].flatMap((pasta) => fs.readdirSync(path.join(RAIZ, pasta)).map((f) => `${pasta}/${f}`)).sort());
+    // Sem esta linha a página não abre quando o app é usado como arquivo.
     secoes.forEach((s) => assert.match(ler(s.arquivo), /parent\.postMessage\(/, s.arquivo));
 });
 

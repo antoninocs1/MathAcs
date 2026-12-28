@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #sql, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">SQL</span>
+    <h2>Laboratório SQL</h2>
+    <p class="lead">Oito bancos de exemplo para consultar e alterar, sem instalar nada e sem internet. Para aprender, veja o <a href="#tutorial-banco">Tutorial de Banco de Dados e SQL</a> e os <a href="#tutorial-casos" data-ir="ec-exercicios">exercícios com correção</a>.</p>
+
+    <article class="tut">
+        <h3>Banco e comandos</h3>
+        <label class="sql-rotulo" for="fsql-banco">Banco</label>
+        <select id="fsql-banco" class="sql-area"></select>
+        <details open><summary>Estrutura das tabelas</summary>
+            <div id="fsql-estrutura" class="bd-tabelas"></div>
+            <div class="sql-barra"><button type="button" class="btn-ghost" id="fsql-script">⧉ Copiar o script para MySQL</button></div>
+        </details>
+        <span class="sql-rotulo">Ver os dados de uma tabela</span>
+        <div class="red-acoes" id="fsql-tabelas"></div>
+        <label class="sql-rotulo" for="fsql-texto">Comandos (separe por ponto e vírgula)</label>
+        <textarea id="fsql-texto" class="sql-area sql-editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="fsql-rodar">▶ Executar</button>
+            <button type="button" class="btn-ghost" id="fsql-restaurar">↺ Restaurar o banco</button>
+            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+        </div>
+        <div id="fsql-out" class="sql-saida-livre" aria-live="polite"></div>
+        <p class="calc-note">As alterações valem até trocar de banco, restaurar ou recarregar a página. Veja <a href="#tutorial-banco" data-ir="tb-lab">o que o laboratório aceita</a>.</p>
+    </article>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

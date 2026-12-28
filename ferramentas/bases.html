@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #bases, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Bases numéricas</span>
+    <h2>Decimal, hexadecimal, octal e binário</h2>
+    <p class="lead">Digite em qualquer campo: os outros mudam na hora. Aceita números negativos, parte fracionária (ex.: <code>1010,101</code> em binário) e números de qualquer tamanho. No fim da página: <a href="#bases" data-ir="ponto-flutuante">aritmética de ponto flutuante</a> (representação, arredondamento, erros, overflow e underflow).</p>
+    <div class="base-grid">
+        <label class="base-field"><span>Decimal <small>(base 10)</small></span><input type="text" id="b-dec" data-base="10" value="2006" spellcheck="false" autocomplete="off"></label>
+        <label class="base-field"><span>Hexadecimal <small>(base 16)</small></span><input type="text" id="b-hex" data-base="16" spellcheck="false" autocomplete="off"></label>
+        <label class="base-field"><span>Octal <small>(base 8)</small></span><input type="text" id="b-oct" data-base="8" spellcheck="false" autocomplete="off"></label>
+        <label class="base-field"><span>Binário <small>(base 2)</small></span><input type="text" id="b-bin" data-base="2" spellcheck="false" autocomplete="off"></label>
+        <label class="base-field"><span>Outra base <select id="b-base"></select></span><input type="text" id="b-n" data-base="custom" spellcheck="false" autocomplete="off"></label>
+    </div>
+    <div class="calc-out" id="b-erro"></div>
+
+    <section class="calc-box">
+        <h3>Bits (inteiros)</h3>
+        <div class="calc-grid">
+            <label>Tamanho
+                <select id="b-bits"><option value="8">8 bits (byte)</option><option value="16" selected>16 bits</option><option value="32">32 bits</option><option value="64">64 bits</option></select>
+            </label>
+            <label class="check"><input type="checkbox" id="b-sinal" checked> Com sinal (complemento de 2)</label>
+        </div>
+        <div id="b-bitview"></div>
+        <p class="calc-note">Toque num bit para ligar ou desligar.</p>
+    </section>
+
+    <section class="calc-box">
+        <h3>Passo a passo</h3>
+        <div class="calc-grid">
+            <label>Mostrar a conversão para
+                <select id="b-passo"><option value="2">Binário</option><option value="8">Octal</option><option value="16" selected>Hexadecimal</option><option value="10">Decimal (de binário)</option></select>
+            </label>
+        </div>
+        <div class="calc-out" id="b-passos"></div>
+    </section>
+
+    <section class="calc-box">
+        <h3>Operações bit a bit e aritmética</h3>
+        <div class="calc-grid">
+            <label>Base dos valores
+                <select id="bo-base"><option value="10">Decimal</option><option value="16" selected>Hexadecimal</option><option value="8">Octal</option><option value="2">Binário</option></select>
+            </label>
+            <label>A <input type="text" id="bo-a" value="F0" spellcheck="false"></label>
+            <label>B <input type="text" id="bo-b" value="3C" spellcheck="false"></label>
+            <label>Deslocar (n bits) <input type="number" id="bo-n" value="2" min="0" max="256"></label>
+        </div>
+        <div class="calc-out" id="bo-out"></div>
+    </section>
+
+    <section class="calc-box" id="ponto-flutuante">
+        <h3>Ponto flutuante: F(β, t, m, M)</h3>
+        <p class="calc-note">Representação normalizada x = ± 0,d₁d₂…d<sub>t</sub> × β<sup>e</sup> (d₁ ≠ 0, m ≤ e ≤ M), com arredondamento ou truncamento, overflow/underflow, erros absoluto e relativo e a palavra de bits do modelo hipotético. Veja o <a href="#tutorial" data-ir="tut-flutuante">tutorial</a>.</p>
+        <div class="calc-grid">
+            <label>Base β
+                <select id="pf-b"><option value="2">2 (binária)</option><option value="8">8 (octal)</option><option value="10" selected>10 (decimal)</option><option value="16">16 (hexadecimal)</option></select>
+            </label>
+            <label>t (dígitos da mantissa) <input type="number" id="pf-t" value="3" min="1" max="60"></label>
+            <label>m (menor expoente) <input type="number" id="pf-m" value="-5"></label>
+            <label>M (maior expoente) <input type="number" id="pf-M" value="5"></label>
+            <label>Número x (decimal) <input type="text" id="pf-x" value="1234,56" spellcheck="false" autocomplete="off"></label>
+            <label>Ajuste
+                <select id="pf-arr"><option value="arred">Arredondamento</option><option value="trunc">Truncamento</option></select>
+            </label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex1">1234,56 em F(10,3,−5,5)</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex2">−0,00054962</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex3">0,9995</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex4">123456,7 (overflow)</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex5">−0,0000001 (underflow)</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex6">2,8 em F(2,8,−4,4)</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex7">141 em F(2,10,−15,15)</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex8">−13,375</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-ex9">Maior de F(2,4,−1,2)</button>
+        </p>
+        <div class="calc-out" id="pf-out"></div>
+        <h4>Palavra de bits → número decimal (β = 2)</h4>
+        <div class="calc-grid">
+            <label>Palavra (sinal | mantissa | sinal do expoente | expoente) <input type="text" id="pf-w" value="0 1110111110 0 1000" spellcheck="false" autocomplete="off"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-w1">1 1010101100 0 1000</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-w2">0 1101110100 0 0100</button>
+            <button type="button" class="btn-ghost btn-mini" data-pf-ex="pf-w3">0 1110111110 0 1000</button>
+        </p>
+        <div class="calc-out" id="pf-w-out"></div>
+    </section>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #regra3, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Proporção</span>
+    <h2>Razão, proporção e regra de três</h2>
+    <p class="lead">Simplifique <strong>razões</strong>, resolva e verifique <strong>proporções</strong> (quarta, terceira e média proporcional), monte a <strong>regra de três</strong> simples ou composta — com a tabela das setas, <strong>direta</strong> (as duas aumentam juntas) ou <strong>inversa</strong> (uma aumenta e a outra diminui) — e faça a <strong>divisão proporcional</strong> e a regra de sociedade. Tudo com o passo a passo e frações exatas. Veja o <a href="#tutorial-regra3">tutorial</a>.</p>
+    <div class="seg" role="tablist" id="r3-modo">
+        <button type="button" data-modo="proporcao" role="tab">Razão e proporção</button>
+        <button type="button" data-modo="simples" role="tab">Regra de três simples</button>
+        <button type="button" data-modo="composta" role="tab">Regra de três composta</button>
+        <button type="button" data-modo="divisao" role="tab">Divisão proporcional</button>
+    </div>
+
+    <div id="r3-proporcao" hidden>
+        <div class="calc-grid">
+            <label>O que calcular
+                <select id="r3p-tipo">
+                    <option value="razao">Razão a : b (simplificar, decimal, %)</option>
+                    <option value="proporcao" selected>Proporção a/b = c/d (achar x ou verificar)</option>
+                    <option value="media">Média e terceira proporcional</option>
+                    <option value="numeros">Dois números pela razão e pela soma, diferença ou produto</option>
+                </select>
+            </label>
+        </div>
+        <div id="r3p-g-razao" hidden>
+            <div class="formula small-formula">razão de a para b = a/b = a : b (b ≠ 0)</div>
+            <div class="calc-grid">
+                <label>a (antecedente) <input type="text" id="r3p-ra" value="12" inputmode="decimal"></label>
+                <label>b (consequente) <input type="text" id="r3p-rb" value="18" inputmode="decimal"></label>
+            </div>
+        </div>
+        <div id="r3p-g-proporcao">
+            <div class="formula small-formula">a/b = c/d &nbsp;⇔&nbsp; a·d = b·c — deixe vazio (ou escreva x) o termo procurado; com os quatro preenchidos, verifica</div>
+            <div class="calc-grid">
+                <label>a <input type="text" id="r3p-a" value="3" inputmode="decimal"></label>
+                <label>b <input type="text" id="r3p-b" value="4" inputmode="decimal"></label>
+                <label>c <input type="text" id="r3p-c" value="x" inputmode="decimal"></label>
+                <label>d <input type="text" id="r3p-d" value="20" inputmode="decimal"></label>
+            </div>
+        </div>
+        <div id="r3p-g-media" hidden>
+            <div class="formula small-formula">Média proporcional de a e c: b = √(a·c) &nbsp;|&nbsp; Terceira proporcional de a e b: c = b²/a</div>
+            <div class="calc-grid">
+                <label>Primeiro número <input type="text" id="r3p-ma" value="4" inputmode="decimal"></label>
+                <label>Segundo número <input type="text" id="r3p-mb" value="9" inputmode="decimal"></label>
+            </div>
+        </div>
+        <div id="r3p-g-numeros" hidden>
+            <div class="formula small-formula">a/b = p/q ⇒ a = p·k e b = q·k; k sai da soma, da diferença ou do produto</div>
+            <div class="calc-grid">
+                <label>Razão: p <input type="text" id="r3p-np" value="3" inputmode="decimal"></label>
+                <label>Razão: q <input type="text" id="r3p-nq" value="4" inputmode="decimal"></label>
+                <label>Conhecido
+                    <select id="r3p-nop"><option value="soma">Soma a + b</option><option value="diferenca">Diferença a − b</option><option value="produto">Produto a · b</option></select>
+                </label>
+                <label>Valor <input type="text" id="r3p-nv" value="84" inputmode="decimal"></label>
+            </div>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex1">Razão 12 : 18</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex2">3/4 = x/20</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex3">Verificar 6/9 = 10/15</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex4">Média de 4 e 9</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3p-ex5">Soma 84, razão 3/4</button>
+        </p>
+        <div class="calc-out" id="r3p-out"></div>
+    </div>
+
+    <div id="r3-simples">
+        <div class="formula small-formula">Direta: A₁/A₂ = B₁/x &nbsp;|&nbsp; Inversa: A₂/A₁ = B₁/x (A₁·B₁ = A₂·x)</div>
+        <div class="calc-grid">
+            <label>Grandeza A (nome) <input type="text" id="r3s-na" value="Quantidade (kg)"></label>
+            <label>Grandeza B — a procurada (nome) <input type="text" id="r3s-nb" value="Preço (R$)"></label>
+            <label>Relação entre A e B
+                <select id="r3s-rel"><option value="direta">Diretamente proporcionais</option><option value="inversa">Inversamente proporcionais</option></select>
+            </label>
+        </div>
+        <div class="calc-grid">
+            <label>A₁ (situação 1) <input type="text" id="r3s-a1" value="3" inputmode="decimal"></label>
+            <label>B₁ (situação 1) <input type="text" id="r3s-b1" value="18" inputmode="decimal"></label>
+            <label>A₂ (situação 2) <input type="text" id="r3s-a2" value="5" inputmode="decimal"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex1">Preço × quantidade</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex2">Operários × dias</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3s-ex3">Velocidade × tempo</button>
+        </p>
+        <div class="calc-out" id="r3s-out"></div>
+    </div>
+
+    <div id="r3-composta" hidden>
+        <div class="formula small-formula">x = x₁ · (razões das outras grandezas: direta = valor₂/valor₁ · inversa = valor₁/valor₂)</div>
+        <div class="calc-grid">
+            <label>Grandeza procurada (nome) <input type="text" id="r3c-nx" value="Dias"></label>
+            <label>Valor dela na situação 1 <input type="text" id="r3c-x1" value="8" inputmode="decimal"></label>
+            <label>Outras grandezas
+                <select id="r3c-k"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select>
+            </label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3c-l1">
+            <label>Grandeza 1 <input type="text" id="r3c-n1" value="Pedreiros"></label>
+            <label>Situação 1 <input type="text" id="r3c-a1" value="5" inputmode="decimal"></label>
+            <label>Situação 2 <input type="text" id="r3c-b1" value="4" inputmode="decimal"></label>
+            <label>Relação com a procurada <select id="r3c-r1"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3c-l2">
+            <label>Grandeza 2 <input type="text" id="r3c-n2" value="Muro (m)"></label>
+            <label>Situação 1 <input type="text" id="r3c-a2" value="40" inputmode="decimal"></label>
+            <label>Situação 2 <input type="text" id="r3c-b2" value="60" inputmode="decimal"></label>
+            <label>Relação com a procurada <select id="r3c-r2"><option value="direta">Direta</option><option value="inversa">Inversa</option></select></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3c-l3" hidden>
+            <label>Grandeza 3 <input type="text" id="r3c-n3" value="Horas por dia"></label>
+            <label>Situação 1 <input type="text" id="r3c-a3" value="8" inputmode="decimal"></label>
+            <label>Situação 2 <input type="text" id="r3c-b3" value="8" inputmode="decimal"></label>
+            <label>Relação com a procurada <select id="r3c-r3"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3c-l4" hidden>
+            <label>Grandeza 4 <input type="text" id="r3c-n4" value="Eficiência (%)"></label>
+            <label>Situação 1 <input type="text" id="r3c-a4" value="100" inputmode="decimal"></label>
+            <label>Situação 2 <input type="text" id="r3c-b4" value="100" inputmode="decimal"></label>
+            <label>Relação com a procurada <select id="r3c-r4"><option value="direta">Direta</option><option value="inversa" selected>Inversa</option></select></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex1">Pedreiros e muro</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex2">Máquinas e peças</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3c-ex3">Operários, horas e casas</button>
+        </p>
+        <div class="calc-out" id="r3c-out"></div>
+    </div>
+
+    <div id="r3-divisao" hidden>
+        <div class="formula small-formula">parte = peso · k, com k = total ÷ soma dos pesos &nbsp;|&nbsp; direta: peso = valor · inversa: peso = 1/valor · dois critérios: multiplica</div>
+        <div class="calc-grid">
+            <label>Total a dividir <input type="text" id="r3d-n" value="2700" inputmode="decimal"></label>
+            <label>Número de partes
+                <select id="r3d-k"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+            </label>
+        </div>
+        <div class="calc-grid">
+            <label>Critério 1 (nome) <input type="text" id="r3d-c1n" value="Idade"></label>
+            <label>Critério 1 é
+                <select id="r3d-c1r"><option value="direta">Diretamente proporcional</option><option value="inversa">Inversamente proporcional</option></select>
+            </label>
+            <label>Critério 2 (nome) <input type="text" id="r3d-c2n" value="Tempo (meses)"></label>
+            <label>Critério 2 é
+                <select id="r3d-c2r"><option value="nenhum">— sem 2º critério —</option><option value="direta">Diretamente proporcional</option><option value="inversa">Inversamente proporcional</option></select>
+            </label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l1">
+            <label>Parte 1 (nome) <input type="text" id="r3d-p1" value="Ana"></label>
+            <label>Critério 1 <input type="text" id="r3d-a1" value="4" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b1" value="1" inputmode="decimal"></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l2">
+            <label>Parte 2 (nome) <input type="text" id="r3d-p2" value="Bruno"></label>
+            <label>Critério 1 <input type="text" id="r3d-a2" value="5" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b2" value="1" inputmode="decimal"></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l3">
+            <label>Parte 3 (nome) <input type="text" id="r3d-p3" value="Carla"></label>
+            <label>Critério 1 <input type="text" id="r3d-a3" value="9" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b3" value="1" inputmode="decimal"></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l4" hidden>
+            <label>Parte 4 (nome) <input type="text" id="r3d-p4" value="Davi"></label>
+            <label>Critério 1 <input type="text" id="r3d-a4" value="2" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b4" value="1" inputmode="decimal"></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l5" hidden>
+            <label>Parte 5 (nome) <input type="text" id="r3d-p5" value="Elisa"></label>
+            <label>Critério 1 <input type="text" id="r3d-a5" value="3" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b5" value="1" inputmode="decimal"></label>
+        </div>
+        <div class="calc-grid r3-linha" id="r3d-l6" hidden>
+            <label>Parte 6 (nome) <input type="text" id="r3d-p6" value="Fábio"></label>
+            <label>Critério 1 <input type="text" id="r3d-a6" value="4" inputmode="decimal"></label>
+            <label class="r3d-c2">Critério 2 <input type="text" id="r3d-b6" value="1" inputmode="decimal"></label>
+        </div>
+        <p class="r3-exemplos">Exemplos:
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex1">Diretamente às idades</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex2">Inversamente a 2, 3 e 4</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex3">Filhos e faltas</button>
+            <button type="button" class="btn-ghost btn-mini" data-r3-ex="r3d-ex4">Sociedade (capital × tempo)</button>
+        </p>
+        <div class="calc-out" id="r3d-out"></div>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

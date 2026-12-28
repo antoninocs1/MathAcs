@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #conversoes, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Conversões</span>
+    <h2>Conversões de unidades</h2>
+    <p class="lead">Temperatura (as 5 escalas do n7: Celsius, Fahrenheit, Kelvin, Rankine e Réaumur) e mais comprimento, área, volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados.</p>
+    <div class="calc-grid">
+        <label>Grandeza <select id="cv-cat"></select></label>
+        <label>Valor <input type="text" id="cv-valor" value="100" inputmode="decimal"></label>
+        <label>Unidade <select id="cv-unid"></select></label>
+        <label>Casas decimais <select id="cv-casas"><option>2</option><option>4</option><option selected>6</option><option>10</option></select></label>
+    </div>
+    <div class="calc-out" id="cv-out"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #calculadora, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Calculadora</span>
+    <h2>Calculadora científica</h2>
+    <p class="lead">Digite a expressão inteira (com parênteses) ou use as teclas. O resultado aparece enquanto você digita; <kbd>Enter</kbd> confirma e guarda no histórico.</p>
+
+    <div class="sci-wrap">
+        <div class="sci">
+            <div class="sci-display">
+                <div class="sci-flags">
+                    <button type="button" class="sci-flag" id="sci-ang" title="Unidade dos ângulos (sen, cos, tg)">DEG</button>
+                    <span class="sci-flag" id="sci-mem" hidden>M</span>
+                    <span class="sci-flag-dim" id="sci-ans"></span>
+                </div>
+                <input type="text" id="sci-expr" class="sci-expr" autocomplete="off" spellcheck="false" inputmode="text" aria-label="Expressão" placeholder="0">
+                <output class="sci-result" id="sci-result" aria-live="polite">0</output>
+            </div>
+            <div class="sci-keys" id="sci-keys"></div>
+        </div>
+        <aside class="sci-hist">
+            <div class="sci-hist-head">
+                <h3>Histórico</h3>
+                <button type="button" class="btn-ghost" id="sci-hist-clear">Limpar</button>
+            </div>
+            <ol id="sci-hist"></ol>
+            <p class="calc-note">Toque num item para usar de novo. Teclado: <kbd>^</kbd> potência, <kbd>!</kbd> fatorial, <kbd>Esc</kbd> limpa, vírgula ou ponto como decimal, <kbd>;</kbd> separa argumentos — ex.: <code>raiz(3; 27)</code>, <code>log(2; 8)</code>.</p>
+        </aside>
+    </div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

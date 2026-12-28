@@ -1,11 +1,10 @@
 // Probabilidade: distribuição normal (probabilidades e inversa, com a área no gráfico),
 // garantia e lucro esperado (comparação de produtos), distribuições binomial e de Poisson
 // e análise combinatória (fatorial, arranjo, permutação, combinação) com números exatos (BigInt).
-(() => {
+window.MATHACS.aoCarregar("probabilidade", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const E = M.est;
-    if (!$("pb-modo") || !E) return;
 
     const card = M.card;
     const f = (x, c = 6) => (Number.isFinite(x) ? M.fmt(x, c) : "—");
@@ -386,4 +385,4 @@
     });
     montarGar();
     mostrarAba();
-})();
+});

@@ -1,11 +1,10 @@
 // Interpolação polinomial de Newton por diferenças divididas (2 a 15 pontos), com frações exatas.
 // Mostra a tabela de diferenças, os coeficientes a0…an, o polinômio de Newton e expandido,
 // o valor em vários x (com cada termo), a conferência por Lagrange e o gráfico.
-(() => {
+window.MATHACS.aoCarregar("interpolacao", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
     const { Frac } = M;
-    if (!$("ip-grid")) return;
 
     const MAXP = 15;
     const grid = $("ip-grid");
@@ -198,4 +197,4 @@
 
     montarGrid();
     render();
-})();
+});

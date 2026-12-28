@@ -1,10 +1,9 @@
 // Eletricidade básica: lei de Ohm e potência (com duas grandezas calcula as outras), associação de resistores
 // e capacitores (série e paralelo, com divisor de tensão e corrente), código de cores de resistores (nos dois
 // sentidos), consumo de energia em kWh com custo na conta de luz e conversão de múltiplos e submúltiplos.
-(() => {
+window.MATHACS.aoCarregar("eletricidade", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("el-modo")) return;
 
     const card = M.card;
     const erro = (el, msg) => { $(el).innerHTML = `<p class="calc-err">${msg}</p>`; };
@@ -350,4 +349,4 @@
     tipoAtual = $("as-tipo").value;
     ids.forEach((id) => $(id).addEventListener($(id).tagName === "SELECT" ? "change" : "input", render));
     mostrarAba();
-})();
+});

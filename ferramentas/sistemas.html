@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #sistemas, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Sistemas lineares</span>
+    <h2>Equações lineares (sistemas)</h2>
+    <p class="lead">Escolha o número de incógnitas e preencha os coeficientes e o termo independente (T.I.). As contas são feitas com <strong>frações exatas</strong>, então o resultado não tem erro de arredondamento. Aceita decimais (1,5) e frações (2/3).</p>
+    <div class="calc-grid">
+        <label>Número de incógnitas
+            <select id="sl-n"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </label>
+        <label>Método (passo a passo)
+            <select id="sl-metodo">
+                <option value="pratico">Método prático</option>
+                <option value="gauss">Gauss (multiplicadores)</option>
+                <option value="jordan">Gauss-Jordan</option>
+                <option value="cramer">Regra de Cramer</option>
+            </select>
+        </label>
+        <label>Exemplos
+            <select id="sl-exemplo">
+                <option value="">Escolha…</option>
+                <option value="4">Exemplo com 4 incógnitas</option>
+                <option value="3">Exemplo com 3 incógnitas</option>
+                <option value="2">Exemplo com 2 incógnitas</option>
+                <option value="spi">Infinitas soluções (SPI)</option>
+                <option value="si">Sem solução (SI)</option>
+                <option value="aleatorio">🎲 Aleatório com solução inteira</option>
+            </select>
+        </label>
+        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="sl-limpar">Limpar tabela</button></label>
+    </div>
+    <div class="mat-wrap"><table class="mat-input" id="sl-grid"></table></div>
+    <div class="calc-out" id="sl-out"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

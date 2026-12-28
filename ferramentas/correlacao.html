@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #correlacao, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Correlação</span>
+    <h2>Correlação e regressão linear</h2>
+    <p class="lead">Informe os pares (x, y): o MathAcs calcula o <strong>coeficiente de correlação de Pearson</strong> (r), o r², a <strong>reta de regressão</strong> pelos mínimos quadrados, faz previsões e desenha o gráfico de dispersão.</p>
+    <div class="calc-grid">
+        <label>Exemplos
+            <select id="co-exemplo">
+                <option value="">Escolha…</option>
+                <option value="massa">Massa muscular × idade (18 pessoas)</option>
+                <option value="estudo">Nota × horas de estudo</option>
+                <option value="temperatura">Vendas de sorvete × temperatura</option>
+            </select>
+        </label>
+        <label>Nome de x <input type="text" id="co-nx" value="x"></label>
+        <label>Nome de y <input type="text" id="co-ny" value="y"></label>
+        <label>Prever y para x = <input type="text" id="co-prev" inputmode="decimal"></label>
+        <label>Casas decimais
+            <select id="co-casas"><option>2</option><option>3</option><option selected>4</option><option>6</option></select>
+        </label>
+        <label class="calc-grid-btn"><button type="button" class="btn-ghost" id="co-troca">⇄ Trocar x e y</button></label>
+    </div>
+    <div class="area-duo">
+        <label class="area-label">Valores de x (variável independente)<textarea id="co-x" class="calc-area" rows="4" spellcheck="false"></textarea></label>
+        <label class="area-label">Valores de y (variável dependente)<textarea id="co-y" class="calc-area" rows="4" spellcheck="false"></textarea></label>
+    </div>
+    <p class="calc-note">O 1º x forma par com o 1º y, o 2º com o 2º, e assim por diante. Separe por espaço, ponto e vírgula ou quebra de linha (dá para colar colunas de uma planilha).</p>
+    <div class="calc-out" id="co-out"></div>
+    <div class="plot-box" id="co-graf"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

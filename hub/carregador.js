@@ -1,16 +1,16 @@
-// Carregador dos tutoriais: o texto de cada um fica em tutoriais/*.html e só é baixado quando a página é aberta.
+// Carregador das páginas: o texto de cada uma fica em ferramentas/*.html ou tutoriais/*.html e só é baixado ao abrir.
 // A seção no index.html fica vazia e aponta o arquivo em data-arquivo.
 //   MATHACS.aoCarregar(pagina, fn)  registra o que rodar quando o texto da página estiver na tela
 //   MATHACS.carregar(pagina)        busca o texto uma vez só; devolve uma promessa com true (pronto) ou false (falhou)
 (() => {
     const M = window.MATHACS;
-    // O mesmo ?v= deste script vai nos tutoriais, para o navegador não usar um arquivo antigo.
+    // O mesmo ?v= deste script vai nas páginas, para o navegador não usar um arquivo antigo.
     const VERSAO = new URL(document.currentScript.src).search;
     const ESPERA_MS = 10000;
     const acoes = {};
     const pedidos = new Map();
 
-    /** Aberto como arquivo (file:) o fetch é bloqueado: o tutorial abre num iframe escondido e manda o próprio texto. */
+    /** Aberto como arquivo (file:) o fetch é bloqueado: a página abre num iframe escondido e manda o próprio texto. */
     const lerNoIframe = (arquivo) => new Promise((resolve, reject) => {
         const frame = document.createElement("iframe");
         const fim = (acao, valor) => {
@@ -35,7 +35,7 @@
     };
 
     const buscar = async (pagina, el) => {
-        el.innerHTML = '<div class="page-inner wide"><p class="lead" role="status">Carregando o tutorial…</p></div>';
+        el.innerHTML = '<div class="page-inner wide"><p class="lead" role="status">Carregando…</p></div>';
         try {
             const doc = new DOMParser().parseFromString(await ler(el.dataset.arquivo), "text/html");
             doc.querySelectorAll("script").forEach((s) => s.remove());
@@ -43,7 +43,7 @@
         } catch (err) {
             console.warn(`[MathAcs] Falha ao carregar ${el.dataset.arquivo}:`, err.message);
             pedidos.delete(pagina); // permite tentar de novo
-            el.innerHTML = `<div class="page-inner wide"><p class="calc-err">Não foi possível carregar o tutorial. Verifique a conexão.</p>
+            el.innerHTML = `<div class="page-inner wide"><p class="calc-err">Não foi possível carregar a página. Verifique a conexão.</p>
                 <button type="button" class="btn-primary">Tentar de novo</button></div>`;
             el.querySelector("button").addEventListener("click", () => M.carregar(pagina));
             return false;

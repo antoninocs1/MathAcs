@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #equacao, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Equações</span>
+    <h2>Equação do 2º grau</h2>
+    <p class="lead">Resolva <strong>ax² + bx + c = 0</strong> pelos coeficientes, monte a equação a partir das raízes ou resolva uma <strong>biquadrada</strong> ax⁴ + bx² + c = 0. Mostra Δ, raízes (reais ou complexas), soma, produto, vértice, forma fatorada e o gráfico.</p>
+    <div class="seg" role="tablist" id="eq-modo">
+        <button type="button" data-modo="coef" role="tab">Pelos coeficientes a, b, c</button>
+        <button type="button" data-modo="raizes" role="tab">Pelas raízes x′ e x″</button>
+        <button type="button" data-modo="biq" role="tab">Biquadrada</button>
+    </div>
+    <div class="formula eq-formula" id="eq-formula"></div>
+    <div class="calc-grid" id="eq-coef">
+        <label>a <input type="text" id="eq-a" value="1" inputmode="decimal"></label>
+        <label>b <input type="text" id="eq-b" value="-5" inputmode="decimal"></label>
+        <label>c <input type="text" id="eq-c" value="6" inputmode="decimal"></label>
+    </div>
+    <div class="calc-grid" id="eq-raiz" hidden>
+        <label>a (abertura) <input type="text" id="eq-ra" value="1" inputmode="decimal"></label>
+        <label>x′ <input type="text" id="eq-r1" value="2" inputmode="decimal"></label>
+        <label>x″ <input type="text" id="eq-r2" value="3" inputmode="decimal"></label>
+    </div>
+    <div class="calc-out" id="eq-out"></div>
+    <div class="plot-box" id="eq-graf"></div>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

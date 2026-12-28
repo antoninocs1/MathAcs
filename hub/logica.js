@@ -3,10 +3,9 @@
 // proposições, validade de argumentos (premissas ⊢ conclusão), valoração passo a passo, circuitos com
 // interruptores e portas lógicas (soma de produtos e simplificação por Quine-McCluskey) e quantificadores
 // (∀, ∃, ∃!) num universo finito. Analisadores próprios, sem eval.
-(() => {
+window.MATHACS.aoCarregar("logica", () => {
     const $ = (id) => document.getElementById(id);
     const M = window.MATHACS;
-    if (!$("lg-modo")) return;
 
     const MAX_VARS = 7; // 128 linhas
     let bin = M.store.get("lg:bin", false); // mostrar 1 e 0 em vez de V e F
@@ -995,4 +994,4 @@
     M.persist(ids);
     ["lg-exp", "lg-v-exp", "lg-e1", "lg-e2", "lg-prem", "lg-conc", "lg-c-exp", "lg-q-u", "lg-q-pre", "lg-q-pred"].forEach((id) => $(id).addEventListener("input", render));
     mostrarAba();
-})();
+});
