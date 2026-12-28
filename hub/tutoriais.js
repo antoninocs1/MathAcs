@@ -1,4 +1,4 @@
-// Peças comuns dos tutoriais: cores do SQL, do Kotlin e do YAML e botão de copiar código.
+// Peças comuns dos tutoriais: cores do SQL, do Kotlin e do YAML, botão de copiar código e links para o tutorial anterior e o próximo.
 (() => {
     const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
     document.querySelectorAll("#page-tutorial-transacoes pre.sql-code, #page-tutorial-modelagem pre.sql-code").forEach((pre) => (pre.innerHTML = UI.colorir(pre.textContent)));
@@ -15,5 +15,20 @@
         barra.className = "sql-barra";
         barra.append(UI.botao("⧉ Copiar", "btn-ghost", (b) => M.copiar(texto, b)));
         pre.after(barra);
+    });
+
+    // No fim de cada tutorial, o anterior e o próximo do mesmo grupo do menu (nav data-trilha).
+    document.querySelectorAll("nav[data-trilha]").forEach((nav) => {
+        const links = [...nav.querySelectorAll("a[data-page]")];
+        links.forEach((link, i) => {
+            const pagina = document.querySelector(`#page-${link.dataset.page} > .page-inner`);
+            if (!pagina) return;
+            const ir = (alvo, rotulo, classe) => (alvo ? `<a class="${classe}" href="#${alvo.dataset.page}"><small>${rotulo}</small>${M.esc(alvo.title)}</a>` : "");
+            const box = document.createElement("nav");
+            box.className = "tut-seguir";
+            box.setAttribute("aria-label", "Outros tutoriais do grupo");
+            box.innerHTML = ir(links[i - 1], "← Anterior", "tut-ant") + ir(links[i + 1], "Próximo →", "tut-prox");
+            pagina.append(box);
+        });
     });
 })();

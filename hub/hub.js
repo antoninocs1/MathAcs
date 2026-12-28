@@ -38,6 +38,10 @@
             desc: "Decimal, hexadecimal, octal, binário e bases 2 a 36, com frações, complemento de 2, operações bit a bit e ponto flutuante." },
         { id: "logica", title: "Lógica (proposicional)", page: "Lógica proposicional", icon: "logica", color: "#0ea5e9",
             desc: "Tabela-verdade, valor lógico passo a passo, equivalências, argumentos, circuitos e portas lógicas e quantificadores." },
+        { id: "algoritmos", title: "Algoritmos (Portugol)", page: "Algoritmos em Portugol", icon: "codigo", color: "#2563eb",
+            desc: "Laboratório de Portugol no estilo VisuAlg: executa tudo ou passo a passo, mostra as variáveis e monta o teste de mesa." },
+        { id: "sql", title: "SQL (laboratório)", page: "Laboratório SQL", icon: "banco", color: "#a855f7",
+            desc: "Oito bancos de exemplo para praticar consultas, junções e alterações, com a estrutura das tabelas e script para o MySQL." },
         { id: "conversoes", title: "Conversões (de unidades)", icon: "regua", color: "#ef4444",
             desc: "Temperatura (°C, °F, K, °Ra, °Ré), comprimento, área, volume, massa, tempo, velocidade, pressão, energia e mais." },
     ];
@@ -57,6 +61,7 @@
         "tutorial-algebra": { el: $("page-tutorial-algebra"), title: "Tutorial de Álgebra Relacional e Processamento de Consultas" },
         "tutorial-transacoes": { el: $("page-tutorial-transacoes"), title: "Tutorial de Transações e Controle de Concorrência" },
         "tutorial-casos": { el: $("page-tutorial-casos"), title: "Estudos de Caso em SQL" },
+        "tutorial-algoritmos": { el: $("page-tutorial-algoritmos"), title: "Tutorial de Algoritmos e Lógica de Programação" },
         "tutorial-arquitetura": { el: $("page-tutorial-arquitetura"), title: "Tutorial de Arquitetura de Computadores" },
         "tutorial-api": { el: $("page-tutorial-api"), title: "Tutorial de API REST com Kotlin e Spring Boot" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
@@ -66,7 +71,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.009";
+    const APP_VERSION = "1.010";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";

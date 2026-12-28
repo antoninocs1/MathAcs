@@ -24,8 +24,8 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.009">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.009">
+    <link rel="stylesheet" href="hub/hub.css?v=1.010">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.010">
 </head>
 <body>
     <div class="app">
@@ -46,70 +46,82 @@
             <nav class="game-list" id="tool-list" aria-label="Ferramentas de cálculo"></nav>
 
             <p class="sidebar-label">Tutoriais de Matemática</p>
-            <nav class="game-list" aria-label="Tutoriais de Matemática">
+            <nav class="game-list" aria-label="Tutoriais de Matemática" data-trilha>
                 <a class="game-link nav-link" href="#tutorial" data-page="tutorial" title="Tutorial de Matemática">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Matemática</small></span>
+                    <span class="game-link-title">Matemática<small>equações, sistemas e bases</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-regra3" data-page="tutorial-regra3" title="Tutorial de Razão, Proporção e Regra de Três">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>Razão, Proporção e Regra de 3</small></span>
+                    <span class="game-link-title">Proporção<small>razão e regra de três</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-estatistica" data-page="tutorial-estatistica" title="Tutorial de Estatística e Probabilidade">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Estatística</small></span>
+                    <span class="game-link-title">Estatística<small>e probabilidade</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-financeira" data-page="tutorial-financeira" title="Tutorial de Matemática Financeira">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Mat. Financeira</small></span>
+                    <span class="game-link-title">Mat. Financeira<small>juros, prestações e VPL</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-logica" data-page="tutorial-logica" title="Tutorial de Lógica">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Lógica</small></span>
+                    <span class="game-link-title">Lógica<small>proposições e argumentos</small></span>
                 </a>
             </nav>
 
-            <p class="sidebar-label">Outros tutoriais</p>
-            <nav class="game-list" aria-label="Outros tutoriais">
-                <a class="game-link nav-link" href="#tutorial-eletricidade" data-page="tutorial-eletricidade" title="Tutorial de Eletricidade Básica">
+            <p class="sidebar-label">Programação</p>
+            <nav class="game-list" aria-label="Tutoriais de Programação" data-trilha>
+                <a class="game-link nav-link" href="#tutorial-algoritmos" data-page="tutorial-algoritmos" title="Tutorial de Algoritmos e Lógica de Programação">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Eletricidade</small></span>
+                    <span class="game-link-title">Algoritmos<small>lógica de programação</small></span>
                 </a>
-                <a class="game-link nav-link" href="#tutorial-redacao" data-page="tutorial-redacao" title="Tutorial de Redação (Enem e concursos)">
+                <a class="game-link nav-link" href="#tutorial-arquitetura" data-page="tutorial-arquitetura" title="Tutorial de Arquitetura de Computadores">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Redação</small></span>
+                    <span class="game-link-title">Arquitetura<small>de computadores</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-api" data-page="tutorial-api" title="Tutorial de API REST com Kotlin e Spring Boot">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">API REST<small>com Kotlin e Spring</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-agil" data-page="tutorial-agil" title="Tutorial de Metodologia Ágil com Scrum">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Metodologia Ágil</small></span>
+                    <span class="game-link-title">Metodologia Ágil<small>com Scrum</small></span>
                 </a>
+            </nav>
+
+            <p class="sidebar-label">Banco de Dados</p>
+            <nav class="game-list" aria-label="Tutoriais de Banco de Dados" data-trilha>
                 <a class="game-link nav-link" href="#tutorial-banco" data-page="tutorial-banco" title="Tutorial de Banco de Dados e SQL">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Banco de Dados e SQL</small></span>
+                    <span class="game-link-title">Banco de Dados<small>e SQL</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-modelagem" data-page="tutorial-modelagem" title="Tutorial de Modelagem de Dados e Normalização">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Modelagem e Normalização</small></span>
+                    <span class="game-link-title">Modelagem<small>e normalização</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-algebra" data-page="tutorial-algebra" title="Tutorial de Álgebra Relacional e Processamento de Consultas">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Álgebra Relacional</small></span>
+                    <span class="game-link-title">Álgebra Relacional<small>e consultas</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-transacoes" data-page="tutorial-transacoes" title="Tutorial de Transações e Controle de Concorrência">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Transações e Concorrência</small></span>
+                    <span class="game-link-title">Transações<small>e concorrência</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-casos" data-page="tutorial-casos" title="Estudos de Caso em SQL">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Estudos de Caso<small>em SQL</small></span>
                 </a>
-                <a class="game-link nav-link" href="#tutorial-arquitetura" data-page="tutorial-arquitetura" title="Tutorial de Arquitetura de Computadores">
+            </nav>
+
+            <p class="sidebar-label">Outros tutoriais</p>
+            <nav class="game-list" aria-label="Outros tutoriais" data-trilha>
+                <a class="game-link nav-link" href="#tutorial-eletricidade" data-page="tutorial-eletricidade" title="Tutorial de Eletricidade Básica">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de Arquitetura de Computadores</small></span>
+                    <span class="game-link-title">Eletricidade<small>básica</small></span>
                 </a>
-                <a class="game-link nav-link" href="#tutorial-api" data-page="tutorial-api" title="Tutorial de API REST com Kotlin e Spring Boot">
+                <a class="game-link nav-link" href="#tutorial-redacao" data-page="tutorial-redacao" title="Tutorial de Redação (Enem e concursos)">
                     <span class="game-link-icon" data-icon="book"></span>
-                    <span class="game-link-title">Tutorial<small>de API REST com Kotlin</small></span>
+                    <span class="game-link-title">Redação<small>Enem e concursos</small></span>
                 </a>
             </nav>
 
@@ -234,18 +246,24 @@
                         <span class="card-play">Estudar ▶</span>
                     </a>
                 </div>
-                <h3 class="home-grupo">Outros tutoriais</h3>
+                <h3 class="home-grupo">Programação e computação</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial-eletricidade" style="--accent:#84cc16">
+                    <a class="card" href="#tutorial-algoritmos" style="--accent:#2563eb">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
-                        <span class="card-title">Tutorial de Eletricidade Básica</span>
-                        <span class="card-desc">Grandezas elétricas, múltiplos, corrente contínua e alternada, lei de Ohm, resistores, potência, kWh e conta de luz, capacitores e Kirchhoff.</span>
+                        <span class="card-title">Tutorial de Algoritmos</span>
+                        <span class="card-desc">Lógica de programação em Portugol: decisões, laços, vetores, funções, recursão e ordenação, com teste de mesa automático, mais de 100 exercícios corrigidos e laboratório.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-redacao" style="--accent:#f43f5e">
+                    <a class="card" href="#tutorial-arquitetura" style="--accent:#f97316">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
-                        <span class="card-title">Tutorial de Redação</span>
-                        <span class="card-desc">Para o Enem e concursos: o método em 8 passos, teses, repertórios, conectivos, proposta de intervenção, redação comentada e um esquema-resumo para montar a sua.</span>
+                        <span class="card-title">Tutorial de Arquitetura de Computadores</span>
+                        <span class="card-desc">Memória, CPU, CISC e RISC, portas lógicas interativas, supercomputadores e um simulador de CPU para programar passo a passo.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-api" style="--accent:#6366f1">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de API REST com Kotlin</span>
+                        <span class="card-desc">Uma API completa com Spring Boot, MySQL no Docker, validação, erros, documentação e testes, com o código pronto para copiar.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
                     <a class="card" href="#tutorial-agil" style="--accent:#10b981">
@@ -254,6 +272,9 @@
                         <span class="card-desc">Scrum do começo ao fim: valores, papéis, fases, artefatos, cerimônias, histórias de usuário, Planning Poker e métricas, com planejador de Sprint e gerador de histórias.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                </div>
+                <h3 class="home-grupo">Banco de Dados</h3>
+                <div class="cards cards-extra">
                     <a class="card" href="#tutorial-banco" style="--accent:#a855f7">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Banco de Dados e SQL</span>
@@ -284,16 +305,19 @@
                         <span class="card-desc">Sete bancos completos, de loja virtual a hospital, com 43 exercícios corrigidos, visões, gatilhos, procedimentos e script para o MySQL.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-arquitetura" style="--accent:#f97316">
+                </div>
+                <h3 class="home-grupo">Outros tutoriais</h3>
+                <div class="cards cards-extra">
+                    <a class="card" href="#tutorial-eletricidade" style="--accent:#84cc16">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
-                        <span class="card-title">Tutorial de Arquitetura de Computadores</span>
-                        <span class="card-desc">Memória, CPU, CISC e RISC, portas lógicas interativas, supercomputadores e um simulador de CPU para programar passo a passo.</span>
+                        <span class="card-title">Tutorial de Eletricidade Básica</span>
+                        <span class="card-desc">Grandezas elétricas, múltiplos, corrente contínua e alternada, lei de Ohm, resistores, potência, kWh e conta de luz, capacitores e Kirchhoff.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-api" style="--accent:#6366f1">
+                    <a class="card" href="#tutorial-redacao" style="--accent:#f43f5e">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
-                        <span class="card-title">Tutorial de API REST com Kotlin</span>
-                        <span class="card-desc">Uma API completa com Spring Boot, MySQL no Docker, validação, erros, documentação e testes, com o código pronto para copiar.</span>
+                        <span class="card-title">Tutorial de Redação</span>
+                        <span class="card-desc">Para o Enem e concursos: o método em 8 passos, teses, repertórios, conectivos, proposta de intervenção, redação comentada e um esquema-resumo para montar a sua.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
                 </div>
@@ -939,6 +963,63 @@ q → r</textarea>
                         </p>
                         <div class="calc-out" id="lg-q-out"></div>
                     </div>
+                </div>
+            </section>
+
+            <!-- ==================== Algoritmos (laboratório de Portugol) ==================== -->
+            <section class="page" id="page-algoritmos" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Algoritmos</span>
+                    <h2>Algoritmos em Portugol</h2>
+                    <p class="lead">Escreva, execute e depure algoritmos na sintaxe do VisuAlg, sem instalar nada e sem internet. O <strong>teste de mesa</strong> sai pronto. Para aprender, veja o <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a> e os <a href="#tutorial-algoritmos" data-ir="pgl-exercicios">exercícios com correção</a>.</p>
+
+                    <article class="tut" id="pgl-lab">
+                        <h3>Laboratório</h3>
+                        <p>Escreva o seu algoritmo e execute tudo de uma vez ou <strong>um passo por vez</strong>, vendo a linha atual, as variáveis e o teste de mesa. Para começar, abra um exemplo:</p>
+                        <div class="red-acoes" id="pgl-exemplos"></div>
+                        <label class="sql-rotulo" for="pgl-texto">Algoritmo</label>
+                        <textarea id="pgl-texto" class="sql-area sql-editor" rows="16" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                        <label class="sql-rotulo" for="pgl-entradas">Entradas prontas, uma por linha (opcional: se faltar alguma, o programa pergunta)</label>
+                        <textarea id="pgl-entradas" class="sql-area sql-editor" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                        <div class="red-acoes">
+                            <button type="button" class="btn-primary" id="pgl-rodar">▶ Executar</button>
+                            <button type="button" class="btn-ghost" id="pgl-passo">Próximo passo</button>
+                            <button type="button" class="btn-ghost" id="pgl-reiniciar">↺ Reiniciar</button>
+                            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+                        </div>
+                        <div id="pgl-out" class="sql-saida-livre"></div>
+                        <details><summary>O que o laboratório aceita</summary><p>Os comandos do tutorial, com ou sem acento: VAR, CONST, ESCREVA, ESCREVAL, LEIA, SE, ESCOLHA (com CASO 1 ATE 5), ENQUANTO, REPITA, PARA, INTERROMPA, LIMPATELA, FUNCAO, PROCEDIMENTO e RETORNE, além das <a href="#tutorial-algoritmos" data-ir="pgl-sub">funções prontas</a>, de LOG, LOGN, SEN, COS e TAN (em radianos) e de PI. Na comparação de textos, maiúsculas e minúsculas são iguais. É um interpretador didático, feito para o MathAcs: arquivos, registros e cores ficam de fora, e pode haver pequenas diferenças em relação ao VisuAlg.</p></details>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ==================== SQL (laboratório) ==================== -->
+            <section class="page" id="page-sql" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">SQL</span>
+                    <h2>Laboratório SQL</h2>
+                    <p class="lead">Oito bancos de exemplo para consultar e alterar, sem instalar nada e sem internet. Para aprender, veja o <a href="#tutorial-banco">Tutorial de Banco de Dados e SQL</a> e os <a href="#tutorial-casos" data-ir="ec-exercicios">exercícios com correção</a>.</p>
+
+                    <article class="tut">
+                        <h3>Banco e comandos</h3>
+                        <label class="sql-rotulo" for="fsql-banco">Banco</label>
+                        <select id="fsql-banco" class="sql-area"></select>
+                        <details open><summary>Estrutura das tabelas</summary>
+                            <div id="fsql-estrutura" class="bd-tabelas"></div>
+                            <div class="sql-barra"><button type="button" class="btn-ghost" id="fsql-script">⧉ Copiar o script para MySQL</button></div>
+                        </details>
+                        <span class="sql-rotulo">Ver os dados de uma tabela</span>
+                        <div class="red-acoes" id="fsql-tabelas"></div>
+                        <label class="sql-rotulo" for="fsql-texto">Comandos (separe por ponto e vírgula)</label>
+                        <textarea id="fsql-texto" class="sql-area sql-editor" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+                        <div class="red-acoes">
+                            <button type="button" class="btn-primary" id="fsql-rodar">▶ Executar</button>
+                            <button type="button" class="btn-ghost" id="fsql-restaurar">↺ Restaurar o banco</button>
+                            <span class="calc-note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> também executa</span>
+                        </div>
+                        <div id="fsql-out" class="sql-saida-livre" aria-live="polite"></div>
+                        <p class="calc-note">As alterações valem até trocar de banco, restaurar ou recarregar a página. Veja <a href="#tutorial-banco" data-ir="tb-lab">o que o laboratório aceita</a>.</p>
+                    </article>
                 </div>
             </section>
 
@@ -6171,6 +6252,916 @@ WHERE e.data_entrega &gt;= '2006-02-01' AND e.data_entrega &lt; '2006-03-01'
                 </div>
             </section>
 
+            <!-- ==================== Tutorial de Algoritmos e Lógica de Programação ==================== -->
+            <section class="page tutorial" id="page-tutorial-algoritmos" style="--accent:#2563eb" hidden>
+                <div class="page-inner wide">
+                    <span class="badge">Tutorial</span>
+                    <h2>Tutorial de Algoritmos e Lógica de Programação</h2>
+                    <p class="lead">Do primeiro <code>ESCREVA</code> à recursão, em <strong>Portugol</strong> (a sintaxe do VisuAlg). Os exemplos rodam aqui mesmo, sem internet, e a página monta o <strong>teste de mesa</strong> de cada um. No fim há mais de 100 exercícios com correção automática e um <a href="#algoritmos">laboratório</a> para escrever os seus programas.</p>
+
+                    <nav class="tut-toc" aria-label="Capítulos">
+                        <a href="#tutorial-algoritmos" data-ir="pgl-conceito">1. O que é um algoritmo</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-formas">2. Fluxograma e pseudocódigo</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-estrutura">3. Estrutura, entrada e saída</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-dados">4. Tipos, variáveis e constantes</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-operadores">5. Operadores</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-mesa">6. Teste de mesa</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-se">7. Decisão simples e composta</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-encadeada">8. Decisão concatenada e encadeada</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-escolha">9. ESCOLHA … CASO</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-lacos">10. ENQUANTO e REPITA</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-para">11. PARA, contador e acumulador</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-vetores">12. Vetores</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-matrizes">13. Matrizes</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-sub">14. Função e procedimento</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-parametros">15. Escopo e parâmetros</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-recursao">16. Recursão</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-ordenacao">17. Busca e ordenação</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-linguagens">18. Do Portugol para uma linguagem</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-erros">19. Erros comuns</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-revisao">Revisão resolvida</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-exercicios" class="tut-toc-destaque">✎ Exercícios com correção</a>
+                        <a href="#tutorial-algoritmos" data-ir="pgl-listas" class="tut-toc-destaque">✎ Listas do curso</a>
+                        <a href="#algoritmos" class="tut-toc-destaque">▶ Laboratório de Portugol</a>
+                    </nav>
+
+                    <article class="tut" id="pgl-conceito">
+                        <h3>1. O que é um algoritmo</h3>
+                        <p>É uma <strong>sequência finita de passos</strong> que resolve um problema ou atinge um objetivo. Uma receita de bolo é um algoritmo: tem ingredientes (entrada), modo de preparo (processamento) e o bolo (saída).</p>
+                        <ol class="agil-fluxo">
+                            <li><strong>Entrada</strong><span>Os dados que o usuário informa</span></li>
+                            <li><strong>Processamento</strong><span>As contas e as decisões</span></li>
+                            <li><strong>Saída</strong><span>O resultado na tela</span></li>
+                        </ol>
+                        <h4>Propriedades</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Propriedade</th><th>Significado</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Completo</td><td>Todas as ações necessárias estão descritas</td></tr>
+                                    <tr><td class="res">Sem ambiguidade</td><td>Cada instrução só pode ser entendida de uma forma</td></tr>
+                                    <tr><td class="res">Determinístico</td><td>Com as mesmas entradas, o resultado é sempre o mesmo</td></tr>
+                                    <tr><td class="res">Finito</td><td>Termina depois de um número limitado de passos</td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Lógica de programação e programa</h4>
+                        <p>A <strong>lógica de programação</strong> é a arte de pôr os passos na ordem correta. Uma boa solução tem integridade (resultado certo), clareza e eficiência. O <strong>programa</strong> é o algoritmo escrito numa linguagem, como Python, Java, C# ou PHP, para o computador executar. O código pode ser <strong>compilado</strong> (traduzido inteiro antes de rodar), <strong>interpretado</strong> (traduzido enquanto roda) ou uma mistura dos dois, como em Java.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-formas">
+                        <h3>2. Três formas de escrever: texto, fluxograma e pseudocódigo</h3>
+                        <p><strong>Descrição narrativa:</strong> leia duas notas, some, divida por 2; se a média for 7 ou mais, o aluno está aprovado; senão, está reprovado. É fácil de escrever, mas pode ficar ambígua.</p>
+                        <p><strong>Fluxograma:</strong> mostra o caminho com figuras. Este é o mesmo problema:</p>
+                        <figure class="er-fig pgl-fluxo"><div class="mat-wrap"><svg viewBox="0 0 440 440" style="width:440px" role="img" aria-label="Fluxograma: início, ler nota 1 e nota 2, calcular a média, decidir se a média é maior ou igual a 7; se sim escreve Aprovado, se não escreve Reprovado; fim"><defs><marker id="pgl-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs>
+                                    <g marker-end="url(#pgl-seta)"><line x1="220" y1="44" x2="220" y2="70"/><line x1="220" y1="110" x2="220" y2="136"/><line x1="220" y1="176" x2="220" y2="202"/><path class="er-linha" d="M145 242H90V310"/><path class="er-linha" d="M295 242H350V310"/><path class="er-linha" d="M90 350V408H178"/><path class="er-linha" d="M350 350V408H262"/></g>
+                                    <rect class="er-atr" x="180" y="10" width="80" height="34" rx="17"/><text x="220" y="31">Início</text>
+                                    <path class="er-ent" d="M150 70H305L290 110H135Z"/><text x="220" y="94">Leia nota1, nota2</text>
+                                    <rect class="er-ent" x="120" y="136" width="200" height="40"/><text x="220" y="160">media := (nota1 + nota2) / 2</text>
+                                    <path class="er-rel" d="M220 202L295 242L220 282L145 242Z"/><text x="220" y="246">media &gt;= 7?</text>
+                                    <text class="er-card" x="118" y="234">Sim</text><text class="er-card" x="322" y="234">Não</text>
+                                    <path class="er-ent" d="M40 310H155L140 350H25Z"/><text x="90" y="334">Aprovado</text>
+                                    <path class="er-ent" d="M300 310H415L400 350H285Z"/><text x="350" y="334">Reprovado</text>
+                                    <rect class="er-atr" x="180" y="391" width="80" height="34" rx="17"/><text x="220" y="412">Fim</text></svg></div></figure>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Figura</th><th>Uso</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Cantos redondos</td><td>Início e fim</td></tr>
+                                    <tr><td class="res">Paralelogramo</td><td>Entrada e saída de dados</td></tr>
+                                    <tr><td class="res">Retângulo</td><td>Processamento: contas e atribuições</td></tr>
+                                    <tr><td class="res">Losango</td><td>Decisão, com saídas Sim e Não</td></tr>
+                                    <tr><td class="res">Seta</td><td>Ordem de execução</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p><strong>Pseudocódigo (Portugol):</strong> palavras em português com regras fixas, já perto de uma linguagem de verdade. É o que usamos daqui em diante.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-estrutura">
+                        <h3>3. Estrutura, entrada e saída</h3>
+                        <pre class="sql-code" data-rodar data-entradas="Ana|20">ALGORITMO "ola"
+// Aqui ficam as variáveis
+VAR
+  nome: CARACTERE
+  idade: INTEIRO
+INICIO
+  ESCREVA("Qual é o seu nome? ")
+  LEIA(nome)
+  ESCREVA("Quantos anos você tem? ")
+  LEIA(idade)
+  ESCREVAL("Olá, ", nome, "! No ano que vem você fará", idade + 1, " anos.")
+FIMALGORITMO</pre>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Comando</th><th>Função</th><th>O que faz</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res"><code>LEIA(x)</code></td><td>Entrada</td><td>Espera o usuário digitar e guarda o valor na variável</td></tr>
+                                    <tr><td class="res"><code>ESCREVA(…)</code></td><td>Saída</td><td>Mostra textos e valores, separados por vírgula</td></tr>
+                                    <tr><td class="res"><code>ESCREVAL(…)</code></td><td>Saída</td><td>Igual, e pula para a linha seguinte</td></tr>
+                                    <tr><td class="res"><code>// texto</code></td><td>Comentário</td><td>Explica o código; o computador ignora</td></tr>
+                                </tbody>
+                        </table></div>
+                        <ul>
+                            <li>Antes de cada <code>LEIA</code>, use <code>ESCREVA</code> para dizer ao usuário o que digitar.</li>
+                            <li>Maiúsculas e minúsculas tanto faz: <code>Leia</code>, <code>LEIA</code> e <code>leia</code> são iguais.</li>
+                            <li>Números e valores lógicos saem com um espaço na frente. Textos saem colados.</li>
+                            <li><code>ESCREVA(media:8:2)</code> mostra o número com 8 posições e 2 casas decimais.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="pgl-dados">
+                        <h3>4. Tipos de dados, variáveis e constantes</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplos</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res"><code>INTEIRO</code></td><td>Números sem casas decimais</td><td>15; -5; 0; 234</td></tr>
+                                    <tr><td class="res"><code>REAL</code></td><td>Números com ou sem casas decimais</td><td>15.34; 0.005; -12</td></tr>
+                                    <tr><td class="res"><code>CARACTERE</code></td><td>Textos, sempre entre aspas</td><td>"Snoopy"; "5555-0101"; "1040"</td></tr>
+                                    <tr><td class="res"><code>LOGICO</code></td><td>Verdade ou mentira</td><td>VERDADEIRO; FALSO</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p><strong>"1040" é texto, 1040 é número.</strong> Telefone, CPF e CEP são textos: ninguém faz conta com eles, e o zero à esquerda sumiria num número.</p>
+                        <p>A <strong>variável</strong> é um espaço da memória com nome e tipo, e o conteúdo pode mudar. A <strong>constante</strong> guarda um valor que não muda durante a execução.</p>
+                        <pre class="sql-code" data-rodar data-entradas="3">ALGORITMO "circulo"
+CONST
+  PI_APROX = 3.14159
+VAR
+  raio, area: REAL
+INICIO
+  ESCREVA("Raio: ")
+  LEIA(raio)
+  area := PI_APROX * raio ^ 2
+  ESCREVAL("Área:", area:8:2)
+FIMALGORITMO</pre>
+                        <h4>Regras para os nomes</h4>
+                        <ul>
+                            <li>Comece com uma letra. Depois use letras, números e <code>_</code>.</li>
+                            <li>Sem espaços nem símbolos: <code>preco_novo</code>, e não <code>preço novo</code>. No VisuAlg, evite acentos também.</li>
+                            <li>Não use palavras reservadas, como <code>SE</code> ou <code>PARA</code>.</li>
+                            <li>Prefira nomes que explicam: <code>salario</code> diz mais que <code>s</code>.</li>
+                        </ul>
+                        <h4>Três regras de ouro</h4>
+                        <ol>
+                            <li>Toda entrada é guardada numa variável.</li>
+                            <li>É recomendável guardar em variável também o valor calculado.</li>
+                            <li>Para trocar o conteúdo de duas variáveis, use uma terceira, a auxiliar.</li>
+                        </ol>
+                    </article>
+
+                    <article class="tut" id="pgl-operadores">
+                        <h3>5. Operadores e prioridade</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Grupo</th><th>Operador</th><th>Operação</th><th>Exemplo</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Atribuição</td><td><code>:=</code> ou <code>&lt;-</code></td><td>Guarda um valor</td><td><code>total := preco * quant</code></td></tr>
+                                    <tr><td class="res">Aritméticos</td><td><code>+ - *</code></td><td>Soma, subtração, multiplicação</td><td>3 * 2 = 6</td></tr>
+                                    <tr><td></td><td><code>/</code></td><td>Divisão real</td><td>15 / 2 = 7.5</td></tr>
+                                    <tr><td></td><td><code>\</code> ou <code>DIV</code></td><td>Divisão inteira</td><td>15 \ 2 = 7</td></tr>
+                                    <tr><td></td><td><code>%</code> ou <code>MOD</code></td><td>Resto da divisão inteira</td><td>15 MOD 2 = 1</td></tr>
+                                    <tr><td></td><td><code>^</code></td><td>Potência</td><td>2 ^ 3 = 8</td></tr>
+                                    <tr><td class="res">Texto</td><td><code>+</code></td><td>Concatenação (junta textos)</td><td>"ALGO" + "RITMO" = "ALGORITMO"</td></tr>
+                                    <tr><td class="res">Relacionais</td><td><code>= &lt;&gt;</code></td><td>Igual, diferente</td><td><code>nome &lt;&gt; "FIM"</code></td></tr>
+                                    <tr><td></td><td><code>&gt; &gt;= &lt; &lt;=</code></td><td>Maior, maior ou igual, menor, menor ou igual</td><td><code>2 * 4 &gt;= 8</code> é verdadeiro</td></tr>
+                                    <tr><td class="res">Lógicos</td><td><code>NAO</code></td><td>Negação</td><td>Inverte o valor</td></tr>
+                                    <tr><td></td><td><code>E</code></td><td>Conjunção</td><td>Verdadeiro só se os dois forem</td></tr>
+                                    <tr><td></td><td><code>OU</code></td><td>Disjunção</td><td>Verdadeiro se pelo menos um for</td></tr>
+                                    <tr><td></td><td><code>XOU</code></td><td>Disjunção exclusiva</td><td>Verdadeiro se só um for</td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Quem é calculado primeiro</h4>
+                        <ol>
+                            <li>Parênteses</li>
+                            <li>Potência: <code>^</code></li>
+                            <li>Multiplicação e divisões: <code>* / \ MOD</code></li>
+                            <li>Soma e subtração: <code>+ -</code></li>
+                            <li>Comparações: <code>= &lt;&gt; &gt; &gt;= &lt; &lt;=</code></li>
+                            <li><code>NAO</code>, depois <code>E</code>, depois <code>OU</code> e por último <code>XOU</code></li>
+                        </ol>
+                        <p>Na mesma linha, vale da esquerda para a direita: 20 / 2 * 5 = 50. A ordem entre comparações e operadores lógicos muda de uma linguagem para outra, por isso ponha cada comparação entre parênteses: <code>(idade &gt;= 18) E (idade &lt;= 65)</code>.</p>
+                        <pre class="sql-code" data-rodar>ALGORITMO "prioridades"
+INICIO
+  ESCREVAL("2 + 3 * 4 =", 2 + 3 * 4)
+  ESCREVAL("(2 + 3) * 4 =", (2 + 3) * 4)
+  ESCREVAL("15 / 2 =", 15 / 2)
+  ESCREVAL("15 \ 2 =", 15 \ 2, " e sobra", 15 MOD 2)
+  ESCREVAL("Raiz de 81 =", RAIZQ(81))
+  ESCREVAL("(5 &gt; 3) E (2 &gt; 7) =", (5 &gt; 3) E (2 &gt; 7))
+  ESCREVAL("(5 &gt; 3) OU (2 &gt; 7) =", (5 &gt; 3) OU (2 &gt; 7))
+FIMALGORITMO</pre>
+                        <p><strong>Para que serve o MOD?</strong> <code>n MOD 2 = 0</code> diz se n é par; <code>n MOD 10</code> dá o último algarismo; e <code>total MOD 60</code>, os segundos que sobram dos minutos.</p>
+                        <p>Para estudar as tabelas-verdade, veja o <a href="#tutorial-logica">Tutorial de Lógica</a>.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-mesa">
+                        <h3>6. Esquema da solução e teste de mesa</h3>
+                        <p>Antes do código, faça o <strong>esquema da solução</strong>: o que entra, o que acontece e o que sai. Ele organiza as ações na sequência lógica.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Etapa</th><th>Trocar dois valores</th><th>Média do aluno</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Entrada</td><td>v1, v2</td><td>nota1, nota2</td></tr>
+                                    <tr><td class="res">Processamento</td><td>Trocar com a ajuda de aux</td><td>media = (nota1 + nota2) / 2 e comparar com 7</td></tr>
+                                    <tr><td class="res">Saída</td><td>v1 e v2 trocados</td><td>media e a situação do aluno</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p>Depois do código, faça o <strong>teste de mesa</strong>: execute no papel, linha por linha, e anote cada mudança das variáveis. Ele mostra onde está o erro e confirma se o algoritmo cumpre o objetivo.</p>
+                        <pre class="sql-code" data-rodar data-entradas="8|6">ALGORITMO "inverter_valores"
+VAR
+  v1, v2, aux: REAL
+INICIO
+  ESCREVAL("Digite o 1º e o 2º valor:")
+  LEIA(v1, v2)
+  aux := v1
+  v1 := v2
+  v2 := aux
+  ESCREVAL("Valor 1:", v1)
+  ESCREVAL("Valor 2:", v2)
+FIMALGORITMO</pre>
+                        <p>Toque em <strong>Executar</strong> e compare com o seu teste no papel. Sem a variável <code>aux</code>, o comando <code>v1 := v2</code> apagaria o 8 e os dois ficariam com 6.</p>
+                        <pre class="sql-code" data-rodar data-entradas="8|10">ALGORITMO "calculo_media"
+VAR
+  nota1, nota2, media: REAL
+INICIO
+  ESCREVAL("Entre com a primeira nota:")
+  LEIA(nota1)
+  ESCREVAL("Entre com a segunda nota:")
+  LEIA(nota2)
+  media := (nota1 + nota2) / 2
+  ESCREVAL("Média das duas notas:", media)
+  SE media &gt;= 7 ENTAO
+    ESCREVAL("APROVADO")
+  SENAO
+    ESCREVAL("REPROVADO")
+  FIMSE
+FIMALGORITMO</pre>
+                        <p><strong>Teste os limites.</strong> Além de um caso comum, experimente os valores da fronteira: média 7, média 6.9, zero e números negativos. É ali que os erros se escondem.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-se">
+                        <h3>7. Decisão simples e composta</h3>
+                        <p>Na decisão <strong>simples</strong>, os comandos só são executados se a condição for verdadeira. Na <strong>composta</strong>, há um caminho para cada resposta.</p>
+                        <div class="area-duo">
+                            <pre class="sql-code">SE &lt;condição&gt; ENTAO
+  &lt;comandos&gt;
+FIMSE</pre>
+                            <pre class="sql-code">SE &lt;condição&gt; ENTAO
+  &lt;comandos A&gt;
+SENAO
+  &lt;comandos B&gt;
+FIMSE</pre>
+                        </div>
+                        <pre class="sql-code" data-rodar data-entradas="17">ALGORITMO "maioridade"
+VAR
+  idade: INTEIRO
+INICIO
+  ESCREVA("Idade: ")
+  LEIA(idade)
+  SE idade &gt;= 18 ENTAO
+    ESCREVAL("É maior de idade")
+  SENAO
+    ESCREVAL("É menor de idade")
+    ESCREVAL("Faltam", 18 - idade, " ano(s)")
+  FIMSE
+FIMALGORITMO</pre>
+                    </article>
+
+                    <article class="tut" id="pgl-encadeada">
+                        <h3>8. Decisão concatenada e encadeada</h3>
+                        <p>Na <strong>concatenada</strong>, os SE vêm um depois do outro e todos são testados. Na <strong>encadeada</strong> (ou aninhada), um SE fica dentro do outro e só o caminho necessário é testado.</p>
+                        <p>O exemplo clássico: em que lugar do plano está o ponto (x, y)?</p>
+                        <h4>Concatenada</h4>
+                        <pre class="sql-code" data-rodar data-entradas="-3|5">ALGORITMO "quadrante_concatenada"
+VAR
+  x, y: REAL
+INICIO
+  LEIA(x, y)
+  SE (x = 0) E (y = 0) ENTAO
+    ESCREVAL("Ponto na origem")
+  FIMSE
+  SE (x = 0) E (y &lt;&gt; 0) ENTAO
+    ESCREVAL("Ponto sobre o eixo y")
+  FIMSE
+  SE (x &lt;&gt; 0) E (y = 0) ENTAO
+    ESCREVAL("Ponto sobre o eixo x")
+  FIMSE
+  SE (x &gt; 0) E (y &gt; 0) ENTAO
+    ESCREVAL("Ponto no quadrante 1")
+  FIMSE
+  SE (x &lt; 0) E (y &gt; 0) ENTAO
+    ESCREVAL("Ponto no quadrante 2")
+  FIMSE
+  SE (x &lt; 0) E (y &lt; 0) ENTAO
+    ESCREVAL("Ponto no quadrante 3")
+  FIMSE
+  SE (x &gt; 0) E (y &lt; 0) ENTAO
+    ESCREVAL("Ponto no quadrante 4")
+  FIMSE
+FIMALGORITMO</pre>
+                        <h4>Encadeada</h4>
+                        <pre class="sql-code" data-rodar data-entradas="-3|5">ALGORITMO "quadrante_encadeada"
+VAR
+  x, y: REAL
+INICIO
+  LEIA(x, y)
+  SE x &lt;&gt; 0 ENTAO
+    SE y = 0 ENTAO
+      ESCREVAL("Ponto sobre o eixo x")
+    SENAO
+      SE x &gt; 0 ENTAO
+        SE y &gt; 0 ENTAO
+          ESCREVAL("Ponto no quadrante 1")
+        SENAO
+          ESCREVAL("Ponto no quadrante 4")
+        FIMSE
+      SENAO
+        SE y &gt; 0 ENTAO
+          ESCREVAL("Ponto no quadrante 2")
+        SENAO
+          ESCREVAL("Ponto no quadrante 3")
+        FIMSE
+      FIMSE
+    FIMSE
+  SENAO
+    SE y = 0 ENTAO
+      ESCREVAL("Ponto na origem")
+    SENAO
+      ESCREVAL("Ponto sobre o eixo y")
+    FIMSE
+  FIMSE
+FIMALGORITMO</pre>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th></th><th>Concatenada</th><th>Encadeada</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Leitura</td><td>Mais fácil: cada caso está inteiro num lugar</td><td>Mais difícil quando há muitos níveis</td></tr>
+                                    <tr><td class="res">Testes feitos</td><td>Sempre todos (7 no exemplo)</td><td>Só os do caminho (4 no exemplo)</td></tr>
+                                    <tr><td class="res">Cuidado</td><td>As condições não podem se sobrepor</td><td>Cada SE precisa do seu FIMSE</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p>Compare o teste de mesa dos dois. Aqui a concatenada é mais legível e mais simples de corrigir. Já em <strong>faixas</strong> de valores, como notas e idades, a encadeada costuma ser melhor, porque o SENAO já elimina os casos anteriores.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-escolha">
+                        <h3>9. Múltipla escolha: ESCOLHA … CASO</h3>
+                        <p>Use quando uma <strong>mesma variável</strong> é comparada com vários valores fixos. O <code>OUTROCASO</code> é opcional e recolhe tudo o que não foi previsto.</p>
+                        <pre class="sql-code" data-rodar data-entradas="7">ALGORITMO "dia_da_semana"
+VAR
+  cod_dia: INTEIRO
+INICIO
+  ESCREVA("Código do dia (1 = domingo): ")
+  LEIA(cod_dia)
+  ESCOLHA cod_dia
+  CASO 2, 3, 4, 5, 6
+    ESCREVAL("Dia útil")
+  CASO 1, 7
+    ESCREVAL("Fim de semana")
+  OUTROCASO
+    ESCREVAL("Código inválido")
+  FIMESCOLHA
+FIMALGORITMO</pre>
+                        <pre class="sql-code" data-rodar data-entradas="Mestre|3000">ALGORITMO "reajuste_por_titulacao"
+VAR
+  titulacao: CARACTERE
+  salario, salario_reaj: REAL
+INICIO
+  ESCREVA("Titulação: ")
+  LEIA(titulacao)
+  ESCREVA("Salário: ")
+  LEIA(salario)
+  ESCOLHA titulacao
+  CASO "Graduado"
+    salario_reaj := salario * 1.1
+  CASO "Especialista"
+    salario_reaj := salario * 1.2
+  CASO "Mestre"
+    salario_reaj := salario * 1.3
+  CASO "Doutor"
+    salario_reaj := salario * 1.4
+  OUTROCASO
+    salario_reaj := salario
+  FIMESCOLHA
+  ESCREVAL("Novo salário:", salario_reaj:10:2)
+FIMALGORITMO</pre>
+                        <p>Multiplicar por 1.3 é o mesmo que somar 30%: 100% + 30% = 130% = 1,3.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-lacos">
+                        <h3>10. Laços condicionais: ENQUANTO e REPITA</h3>
+                        <p>Laço (ou <em>loop</em>) é a repetição de um grupo de comandos. Nos condicionais, quem decide se continua é uma condição.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th></th><th>ENQUANTO … FACA</th><th>REPITA … ATE</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Teste</td><td>No início</td><td>No final</td></tr>
+                                    <tr><td class="res">Mínimo de execuções</td><td>Nenhuma</td><td>Uma</td></tr>
+                                    <tr><td class="res">A condição serve para</td><td><strong>Continuar</strong>: repete se for verdadeira</td><td><strong>Parar</strong>: sai se for verdadeira</td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Com teste no início</h4>
+                        <pre class="sql-code" data-rodar data-entradas="S|Caneta|2.50|S|Caderno|20|N">ALGORITMO "calcula_preco"
+VAR
+  desc, resp: CARACTERE
+  preco, preco_novo: REAL
+INICIO
+  ESCREVAL("Deseja executar o reajuste (S ou N)?")
+  LEIA(resp)
+  ENQUANTO resp = "S" FACA
+    ESCREVAL("Descrição do produto:")
+    LEIA(desc)
+    ESCREVAL("Preço do produto:")
+    LEIA(preco)
+    preco_novo := preco * 1.1
+    ESCREVAL("Novo preço de ", desc, ":", preco_novo:8:2)
+    ESCREVAL("Deseja continuar (S ou N)?")
+    LEIA(resp)
+  FIMENQUANTO
+FIMALGORITMO</pre>
+                        <h4>Com teste no final</h4>
+                        <p>É o ideal para <strong>validar uma entrada</strong>: primeiro lê, depois confere.</p>
+                        <pre class="sql-code" data-rodar data-entradas="15|-2|8.5">ALGORITMO "valida_nota"
+VAR
+  nota: REAL
+INICIO
+  REPITA
+    ESCREVAL("Nota de 0 a 10:")
+    LEIA(nota)
+    SE (nota &lt; 0) OU (nota &gt; 10) ENTAO
+      ESCREVAL("Nota inválida, tente de novo.")
+    FIMSE
+  ATE (nota &gt;= 0) E (nota &lt;= 10)
+  ESCREVAL("Nota aceita:", nota)
+FIMALGORITMO</pre>
+                        <p><strong>Laço sem fim:</strong> algo dentro do laço precisa mudar a condição. Esquecer o último <code>LEIA(resp)</code> no primeiro exemplo faria o programa repetir para sempre.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-para">
+                        <h3>11. Laço contado: PARA</h3>
+                        <pre class="sql-code">PARA &lt;variável&gt; DE &lt;início&gt; ATE &lt;final&gt; PASSO &lt;incremento&gt; FACA
+  &lt;comandos&gt;
+FIMPARA</pre>
+                        <p>A variável anda sozinha, de 1 em 1. Com <code>PASSO</code> você muda o salto, e ele pode ser negativo.</p>
+                        <pre class="sql-code" data-rodar>ALGORITMO "contagens"
+VAR
+  i: INTEIRO
+INICIO
+  PARA i DE 1 ATE 5 FACA
+    ESCREVA(i)
+  FIMPARA
+  ESCREVAL("")
+  PARA i DE 0 ATE 20 PASSO 5 FACA
+    ESCREVA(i)
+  FIMPARA
+  ESCREVAL("")
+  PARA i DE 3 ATE 1 PASSO -1 FACA
+    ESCREVA(i)
+  FIMPARA
+  ESCREVAL(" Já!")
+FIMALGORITMO</pre>
+                        <h4>Qual laço usar?</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Situação</th><th>Laço</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Sei quantas vezes vai repetir</td><td><code>PARA</code></td></tr>
+                                    <tr><td class="res">Não sei, e pode não repetir nenhuma vez</td><td><code>ENQUANTO</code></td></tr>
+                                    <tr><td class="res">Não sei, mas precisa executar pelo menos uma vez</td><td><code>REPITA</code></td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Contador, acumulador e flag</h4>
+                        <ul>
+                            <li><strong>Contador:</strong> conta quantas vezes algo aconteceu. Começa em 0 e aumenta 1: <code>qtd := qtd + 1</code>.</li>
+                            <li><strong>Acumulador:</strong> junta valores. Na soma começa em <strong>0</strong>; na multiplicação, em <strong>1</strong>.</li>
+                            <li><strong>Flag</strong> (ou sentinela): valor combinado que encerra o laço, como digitar -1 para parar.</li>
+                        </ul>
+                        <pre class="sql-code" data-rodar data-entradas="7|4|10|-1">ALGORITMO "contador_acumulador_flag"
+VAR
+  nota, soma, maior: REAL
+  qtd: INTEIRO
+INICIO
+  soma := 0
+  qtd := 0
+  ESCREVAL("Digite as notas (-1 encerra):")
+  LEIA(nota)
+  maior := nota
+  ENQUANTO nota &lt;&gt; -1 FACA
+    soma := soma + nota
+    qtd := qtd + 1
+    SE nota &gt; maior ENTAO
+      maior := nota
+    FIMSE
+    LEIA(nota)
+  FIMENQUANTO
+  SE qtd &gt; 0 ENTAO
+    ESCREVAL("Média:", soma / qtd)
+    ESCREVAL("Maior:", maior)
+  SENAO
+    ESCREVAL("Nenhuma nota digitada")
+  FIMSE
+FIMALGORITMO</pre>
+                        <p>Dois cuidados do exemplo: <code>maior</code> começa com o <strong>primeiro valor lido</strong>, e não com 0, que falharia se todos fossem negativos; e o <code>SE qtd &gt; 0</code> evita a divisão por zero.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-vetores">
+                        <h3>12. Vetores</h3>
+                        <p>O vetor guarda <strong>vários valores do mesmo tipo</strong> num só nome. Um <strong>índice</strong> diz a posição, como o número de uma casa na rua.</p>
+                        <pre class="sql-code">VAR
+  nota: VETOR[1..5] DE REAL
+
+nota[1] := 9.5</pre>
+                        <pre class="sql-code" data-rodar data-entradas="6|7|10">ALGORITMO "media_das_notas"
+VAR
+  i: INTEIRO
+  nota: VETOR[1..3] DE REAL
+  soma, media: REAL
+INICIO
+  PARA i DE 1 ATE 3 FACA
+    ESCREVAL("Digite a nota", i, ":")
+    LEIA(nota[i])
+  FIMPARA
+  soma := 0
+  PARA i DE 1 ATE 3 FACA
+    soma := soma + nota[i]
+  FIMPARA
+  media := soma / 3
+  ESCREVAL("Média:", media:6:2)
+  PARA i DE 1 ATE 3 FACA
+    SE nota[i] &gt; media ENTAO
+      ESCREVAL("Acima da média:", nota[i])
+    FIMSE
+  FIMPARA
+FIMALGORITMO</pre>
+                        <p><strong>Por que um vetor aqui?</strong> Para a média, uma variável bastaria. Mas saber quem ficou <em>acima</em> da média exige guardar todas as notas, porque a média só é conhecida no fim.</p>
+                        <p>O erro mais comum é usar um índice fora dos limites, como <code>nota[4]</code> num vetor de 3 posições.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-matrizes">
+                        <h3>13. Matrizes</h3>
+                        <p>A matriz é uma tabela: precisa de <strong>mais de um índice</strong>, em geral linha e coluna. No VisuAlg ela também é declarada com a palavra <code>VETOR</code>.</p>
+                        <pre class="sql-code">VAR
+  nota: VETOR[1..3, 1..4] DE REAL
+
+nota[1, 2] := 5    // linha 1, coluna 2</pre>
+                        <p>Para percorrer, use um laço dentro do outro: o de fora anda pelas linhas e o de dentro, pelas colunas.</p>
+                        <pre class="sql-code" data-rodar data-entradas="8|9|10|8|9|10">ALGORITMO "media_da_matriz"
+VAR
+  l, c: INTEIRO
+  nota: VETOR[1..2, 1..3] DE REAL
+  soma, media: REAL
+INICIO
+  soma := 0
+  PARA l DE 1 ATE 2 FACA
+    PARA c DE 1 ATE 3 FACA
+      LEIA(nota[l, c])
+      soma := soma + nota[l, c]
+    FIMPARA
+  FIMPARA
+  media := soma / 6
+  PARA l DE 1 ATE 2 FACA
+    PARA c DE 1 ATE 3 FACA
+      ESCREVA(nota[l, c]:5:1)
+    FIMPARA
+    ESCREVAL("")
+  FIMPARA
+  ESCREVAL("Média:", media:6:2)
+FIMALGORITMO</pre>
+                        <p>Numa matriz quadrada, a <strong>diagonal principal</strong> tem <code>l = c</code>. A secundária, com índices de 1 a n, tem <code>l + c = n + 1</code>.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-sub">
+                        <h3>14. Subalgoritmos: função e procedimento</h3>
+                        <p>Dividir o algoritmo em módulos facilita entender, corrigir e <strong>reaproveitar</strong>. Os subalgoritmos ficam depois das variáveis globais e antes do <code>INICIO</code> principal.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th></th><th>Função</th><th>Procedimento</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Devolve valor?</td><td>Sim, um só, com <code>RETORNE</code></td><td>Não</td></tr>
+                                    <tr><td class="res">Cabeçalho</td><td>Precisa do tipo de retorno</td><td>Sem tipo</td></tr>
+                                    <tr><td class="res">Chamada</td><td>Dentro de uma atribuição, conta ou ESCREVA</td><td>Sozinha na linha</td></tr>
+                                    <tr><td class="res">Ao terminar</td><td>Volta ao comando que a chamou, com o valor</td><td>Segue para o comando seguinte</td></tr>
+                                    <tr><td class="res">Onde mostrar o resultado</td><td>Normalmente no programa principal</td><td>Normalmente nele mesmo</td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Função</h4>
+                        <pre class="sql-code" data-rodar data-entradas="5">ALGORITMO "exemplo_de_funcao"
+VAR
+  x, y: REAL
+
+FUNCAO Quadrado(w: REAL): REAL
+VAR
+  z: REAL
+INICIO
+  z := w * w
+  RETORNE z
+FIMFUNCAO
+
+INICIO
+  ESCREVAL("Digite um número:")
+  LEIA(x)
+  y := Quadrado(x)
+  ESCREVAL("Quadrado:", y)
+FIMALGORITMO</pre>
+                        <h4>Procedimento</h4>
+                        <pre class="sql-code" data-rodar data-entradas="Ana|8|9">ALGORITMO "exemplo_de_procedimento"
+VAR
+  nome: CARACTERE
+  nt1, nt2: REAL
+
+PROCEDIMENTO MostraMedia(aluno: CARACTERE; a, b: REAL)
+VAR
+  md: REAL
+INICIO
+  md := (a + b) / 2
+  ESCREVAL("A média de ", aluno, " foi", md)
+FIMPROCEDIMENTO
+
+INICIO
+  ESCREVAL("Digite o nome, a 1ª e a 2ª nota:")
+  LEIA(nome, nt1, nt2)
+  MostraMedia(nome, nt1, nt2)
+FIMALGORITMO</pre>
+                        <h4>Funções prontas</h4>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Função</th><th>Resultado</th><th>Exemplo</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res"><code>ABS(x)</code></td><td>Valor absoluto</td><td>ABS(-5) = 5</td></tr>
+                                    <tr><td class="res"><code>INT(x)</code></td><td>Parte inteira</td><td>INT(7.9) = 7</td></tr>
+                                    <tr><td class="res"><code>RAIZQ(x)</code>, <code>QUAD(x)</code></td><td>Raiz quadrada e quadrado</td><td>RAIZQ(81) = 9</td></tr>
+                                    <tr><td class="res"><code>EXP(b, e)</code></td><td>b elevado a e</td><td>EXP(2, 3) = 8</td></tr>
+                                    <tr><td class="res"><code>RANDI(n)</code></td><td>Inteiro sorteado de 0 a n − 1</td><td>RANDI(6) + 1 é um dado</td></tr>
+                                    <tr><td class="res"><code>COMPR(t)</code></td><td>Tamanho do texto</td><td>COMPR("casa") = 4</td></tr>
+                                    <tr><td class="res"><code>COPIA(t, p, n)</code></td><td>n letras a partir da posição p</td><td>COPIA("algoritmo", 1, 4) = "algo"</td></tr>
+                                    <tr><td class="res"><code>POS(a, t)</code></td><td>Posição de a em t (0 se não achar)</td><td>POS("r", "algoritmo") = 5</td></tr>
+                                    <tr><td class="res"><code>MAIUSC(t)</code>, <code>MINUSC(t)</code></td><td>Maiúsculas e minúsculas</td><td>MAIUSC("oi") = "OI"</td></tr>
+                                    <tr><td class="res"><code>NUMPCARAC(n)</code>, <code>CARACPNUM(t)</code></td><td>Número para texto e o contrário</td><td>NUMPCARAC(15) = "15"</td></tr>
+                                </tbody>
+                        </table></div>
+                    </article>
+
+                    <article class="tut" id="pgl-parametros">
+                        <h3>15. Escopo e passagem de parâmetros</h3>
+                        <ul>
+                            <li><strong>Variável global:</strong> declarada no início do algoritmo. É vista pelo programa principal e por todos os subalgoritmos.</li>
+                            <li><strong>Variável local:</strong> declarada dentro de um subalgoritmo. Só existe ali e some quando ele termina.</li>
+                            <li>Se as duas tiverem o mesmo nome, dentro do subalgoritmo vale a <strong>local</strong>.</li>
+                        </ul>
+                        <p>Os <strong>parâmetros</strong> levam valores para o subalgoritmo. Os <strong>formais</strong> são os nomes do cabeçalho; os <strong>reais</strong> são os valores usados na chamada.</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th></th><th>Por valor (cópia)</th><th>Por referência</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Cabeçalho</td><td><code>Proc(y: INTEIRO)</code></td><td><code>Proc(VAR y: INTEIRO)</code></td></tr>
+                                    <tr><td class="res">O que recebe</td><td>Uma cópia do valor</td><td>A própria variável: os dois nomes usam o mesmo espaço</td></tr>
+                                    <tr><td class="res">Muda a original?</td><td>Não</td><td>Sim</td></tr>
+                                    <tr><td class="res">Comparação</td><td>Entregar uma fotocópia</td><td>Entregar o documento original</td></tr>
+                                </tbody>
+                        </table></div>
+                        <h4>Por valor: x continua 1</h4>
+                        <pre class="sql-code" data-rodar>ALGORITMO "parametro_por_valor"
+VAR
+  x: INTEIRO
+
+PROCEDIMENTO Proc(y: INTEIRO)
+INICIO
+  y := y + 1
+  ESCREVAL("Durante, y:", y)
+FIMPROCEDIMENTO
+
+INICIO
+  x := 1
+  ESCREVAL("Antes, x:", x)
+  Proc(x)
+  ESCREVAL("Depois, x:", x)
+FIMALGORITMO</pre>
+                        <h4>Por referência: x passa a valer 2</h4>
+                        <pre class="sql-code" data-rodar>ALGORITMO "parametro_por_referencia"
+VAR
+  x: INTEIRO
+
+PROCEDIMENTO Proc(VAR y: INTEIRO)
+INICIO
+  y := y + 1
+  ESCREVAL("Durante, y:", y)
+FIMPROCEDIMENTO
+
+INICIO
+  x := 1
+  ESCREVAL("Antes, x:", x)
+  Proc(x)
+  ESCREVAL("Depois, x:", x)
+FIMALGORITMO</pre>
+                        <p>Só a palavra <code>VAR</code> mudou. No teste de mesa do segundo, <code>y := y + 1</code> aparece na coluna do <strong>x</strong>. Prefira parâmetros a variáveis globais: fica claro de que dados o módulo depende.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-recursao">
+                        <h3>16. Recursão</h3>
+                        <p>Uma função <strong>recursiva</strong> chama a si mesma com um problema menor. Ela precisa de duas partes:</p>
+                        <ul>
+                            <li><strong>Caso base:</strong> a resposta direta, que faz parar. No fatorial, 0! = 1 e 1! = 1.</li>
+                            <li><strong>Passo recursivo:</strong> reduz o problema. No fatorial, n! = n × (n − 1)!</li>
+                        </ul>
+                        <pre class="sql-code" data-rodar data-entradas="4">ALGORITMO "fatorial_recursivo"
+VAR
+  n: INTEIRO
+
+FUNCAO Fat(k: INTEIRO): INTEIRO
+INICIO
+  SE k &lt;= 1 ENTAO
+    RETORNE 1
+  FIMSE
+  RETORNE k * Fat(k - 1)
+FIMFUNCAO
+
+INICIO
+  LEIA(n)
+  ESCREVAL("Fatorial:", Fat(n))
+FIMALGORITMO</pre>
+                        <div class="tut-formula">Fat(4) = 4 × Fat(3) = 4 × 3 × Fat(2) = 4 × 3 × 2 × Fat(1) = 4 × 3 × 2 × 1 = 24</div>
+                        <p>Cada chamada espera a seguinte terminar e ocupa memória, na <strong>pilha</strong>. Sem o caso base, a pilha enche e o programa para com erro (<em>stack overflow</em>). Todo algoritmo recursivo também pode ser escrito com laços; escolha o mais claro.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-ordenacao">
+                        <h3>17. Busca e ordenação</h3>
+                        <h4>Busca sequencial</h4>
+                        <p>Olha um por um até achar. Serve para qualquer vetor.</p>
+                        <h4>Busca binária</h4>
+                        <p>Só funciona em vetor <strong>ordenado</strong>. Olha o meio e descarta metade a cada passo, como quem procura uma palavra no dicionário.</p>
+                        <pre class="sql-code" data-rodar data-entradas="23">ALGORITMO "busca_binaria"
+VAR
+  v: VETOR[1..8] DE INTEIRO
+  i, x, ini, fim, meio, achou: INTEIRO
+INICIO
+  PARA i DE 1 ATE 8 FACA
+    v[i] := i * 4 - 1    // 3, 7, 11, 15, 19, 23, 27, 31
+  FIMPARA
+  ESCREVA("Procurar: ")
+  LEIA(x)
+  ini := 1
+  fim := 8
+  achou := 0
+  ENQUANTO (ini &lt;= fim) E (achou = 0) FACA
+    meio := (ini + fim) \ 2
+    SE v[meio] = x ENTAO
+      achou := meio
+    SENAO
+      SE v[meio] &lt; x ENTAO
+        ini := meio + 1
+      SENAO
+        fim := meio - 1
+      FIMSE
+    FIMSE
+  FIMENQUANTO
+  SE achou &gt; 0 ENTAO
+    ESCREVAL("Está na posição", achou)
+  SENAO
+    ESCREVAL("Não encontrado")
+  FIMSE
+FIMALGORITMO</pre>
+                        <h4>Ordenação por bolha (<em>bubble sort</em>)</h4>
+                        <p>Compara vizinhos e troca os que estão fora de ordem. Ao fim de cada volta, o maior dos que faltam chega ao seu lugar. Repare na troca com a variável auxiliar, do capítulo 6.</p>
+                        <pre class="sql-code" data-rodar data-entradas="5|2|9|1">ALGORITMO "bolha"
+VAR
+  v: VETOR[1..4] DE INTEIRO
+  i, j, aux: INTEIRO
+INICIO
+  PARA i DE 1 ATE 4 FACA
+    LEIA(v[i])
+  FIMPARA
+  PARA i DE 1 ATE 3 FACA
+    PARA j DE 1 ATE 4 - i FACA
+      SE v[j] &gt; v[j + 1] ENTAO
+        aux := v[j]
+        v[j] := v[j + 1]
+        v[j + 1] := aux
+      FIMSE
+    FIMPARA
+  FIMPARA
+  PARA i DE 1 ATE 4 FACA
+    ESCREVA(v[i])
+  FIMPARA
+FIMALGORITMO</pre>
+                        <h4>Quanto custa cada um?</h4>
+                        <p>O custo mede como o trabalho cresce com a quantidade n de dados. São os valores do pior caso:</p>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Algoritmo</th><th>Custo</th><th>n = 1.000</th><th>n = 1.000.000</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="res">Busca binária</td><td>O(log n)</td><td>10 passos</td><td>20 passos</td></tr>
+                                    <tr><td class="res">Busca sequencial</td><td>O(n)</td><td>1.000 passos</td><td>1 milhão de passos</td></tr>
+                                    <tr><td class="res">Bolha</td><td>O(n²)</td><td>499.500 comparações</td><td>Quase 500 bilhões de comparações</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p>A bolha é boa para aprender. Na prática, use a ordenação pronta da linguagem, que custa perto de n × log n.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-linguagens">
+                        <h3>18. Do Portugol para uma linguagem</h3>
+                        <p>A lógica é a mesma; muda a escrita:</p>
+                        <div class="mat-wrap"><table class="prob-table pgl-ling">
+                                <thead><tr><th>Portugol</th><th>Python</th><th>JavaScript</th><th>Java</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>x := 10</code></td><td><code>x = 10</code></td><td><code>let x = 10;</code></td><td><code>int x = 10;</code></td></tr>
+                                    <tr><td><code>LEIA(n)</code> (inteiro)</td><td><code>n = int(input())</code></td><td><code>const n = Number(prompt());</code></td><td><code>int n = sc.nextInt();</code></td></tr>
+                                    <tr><td><code>ESCREVAL("Oi")</code></td><td><code>print("Oi")</code></td><td><code>console.log("Oi");</code></td><td><code>System.out.println("Oi");</code></td></tr>
+                                    <tr><td><code>a = b</code>, <code>a &lt;&gt; b</code></td><td><code>a == b</code>, <code>a != b</code></td><td><code>a === b</code>, <code>a !== b</code></td><td><code>a == b</code>, <code>a != b</code></td></tr>
+                                    <tr><td><code>E</code>, <code>OU</code>, <code>NAO</code></td><td><code>and</code>, <code>or</code>, <code>not</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr>
+                                    <tr><td><code>a \ b</code> (positivos)</td><td><code>a // b</code></td><td><code>Math.trunc(a / b)</code></td><td><code>a / b</code> (com int)</td></tr>
+                                    <tr><td><code>a MOD b</code> (positivos)</td><td><code>a % b</code></td><td><code>a % b</code></td><td><code>a % b</code></td></tr>
+                                    <tr><td><code>SE … SENAO</code></td><td><code>if …: else:</code></td><td><code>if (…) { } else { }</code></td><td><code>if (…) { } else { }</code></td></tr>
+                                    <tr><td><code>ENQUANTO … FACA</code></td><td><code>while …:</code></td><td><code>while (…) { }</code></td><td><code>while (…) { }</code></td></tr>
+                                    <tr><td><code>PARA i DE 1 ATE 5</code></td><td><code>for i in range(1, 6):</code></td><td><code>for (let i = 1; i &lt;= 5; i++)</code></td><td><code>for (int i = 1; i &lt;= 5; i++)</code></td></tr>
+                                    <tr><td><code>FUNCAO … RETORNE</code></td><td><code>def …: return</code></td><td><code>function … { return }</code></td><td><code>static int …() { return …; }</code></td></tr>
+                                </tbody>
+                        </table></div>
+                        <ul>
+                            <li>Nessas linguagens, a primeira posição do vetor é a <strong>0</strong>, e não a 1.</li>
+                            <li>O <code>=</code> passa a ser atribuição, e a comparação vira <code>==</code>. Trocar os dois é o erro mais famoso de quem começa.</li>
+                            <li>Em Java, compare textos com <code>a.equals(b)</code>.</li>
+                            <li>JavaScript e Java têm <code>do { } while (…)</code>, que repete <strong>enquanto</strong> a condição for verdadeira: é o contrário do ATE.</li>
+                        </ul>
+                    </article>
+
+                    <article class="tut" id="pgl-erros">
+                        <h3>19. Erros comuns</h3>
+                        <div class="mat-wrap"><table class="prob-table">
+                                <thead><tr><th>Errado</th><th>Certo</th><th>Por quê</th></tr></thead>
+                                <tbody>
+                                    <tr><td><code>x := 3,5</code></td><td><code>x := 3.5</code></td><td>No código, a casa decimal usa ponto</td></tr>
+                                    <tr><td><code>SE idade 18 ENTAO</code></td><td><code>SE idade &gt;= 18 ENTAO</code></td><td>Faltou o operador</td></tr>
+                                    <tr><td><code>SE a &gt; 1 E &lt; 9</code></td><td><code>SE (a &gt; 1) E (a &lt; 9)</code></td><td>Cada condição precisa estar completa</td></tr>
+                                    <tr><td><code>salario reaj := 10</code></td><td><code>salario_reaj := 10</code></td><td>Nome não tem espaço</td></tr>
+                                    <tr><td><code>media := n1 + n2 / 2</code></td><td><code>media := (n1 + n2) / 2</code></td><td>A divisão vem antes da soma</td></tr>
+                                    <tr><td><code>soma := soma + x</code> sem início</td><td><code>soma := 0</code> antes do laço</td><td>Acumulador precisa de valor inicial</td></tr>
+                                    <tr><td><code>i: INTEIRO</code> e <code>i := 7 / 2</code></td><td><code>i := 7 \ 2</code></td><td>A divisão <code>/</code> dá um valor real</td></tr>
+                                </tbody>
+                        </table></div>
+                        <p>Há três tipos de erro: o de <strong>sintaxe</strong> (o programa nem começa), o de <strong>execução</strong> (para no meio, como na divisão por zero) e o de <strong>lógica</strong> (roda até o fim, mas o resultado está errado). O último é o mais difícil, e é para ele que serve o teste de mesa.</p>
+                    </article>
+
+                    <article class="tut" id="pgl-revisao">
+                        <h3>Revisão resolvida</h3>
+                        <p><strong>1. Monte o teste de mesa e determine o valor de R.</strong> Tente no papel antes de executar.</p>
+                        <pre class="sql-code" data-rodar>ALGORITMO "questao_1"
+VAR
+  a, b, c, r: REAL
+INICIO
+  a := 10
+  b := 15
+  c := 20
+  SE (a &lt; b + c) E (b &lt; a + c) E (c &lt; a + b) ENTAO
+    SE (a = b) E (b = c) ENTAO
+      r := a + b + c
+    SENAO
+      SE (a = b) OU (b = c) OU (a = c) ENTAO
+        r := a - b + c
+      SENAO
+        r := a + b - c
+      FIMSE
+    FIMSE
+  SENAO
+    r := a - b - c
+  FIMSE
+  ESCREVAL("R =", r)
+FIMALGORITMO</pre>
+                        <details><summary>Ver a explicação</summary>
+                            <p>Primeira condição: 10 &lt; 35, 15 &lt; 30 e 20 &lt; 25. V e V e V = V. Segunda: 10 = 15 e 15 = 20. F e F = F. Terceira: F ou F ou F = F. Sobra o último SENAO: R = 10 + 15 − 20 = <strong>5</strong>. As condições testam se a, b e c formam um triângulo e se ele é equilátero, isósceles ou escaleno.</p>
+                        </details>
+                        <details><summary>2. Quanto vale 2 + 3 * 4 ^ 2 / 8 - 1?</summary><p>Potência: 16. Depois 3 × 16 = 48 e 48 ÷ 8 = 6. Por fim, 2 + 6 − 1 = <strong>7</strong>.</p></details>
+                        <details><summary>3. Com x = 5, o laço ENQUANTO x &lt; 5 executa quantas vezes? E REPITA … ATE x &gt;= 5?</summary><p>O ENQUANTO, nenhuma: a condição já começa falsa. O REPITA, uma vez, porque só testa no final (supondo que x não mude).</p></details>
+                        <details><summary>4. Quantas vezes PARA i DE 2 ATE 11 PASSO 3 repete?</summary><p>i vale 2, 5, 8 e 11: <strong>4 vezes</strong>. A conta é (11 − 2) \ 3 + 1 = 4.</p></details>
+                        <details><summary>5. Função ou procedimento: calcular o desconto de um preço? E desenhar uma linha de traços?</summary><p>O desconto é um valor que será usado depois: função. A linha só escreve na tela: procedimento.</p></details>
+                    </article>
+
+                    <article class="tut" id="pgl-exercicios">
+                        <h3>✎ Exercícios com correção</h3>
+                        <p>Escreva o algoritmo completo e confira. Ele é executado com várias entradas, e o que vale é o que aparece na <strong>tela</strong>: qualquer solução que funcione é aceita. As mensagens podem ser as que você quiser. As respostas ficam guardadas neste aparelho. <span id="pgl-progresso" class="sql-progresso"></span></p>
+                        <label class="sql-rotulo" for="pgl-desafio">Exercício</label>
+                        <select id="pgl-desafio" class="sql-area"></select>
+                        <p id="pgl-enunciado" class="sql-enunciado"></p>
+                        <label class="sql-rotulo" for="pgl-resposta">Seu algoritmo</label>
+                        <textarea id="pgl-resposta" class="sql-area sql-editor" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='ALGORITMO "nome"'></textarea>
+                        <div class="red-acoes">
+                            <button type="button" class="btn-primary" id="pgl-conferir">Conferir</button>
+                            <button type="button" class="btn-ghost" id="pgl-testar">▶ Testar no laboratório</button>
+                            <button type="button" class="btn-ghost" id="pgl-solucao">Ver solução</button>
+                            <button type="button" class="btn-ghost" id="pgl-anterior">← Anterior</button>
+                            <button type="button" class="btn-ghost" id="pgl-proximo">Próximo →</button>
+                        </div>
+                        <div id="pgl-correcao" class="sql-saida-livre" aria-live="polite"></div>
+                    </article>
+
+                    <article class="tut" id="pgl-listas">
+                        <h3>✎ Listas do curso: 85 exercícios</h3>
+                        <p>As cinco listas do curso (sequência, decisão, repetição, vetor e matriz, modularização) e a revisão para a AV1, com a mesma correção automática. Leia os dados e escreva os resultados <strong>na ordem do enunciado</strong>. Quando são muitos dados, como 100 números, use <strong>Testar no laboratório</strong>: ele já preenche as entradas.</p>
+                        <p>Na Lista 5, o vetor é passado como parâmetro: <code>PROCEDIMENTO Inverte(VAR a: VETOR[1..10] DE INTEIRO)</code>. O VisuAlg pode não aceitar essa forma; lá, use um vetor global. <span id="pgll-progresso" class="sql-progresso"></span></p>
+                        <label class="sql-rotulo" for="pgll-desafio">Exercício</label>
+                        <select id="pgll-desafio" class="sql-area"></select>
+                        <p id="pgll-enunciado" class="sql-enunciado"></p>
+                        <label class="sql-rotulo" for="pgll-resposta">Seu algoritmo</label>
+                        <textarea id="pgll-resposta" class="sql-area sql-editor" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='ALGORITMO "nome"'></textarea>
+                        <div class="red-acoes">
+                            <button type="button" class="btn-primary" id="pgll-conferir">Conferir</button>
+                            <button type="button" class="btn-ghost" id="pgll-testar">▶ Testar no laboratório</button>
+                            <button type="button" class="btn-ghost" id="pgll-solucao">Ver solução</button>
+                            <button type="button" class="btn-ghost" id="pgll-anterior">← Anterior</button>
+                            <button type="button" class="btn-ghost" id="pgll-proximo">Próximo →</button>
+                        </div>
+                        <div id="pgll-correcao" class="sql-saida-livre" aria-live="polite"></div>
+                    </article>
+
+                    <p><strong>Continue estudando:</strong> escreva os seus programas no <a href="#algoritmos">laboratório de Portugol</a> e veja também <a href="#tutorial-logica">Lógica</a> para as condições, <a href="#tutorial-arquitetura">Arquitetura de Computadores</a> para ver um programa rodando dentro da CPU e <a href="#tutorial-banco">Banco de Dados e SQL</a> para guardar os dados.</p>
+                    <p class="red-ref"><strong>Referências:</strong> Baseado na apostila <em>Algoritmo: Lógica de Programação</em>, de Antonino Costa da Silva, e nas listas de exercícios da disciplina (curso de Análise e Desenvolvimento de Sistemas, Fundação Visconde de Cairu), revista e ampliada. FORBELLONE, A.; EBERSPÄCHER, H. <em>Lógica de Programação</em>. Pearson. MANZANO, J.; OLIVEIRA, J. <em>Algoritmos: Lógica para Desenvolvimento de Programação de Computadores</em>. Érica. CORMEN, T. et al. <em>Algoritmos: Teoria e Prática</em>. GEN LTC.</p>
+                </div>
+            </section>
+
             <!-- ==================== Tutorial de Arquitetura de Computadores ==================== -->
             <section class="page tutorial" id="page-tutorial-arquitetura" style="--accent:#f97316" hidden>
                 <div class="page-inner wide">
@@ -6982,7 +7973,7 @@ class ProdutoApiTest(@Autowired private val mvc: MockMvc) {
                         <strong>Tutorial de Redação</strong>, com o método em 8 passos e um esquema-resumo com conectivos para montar a redação,
                         e o <strong>Tutorial de Metodologia Ágil</strong> com Scrum, com um planejador de Sprint e um gerador de histórias de usuário,
                         além do <strong>Tutorial de Banco de Dados e SQL</strong>, com exercícios corrigidos na hora e um laboratório que funciona sem internet.
-                        A trilha de computação continua com <strong>Modelagem e Normalização</strong>, <strong>Álgebra Relacional</strong>,
+                        A trilha de computação começa no <strong>Tutorial de Algoritmos</strong>, com um laboratório de Portugol que monta o teste de mesa, e continua com <strong>Modelagem e Normalização</strong>, <strong>Álgebra Relacional</strong>,
                         <strong>Transações e Concorrência</strong>, <strong>Estudos de Caso em SQL</strong>, <strong>Arquitetura de Computadores</strong>
                         e <strong>API REST com Kotlin</strong>.
                     </p>
@@ -7086,33 +8077,36 @@ class ProdutoApiTest(@Autowired private val mvc: MockMvc) {
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.009"></script>
-    <script src="hub/numeros.js?v=1.009"></script>
-    <script src="hub/hub.js?v=1.009"></script>
-    <script src="hub/calculadora.js?v=1.009"></script>
-    <script src="hub/operacoes.js?v=1.009"></script>
-    <script src="hub/regra3.js?v=1.009"></script>
-    <script src="hub/equacao.js?v=1.009"></script>
-    <script src="hub/sistemas.js?v=1.009"></script>
-    <script src="hub/interpolacao.js?v=1.009"></script>
-    <script src="hub/estatistica.js?v=1.009"></script>
-    <script src="hub/correlacao.js?v=1.009"></script>
-    <script src="hub/probabilidade.js?v=1.009"></script>
-    <script src="hub/financeira.js?v=1.009"></script>
-    <script src="hub/eletricidade.js?v=1.009"></script>
-    <script src="hub/bases.js?v=1.009"></script>
-    <script src="hub/pontoflutuante.js?v=1.009"></script>
-    <script src="hub/logica.js?v=1.009"></script>
-    <script src="hub/conversoes.js?v=1.009"></script>
-    <script src="hub/redacao.js?v=1.009"></script>
-    <script src="hub/agil.js?v=1.009"></script>
-    <script src="hub/sqlmini.js?v=1.009"></script>
-    <script src="hub/banco.js?v=1.009"></script>
-    <script src="hub/casos.js?v=1.009"></script>
-    <script src="hub/algebra.js?v=1.009"></script>
-    <script src="hub/modelagem.js?v=1.009"></script>
-    <script src="hub/transacoes.js?v=1.009"></script>
-    <script src="hub/arquitetura.js?v=1.009"></script>
-    <script src="hub/tutoriais.js?v=1.009"></script>
+    <script src="hub/icons.js?v=1.010"></script>
+    <script src="hub/numeros.js?v=1.010"></script>
+    <script src="hub/hub.js?v=1.010"></script>
+    <script src="hub/calculadora.js?v=1.010"></script>
+    <script src="hub/operacoes.js?v=1.010"></script>
+    <script src="hub/regra3.js?v=1.010"></script>
+    <script src="hub/equacao.js?v=1.010"></script>
+    <script src="hub/sistemas.js?v=1.010"></script>
+    <script src="hub/interpolacao.js?v=1.010"></script>
+    <script src="hub/estatistica.js?v=1.010"></script>
+    <script src="hub/correlacao.js?v=1.010"></script>
+    <script src="hub/probabilidade.js?v=1.010"></script>
+    <script src="hub/financeira.js?v=1.010"></script>
+    <script src="hub/eletricidade.js?v=1.010"></script>
+    <script src="hub/bases.js?v=1.010"></script>
+    <script src="hub/pontoflutuante.js?v=1.010"></script>
+    <script src="hub/logica.js?v=1.010"></script>
+    <script src="hub/conversoes.js?v=1.010"></script>
+    <script src="hub/redacao.js?v=1.010"></script>
+    <script src="hub/agil.js?v=1.010"></script>
+    <script src="hub/sqlmini.js?v=1.010"></script>
+    <script src="hub/banco.js?v=1.010"></script>
+    <script src="hub/casos.js?v=1.010"></script>
+    <script src="hub/algebra.js?v=1.010"></script>
+    <script src="hub/modelagem.js?v=1.010"></script>
+    <script src="hub/transacoes.js?v=1.010"></script>
+    <script src="hub/arquitetura.js?v=1.010"></script>
+    <script src="hub/portugol.js?v=1.010"></script>
+    <script src="hub/listas.js?v=1.010"></script>
+    <script src="hub/algoritmos.js?v=1.010"></script>
+    <script src="hub/tutoriais.js?v=1.010"></script>
 </body>
 </html>

@@ -379,13 +379,14 @@
     if (!pagina) return;
 
     // ---------- Estrutura das tabelas ----------
+    const estrutura = (esquema) => Object.entries(esquema).map(([t, e]) => `<div class="bd-tabela"><strong>${t}</strong><ul>${e.cols.map(([c]) => {
+        const fk = e.fks.find(([x]) => x === c);
+        return `<li>${e.pk.includes(c) ? `<b>${c}</b> <em>PK</em>` : c}${fk ? ` <em title="Aponta para ${fk[1]}">→ ${fk[1]}</em>` : ""}</li>`;
+    }).join("")}</ul></div>`).join("");
     pagina.querySelectorAll("[data-estrutura]").forEach((div) => {
         const id = div.dataset.estrutura;
         div.className = "bd-tabelas";
-        div.innerHTML = Object.entries(BANCOS[id].esquema).map(([t, e]) => `<div class="bd-tabela"><strong>${t}</strong><ul>${e.cols.map(([c]) => {
-            const fk = e.fks.find(([x]) => x === c);
-            return `<li>${e.pk.includes(c) ? `<b>${c}</b> <em>PK</em>` : c}${fk ? ` <em title="Aponta para ${fk[1]}">→ ${fk[1]}</em>` : ""}</li>`;
-        }).join("")}</ul></div>`).join("");
+        div.innerHTML = estrutura(BANCOS[id].esquema);
         const barra = document.createElement("div");
         barra.className = "sql-barra";
         barra.append(SQL.ui.botao("⧉ Copiar o script para MySQL", "btn-ghost", (b) => M.copiar(script(id), b)), SQL.ui.botao("▶ Abrir no laboratório", "btn-ghost", () => abrir(`SELECT * FROM ${Object.keys(BANCOS[id].esquema)[0]};`, id)));
@@ -421,4 +422,25 @@
     };
     ["ex-caso-desafio", "ex-caso-anterior", "ex-caso-proximo"].forEach((id) => $(id).addEventListener(id.endsWith("desafio") ? "change" : "click", verTabelas));
     verTabelas();
+
+    // ---------- Ferramenta SQL: o laboratório com todos os bancos ----------
+    const TODOS = { tutorial: { nome: "Empresa (do tutorial)", esquema: SQL.ESQUEMA }, ...BANCOS };
+    const banco = $("fsql-banco"), campo = $("fsql-texto");
+    banco.innerHTML = Object.entries(TODOS).map(([id, b]) => `<option value="${id}">${b.nome}</option>`).join("");
+    const ultimo = M.store.get("fsql-banco", "tutorial");
+    banco.value = Object.hasOwn(TODOS, ultimo) ? ultimo : "tutorial";
+    const labSql = SQL.ui.laboratorio("fsql", TODOS[banco.value].esquema, "page-sql");
+    const verBanco = () => {
+        $("fsql-estrutura").innerHTML = estrutura(TODOS[banco.value].esquema);
+        $("fsql-script").hidden = !BANCOS[banco.value];
+    };
+    banco.addEventListener("change", () => {
+        M.store.set("fsql-banco", banco.value);
+        labSql.trocar(TODOS[banco.value].esquema);
+        verBanco();
+        $("fsql-tabelas").firstElementChild.click();
+    });
+    $("fsql-script").addEventListener("click", (ev) => M.copiar(script(banco.value), ev.currentTarget));
+    verBanco();
+    if (!campo.value.trim()) campo.value = `SELECT * FROM ${Object.keys(TODOS[banco.value].esquema)[0]};`;
 })();

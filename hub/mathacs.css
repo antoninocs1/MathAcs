@@ -2627,3 +2627,122 @@ details.legenda {
     border-radius: 6px;
     font: 0.86rem ui-monospace, Consolas, monospace;
 }
+
+/* ---------- Tutorial de Algoritmos ---------- */
+.pgl-tela {
+    max-height: 320px;
+    margin: 8px 0;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0b0f19;
+    color: #e5e7eb;
+    font: 0.88rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+/* O que o usuário digitou. */
+.pgl-tela b {
+    color: #facc15;
+}
+
+.pgl-mesa .pgl-cmd {
+    text-align: left;
+}
+
+.pgl-v {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.pgl-f {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.pgl-det .mat-wrap {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.cpu-painel > div {
+    min-width: 0;
+}
+
+.cpu-painel .mat-wrap:has(> .pgl-prog) {
+    max-height: 420px;
+    overflow: auto;
+}
+
+.tut .pgl-prog {
+    width: max-content;
+    min-width: 100%;
+    gap: 0;
+}
+
+.pgl-prog code {
+    white-space: pre;
+}
+
+.pgl-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+}
+
+.pgl-form label {
+    font-weight: 600;
+}
+
+.pgl-form .sql-area {
+    flex: 1 1 120px;
+    width: auto;
+}
+
+.pgl-ling td,
+.pgl-ling code {
+    white-space: nowrap;
+}
+
+.pgl-ponta {
+    fill: var(--text-dim);
+}
+
+/* ---------- Anterior e próximo, no fim dos tutoriais ---------- */
+.tut-seguir {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.tut-seguir a {
+    flex: 1 1 220px;
+    max-width: 420px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: var(--text) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.tut-seguir a:hover {
+    border-color: var(--accent);
+}
+
+.tut-seguir small {
+    display: block;
+    color: var(--text-dim);
+    font-weight: 500;
+}
+
+.tut-seguir .tut-prox {
+    margin-left: auto;
+    text-align: right;
+}

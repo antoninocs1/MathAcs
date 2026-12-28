@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.009**
+**Versão 1.010**
 
 ## Ferramentas
 
@@ -25,11 +25,13 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Eletricidade básica | Lei de Ohm e potência (com duas grandezas calcula as outras), associação de resistores e capacitores com divisor de tensão, código de cores (nos dois sentidos), consumo em kWh e custo, múltiplos e submúltiplos |
 | Bases numéricas | Decimal, hexadecimal, octal, binário e bases 2–36, com frações (dízimas), números enormes, quadro de bits em complemento de 2, passo a passo, operações bit a bit e aritmética de ponto flutuante F(β, t, m, M): normalização, arredondamento/truncamento, overflow/underflow, erros absoluto e relativo e palavra de bits do modelo hipotético (nos dois sentidos) |
 | Lógica proposicional | Tabela-verdade com colunas intermediárias, tautologia/contradição/contingência, negação por De Morgan, contrapositiva, forma normal disjuntiva e simplificada, valor lógico passo a passo, equivalência e implicação entre duas proposições, validade de argumentos (premissas ⊢ conclusão, com o método do fluxograma), circuitos com interruptores e portas lógicas (NOT, AND, OR, NAND, NOR, XOR; soma de produtos e simplificação por Quine-McCluskey, a partir de expressão ou tabela) e quantificadores ∀, ∃, ∃! em universo finito (conjunto-verdade, contraexemplo e negação) |
+| Algoritmos (Portugol) | Laboratório no estilo VisuAlg: executa tudo ou passo a passo, mostra as variáveis, monta o teste de mesa e explica os erros |
+| Laboratório SQL | Oito bancos de exemplo em memória, com a estrutura das tabelas, consultas e alterações, e script para o MySQL |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
 Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Tutorial de Metodologia Ágil** com Scrum (valores, papéis, fases, artefatos, cerimônias, histórias, Planning Poker e métricas, com planejador de Sprint e gerador de histórias), **Tutorial de Banco de Dados e SQL** (modelo relacional, normalização, álgebra relacional, DDL, DML, consultas, junções, subconsultas, visões, permissões, gatilhos e procedimentos, com exercícios corrigidos e laboratório SQL offline), **Sobre**, **Nos apoie** (PIX)
 
-Trilha de computação: **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
+Trilha de computação: **Algoritmos e Lógica de Programação** (Portugol no estilo VisuAlg, com interpretador passo a passo, teste de mesa automático, 22 exercícios, mais 85 das listas do curso, com correção, e laboratório), **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
 e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
@@ -98,7 +100,10 @@ hub/algebra.js         # calculadora de álgebra relacional com passo a passo
 hub/modelagem.js       # analisador de dependências funcionais e formas normais
 hub/transacoes.js      # analisador de escalonamentos e simulação de bloqueios
 hub/arquitetura.js     # portas lógicas interativas e simulador de CPU
-hub/tutoriais.js       # cores de código e botão de copiar dos tutoriais
+hub/portugol.js        # interpretador de Portugol (VisuAlg) passo a passo, com o teste de mesa
+hub/listas.js          # listas de exercícios do curso, com casos de teste e soluções
+hub/algoritmos.js      # exemplos executáveis, exercícios corrigidos e laboratório do tutorial de algoritmos
+hub/tutoriais.js       # cores de código, botão de copiar e “anterior/próximo” dos tutoriais
 hub/bases.js           # bases numéricas e bits
 hub/logica.js          # lógica proposicional (tabela-verdade, valoração, equivalência, argumentos, circuitos, quantificadores)
 hub/pontoflutuante.js  # aritmética de ponto flutuante F(β, t, m, M) e erros de arredondamento
