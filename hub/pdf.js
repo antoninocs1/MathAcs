@@ -20,7 +20,7 @@
 
         const barra = document.createElement("div");
         barra.className = "red-acoes so-tela";
-        barra.innerHTML = `<button type="button" class="btn-ghost btn-pdf" title="Na janela que abrir, escolha o destino “Salvar como PDF”">
+        barra.innerHTML = `<button type="button" class="btn-ghost btn-baixar btn-pdf" title="Na janela que abrir, escolha o destino “Salvar como PDF”">
             <span aria-hidden="true">${window.MATHACS_ICONS.download}</span>Salvar em PDF</button>`;
         barra.querySelector("button").addEventListener("click", salvar);
         pagina.querySelector(".lead").after(barra);

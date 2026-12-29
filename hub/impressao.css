@@ -46,6 +46,21 @@ body > :not(.app),
     display: none !important;
 }
 
+/* Caixas de código: abertas na folha, sem o aviso de expandir. */
+.tutorial .cod-caixa > summary::after {
+    display: none;
+}
+
+.tutorial .tut details.cod-caixa {
+    background: none;
+    color: inherit;
+}
+
+.tutorial .cod-caixa > pre {
+    max-height: none;
+    color: #111827;
+}
+
 /* ---------- Capítulos ---------- */
 
 .tutorial {

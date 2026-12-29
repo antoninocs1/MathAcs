@@ -12,8 +12,10 @@ class Evento {
     preventDefault() {}
 }
 
-/** "input[data-i="0"], #a .b" → lista de cadeias de testes. */
-const compilar = (seletor) => seletor.split(",").map((s) => s.trim().split(/\s+/).map((parte) => {
+/** "input[data-i="0"], #a .b" → lista de cadeias de testes, guardada para a próxima vez. */
+const prontos = new Map();
+const compilar = (seletor) => prontos.get(seletor) ?? prontos.set(seletor, ler(seletor)).get(seletor);
+const ler = (seletor) => seletor.split(",").map((s) => s.trim().split(/\s+/).map((parte) => {
     const testes = [];
     const resto = parte.replace(/#([\w-]+)|\.([\w-]+)|\[([\w-]+)(?:="?([^"\]]*)"?)?\]/g, (_, id, classe, atributo, valor) => {
         if (id) testes.push((el) => el.id === id);
@@ -51,6 +53,8 @@ class Elemento {
     get type() { return this.atributos.type || (this.tag === "input" ? "text" : this.tag); }
     get hidden() { return "hidden" in this.atributos; }
     set hidden(v) { if (v) this.atributos.hidden = ""; else delete this.atributos.hidden; }
+    get nodeType() { return 1; }
+    get childNodes() { return this.filhos.map((f) => (f instanceof Elemento ? f : { nodeType: 3, textContent: f })); }
     get children() { return this.filhos.filter((f) => f instanceof Elemento); }
     get firstElementChild() { return this.children[0] ?? null; }
     get parentElement() { return this.pai; }
@@ -77,7 +81,7 @@ class Elemento {
     set innerHTML(html) {
         this.filhos = [];
         let atual = this;
-        for (const [, texto, fecha, tag, atributos, vazia] of String(html).matchAll(/([^<]+)|<!--[\s\S]*?-->|<!\w[^>]*>|<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*?)(\/?)>/g)) {
+        for (const [, texto, fecha, tag, atributos, vazia] of String(html).replace(/\r\n?/g, "\n").matchAll(/([^<]+)|<!--[\s\S]*?-->|<!\w[^>]*>|<(\/?)([a-zA-Z][\w-]*)((?:"[^"]*"|'[^']*'|[^'">])*?)(\/?)>/g)) {
             if (texto) atual.filhos.push(decodificar(texto));
             else if (fecha) {
                 let alvo = atual;

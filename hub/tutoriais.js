@@ -1,22 +1,38 @@
-// Peças comuns dos tutoriais: cores do SQL, do Kotlin e do YAML, botão de copiar código e links para o tutorial anterior e o próximo.
+// Peças comuns dos tutoriais: cores do SQL, do Kotlin, do Java, do JavaScript, do Python e do YAML, botões de copiar e rodar código e links para o tutorial anterior e o próximo.
 (() => {
     const M = window.MATHACS, UI = globalThis.MATHACS_SQL.ui;
     ["tutorial-transacoes", "tutorial-modelagem"].forEach((id) => M.aoCarregar(id, (pagina) =>
         pagina.querySelectorAll("pre.sql-code").forEach((pre) => (pre.innerHTML = UI.colorir(pre.textContent)))));
 
-    const KOTLIN = new Set("package import class interface data fun val var return throw if else is in null true false private override this".split(" "));
-    const colorir = (texto) => texto.replace(/(\/\/[^\n]*|(?<=^|\s)#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*")|(@[\w:]+)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu, (t, com, txt, nota, id) =>
+    const palavras = (t) => new Set(t.split(" "));
+    const KOTLIN = palavras("package import class interface data fun val var return throw if else is in null true false private override this open abstract super protected init companion object for when while do get set try catch finally");
+    const PALAVRAS = {
+        kotlin: KOTLIN,
+        java: palavras("package import class interface enum record extends implements new this super public protected private static final abstract void int long short byte char boolean double float var return throw throws try catch finally if else switch case default break continue for while do instanceof synchronized null true false"),
+        python: palavras("class def self return raise if elif else for while in is not and or import from None True False super pass global lambda with as try except finally"),
+        bash: new Set(),
+        text: new Set(),
+    };
+    const JAVASCRIPT = palavras("const let var function return if else for while do of in switch case default break continue new this class extends super static get set async await try catch finally throw typeof instanceof delete null undefined true false import export from yield");
+    /** JavaScript, também dentro de HTML: `crases`, 'aspas simples' e marcações; aqui # não é comentário. */
+    const colorirJs = (texto) => texto.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|<!--[\s\S]*?-->)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[a-zA-Z][\w-]*|<!DOCTYPE)|([\p{L}_$][\p{L}\p{N}_$]*)|([\s\S])/gu, (t, com, txt, marca, id) =>
+        (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>`
+            : marca || (id && JAVASCRIPT.has(t)) ? `<b class="sql-pal">${M.esc(t)}</b>` : M.esc(t)));
+    // Grupos: comentário, texto (ou um caractere entre aspas simples), anotação e palavra.
+    const colorir = (texto, lista = KOTLIN) => texto.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|(?<=^|\s)#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(@[\w:]+)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu, (t, com, txt, nota, id) =>
         (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>` : nota ? `<span class="sql-num">${M.esc(t)}</span>`
-            : id && KOTLIN.has(t) ? `<b class="sql-pal">${t}</b>` : M.esc(t)));
-    M.aoCarregar("tutorial-api", (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
+            : id && lista.has(t) ? `<b class="sql-pal">${t}</b>` : M.esc(t)));
+    ["tutorial-api", "tutorial-poo", "tutorial-java", "tutorial-javascript"].forEach((id) => M.aoCarregar(id, (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
         const texto = pre.textContent;
-        pre.innerHTML = /^CREATE /.test(texto) ? UI.colorir(texto) : colorir(texto);
+        pre.innerHTML = /^CREATE /.test(texto) ? UI.colorir(texto) : /^(javascript|html)$/.test(pre.dataset.ling) ? colorirJs(texto) : colorir(texto, PALAVRAS[pre.dataset.ling]);
         if (!pre.hasAttribute("data-copiar")) return;
         const barra = document.createElement("div");
         barra.className = "sql-barra";
         barra.append(UI.botao("⧉ Copiar", "btn-ghost", (b) => M.copiar(texto, b)));
+        if (pre.hasAttribute("data-rodar")) barra.append(UI.botao("▶ Rodar no laboratório", "btn-ghost", () => M.jslab.noLaboratorio(texto)));
+        if (pre.hasAttribute("data-pagina")) barra.append(UI.botao("▶ Ver a página", "btn-ghost", (b) => M.jslab.verPagina(texto, b)));
         pre.after(barra);
-    }));
+    })));
 
     // No fim de cada tutorial, o anterior e o próximo do mesmo grupo do menu (nav data-trilha).
     document.querySelectorAll("nav[data-trilha]").forEach((nav) => {

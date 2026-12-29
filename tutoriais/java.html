@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-java, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Java</h2>
+    <p class="lead">Do primeiro programa a um projeto completo: tipos, operadores, conversões, decisões, laços, textos, vetores, métodos, classes, coleções e exceções. Cada exemplo mostra a saída que ele produz de verdade.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-java" data-ir="jv-conceito">1. O que é Java</a>
+        <a href="#tutorial-java" data-ir="jv-ambiente">2. Instalar e rodar</a>
+        <a href="#tutorial-java" data-ir="jv-estrutura">3. Estrutura do programa</a>
+        <a href="#tutorial-java" data-ir="jv-tipos">4. Variáveis e tipos</a>
+        <a href="#tutorial-java" data-ir="jv-operadores">5. Operadores</a>
+        <a href="#tutorial-java" data-ir="jv-conversoes">6. Conversões</a>
+        <a href="#tutorial-java" data-ir="jv-entrada">7. Ler do teclado</a>
+        <a href="#tutorial-java" data-ir="jv-decisoes">8. Decisões</a>
+        <a href="#tutorial-java" data-ir="jv-lacos">9. Repetições</a>
+        <a href="#tutorial-java" data-ir="jv-textos">10. Textos</a>
+        <a href="#tutorial-java" data-ir="jv-vetores">11. Vetores e matrizes</a>
+        <a href="#tutorial-java" data-ir="jv-busca">12. Busca e ordenação</a>
+        <a href="#tutorial-java" data-ir="jv-metodos">13. Métodos e a classe Math</a>
+        <a href="#tutorial-java" data-ir="jv-classes">14. Classes e objetos</a>
+        <a href="#tutorial-java" data-ir="jv-pacotes">15. Pacotes e visibilidade</a>
+        <a href="#tutorial-java" data-ir="jv-colecoes">16. Coleções</a>
+        <a href="#tutorial-java" data-ir="jv-excecoes">17. Exceções</a>
+        <a href="#tutorial-java" data-ir="jv-arquivos">18. Arquivos</a>
+        <a href="#tutorial-java" data-ir="jv-datas">19. Datas</a>
+        <a href="#tutorial-java" data-ir="jv-threads">20. Fazer várias coisas ao mesmo tempo</a>
+        <a href="#tutorial-java" data-ir="jv-projeto">21. Projeto: boletim da turma</a>
+        <a href="#tutorial-java" data-ir="jv-vida">22. Projeto: o Jogo da Vida</a>
+        <a href="#tutorial-java" data-ir="jv-testes">23. Testar, documentar e entregar</a>
+        <a href="#tutorial-java" data-ir="jv-erros">24. Erros comuns</a>
+        <a class="tut-toc-destaque" href="#tutorial-java" data-ir="jv-resumo">Quadro-resumo de Java</a>
+        <a href="#tutorial-java" data-ir="jv-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="jv-conceito">
+        <h3>1. O que é Java</h3>
+        <p>Java é uma linguagem orientada a objetos, criada na Sun Microsystems pela equipe de James Gosling. O projeto começou em 1991, com o nome de Oak, e o Java foi lançado em 1995. Hoje quem o mantém é a Oracle, com a comunidade OpenJDK.</p>
+        <p>O lema é <em>“escreva uma vez, rode em qualquer lugar”</em>. O compilador não gera código para um processador específico, e sim <strong>bytecode</strong>, que roda em qualquer máquina com a <strong>JVM</strong>, a máquina virtual do Java.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 200" style="width:560px" role="img" aria-label="O compilador javac transforma Main.java em Main.class, com bytecode; a JVM de cada sistema, Windows, Linux ou macOS, executa o mesmo arquivo"><rect class="er-ent" x="10" y="75" width="100" height="46" rx="6"/><text x="60" y="102">Main.java</text><line x1="110" y1="98" x2="208" y2="98"/><path class="er-linha" d="M200 94 L208 98 L200 102"/><text x="158" y="88" class="er-card">javac</text><rect class="er-rel" x="210" y="75" width="130" height="46" rx="6"/><text x="275" y="95">Main.class</text><text x="275" y="112" class="er-card">bytecode</text><line x1="340" y1="98" x2="418" y2="35"/><path class="er-linha" d="M409 37 L418 35 L414 43"/><rect class="er-atr" x="420" y="15" width="130" height="40" rx="6"/><text x="485" y="40">JVM Windows</text><line x1="340" y1="98" x2="418" y2="98"/><path class="er-linha" d="M410 94 L418 98 L410 102"/><rect class="er-atr" x="420" y="78" width="130" height="40" rx="6"/><text x="485" y="103">JVM Linux</text><line x1="340" y1="98" x2="418" y2="161"/><path class="er-linha" d="M414 153 L418 161 L409 159"/><rect class="er-atr" x="420" y="141" width="130" height="40" rx="6"/><text x="485" y="166">JVM macOS</text></svg></div></figure>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Sigla</th><th>O que é</th></tr></thead>
+            <tbody>
+                <tr><td class="res">JVM</td><td>Máquina virtual: executa o bytecode</td></tr>
+                <tr><td class="res">JIT</td><td>Parte da JVM que traduz para código de máquina os trechos mais usados, durante a execução</td></tr>
+                <tr><td class="res">JDK</td><td>Kit do programador: compilador, JVM e bibliotecas</td></tr>
+                <tr><td class="res">Java SE</td><td>A edição padrão, usada neste tutorial</td></tr>
+                <tr><td class="res">Jakarta EE</td><td>O antigo Java EE: padrões para sistemas corporativos e web</td></tr>
+                <tr><td class="res">Java ME</td><td>Edição para aparelhos com poucos recursos, hoje pouco usada</td></tr>
+            </tbody>
+        </table></div>
+        <p>Java aparece em sistemas de bancos, lojas e governo, muitas vezes com o Spring, e em aplicativos Android. Apesar do nome, <strong>JavaScript é outra linguagem</strong>, com <a href="#tutorial-javascript">tutorial próprio</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-ambiente">
+        <h3>2. Instalar e rodar</h3>
+        <ol>
+            <li>Instale um <strong>JDK</strong> de versão LTS, com suporte longo, como a 21 ou a 25. Há instaladores gratuitos em <a href="https://adoptium.net" target="_blank" rel="noopener">adoptium.net</a>.</li>
+            <li>Abra o terminal e confira:</li>
+        </ol>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>java -version
+javac -version</pre></details>
+        <p>Escreva com um editor que ajude: <strong>IntelliJ IDEA</strong>, <strong>VS Code</strong> com a extensão de Java, <strong>Eclipse</strong> ou <strong>NetBeans</strong>.</p>
+        <h4>Dois jeitos de rodar</h4>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar># 1. Compilar e depois executar
+javac -encoding UTF-8 Main.java    # cria Main.class, com o bytecode
+java Main                          # sem a extensão
+
+# 2. Direto, bom para estudar (Java 11 ou mais novo)
+java Main.java</pre></details>
+        <p>Os exemplos deste tutorial rodam no Java 21. Salve cada um como <code>Main.java</code>.</p>
+        <h4>Do Portugol para o Java</h4>
+        <p>Se você veio do <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a>, já conhece quase tudo. Muda a escrita:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Portugol</th><th>Java</th></tr></thead>
+            <tbody>
+                <tr><td><code>idade: inteiro</code></td><td><code>int idade;</code></td></tr>
+                <tr><td><code>idade &lt;- 20</code></td><td><code>idade = 20;</code></td></tr>
+                <tr><td><code>escreval("Oi")</code></td><td><code>System.out.println("Oi");</code></td></tr>
+                <tr><td><code>se x &gt; 0 entao … senao … fimse</code></td><td><code>if (x &gt; 0) { … } else { … }</code></td></tr>
+                <tr><td><code>para i de 1 ate 10 faca … fimpara</code></td><td><code>for (int i = 1; i &lt;= 10; i++) { … }</code></td></tr>
+                <tr><td><code>enquanto x &gt; 0 faca … fimenquanto</code></td><td><code>while (x &gt; 0) { … }</code></td></tr>
+                <tr><td><code>x = 5</code>, <code>x &lt;&gt; 5</code></td><td><code>x == 5</code>, <code>x != 5</code></td></tr>
+                <tr><td><code>e</code>, <code>ou</code>, <code>nao</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr>
+                <tr><td><code>7 \ 2</code>, <code>7 % 2</code></td><td><code>7 / 2</code>, <code>7 % 2</code></td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jv-estrutura">
+        <h3>3. Estrutura do programa</h3>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>// Comentário de uma linha
+
+/* Comentário
+   de várias linhas */
+
+/** Comentário de documentação, lido pela ferramenta javadoc. */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Olá, Java!");
+        System.out.print("Sem pular ");
+        System.out.print("linha\n");
+        System.out.printf("%s tem %d anos e %.2f m%n", "Ana", 20, 1.65);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Olá, Java!
+Sem pular linha
+Ana tem 20 anos e 1,65 m</pre></details>
+        <p>A vírgula do 1,65 vem do idioma do computador. Num sistema em inglês, sai 1.65.</p>
+        <h4>A linha do main, palavra por palavra</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Palavra</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">public</td><td>A JVM, que está fora da classe, pode chamar</td></tr>
+                <tr><td class="res">static</td><td>Roda sem criar um objeto da classe</td></tr>
+                <tr><td class="res">void</td><td>Não devolve valor</td></tr>
+                <tr><td class="res">main</td><td>O nome que a JVM procura para começar</td></tr>
+                <tr><td class="res">String[] args</td><td>Os textos escritos depois do nome do programa</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Regras da escrita</h4>
+        <ul>
+            <li>Cada comando termina com <strong>ponto e vírgula</strong>; os blocos ficam entre <strong>chaves</strong>.</li>
+            <li>Maiúsculas e minúsculas são diferentes: <code>Nome</code> não é <code>nome</code>.</li>
+            <li>A classe <code>public</code> deve ter o mesmo nome do arquivo: <code>public class Main</code> fica em <code>Main.java</code>.</li>
+            <li>A ordem no arquivo é: <code>package</code>, <code>import</code>, classes.</li>
+        </ul>
+        <h4>Argumentos do main</h4>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        System.out.println("Recebi " + args.length + " argumentos");
+        for (String nome : args) System.out.println("Olá, " + nome);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída: java Main.java Ana Bia</summary><pre class="pgl-tela" data-rotulo="Saída: java Main.java Ana Bia">Recebi 2 argumentos
+Olá, Ana
+Olá, Bia</pre></details>
+    </article>
+
+    <article class="tut" id="jv-tipos">
+        <h3>4. Variáveis e tipos</h3>
+        <p>Variável é um nome para um valor guardado na memória. Em Java, ela tem <strong>tipo</strong>, que não muda depois. São oito tipos primitivos:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Guarda</th><th>Tamanho</th><th>Limites</th></tr></thead>
+            <tbody>
+                <tr><td class="res">byte</td><td>Inteiro</td><td>8 bits</td><td>−128 a 127</td></tr>
+                <tr><td class="res">short</td><td>Inteiro</td><td>16 bits</td><td>−32.768 a 32.767</td></tr>
+                <tr><td class="res">int</td><td>Inteiro, o mais usado</td><td>32 bits</td><td>−2.147.483.648 a 2.147.483.647</td></tr>
+                <tr><td class="res">long</td><td>Inteiro grande</td><td>64 bits</td><td>Cerca de ±9,2 × 10<sup>18</sup></td></tr>
+                <tr><td class="res">float</td><td>Decimal</td><td>32 bits</td><td>Cerca de 7 algarismos de precisão</td></tr>
+                <tr><td class="res">double</td><td>Decimal, o mais usado</td><td>64 bits</td><td>Cerca de 15 algarismos de precisão</td></tr>
+                <tr><td class="res">char</td><td>Um caractere</td><td>16 bits</td><td>0 a 65.535 (código Unicode)</td></tr>
+                <tr><td class="res">boolean</td><td>Lógico</td><td>Depende da JVM</td><td><code>true</code> ou <code>false</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>Todo o resto é objeto, inclusive o texto: <code>String</code> é uma classe, por isso começa com maiúscula.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        int idade = 20;
+        long populacao = 8_000_000_000L;   // L no fim: é long
+        double altura = 1.65;
+        float nota = 8.5f;                 // f no fim: é float
+        char letra = 'A';                  // aspas simples: um caractere
+        String nome = "Ana";               // aspas duplas: um texto
+        boolean aprovado = true;
+        final double PI = 3.14159;         // final: não muda mais
+        var cidade = "Salvador";           // o compilador deduz: String
+
+        System.out.println(nome + ", " + idade + " anos, " + altura + " m");
+        System.out.println(populacao + " " + nota + " " + letra + " " + aprovado);
+        System.out.println(PI + " " + cidade);
+        System.out.println(Integer.MAX_VALUE);
+        System.out.println(Integer.MAX_VALUE + 1);   // estourou o limite
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana, 20 anos, 1.65 m
+8000000000 8.5 A true
+3.14159 Salvador
+2147483647
+-2147483648</pre></details>
+        <p><strong>Estouro:</strong> o <code>int</code> que passa do máximo volta para o mínimo, sem aviso. Para números grandes, use <code>long</code>.</p>
+        <h4>Valor inicial</h4>
+        <ul>
+            <li><strong>Atributos</strong> de um objeto e posições de um vetor começam com 0, <code>false</code> ou <code>null</code>.</li>
+            <li><strong>Variáveis locais</strong>, criadas dentro de um método, não têm valor inicial. Usar antes de atribuir não compila.</li>
+        </ul>
+        <h4>Nomes</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>O quê</th><th>Costume</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Variável e método</td><td>Começa com minúscula</td><td><code>notaFinal</code>, <code>calcularMedia()</code></td></tr>
+                <tr><td class="res">Classe e interface</td><td>Começa com maiúscula</td><td><code>ContaEspecial</code></td></tr>
+                <tr><td class="res">Constante</td><td>Toda maiúscula, com sublinhado</td><td><code>TAXA_MAXIMA</code></td></tr>
+                <tr><td class="res">Pacote</td><td>Todo minúsculo</td><td><code>loja.vendas</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>O nome não pode começar com número, ter espaço nem ser palavra reservada, como <code>class</code>, <code>int</code> ou <code>for</code>.</p>
+        <h4>Caracteres especiais</h4>
+        <p>Dentro de aspas, <code>\n</code> pula linha, <code>\t</code> é tabulação, <code>\"</code> é a aspa e <code>\\</code> é a barra invertida.</p>
+        <h4>Escopo: onde a variável existe</h4>
+        <p>A variável vive entre as chaves em que nasceu. Fechou a chave, ela some.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        int fora = 1;
+        if (fora &gt; 0) {
+            int dentro = 2;
+            System.out.println(fora + dentro);
+        }
+        // System.out.println(dentro);   não compila: dentro já não existe
+        for (int i = 0; i &lt; 2; i++) fora += i;
+        // i também não existe aqui
+        System.out.println(fora);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3
+2</pre></details>
+        <h4>Primitivo e objeto: int e Integer</h4>
+        <p>Cada primitivo tem uma classe correspondente: <code>int</code> e <code>Integer</code>, <code>double</code> e <code>Double</code>, <code>char</code> e <code>Character</code>. O Java converte de um para o outro sozinho. A classe serve para coleções e traz métodos úteis:</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        Integer objeto = 10;                 // int vira Integer
+        int numero = objeto + 5;             // Integer vira int
+        System.out.println(numero);
+
+        System.out.println(Integer.toBinaryString(10));
+        System.out.println(Integer.toHexString(255));
+        System.out.println(Integer.parseInt("1010", 2));
+        System.out.println(Character.isDigit('7') + " " + Character.isLetter('7'));
+
+        Integer a = 1000, b = 1000;
+        System.out.println(a.equals(b));     // com objetos, use equals
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">15
+1010
+ff
+10
+true false
+true</pre></details>
+        <p>Confira essas bases na ferramenta de <a href="#bases">bases numéricas</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-operadores">
+        <h3>5. Operadores</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Grupo</th><th>Operadores</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Aritméticos</td><td><code>+ - * / %</code></td><td><code>7 % 2</code> é 1, o resto da divisão</td></tr>
+                <tr><td class="res">Atribuição</td><td><code>= += -= *= /= %=</code></td><td><code>x += 3</code> é o mesmo que <code>x = x + 3</code></td></tr>
+                <tr><td class="res">Incremento</td><td><code>++ --</code></td><td><code>x++</code> soma 1</td></tr>
+                <tr><td class="res">Comparação</td><td><code>== != &gt; &lt; &gt;= &lt;=</code></td><td><code>idade &gt;= 18</code></td></tr>
+                <tr><td class="res">Lógicos</td><td><code>&amp;&amp; || !</code></td><td>E, OU, NÃO</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        System.out.println(7 / 2);          // dois inteiros: resultado inteiro
+        System.out.println(7 / 2.0);        // um decimal: resultado decimal
+        System.out.println(7 % 2);
+
+        int x = 5;
+        System.out.println(x++);            // mostra 5, depois soma
+        System.out.println(x);
+        System.out.println(++x);            // soma, depois mostra 7
+
+        System.out.println(10 + 20 + "!");  // soma e depois junta
+        System.out.println("!" + 10 + 20);  // já começou como texto
+        System.out.println("!" + (10 + 20));
+
+        int idade = 20;
+        boolean temCarteira = false;
+        System.out.println(idade &gt;= 18 &amp;&amp; temCarteira);
+        System.out.println(idade &gt;= 18 || temCarteira);
+        System.out.println(!temCarteira);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3
+3.5
+1
+5
+6
+7
+30!
+!1020
+!30
+false
+true
+true</pre></details>
+        <ul>
+            <li><strong><code>x++</code> e <code>++x</code>:</strong> o primeiro usa e depois soma; o segundo soma e depois usa.</li>
+            <li><strong><code>+</code> com texto</strong> junta, em vez de somar. A conta vai da esquerda para a direita.</li>
+            <li><strong><code>&amp;&amp;</code> e <code>||</code></strong> param assim que a resposta está decidida. Em <code>n != 0 &amp;&amp; 10 / n &gt; 1</code>, a divisão nem acontece se <code>n</code> for zero.</li>
+        </ul>
+        <p>Para treinar E, OU e NÃO, veja o <a href="#tutorial-logica">Tutorial de Lógica</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-conversoes">
+        <h3>6. Conversões</h3>
+        <p>Pense em copos. Passar do pequeno para o grande é automático. Do grande para o pequeno pode derramar, e o Java exige que você assuma o risco, com um <strong>cast</strong>: o tipo entre parênteses.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 600 130" style="width:600px" role="img" aria-label="Conversão automática, do menor para o maior: byte, short, int, long, float, double; char também vai para int. No sentido contrário é preciso cast"><rect class="er-ent" x="10" y="20" width="76" height="34" rx="6"/><text x="48" y="42">byte</text><line x1="86" y1="37" x2="108" y2="37"/><path class="er-linha" d="M100 33 L108 37 L100 41"/><rect class="er-ent" x="110" y="20" width="76" height="34" rx="6"/><text x="148" y="42">short</text><line x1="186" y1="37" x2="208" y2="37"/><path class="er-linha" d="M200 33 L208 37 L200 41"/><rect class="er-ent" x="210" y="20" width="76" height="34" rx="6"/><text x="248" y="42">int</text><line x1="286" y1="37" x2="308" y2="37"/><path class="er-linha" d="M300 33 L308 37 L300 41"/><rect class="er-ent" x="310" y="20" width="76" height="34" rx="6"/><text x="348" y="42">long</text><line x1="386" y1="37" x2="408" y2="37"/><path class="er-linha" d="M400 33 L408 37 L400 41"/><rect class="er-ent" x="410" y="20" width="76" height="34" rx="6"/><text x="448" y="42">float</text><line x1="486" y1="37" x2="508" y2="37"/><path class="er-linha" d="M500 33 L508 37 L500 41"/><rect class="er-ent" x="510" y="20" width="76" height="34" rx="6"/><text x="548" y="42">double</text><rect class="er-rel" x="110" y="84" width="76" height="34" rx="6"/><text x="148" y="106">char</text><line x1="186" y1="94" x2="228" y2="56"/><path class="er-linha" d="M219 59 L228 56 L225 64"/><text x="420" y="80" class="er-card">seguindo as setas: automático</text><text x="420" y="102" class="er-card">no sentido contrário: cast</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        int inteiro = 10;
+        double decimal = inteiro;            // automático
+        System.out.println(decimal);
+
+        System.out.println((int) 9.99);      // cast: corta, não arredonda
+        System.out.println((byte) 128);      // não cabe: dá a volta
+        System.out.println((char) 65);
+        System.out.println((int) 'A');
+
+        byte a = 10, b = 20;
+        // byte soma = a + b;                não compila: a + b é int
+        byte soma = (byte) (a + b);
+        System.out.println(soma);
+
+        int n = Integer.parseInt("25");      // texto para número
+        double d = Double.parseDouble("2.5");
+        String texto = String.valueOf(n);    // número para texto
+        System.out.println(n + d);
+        System.out.println(texto + d);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">10.0
+9
+-128
+A
+65
+30
+27.5
+252.5</pre></details>
+        <ul>
+            <li><code>byte</code>, <code>short</code> e <code>char</code> viram <code>int</code> em qualquer conta.</li>
+            <li>Se um lado é <code>double</code>, a conta toda é feita em <code>double</code>.</li>
+            <li><code>Integer.parseInt("abc")</code> compila, mas lança <code>NumberFormatException</code> ao rodar.</li>
+            <li><code>boolean</code> não se converte em número, nem o contrário.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="jv-entrada">
+        <h3>7. Ler do teclado</h3>
+        <p>A classe <code>Scanner</code> lê o que a pessoa digita. Ela fica no pacote <code>java.util</code>, por isso o <code>import</code>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+
+        System.out.println("Seu nome:");
+        String nome = teclado.nextLine();
+
+        System.out.println("Sua idade:");
+        int idade = Integer.parseInt(teclado.nextLine());
+
+        System.out.println(nome + ", ano que vem você fará " + (idade + 1));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída: Se a pessoa digitar Ana e 20</summary><pre class="pgl-tela" data-rotulo="Saída: Se a pessoa digitar Ana e 20">Seu nome:
+Sua idade:
+Ana, ano que vem você fará 21</pre></details>
+        <p>Ler sempre com <code>nextLine()</code> e converter evita um erro clássico: <code>nextInt()</code> deixa o Enter para trás, e o próximo <code>nextLine()</code> volta vazio.</p>
+    </article>
+
+    <article class="tut" id="jv-decisoes">
+        <h3>8. Decisões</h3>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        double media = 6.5;
+
+        if (media &gt;= 7) {
+            System.out.println("Aprovado");
+        } else if (media &gt;= 5) {
+            System.out.println("Recuperação");
+        } else {
+            System.out.println("Reprovado");
+        }
+
+        // Ternário: condição ? valor se sim : valor se não
+        String situacao = media &gt;= 7 ? "passou" : "ainda não passou";
+        System.out.println(situacao);
+
+        // switch tradicional: sem o break, continua no próximo caso
+        int dia = 7;
+        switch (dia) {
+            case 1:
+            case 7:
+                System.out.println("Fim de semana");
+                break;
+            default:
+                System.out.println("Dia útil");
+        }
+
+        // switch com seta (Java 14+): devolve um valor e não usa break
+        String mes = "fev";
+        int dias = switch (mes) {
+            case "fev" -&gt; 28;
+            case "abr", "jun", "set", "nov" -&gt; 30;
+            default -&gt; 31;
+        };
+        System.out.println(dias);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Recuperação
+ainda não passou
+Fim de semana
+28</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Use</th><th>Quando</th></tr></thead>
+            <tbody>
+                <tr><td class="res">if</td><td>Há faixas ou condições combinadas</td></tr>
+                <tr><td class="res">switch</td><td>Um valor é comparado com várias constantes: inteiros, textos ou <code>enum</code></td></tr>
+                <tr><td class="res">Ternário</td><td>A escolha é entre dois valores curtos</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jv-lacos">
+        <h3>9. Repetições</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Laço</th><th>Quando usar</th><th>Mínimo de voltas</th></tr></thead>
+            <tbody>
+                <tr><td class="res">for</td><td>Você sabe quantas voltas são</td><td>0</td></tr>
+                <tr><td class="res">for-each</td><td>Percorrer todos os itens de um vetor ou lista</td><td>0</td></tr>
+                <tr><td class="res">while</td><td>Repete enquanto a condição valer</td><td>0</td></tr>
+                <tr><td class="res">do-while</td><td>Precisa rodar ao menos uma vez</td><td>1</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 3; i++) {       // início; condição; passo
+            System.out.print(i + " ");
+        }
+        System.out.println();
+
+        String[] frutas = {"uva", "caju"};
+        for (String fruta : frutas) {
+            System.out.print(fruta + " ");
+        }
+        System.out.println();
+
+        int n = 20;
+        while (n &gt; 1) {
+            n = n / 2;
+            System.out.print(n + " ");
+        }
+        System.out.println();
+
+        int tentativas = 0;
+        do {
+            tentativas++;
+        } while (tentativas &lt; 0);            // falso, mas já rodou uma vez
+        System.out.println(tentativas);
+
+        for (int i = 1; i &lt;= 10; i++) {
+            if (i % 2 == 0) continue;        // pula os pares
+            if (i &gt; 7) break;                // sai do laço
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 3 
+uva caju 
+10 5 2 1 
+1
+1 3 5 7 </pre></details>
+        <p><strong>break</strong> encerra o laço; <strong>continue</strong> vai para a próxima volta. Se a condição do <code>while</code> nunca fica falsa, o programa não termina: confira se algo muda dentro do laço.</p>
+        <h4>Um laço dentro do outro</h4>
+        <p>Para cada volta do laço de fora, o de dentro roda inteiro. É assim que se percorrem linhas e colunas.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        for (int linha = 1; linha &lt;= 4; linha++) {
+            for (int coluna = 1; coluna &lt;= linha; coluna++) {
+                System.out.print(linha * coluna + "\t");
+            }
+            System.out.println();
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1	
+2	4	
+3	6	9	
+4	8	12	16	</pre></details>
+    </article>
+
+    <article class="tut" id="jv-textos">
+        <h3>10. Textos</h3>
+        <p>As posições de uma <code>String</code> começam em <strong>zero</strong>. Em “Java”, o J está na posição 0 e o último a, na 3.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Método</th><th>Faz</th><th>Com "Java"</th></tr></thead>
+            <tbody>
+                <tr><td class="res">length()</td><td>Conta os caracteres</td><td>4</td></tr>
+                <tr><td class="res">charAt(0)</td><td>Pega um caractere</td><td>J</td></tr>
+                <tr><td class="res">indexOf("a")</td><td>Primeira posição, ou −1</td><td>1</td></tr>
+                <tr><td class="res">lastIndexOf("a")</td><td>Última posição, ou −1</td><td>3</td></tr>
+                <tr><td class="res">substring(1, 3)</td><td>Do 1 até antes do 3</td><td>av</td></tr>
+                <tr><td class="res">toUpperCase()</td><td>Maiúsculas; <code>toLowerCase()</code>, minúsculas</td><td>JAVA</td></tr>
+                <tr><td class="res">replace('a', 'o')</td><td>Troca todos</td><td>Jovo</td></tr>
+                <tr><td class="res">contains("av")</td><td>Tem o trecho?</td><td>true</td></tr>
+                <tr><td class="res">trim()</td><td>Tira os espaços das pontas</td><td>Java</td></tr>
+                <tr><td class="res">equalsIgnoreCase("JAVA")</td><td>Igual, sem ligar para maiúsculas?</td><td>true</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        String linguagem = "Java";
+        linguagem.toUpperCase();                      // o resultado se perdeu
+        System.out.println(linguagem);
+        linguagem = linguagem.toUpperCase();          // agora sim
+        System.out.println(linguagem);
+
+        String a = "sol";
+        String b = new String("sol");
+        System.out.println(a == b);                   // mesmo objeto?
+        System.out.println(a.equals(b));              // mesmo conteúdo?
+
+        System.out.println("ana".compareTo("bia"));   // negativo: vem antes
+
+        String[] partes = "uva,caju,manga".split(",");
+        System.out.println(partes.length + " " + partes[1]);
+        System.out.println(String.join(" + ", partes));
+
+        StringBuilder sb = new StringBuilder();       // bom para montar aos poucos
+        for (int i = 1; i &lt;= 5; i++) sb.append(i);
+        System.out.println(sb.reverse());
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Java
+JAVA
+false
+true
+-1
+3 caju
+uva + caju + manga
+54321</pre></details>
+        <ul>
+            <li><strong>A String não muda.</strong> Os métodos devolvem um texto novo, que você precisa guardar.</li>
+            <li><strong>Compare com <code>equals</code>.</strong> O <code>==</code> pergunta se é o mesmo objeto.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="jv-vetores">
+        <h3>11. Vetores e matrizes</h3>
+        <p>O <strong>vetor</strong> (<em>array</em>) guarda vários valores do mesmo tipo, em posições que começam no zero. O tamanho é fixo. A <strong>matriz</strong> é um vetor de vetores: linhas e colunas.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] notas = {7, 9, 5};
+        notas[2] = 6;                            // a terceira posição é a 2
+        int soma = 0;
+        for (int nota : notas) soma += nota;
+        System.out.println("Média: " + (double) soma / notas.length);
+
+        int[] vazio = new int[4];                // começa com zeros
+        System.out.println(Arrays.toString(vazio));
+
+        Arrays.sort(notas);
+        System.out.println(Arrays.toString(notas));
+
+        int[][] matriz = {{1, 2, 3}, {4, 5, 6}};
+        System.out.println(matriz[1][2]);        // linha 1, coluna 2
+        for (int[] linha : matriz) System.out.println(Arrays.toString(linha));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Média: 7.333333333333333
+[0, 0, 0, 0]
+[6, 7, 9]
+6
+[1, 2, 3]
+[4, 5, 6]</pre></details>
+        <p>Num vetor de 3 posições, a última é a 2. Pedir a 3 lança <code>ArrayIndexOutOfBoundsException</code>.</p>
+    </article>
+
+    <article class="tut" id="jv-busca">
+        <h3>12. Busca e ordenação</h3>
+        <p>Como achar um nome numa lista? Se ela está bagunçada, só olhando um por um: é a <strong>busca sequencial</strong>. Se está em ordem, abra no meio e descarte a metade em que ele não pode estar: é a <strong>busca binária</strong>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.Arrays;
+
+public class Main {
+    static int sequencial(int[] v, int alvo) {
+        for (int i = 0; i &lt; v.length; i++) {
+            if (v[i] == alvo) return i;
+        }
+        return -1;                               // não achou
+    }
+
+    static int binaria(int[] v, int alvo) {      // só funciona com o vetor em ordem
+        int inicio = 0, fim = v.length - 1;
+        while (inicio &lt;= fim) {
+            int meio = (inicio + fim) / 2;
+            if (v[meio] == alvo) return meio;
+            if (v[meio] &lt; alvo) inicio = meio + 1;
+            else fim = meio - 1;
+        }
+        return -1;
+    }
+
+    static void ordenar(int[] v) {               // seleção: põe o menor na frente
+        for (int i = 0; i &lt; v.length - 1; i++) {
+            int menor = i;
+            for (int j = i + 1; j &lt; v.length; j++) {
+                if (v[j] &lt; v[menor]) menor = j;
+            }
+            int troca = v[i];
+            v[i] = v[menor];
+            v[menor] = troca;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] v = {42, 7, 19, 3, 28};
+        System.out.println(sequencial(v, 19) + " " + sequencial(v, 5));
+        ordenar(v);
+        System.out.println(Arrays.toString(v));
+        System.out.println(binaria(v, 19) + " " + binaria(v, 5));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">2 -1
+[3, 7, 19, 28, 42]
+2 -1</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Método</th><th>Exige ordem?</th><th>Pior caso com 1.000 itens</th><th>Com 1.000.000</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Busca sequencial</td><td>Não</td><td>1.000 comparações</td><td>1.000.000</td></tr>
+                <tr><td class="res">Busca binária</td><td>Sim</td><td>10 passos</td><td>20 passos</td></tr>
+            </tbody>
+        </table></div>
+        <p>Cada passo da busca binária corta a lista pela metade; por isso ela cresce tão devagar. No trabalho, use os prontos <code>Arrays.sort</code> e <code>Arrays.binarySearch</code>. Escrever os seus serve para entender.</p>
+    </article>
+
+    <article class="tut" id="jv-metodos">
+        <h3>13. Métodos e a classe Math</h3>
+        <p>O método dá nome a um trecho de código, para usar de novo. A declaração diz o que ele devolve, como se chama e o que recebe.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static double areaRetangulo(double base, double altura) {
+        return base * altura;
+    }
+
+    static int maior(int a, int b) {
+        return a &gt; b ? a : b;
+    }
+
+    static int maior(int a, int b, int c) {      // sobrecarga: outro número de parâmetros
+        return maior(maior(a, b), c);
+    }
+
+    static void linha() {                        // void: não devolve nada
+        System.out.println("-----");
+    }
+
+    static void dobrar(int numero) {             // recebe uma cópia do valor
+        numero = numero * 2;
+    }
+
+    static void zerarPrimeiro(int[] vetor) {     // recebe a referência do vetor
+        vetor[0] = 0;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(areaRetangulo(3, 4));
+        System.out.println(maior(8, 3) + " " + maior(8, 3, 12));
+        linha();
+
+        int n = 5;
+        dobrar(n);
+        System.out.println(n);                   // continua 5
+
+        int[] v = {7, 8};
+        zerarPrimeiro(v);
+        System.out.println(v[0]);                // mudou
+
+        System.out.println(Math.sqrt(16) + " " + Math.pow(2, 10));
+        System.out.println(Math.round(2.5) + " " + Math.ceil(2.1) + " " + Math.floor(2.9));
+        System.out.println(Math.max(3, 9) + " " + Math.abs(-4));
+
+        int dado = (int) (Math.random() * 6) + 1;    // sorteio de 1 a 6
+        System.out.println(dado &gt;= 1 &amp;&amp; dado &lt;= 6);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">12.0
+8 12
+-----
+5
+0
+4.0 1024.0
+3 3.0 2.0
+9 4
+true</pre></details>
+        <p><strong>Cuidado com os parênteses:</strong> <code>(int) Math.random() * 6</code> dá sempre 0. O <em>cast</em> age primeiro e corta o sorteio, que fica entre 0 e 1.</p>
+        <p>O Java sempre passa uma <strong>cópia</strong>. No número, a cópia é do valor. No objeto e no vetor, é da referência, que leva ao mesmo objeto.</p>
+        <h4>Recursão: o método que chama a si mesmo</h4>
+        <p>Precisa de um caso em que ele <strong>para</strong> e de outro em que o problema <strong>diminui</strong>. Sem a parada, a pilha de chamadas estoura: <code>StackOverflowError</code>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static long fatorial(int n) {
+        if (n &lt;= 1) return 1;            // para
+        return n * fatorial(n - 1);      // diminui
+    }
+
+    static int fibonacci(int n) {
+        return n &lt; 2 ? n : fibonacci(n - 1) + fibonacci(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(fatorial(5) + " " + fatorial(20));
+        for (int i = 0; i &lt; 10; i++) System.out.print(fibonacci(i) + " ");
+        System.out.println();
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">120 2432902008176640000
+0 1 1 2 3 5 8 13 21 34 </pre></details>
+    </article>
+
+    <article class="tut" id="jv-classes">
+        <h3>14. Classes e objetos</h3>
+        <p>Este capítulo mostra a escrita em Java. As ideias, com calma e com desenhos, estão no <a href="#tutorial-poo">Tutorial de POO</a>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Caixa {
+    private final double largura, altura, profundidade;
+
+    Caixa(double largura, double altura, double profundidade) {
+        this.largura = largura;
+        this.altura = altura;
+        this.profundidade = profundidade;
+    }
+
+    Caixa(double lado) {                         // cubo: aproveita o outro construtor
+        this(lado, lado, lado);
+    }
+
+    double volume() { return largura * altura * profundidade; }
+
+    @Override
+    public String toString() { return "Caixa de volume " + volume(); }
+}
+
+class CaixaComPeso extends Caixa {               // herança
+    private final double peso;
+
+    CaixaComPeso(double l, double a, double p, double peso) {
+        super(l, a, p);                          // primeiro, o construtor da mãe
+        this.peso = peso;
+    }
+
+    @Override
+    public String toString() { return super.toString() + " e " + peso + " kg"; }
+}
+
+enum Tamanho { PEQUENO, MEDIO, GRANDE }          // lista fechada de valores
+
+record Produto(String nome, double preco) {}     // classe só de dados
+
+public class Main {
+    public static void main(String[] args) {
+        Caixa[] caixas = {new Caixa(10, 20, 30), new Caixa(2), new CaixaComPeso(1, 2, 3, 4.5)};
+        for (Caixa caixa : caixas) System.out.println(caixa);    // chama toString()
+
+        System.out.println(Tamanho.MEDIO + " " + Tamanho.values().length);
+        System.out.println(new Produto("Caneta", 3.5));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Caixa de volume 6000.0
+Caixa de volume 8.0
+Caixa de volume 6.0 e 4.5 kg
+MEDIO 3
+Produto[nome=Caneta, preco=3.5]</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Palavra</th><th>Para que serve</th><th>Aprofunde em POO</th></tr></thead>
+            <tbody>
+                <tr><td class="res">new</td><td>Cria o objeto</td><td><a href="#tutorial-poo" data-ir="oo-classe">Classe e objeto</a></td></tr>
+                <tr><td class="res">this</td><td>Este objeto</td><td><a href="#tutorial-poo" data-ir="oo-construtor">Construtores</a></td></tr>
+                <tr><td class="res">extends, super</td><td>Herda; chama a mãe</td><td><a href="#tutorial-poo" data-ir="oo-heranca">Herança</a></td></tr>
+                <tr><td class="res">@Override</td><td>Confere a sobreposição</td><td><a href="#tutorial-poo" data-ir="oo-sobreposicao">Sobreposição</a></td></tr>
+                <tr><td class="res">abstract, interface, implements</td><td>Contratos</td><td><a href="#tutorial-poo" data-ir="oo-abstracao">Abstração</a></td></tr>
+                <tr><td class="res">static</td><td>Pertence à classe</td><td><a href="#tutorial-poo" data-ir="oo-construtor">Membros da classe</a></td></tr>
+                <tr><td class="res">final</td><td>Variável não muda, método não é sobreposto, classe não tem filhas</td><td><a href="#tutorial-poo" data-ir="oo-heranca">Herança</a></td></tr>
+            </tbody>
+        </table></div>
+        <h4>Genéricos: uma classe para qualquer tipo</h4>
+        <p><code>&lt;T&gt;</code> é um tipo a preencher depois. É assim que <code>List&lt;String&gt;</code> só aceita textos, e o engano aparece ao compilar, e não com o programa no ar.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Par&lt;A, B&gt; {
+    private final A primeiro;
+    private final B segundo;
+
+    Par(A primeiro, B segundo) {
+        this.primeiro = primeiro;
+        this.segundo = segundo;
+    }
+
+    Par&lt;B, A&gt; trocar() { return new Par&lt;&gt;(segundo, primeiro); }
+
+    @Override
+    public String toString() { return "(" + primeiro + ", " + segundo + ")"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Par&lt;String, Integer&gt; idade = new Par&lt;&gt;("Ana", 20);
+        System.out.println(idade);
+        System.out.println(idade.trocar());
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">(Ana, 20)
+(20, Ana)</pre></details>
+    </article>
+
+    <article class="tut" id="jv-pacotes">
+        <h3>15. Pacotes e visibilidade</h3>
+        <p>O <strong>pacote</strong> agrupa classes, como uma pasta agrupa arquivos, e evita conflito de nomes. O caminho da pasta é igual ao nome do pacote.</p>
+        <details class="cod-caixa" open><summary>Texto</summary><pre class="sql-code" data-ling="text" data-rotulo="Texto" data-copiar>loja/
+├── Main.java               package loja;
+└── vendas/
+    └── Pedido.java         package loja.vendas;</pre></details>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>package loja;
+
+import loja.vendas.Pedido;      // uma classe
+import java.util.*;             // todas as classes do pacote
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println(new Pedido().total());
+    }
+}</pre></details>
+        <p>Compile e rode a partir da pasta que contém <code>loja</code>:</p>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>javac loja/Main.java loja/vendas/Pedido.java
+java loja.Main</pre></details>
+        <p>O <strong>classpath</strong> é a lista de lugares em que a JVM procura as classes. O padrão é a pasta atual; para mudar, use <code>java -cp pasta loja.Main</code>. As classes de <code>java.lang</code>, como <code>String</code> e <code>Math</code>, dispensam <code>import</code>.</p>
+        <h4>Quem pode acessar</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>De onde se acessa</th><th>private</th><th>sem palavra</th><th>protected</th><th>public</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Mesma classe</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+                <tr><td class="res">Mesmo pacote</td><td>Não</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+                <tr><td class="res">Filha em outro pacote</td><td>Não</td><td>Não</td><td>Sim</td><td>Sim</td></tr>
+                <tr><td class="res">Qualquer outra</td><td>Não</td><td>Não</td><td>Não</td><td>Sim</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jv-colecoes">
+        <h3>16. Coleções</h3>
+        <p>O vetor tem tamanho fixo. As coleções crescem e encolhem.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Coleção</th><th>Guarda</th><th>No dia a dia</th></tr></thead>
+            <tbody>
+                <tr><td class="res">List</td><td>Itens em ordem, com repetição</td><td>Fila de chamada</td></tr>
+                <tr><td class="res">Set</td><td>Itens sem repetição</td><td>Números já sorteados</td></tr>
+                <tr><td class="res">Map</td><td>Pares de chave e valor</td><td>Agenda: nome e telefone</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;String&gt; nomes = new ArrayList&lt;&gt;();
+        nomes.add("Caio");
+        nomes.add("Ana");
+        nomes.add("Ana");
+        System.out.println(nomes + " " + nomes.size() + " " + nomes.get(0));
+
+        Set&lt;String&gt; semRepetir = new TreeSet&lt;&gt;(nomes);    // TreeSet mantém em ordem
+        System.out.println(semRepetir);
+
+        Map&lt;String, Integer&gt; idades = new TreeMap&lt;&gt;();
+        idades.put("Bia", 25);
+        idades.put("Ana", 20);
+        for (var par : idades.entrySet()) {
+            System.out.println(par.getKey() + ": " + par.getValue());
+        }
+        System.out.println(idades.getOrDefault("Davi", 0));
+
+        List&lt;Integer&gt; numeros = List.of(5, 2, 8, 1);      // lista que não muda
+        List&lt;Integer&gt; dobroDosPares = numeros.stream()
+                .filter(n -&gt; n % 2 == 0)                  // fica com os pares
+                .map(n -&gt; n * 2)                          // dobra cada um
+                .toList();
+        System.out.println(dobroDosPares);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[Caio, Ana, Ana] 3 Caio
+[Ana, Caio]
+Ana: 20
+Bia: 25
+0
+[4, 16]</pre></details>
+        <ul>
+            <li>O tipo entre <code>&lt; &gt;</code> diz o que a coleção aceita. Ele não pode ser primitivo: use <code>Integer</code> no lugar de <code>int</code>, e <code>Double</code> no de <code>double</code>.</li>
+            <li><code>n -&gt; n * 2</code> é uma <strong>lambda</strong>: uma função curta, sem nome.</li>
+        </ul>
+        <h4>Qual implementação escolher</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Preciso de…</th><th>Use</th></tr></thead>
+            <tbody>
+                <tr><td>Uma lista comum</td><td class="res">ArrayList</td></tr>
+                <tr><td>Sem repetição, sem ligar para a ordem</td><td class="res">HashSet</td></tr>
+                <tr><td>Sem repetição, em ordem alfabética ou crescente</td><td class="res">TreeSet</td></tr>
+                <tr><td>Achar um valor pela chave</td><td class="res">HashMap</td></tr>
+                <tr><td>O mesmo, com as chaves em ordem</td><td class="res">TreeMap</td></tr>
+                <tr><td>Fila ou pilha</td><td class="res">ArrayDeque</td></tr>
+            </tbody>
+        </table></div>
+        <p>Declare pelo contrato: <code>List&lt;String&gt; nomes = new ArrayList&lt;&gt;();</code>. Se um dia trocar a implementação, o resto não muda.</p>
+        <h4>Ordenar e agrupar objetos</h4>
+        <p>Um <strong>stream</strong> é como uma esteira de fábrica: os itens passam, e cada etapa filtra, transforma ou junta.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.*;
+import java.util.stream.Collectors;
+
+record Produto(String nome, String setor, int preco) {}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Produto&gt; produtos = new ArrayList&lt;&gt;(List.of(
+            new Produto("Caneta", "papelaria", 3),
+            new Produto("Arroz", "mercado", 25),
+            new Produto("Caderno", "papelaria", 20)));
+
+        produtos.sort(Comparator.comparing(Produto::preco));
+        for (Produto p : produtos) System.out.print(p.nome() + " ");
+        System.out.println();
+
+        int total = produtos.stream().mapToInt(Produto::preco).sum();
+        System.out.println("Total: " + total);
+
+        String caros = produtos.stream()
+                .filter(p -&gt; p.preco() &gt;= 20)
+                .map(Produto::nome)
+                .sorted()
+                .collect(Collectors.joining(", "));
+        System.out.println("Caros: " + caros);
+
+        Map&lt;String, Long&gt; porSetor = produtos.stream()
+                .collect(Collectors.groupingBy(Produto::setor, TreeMap::new, Collectors.counting()));
+        System.out.println(porSetor);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Caneta Caderno Arroz 
+Total: 48
+Caros: Arroz, Caderno
+{mercado=1, papelaria=2}</pre></details>
+        <p>É o mesmo raciocínio do <code>WHERE</code>, do <code>ORDER BY</code> e do <code>GROUP BY</code> do <a href="#tutorial-banco">Tutorial de Banco de Dados</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-excecoes">
+        <h3>17. Exceções</h3>
+        <p>Exceção é um problema durante a execução. Se ninguém a trata, o programa para. Com <code>try</code>, você tenta; com <code>catch</code>, trata; o <code>finally</code> roda nos dois casos.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static int dividir(String a, String b) {
+        try {
+            return Integer.parseInt(a) / Integer.parseInt(b);
+        } catch (NumberFormatException e) {
+            System.out.println("Não é número: " + e.getMessage());
+        } catch (ArithmeticException e) {
+            System.out.println("Não dá para dividir por zero");
+        } finally {
+            System.out.println("Fim da conta");
+        }
+        return 0;
+    }
+
+    static void matricular(int idade) {
+        if (idade &lt; 16) throw new IllegalArgumentException("Idade mínima: 16");
+        System.out.println("Matriculado");
+    }
+
+    public static void main(String[] args) {
+        System.out.println(dividir("10", "2"));
+        System.out.println(dividir("10", "0"));
+        System.out.println(dividir("dez", "2"));
+
+        try {
+            matricular(12);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Recusado. " + e.getMessage());
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Fim da conta
+5
+Não dá para dividir por zero
+Fim da conta
+0
+Não é número: For input string: "dez"
+Fim da conta
+0
+Recusado. Idade mínima: 16</pre></details>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 600 250" style="width:600px" role="img" aria-label="Hierarquia: Error e Exception herdam de Throwable; IOException e RuntimeException herdam de Exception; NullPointerException, ArithmeticException e IllegalArgumentException herdam de RuntimeException"><rect class="er-ent" x="200" y="8" width="110" height="30" rx="6"/><text x="255" y="28">Throwable</text><path class="er-ent" d="M255 38 L246 53 L264 53 Z"/><line x1="255" y1="53" x2="255" y2="64"/><line x1="140" y1="64" x2="370" y2="64"/><line x1="140" y1="64" x2="140" y2="76"/><line x1="370" y1="64" x2="370" y2="76"/><rect class="er-ent" x="80" y="76" width="120" height="30" rx="6"/><text x="140" y="96">Error</text><rect class="er-ent" x="310" y="76" width="120" height="30" rx="6"/><text x="370" y="96">Exception</text><path class="er-ent" d="M370 106 L361 121 L379 121 Z"/><line x1="370" y1="121" x2="370" y2="132"/><line x1="240" y1="132" x2="440" y2="132"/><line x1="240" y1="132" x2="240" y2="144"/><line x1="440" y1="132" x2="440" y2="144"/><rect class="er-ent" x="175" y="144" width="130" height="30" rx="6"/><text x="240" y="164">IOException</text><rect class="er-ent" x="365" y="144" width="150" height="30" rx="6"/><text x="440" y="164">RuntimeException</text><path class="er-ent" d="M440 174 L431 189 L449 189 Z"/><line x1="440" y1="189" x2="440" y2="200"/><line x1="100" y1="200" x2="500" y2="200"/><line x1="100" y1="200" x2="100" y2="212"/><line x1="295" y1="200" x2="295" y2="212"/><line x1="500" y1="200" x2="500" y2="212"/><rect class="er-ent" x="20" y="212" width="160" height="30" rx="6"/><text x="100" y="232">NullPointerException</text><rect class="er-ent" x="215" y="212" width="160" height="30" rx="6"/><text x="295" y="232">ArithmeticException</text><rect class="er-ent" x="405" y="212" width="190" height="30" rx="6"/><text x="500" y="232">IllegalArgumentException</text></svg></div></figure>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Exceção</th><th>Causa comum</th></tr></thead>
+            <tbody>
+                <tr><td class="res">NullPointerException</td><td>Usar uma variável que vale <code>null</code></td></tr>
+                <tr><td class="res">ArrayIndexOutOfBoundsException</td><td>Posição que não existe no vetor</td></tr>
+                <tr><td class="res">NumberFormatException</td><td>Converter em número um texto que não é</td></tr>
+                <tr><td class="res">ArithmeticException</td><td>Dividir um inteiro por zero</td></tr>
+                <tr><td class="res">ClassCastException</td><td><em>Cast</em> para uma classe que o objeto não é</td></tr>
+                <tr><td class="res">IOException</td><td>Falha ao ler ou gravar arquivo</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Verificadas e não verificadas</h4>
+        <ul>
+            <li><strong>Não verificadas</strong> (filhas de <code>RuntimeException</code>): em geral, erro do programador. O compilador não obriga a tratar.</li>
+            <li><strong>Verificadas</strong> (como <code>IOException</code>): o compilador exige tratar com <code>catch</code> ou avisar no método, com <code>throws IOException</code>.</li>
+        </ul>
+        <p>Coloque o <code>catch</code> mais específico antes do geral e nunca deixe um <code>catch</code> vazio, que esconde o erro. Para arquivos, prefira <code>try (var leitor = ...)</code>, que fecha o recurso sozinho.</p>
+        <h4>Criar a sua exceção</h4>
+        <p>Uma exceção com nome próprio diz o que houve e carrega dados. Se estende <code>Exception</code>, é verificada: quem chama precisa tratar ou avisar com <code>throws</code>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class SaldoInsuficienteException extends Exception {
+    private final int falta;
+
+    SaldoInsuficienteException(int falta) {
+        super("Faltam R$ " + falta);
+        this.falta = falta;
+    }
+
+    int getFalta() { return falta; }
+}
+
+class Conta {
+    private int saldo = 100;
+
+    void sacar(int valor) throws SaldoInsuficienteException {
+        if (valor &gt; saldo) throw new SaldoInsuficienteException(valor - saldo);
+        saldo -= valor;
+    }
+}
+
+public class Main {
+    static void pagarAluguel(Conta conta) throws SaldoInsuficienteException {
+        conta.sacar(80);
+        conta.sacar(50);                         // a exceção sai daqui e sobe
+        System.out.println("Aluguel pago");      // não chega a rodar
+    }
+
+    public static void main(String[] args) {
+        try {
+            pagarAluguel(new Conta());
+        } catch (SaldoInsuficienteException e) {
+            System.out.println(e.getMessage());
+            System.out.println("Pedir emprestado: " + e.getFalta());
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Faltam R$ 30
+Pedir emprestado: 30</pre></details>
+        <p>A exceção <strong>sobe</strong> de método em método, até achar um <code>catch</code>: de <code>sacar</code> para <code>pagarAluguel</code>, e daí para <code>main</code>.</p>
+        <h4>Ler a mensagem de erro</h4>
+        <p>Sem <code>catch</code>, a JVM mostra a pilha de chamadas. Leia de cima para baixo: primeiro <strong>o que houve</strong>, depois <strong>onde</strong>. Procure a primeira linha que seja do seu código.</p>
+        <details class="cod-caixa" open><summary>Texto</summary><pre class="sql-code" data-ling="text" data-rotulo="Texto" data-copiar>Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at Main.dividir(Main.java:3)      &lt;- aconteceu aqui, na linha 3
+	at Main.main(Main.java:7)         &lt;- que foi chamado daqui</pre></details>
+    </article>
+
+    <article class="tut" id="jv-arquivos">
+        <h3>18. Arquivos</h3>
+        <p>Variáveis somem quando o programa termina. O arquivo guarda. As classes <code>Path</code> e <code>Files</code> resolvem os casos comuns.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.io.IOException;
+import java.nio.file.*;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        Path arquivo = Path.of("notas.csv");
+        Files.write(arquivo, List.of("Ana;9", "Bia;6"));                       // cria ou substitui
+        Files.writeString(arquivo, "Caio;8\n", StandardOpenOption.APPEND);     // acrescenta
+
+        int soma = 0;
+        List&lt;String&gt; linhas = Files.readAllLines(arquivo);
+        for (String linha : linhas) {
+            String[] campos = linha.split(";");
+            soma += Integer.parseInt(campos[1]);
+            System.out.println(campos[0] + " tirou " + campos[1]);
+        }
+        System.out.println("Soma: " + soma);
+
+        try (var leitor = Files.newBufferedReader(arquivo)) {   // linha a linha, para arquivos grandes
+            System.out.println("Primeira: " + leitor.readLine());
+        }                                                       // fecha sozinho aqui
+
+        Files.delete(arquivo);
+        System.out.println(Files.exists(arquivo));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana tirou 9
+Bia tirou 6
+Caio tirou 8
+Soma: 23
+Primeira: Ana;9
+false</pre></details>
+        <p><strong>Atenção:</strong> <code>Files.write</code> apaga o conteúdo anterior, se o arquivo já existir.</p>
+        <h4>E o banco de dados?</h4>
+        <p>Para muitos dados e vários usuários, use um banco. O Java conversa com ele pelo <strong>JDBC</strong>. O <code>?</code> recebe o valor com segurança e evita a injeção de SQL:</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>String sql = "SELECT nome FROM aluno WHERE curso = ?";
+try (Connection con = DriverManager.getConnection(url, usuario, senha);
+     PreparedStatement ps = con.prepareStatement(sql)) {
+    ps.setString(1, "Computação");
+    try (ResultSet rs = ps.executeQuery()) {
+        while (rs.next()) System.out.println(rs.getString("nome"));
+    }
+}</pre></details>
+        <p>Este trecho precisa do <em>driver</em> do banco escolhido e de <code>import java.sql.*</code>.</p>
+    </article>
+    <article class="tut" id="jv-datas">
+        <h3>19. Datas</h3>
+        <p>Use o pacote <code>java.time</code>. As classes antigas <code>Date</code> e <code>Calendar</code> aparecem em apostilas, mas são confusas. As datas novas não mudam: somar dias devolve outra data.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.time.*;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+
+public class Main {
+    public static void main(String[] args) {
+        DateTimeFormatter br = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        LocalDate prova = LocalDate.of(2026, 3, 10);
+        System.out.println(prova.format(br));
+        System.out.println(prova.plusDays(30).format(br));
+
+        LocalDate matricula = LocalDate.parse("20/01/2026", br);
+        System.out.println(ChronoUnit.DAYS.between(matricula, prova) + " dias");
+        System.out.println(matricula.isBefore(prova));
+
+        LocalDate nascimento = LocalDate.of(2005, 3, 11);
+        System.out.println(Period.between(nascimento, prova).getYears() + " anos");
+        System.out.println(prova.getDayOfWeek());
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">10/03/2026
+09/04/2026
+49 dias
+true
+20 anos
+TUESDAY</pre></details>
+        <p>Para hoje, <code>LocalDate.now()</code>; para data e hora, <code>LocalDateTime.now()</code>.</p>
+    </article>
+    <article class="tut" id="jv-threads">
+        <h3>20. Fazer várias coisas ao mesmo tempo</h3>
+        <p>Cada <strong>thread</strong> é uma linha de execução. Pense numa cozinha: com dois cozinheiros, um corta e o outro frita. O problema aparece quando os dois querem a mesma panela.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        AtomicInteger seguro = new AtomicInteger();      // contador próprio para várias threads
+
+        Runnable contar = () -&gt; {
+            for (int i = 0; i &lt; 100_000; i++) seguro.incrementAndGet();
+        };
+        Thread t1 = new Thread(contar);
+        Thread t2 = new Thread(contar);
+        t1.start();                                      // start, e não run
+        t2.start();
+        t1.join();                                       // espera terminar
+        t2.join();
+        System.out.println(seguro.get());
+
+        try (ExecutorService equipe = Executors.newFixedThreadPool(2)) {   // Java 19+
+            Future&lt;Integer&gt; a = equipe.submit(() -&gt; 20 + 1);
+            Future&lt;Integer&gt; b = equipe.submit(() -&gt; 7 * 3);
+            System.out.println(a.get() + b.get());       // get espera a resposta
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">200000
+42</pre></details>
+        <p>Com um <code>int</code> comum e <code>contador++</code>, o total costuma dar <strong>menos</strong> de 200000: as duas threads leem o mesmo valor e uma apaga a soma da outra. É a <strong>condição de corrida</strong>. Além das classes atômicas, <code>synchronized</code> deixa entrar uma thread por vez. É o mesmo problema dos bancos, visto no <a href="#tutorial-transacoes">Tutorial de Transações</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-projeto">
+        <h3>21. Projeto: boletim da turma</h3>
+        <p>Um programa que junta quase tudo: classe, <code>enum</code>, lista, laço, decisão, exceção e texto formatado.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+enum Situacao { APROVADO, RECUPERACAO, REPROVADO }
+
+class Aluno {
+    private final String nome;
+    private final List&lt;Integer&gt; notas = new ArrayList&lt;&gt;();
+
+    Aluno(String nome) {
+        this.nome = nome;
+    }
+
+    void lancar(int nota) {
+        if (nota &lt; 0 || nota &gt; 10) throw new IllegalArgumentException("Nota inválida: " + nota);
+        notas.add(nota);
+    }
+
+    String getNome() { return nome; }
+
+    double media() {
+        if (notas.isEmpty()) return 0;
+        int soma = 0;
+        for (int nota : notas) soma += nota;
+        return (double) soma / notas.size();
+    }
+
+    Situacao situacao() {
+        if (media() &gt;= 7) return Situacao.APROVADO;
+        return media() &gt;= 5 ? Situacao.RECUPERACAO : Situacao.REPROVADO;
+    }
+}
+
+class Turma {
+    private final List&lt;Aluno&gt; alunos = new ArrayList&lt;&gt;();
+
+    Aluno matricular(String nome) {
+        Aluno aluno = new Aluno(nome);
+        alunos.add(aluno);
+        return aluno;
+    }
+
+    void imprimir() {
+        alunos.sort(Comparator.comparing(Aluno::getNome));
+        for (Aluno a : alunos) {
+            System.out.printf("%-6s %4.1f  %s%n", a.getNome(), a.media(), a.situacao());
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Turma turma = new Turma();
+
+        Aluno caio = turma.matricular("Caio");
+        caio.lancar(4);
+        caio.lancar(7);
+
+        Aluno ana = turma.matricular("Ana");
+        ana.lancar(9);
+        ana.lancar(8);
+
+        try {
+            ana.lancar(11);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+        turma.imprimir();
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Nota inválida: 11
+Ana     8,5  APROVADO
+Caio    5,5  RECUPERACAO</pre></details>
+        <p><strong>Experimente:</strong> acrescente a média da turma, aceite notas do teclado com <code>Scanner</code> e mostre só os reprovados.</p>
+    </article>
+
+    <article class="tut" id="jv-vida">
+        <h3>22. Projeto: o Jogo da Vida</h3>
+        <p>Criado pelo matemático John Conway, é um tabuleiro de células que nascem e morrem sozinhas. Treina matriz, laços encaixados e métodos pequenos. As regras:</p>
+        <ul>
+            <li>Célula viva com <strong>2 ou 3</strong> vizinhas vivas continua viva; com outra quantidade, morre.</li>
+            <li>Célula morta com exatamente <strong>3</strong> vizinhas vivas nasce.</li>
+        </ul>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Tabuleiro {
+    private boolean[][] vivas;
+
+    Tabuleiro(String... linhas) {                 // '*' é viva
+        vivas = new boolean[linhas.length][linhas[0].length()];
+        for (int l = 0; l &lt; linhas.length; l++)
+            for (int c = 0; c &lt; linhas[l].length(); c++)
+                vivas[l][c] = linhas[l].charAt(c) == '*';
+    }
+
+    private int vizinhas(int l, int c) {
+        int total = 0;
+        for (int i = l - 1; i &lt;= l + 1; i++) {
+            for (int j = c - 1; j &lt;= c + 1; j++) {
+                boolean dentro = i &gt;= 0 &amp;&amp; i &lt; vivas.length &amp;&amp; j &gt;= 0 &amp;&amp; j &lt; vivas[0].length;
+                boolean propria = i == l &amp;&amp; j == c;
+                if (dentro &amp;&amp; !propria &amp;&amp; vivas[i][j]) total++;
+            }
+        }
+        return total;
+    }
+
+    void avancar() {
+        // Uma matriz nova: a geração atual não pode mudar durante a contagem
+        boolean[][] proxima = new boolean[vivas.length][vivas[0].length];
+        for (int l = 0; l &lt; vivas.length; l++)
+            for (int c = 0; c &lt; vivas[0].length; c++) {
+                int n = vizinhas(l, c);
+                proxima[l][c] = n == 3 || (vivas[l][c] &amp;&amp; n == 2);
+            }
+        vivas = proxima;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (boolean[] linha : vivas) {
+            for (boolean viva : linha) sb.append(viva ? '*' : '.');
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Tabuleiro t = new Tabuleiro(".....", "..*..", "..*..", "..*..", ".....");
+        for (int geracao = 0; geracao &lt; 3; geracao++) {
+            System.out.println("Geração " + geracao);
+            System.out.print(t);
+            t.avancar();
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Geração 0
+.....
+..*..
+..*..
+..*..
+.....
+Geração 1
+.....
+.....
+.***.
+.....
+.....
+Geração 2
+.....
+..*..
+..*..
+..*..
+.....</pre></details>
+        <p>Esse desenho se chama <em>blinker</em>: fica alternando para sempre. <strong>Experimente</strong> um tabuleiro maior com <code>".*...", "..*..", "***.."</code> no canto: o <em>glider</em> anda pela tela.</p>
+    </article>
+    <article class="tut" id="jv-testes">
+        <h3>23. Testar, documentar e entregar</h3>
+        <h4>Testes com JUnit</h4>
+        <p>O <strong>JUnit</strong> roda todos os métodos marcados com <code>@Test</code> e mostra os que falharam. Ele é uma biblioteca à parte: o Maven e o Gradle baixam para você.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class AlunoTest {
+    @Test
+    void mediaDeDuasNotas() {
+        Aluno aluno = new Aluno("Ana");
+        aluno.lancar(6);
+        aluno.lancar(9);
+        assertEquals(7.5, aluno.media());        // esperado, obtido
+    }
+
+    @Test
+    void recusaNotaAcimaDeDez() {
+        Aluno aluno = new Aluno("Ana");
+        assertThrows(IllegalArgumentException.class, () -&gt; aluno.lancar(11));
+    }
+}</pre></details>
+        <h4>Documentar com Javadoc</h4>
+        <p>O comentário <code>/** */</code> antes da classe ou do método aparece no editor e vira página com o comando <code>javadoc</code>. Explique o <strong>porquê</strong> e as <strong>regras</strong>, e não o que o código já diz.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>/**
+ * Registra uma nota do aluno.
+ *
+ * @param nota valor de 0 a 10
+ * @throws IllegalArgumentException se a nota estiver fora da faixa
+ */
+void lancar(int nota) { ... }</pre></details>
+        <h4>Entregar num arquivo JAR</h4>
+        <p>O <strong>JAR</strong> junta todas as classes num arquivo só. O <code>-d</code> escolhe a pasta de saída, e o <code>--main-class</code>, por onde o programa começa:</p>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>javac -encoding UTF-8 -d saida Main.java
+jar --create --file app.jar --main-class Main -C saida .
+java -jar app.jar</pre></details>
+        <h4>Achar um erro com o depurador</h4>
+        <ol>
+            <li>Clique ao lado do número da linha para pôr um <strong>ponto de parada</strong>.</li>
+            <li>Rode em modo <em>debug</em>. O programa para ali.</li>
+            <li>Veja o valor de cada variável e avance uma linha por vez.</li>
+            <li>Ache o primeiro valor diferente do que você esperava: o erro está logo antes.</li>
+        </ol>
+        <p>É o <strong>teste de mesa</strong>, feito pelo computador.</p>
+    </article>
+
+    <article class="tut" id="jv-erros">
+        <h3>24. Erros comuns</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Erro</th><th>O que acontece</th><th>Correção</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Esquecer o <code>;</code></td><td>Não compila: <em>';' expected</em></td><td>Ponto e vírgula no fim do comando</td></tr>
+                <tr><td class="res"><code>texto == "sim"</code></td><td>Pode dar falso com textos iguais</td><td><code>texto.equals("sim")</code></td></tr>
+                <tr><td class="res"><code>double m = 7 / 2;</code></td><td>Guarda 3.0</td><td><code>7 / 2.0</code></td></tr>
+                <tr><td class="res"><code>i &lt;= v.length</code></td><td>Passa do fim do vetor</td><td><code>i &lt; v.length</code></td></tr>
+                <tr><td class="res"><code>if (x &gt; 0);</code></td><td>O <code>;</code> encerra o <code>if</code>, e o bloco roda sempre</td><td>Tirar o <code>;</code></td></tr>
+                <tr><td class="res"><code>float f = 2.5;</code></td><td>Não compila: 2.5 é <code>double</code></td><td><code>2.5f</code> ou <code>double</code></td></tr>
+                <tr><td class="res">Faltar <code>break</code> no <code>switch</code></td><td>Roda também o próximo caso</td><td><code>break</code> ou a forma com seta</td></tr>
+                <tr><td class="res">Dinheiro em <code>double</code></td><td><code>0.1 + 0.2</code> dá 0.30000000000000004</td><td>Centavos em inteiro ou <code>BigDecimal</code></td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jv-resumo">
+        <h3>Quadro-resumo de Java</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Quero…</th><th>Escrevo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Mostrar na tela</td><td><code>System.out.println("oi");</code></td></tr>
+                <tr><td class="res">Ler do teclado</td><td><code>new Scanner(System.in).nextLine()</code></td></tr>
+                <tr><td class="res">Criar uma variável</td><td><code>int idade = 20;</code></td></tr>
+                <tr><td class="res">Criar uma constante</td><td><code>final double TAXA = 0.1;</code></td></tr>
+                <tr><td class="res">Texto em número</td><td><code>Integer.parseInt(texto)</code></td></tr>
+                <tr><td class="res">Número em texto</td><td><code>String.valueOf(numero)</code></td></tr>
+                <tr><td class="res">Comparar textos</td><td><code>a.equals(b)</code></td></tr>
+                <tr><td class="res">Decidir</td><td><code>if (x &gt; 0) { } else { }</code></td></tr>
+                <tr><td class="res">Repetir 10 vezes</td><td><code>for (int i = 0; i &lt; 10; i++) { }</code></td></tr>
+                <tr><td class="res">Percorrer uma lista</td><td><code>for (String s : lista) { }</code></td></tr>
+                <tr><td class="res">Vetor de 5 inteiros</td><td><code>int[] v = new int[5];</code></td></tr>
+                <tr><td class="res">Lista que cresce</td><td><code>List&lt;String&gt; l = new ArrayList&lt;&gt;();</code></td></tr>
+                <tr><td class="res">Criar um método</td><td><code>static int dobro(int n) { return n * 2; }</code></td></tr>
+                <tr><td class="res">Criar um objeto</td><td><code>Carro c = new Carro("Gol");</code></td></tr>
+                <tr><td class="res">Herdar</td><td><code>class Gerente extends Funcionario</code></td></tr>
+                <tr><td class="res">Cumprir um contrato</td><td><code>class Pix implements Pagamento</code></td></tr>
+                <tr><td class="res">Tratar um erro</td><td><code>try { } catch (Exception e) { }</code></td></tr>
+                <tr><td class="res">Lançar um erro</td><td><code>throw new IllegalArgumentException("...");</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>Os conceitos de classe, herança e polimorfismo têm o seu próprio <a href="#tutorial-poo" data-ir="oo-resumo">quadro-resumo de POO</a>.</p>
+    </article>
+
+    <article class="tut" id="jv-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <h4>Leitura de código</h4>
+        <details><summary>1. Qual o papel do arquivo .java e do .class?</summary><p>O <code>.java</code> é o texto que você escreve. O <code>.class</code> é o bytecode gerado pelo <code>javac</code> e executado pela JVM.</p></details>
+        <details><summary>2. Quanto vale 9 / 4? E 9 / 4.0? E 9 % 4?</summary><p><strong>2</strong>, <strong>2.25</strong> e <strong>1</strong>.</p></details>
+        <details><summary>3. O que imprime System.out.println("Total: " + 2 + 3)?</summary><p><strong>Total: 23.</strong> Depois do texto, o <code>+</code> junta. Para somar: <code>"Total: " + (2 + 3)</code>.</p></details>
+        <details><summary>4. Com int a = 3; int b = a++ + ++a; quanto valem a e b?</summary><p><code>a++</code> usa 3 e passa <code>a</code> para 4; <code>++a</code> passa para 5 e usa 5. Então <strong>a = 5</strong> e <strong>b = 8</strong>. Evite escrever assim: confunde quem lê.</p></details>
+        <details><summary>5. Por que byte c = a + b; não compila, mesmo com a e b do tipo byte?</summary><p>Porque a soma de dois <code>byte</code> é <code>int</code>. É preciso <code>(byte) (a + b)</code>.</p></details>
+        <details><summary>6. Qual laço usar para pedir a senha até acertar?</summary><p><code>do-while</code>: é preciso pedir ao menos uma vez.</p></details>
+        <details><summary>7. Quanto vale "Programar".substring(3, 7)?</summary><p><strong>gram</strong>: posições 3, 4, 5 e 6. A 7 não entra.</p></details>
+        <details><summary>8. Quantos passos, no máximo, a busca binária dá num vetor ordenado de 100 posições?</summary><p><strong>7.</strong> Cada passo corta pela metade, e 2<sup>7</sup> = 128 já passa de 100.</p></details>
+        <details><summary>9. ArrayList, HashSet ou HashMap? a) CPFs sem repetir; b) telefone de cada cliente; c) fotos na ordem em que foram tiradas.</summary><p>a) <strong>HashSet</strong>; b) <strong>HashMap</strong>, com o cliente como chave; c) <strong>ArrayList</strong>.</p></details>
+        <details><summary>10. O método lê um arquivo e não compila: “unreported exception IOException”. Quais são as duas saídas?</summary><p>Tratar com <code>try</code> e <code>catch</code> ou declarar <code>throws IOException</code> no método e deixar para quem chamou.</p></details>
+        <h4>Programas</h4>
+        <details><summary>11. Mostre os números de 1 a 15, trocando os múltiplos de 3 por Fizz, os de 5 por Buzz e os dos dois por FizzBuzz.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        for (int i = 1; i &lt;= 15; i++) {
+            String s = "";
+            if (i % 3 == 0) s += "Fizz";
+            if (i % 5 == 0) s += "Buzz";
+            System.out.print((s.isEmpty() ? i : s) + " ");
+        }
+        System.out.println();
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz </pre></details>
+        </details>
+        <details><summary>12. Escreva um método que diga se um número é primo e liste os primos até 30.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static boolean primo(int n) {
+        if (n &lt; 2) return false;
+        for (int d = 2; d * d &lt;= n; d++) {
+            if (n % d == 0) return false;
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        for (int n = 1; n &lt;= 30; n++) {
+            if (primo(n)) System.out.print(n + " ");
+        }
+        System.out.println();
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">2 3 5 7 11 13 17 19 23 29 </pre></details>
+            <p>Basta testar divisores até a raiz quadrada: se houver um divisor maior, o par dele é menor e já teria aparecido.</p></details>
+        <details><summary>13. Diga se uma frase é palíndromo, sem contar espaços nem maiúsculas.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static boolean palindromo(String frase) {
+        String limpa = frase.replace(" ", "").toLowerCase();
+        String invertida = new StringBuilder(limpa).reverse().toString();
+        return limpa.equals(invertida);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(palindromo("Socorram me subi no onibus em Marrocos"));
+        System.out.println(palindromo("Java"));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false</pre></details>
+        </details>
+        <details><summary>14. Conte quantas vezes cada letra aparece em “banana”.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.Map;
+import java.util.TreeMap;
+
+public class Main {
+    public static void main(String[] args) {
+        Map&lt;Character, Integer&gt; contagem = new TreeMap&lt;&gt;();
+        for (char letra : "banana".toCharArray()) {
+            contagem.put(letra, contagem.getOrDefault(letra, 0) + 1);
+        }
+        System.out.println(contagem);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{a=3, b=1, n=2}</pre></details>
+        </details>
+        <details><summary>15. Descubra se um CPF tem os dígitos verificadores corretos.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    /** Calcula um dígito verificador a partir dos primeiros algarismos. */
+    static int digito(String cpf, int quantos) {
+        int soma = 0;
+        for (int i = 0; i &lt; quantos; i++) {
+            soma += (cpf.charAt(i) - '0') * (quantos + 1 - i);
+        }
+        int resto = soma * 10 % 11;
+        return resto == 10 ? 0 : resto;
+    }
+
+    static boolean valido(String texto) {
+        String cpf = texto.replaceAll("\\D", "");           // só os algarismos
+        if (cpf.length() != 11) return false;
+        if (cpf.chars().distinct().count() == 1) return false;   // 111.111.111-11
+        return digito(cpf, 9) == cpf.charAt(9) - '0'
+            &amp;&amp; digito(cpf, 10) == cpf.charAt(10) - '0';
+    }
+
+    public static void main(String[] args) {
+        System.out.println(valido("529.982.247-25"));       // número de exemplo
+        System.out.println(valido("529.982.247-26"));
+        System.out.println(valido("111.111.111-11"));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false
+false</pre></details>
+            <p><code>charAt(i) - '0'</code> transforma o caractere no número: os códigos de '0' a '9' são seguidos. Dígitos corretos não provam que o CPF existe.</p></details>
+        <details><summary>16. Inverta os algarismos de um número inteiro sem usar texto.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    static int inverter(int n) {
+        int invertido = 0;
+        while (n &gt; 0) {
+            invertido = invertido * 10 + n % 10;    // põe o último algarismo
+            n /= 10;                                // e tira do original
+        }
+        return invertido;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(inverter(1234) + " " + inverter(700));
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">4321 7</pre></details>
+        </details>
+    </article>
+
+    <p><strong>Continue estudando:</strong> entenda os conceitos no <a href="#tutorial-poo">Tutorial de POO</a>, treine a lógica no <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a> e compare com o Kotlin no <a href="#tutorial-api">Tutorial de API REST</a>.</p>
+    <p class="red-ref"><strong>Referências:</strong> PORTUGAL, André. <em>Desenvolvimento de Sistemas I</em> (slides de aula). Faculdade Visconde de Cairu, 2021. GOLDMAN, A.; KON, F.; SILVA, P. J. S. <em>Introdução à Ciência da Computação com Java e Orientação a Objetos</em>. IME-USP, 2006. RICARTE, I. L. M. <em>Programação Orientada a Objetos: uma abordagem com Java</em>. Unicamp, 2001. CAELUM. <em>Java e Orientação a Objetos</em> (apostila FJ-11). DEITEL, P.; DEITEL, H. <em>Java: Como Programar</em>. Pearson. ORACLE. <a href="https://docs.oracle.com/javase/specs/" target="_blank" rel="noopener">The Java Language Specification</a> e <a href="https://dev.java/learn/" target="_blank" rel="noopener">Learn Java</a>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

@@ -1,7 +1,9 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { semPagina } = require("./apoio");
+const { inspect } = require("node:util");
+const vm = require("node:vm");
+const { semPagina, comPagina } = require("./apoio");
 
 const { MATHACS_SQL: SQL, MATHACS_ALGEBRA: ALGEBRA, MATHACS_DF: DF, MATHACS_ESCALA: ESCALA, MATHACS_CPU: CPU } =
     semPagina("sqlmini", "banco", "casos", "algebra", "modelagem", "transacoes", "arquitetura");
@@ -74,4 +76,19 @@ test("CPU: programas de exemplo", () => {
     assert.equal(executar("Soma C = A + B").C, 12);
     assert.equal(executar("Soma de 1 a N").TOTAL, 55);
     assert.equal(executar("Fatorial").FAT, 120);
+});
+
+test("Laboratório de JavaScript: mostra os valores como o console do Node.js", () => {
+    const { janela } = comPagina("tutorial-javascript", "jslab");
+    const valores = vm.runInContext(`
+        class Conta { #saldo = 1; constructor() { this.dono = "Ana"; } get saldo() { return this.#saldo; } }
+        class Especial extends Conta {}
+        [1.5, -0, 10n, null, undefined, true, [], {}, [1, "a", "d'água", [2, [3, [4]]]], { a: 1, "b c": "x", lápis: 30, f() {} },
+         new Map([["azul", 2]]), new Set([1, 2]), new Set(), new Conta(), Conta, Especial, () => 1, { get x() { return 1; } },
+         [{ nome: "Ana", nota: 9, turma: "A" }, { nome: "Bia", nota: 4, turma: "B" }], { a: { b: { c: { d: 1 } } } }]`, janela);
+    for (const v of valores) assert.equal(janela.MATHACS.jslab.mostrar(v), inspect(v));
+    assert.equal(janela.MATHACS.jslab.mostrar("solto"), "solto");
+    const ciclo = {};
+    ciclo.eu = ciclo;
+    assert.equal(janela.MATHACS.jslab.mostrar(ciclo), "{ eu: [Circular] }");
 });

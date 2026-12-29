@@ -49,7 +49,7 @@
     const PAGES = {
         home: { el: $("home"), title: "Início" },
         tutorial: { el: $("page-tutorial"), title: "Tutorial de Matemática" },
-        "tutorial-estatistica": { el: $("page-tutorial-estatistica"), title: "Tutorial de Estatística" },
+        "tutorial-estatistica": { el: $("page-tutorial-estatistica"), title: "Tutorial de Estatística e Probabilidade" },
         "tutorial-financeira": { el: $("page-tutorial-financeira"), title: "Tutorial de Matemática Financeira" },
         "tutorial-eletricidade": { el: $("page-tutorial-eletricidade"), title: "Tutorial de Eletricidade Básica" },
         "tutorial-regra3": { el: $("page-tutorial-regra3"), title: "Tutorial de Razão, Proporção e Regra de Três" },
@@ -62,6 +62,9 @@
         "tutorial-transacoes": { el: $("page-tutorial-transacoes"), title: "Tutorial de Transações e Controle de Concorrência" },
         "tutorial-casos": { el: $("page-tutorial-casos"), title: "Estudos de Caso em SQL" },
         "tutorial-algoritmos": { el: $("page-tutorial-algoritmos"), title: "Tutorial de Algoritmos e Lógica de Programação" },
+        "tutorial-poo": { el: $("page-tutorial-poo"), title: "Tutorial de Programação Orientada a Objetos" },
+        "tutorial-java": { el: $("page-tutorial-java"), title: "Tutorial de Java" },
+        "tutorial-javascript": { el: $("page-tutorial-javascript"), title: "Tutorial de JavaScript" },
         "tutorial-arquitetura": { el: $("page-tutorial-arquitetura"), title: "Tutorial de Arquitetura de Computadores" },
         "tutorial-api": { el: $("page-tutorial-api"), title: "Tutorial de API REST com Kotlin e Spring Boot" },
         sobre: { el: $("page-sobre"), title: "Sobre" },
@@ -71,7 +74,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.013";
+    const APP_VERSION = "1.016";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";

@@ -60,16 +60,22 @@ COMMIT;      -- confirma as duas
             <li><strong>Em efetivação</strong><span>Terminou a última operação, mas ainda pode falhar</span></li>
             <li><strong>Efetivada</strong><span>COMMIT gravado no log</span></li>
         </ol>
-        | De | Para | Quando |
-        | Ativa | Falha | Erro, impasse, violação de regra ou `ROLLBACK` |
-        | Em efetivação | Falha | Uma verificação final não passa, ou o log não pode ser gravado |
-        | Falha | Abortada | Tudo o que ela fez foi desfeito |
-        | Abortada | Ativa (de novo) | O programa reinicia a transação |
-        Uma transação efetivada não pode mais ser desfeita. Para voltar atrás, faz-se outra, **compensatória**: um estorno.
-        ### Tipos de falha
-        - **Da transação:** divisão por zero, saldo insuficiente, impasse.
-        - **Do sistema:** queda de energia ou travamento. Perde-se a memória; o disco permanece.
-        - **Do disco:** exige restaurar uma **cópia de segurança** e reaplicar o log. O log guardado no mesmo disco não ajuda.
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>De</th><th>Para</th><th>Quando</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Ativa</td><td>Falha</td><td>Erro, impasse, violação de regra ou <code>ROLLBACK</code></td></tr>
+                <tr><td class="res">Em efetivação</td><td>Falha</td><td>Uma verificação final não passa, ou o log não pode ser gravado</td></tr>
+                <tr><td class="res">Falha</td><td>Abortada</td><td>Tudo o que ela fez foi desfeito</td></tr>
+                <tr><td class="res">Abortada</td><td>Ativa (de novo)</td><td>O programa reinicia a transação</td></tr>
+            </tbody>
+        </table></div>
+        <p>Uma transação efetivada não pode mais ser desfeita. Para voltar atrás, faz-se outra, <strong>compensatória</strong>: um estorno.</p>
+        <h4>Tipos de falha</h4>
+        <ul>
+            <li><strong>Da transação:</strong> divisão por zero, saldo insuficiente, impasse.</li>
+            <li><strong>Do sistema:</strong> queda de energia ou travamento. Perde-se a memória; o disco permanece.</li>
+            <li><strong>Do disco:</strong> exige restaurar uma <strong>cópia de segurança</strong> e reaplicar o log. O log guardado no mesmo disco não ajuda.</li>
+        </ul>
     </article>
 
     <article class="tut" id="tx-log">

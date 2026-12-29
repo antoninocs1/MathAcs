@@ -24,9 +24,9 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.013">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.013">
-    <link rel="stylesheet" href="hub/impressao.css?v=1.013" media="print">
+    <link rel="stylesheet" href="hub/hub.css?v=1.016">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.016">
+    <link rel="stylesheet" href="hub/impressao.css?v=1.016" media="print">
 </head>
 <body>
     <div class="app">
@@ -75,6 +75,18 @@
                 <a class="game-link nav-link" href="#tutorial-algoritmos" data-page="tutorial-algoritmos" title="Tutorial de Algoritmos e Lógica de Programação">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Algoritmos<small>lógica de programação</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-poo" data-page="tutorial-poo" title="Tutorial de Programação Orientada a Objetos">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">POO<small>orientação a objetos</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-java" data-page="tutorial-java" title="Tutorial de Java">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Java<small>do zero ao projeto</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-javascript" data-page="tutorial-javascript" title="Tutorial de JavaScript">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">JavaScript<small>da página ao projeto</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-arquitetura" data-page="tutorial-arquitetura" title="Tutorial de Arquitetura de Computadores">
                     <span class="game-link-icon" data-icon="book"></span>
@@ -255,6 +267,24 @@
                         <span class="card-desc">Lógica de programação em Portugol: decisões, laços, vetores, funções, recursão e ordenação, com teste de mesa automático, mais de 100 exercícios corrigidos e laboratório.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                    <a class="card" href="#tutorial-poo" style="--accent:#ec4899">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Programação Orientada a Objetos</span>
+                        <span class="card-desc">Classes, objetos, encapsulamento, herança, polimorfismo, interfaces, SOLID e padrões, com cada exemplo em Java, Kotlin, JavaScript e Python, quadro-resumo e exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-java" style="--accent:#f59e0b">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Java</span>
+                        <span class="card-desc">Do primeiro programa ao Jogo da Vida: tipos, laços, textos, classes, coleções, exceções, arquivos, datas e threads, com quadro-resumo e exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
+                    <a class="card" href="#tutorial-javascript" style="--accent:#ca8a04">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de JavaScript</span>
+                        <span class="card-desc">Variáveis, funções, arrays, objetos, classes, promessas, páginas e eventos, com exemplos que rodam na hora, laboratório, projeto, quadro-resumo e exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
                     <a class="card" href="#tutorial-arquitetura" style="--accent:#f97316">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Arquitetura de Computadores</span>
@@ -432,16 +462,16 @@
             <section class="page" id="page-eletricidade" data-arquivo="ferramentas/eletricidade.html" hidden></section>
 
             <!-- ==================== Tutorial ==================== -->
-            <section class="page tutorial" id="page-tutorial" data-arquivo="tutoriais/matematica.html" hidden></section>
+            <section class="page tutorial" id="page-tutorial" style="--accent:#8b5cf6" data-arquivo="tutoriais/matematica.html" hidden></section>
 
             <!-- ==================== Tutorial de Estatística ==================== -->
-            <section class="page tutorial" id="page-tutorial-estatistica" data-arquivo="tutoriais/estatistica.html" hidden></section>
+            <section class="page tutorial" id="page-tutorial-estatistica" style="--accent:#06b6d4" data-arquivo="tutoriais/estatistica.html" hidden></section>
 
             <!-- ==================== Tutorial de Matemática Financeira ==================== -->
-            <section class="page tutorial" id="page-tutorial-financeira" data-arquivo="tutoriais/financeira.html" hidden></section>
+            <section class="page tutorial" id="page-tutorial-financeira" style="--accent:#eab308" data-arquivo="tutoriais/financeira.html" hidden></section>
 
             <!-- ==================== Tutorial de Eletricidade Básica ==================== -->
-            <section class="page tutorial" id="page-tutorial-eletricidade" data-arquivo="tutoriais/eletricidade.html" hidden></section>
+            <section class="page tutorial" id="page-tutorial-eletricidade" style="--accent:#84cc16" data-arquivo="tutoriais/eletricidade.html" hidden></section>
 
             <!-- ==================== Tutorial de Razão, Proporção e Regra de Três ==================== -->
             <section class="page tutorial" id="page-tutorial-regra3" style="--accent:#d946ef" data-arquivo="tutoriais/regra3.html" hidden></section>
@@ -472,6 +502,15 @@
 
             <!-- ==================== Tutorial de Algoritmos e Lógica de Programação ==================== -->
             <section class="page tutorial" id="page-tutorial-algoritmos" style="--accent:#2563eb" data-arquivo="tutoriais/algoritmos.html" hidden></section>
+
+            <!-- ==================== Tutorial de Programação Orientada a Objetos ==================== -->
+            <section class="page tutorial" id="page-tutorial-poo" style="--accent:#ec4899" data-arquivo="tutoriais/poo.html" hidden></section>
+
+            <!-- ==================== Tutorial de Java ==================== -->
+            <section class="page tutorial" id="page-tutorial-java" style="--accent:#f59e0b" data-arquivo="tutoriais/java.html" hidden></section>
+
+            <!-- ==================== Tutorial de JavaScript ==================== -->
+            <section class="page tutorial" id="page-tutorial-javascript" style="--accent:#ca8a04" data-arquivo="tutoriais/javascript.html" hidden></section>
 
             <!-- ==================== Tutorial de Arquitetura de Computadores ==================== -->
             <section class="page tutorial" id="page-tutorial-arquitetura" style="--accent:#f97316" data-arquivo="tutoriais/arquitetura.html" hidden></section>
@@ -504,7 +543,7 @@
                         <strong>Tutorial de Redação</strong>, com o método em 8 passos e um esquema-resumo com conectivos para montar a redação,
                         e o <strong>Tutorial de Metodologia Ágil</strong> com Scrum, com um planejador de Sprint e um gerador de histórias de usuário,
                         além do <strong>Tutorial de Banco de Dados e SQL</strong>, com exercícios corrigidos na hora e um laboratório que funciona sem internet.
-                        A trilha de computação começa no <strong>Tutorial de Algoritmos</strong>, com um laboratório de Portugol que monta o teste de mesa, e continua com <strong>Modelagem e Normalização</strong>, <strong>Álgebra Relacional</strong>,
+                        A trilha de computação começa no <strong>Tutorial de Algoritmos</strong>, com um laboratório de Portugol que monta o teste de mesa, e continua com <strong>Programação Orientada a Objetos</strong>, <strong>Java</strong>, <strong>JavaScript</strong>, <strong>Modelagem e Normalização</strong>, <strong>Álgebra Relacional</strong>,
                         <strong>Transações e Concorrência</strong>, <strong>Estudos de Caso em SQL</strong>, <strong>Arquitetura de Computadores</strong>
                         e <strong>API REST com Kotlin</strong>.
                     </p>
@@ -608,38 +647,40 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.013"></script>
-    <script src="hub/numeros.js?v=1.013"></script>
-    <script src="hub/carregador.js?v=1.013"></script>
-    <script src="hub/hub.js?v=1.013"></script>
-    <script src="hub/calculadora.js?v=1.013"></script>
-    <script src="hub/operacoes.js?v=1.013"></script>
-    <script src="hub/regra3.js?v=1.013"></script>
-    <script src="hub/equacao.js?v=1.013"></script>
-    <script src="hub/sistemas.js?v=1.013"></script>
-    <script src="hub/interpolacao.js?v=1.013"></script>
-    <script src="hub/estatistica.js?v=1.013"></script>
-    <script src="hub/correlacao.js?v=1.013"></script>
-    <script src="hub/probabilidade.js?v=1.013"></script>
-    <script src="hub/financeira.js?v=1.013"></script>
-    <script src="hub/eletricidade.js?v=1.013"></script>
-    <script src="hub/bases.js?v=1.013"></script>
-    <script src="hub/pontoflutuante.js?v=1.013"></script>
-    <script src="hub/logica.js?v=1.013"></script>
-    <script src="hub/conversoes.js?v=1.013"></script>
-    <script src="hub/redacao.js?v=1.013"></script>
-    <script src="hub/agil.js?v=1.013"></script>
-    <script src="hub/sqlmini.js?v=1.013"></script>
-    <script src="hub/banco.js?v=1.013"></script>
-    <script src="hub/casos.js?v=1.013"></script>
-    <script src="hub/algebra.js?v=1.013"></script>
-    <script src="hub/modelagem.js?v=1.013"></script>
-    <script src="hub/transacoes.js?v=1.013"></script>
-    <script src="hub/arquitetura.js?v=1.013"></script>
-    <script src="hub/portugol.js?v=1.013"></script>
-    <script src="hub/listas.js?v=1.013"></script>
-    <script src="hub/algoritmos.js?v=1.013"></script>
-    <script src="hub/tutoriais.js?v=1.013"></script>
-    <script src="hub/pdf.js?v=1.013"></script>
+    <script src="hub/icons.js?v=1.016"></script>
+    <script src="hub/numeros.js?v=1.016"></script>
+    <script src="hub/carregador.js?v=1.016"></script>
+    <script src="hub/hub.js?v=1.016"></script>
+    <script src="hub/calculadora.js?v=1.016"></script>
+    <script src="hub/operacoes.js?v=1.016"></script>
+    <script src="hub/regra3.js?v=1.016"></script>
+    <script src="hub/equacao.js?v=1.016"></script>
+    <script src="hub/sistemas.js?v=1.016"></script>
+    <script src="hub/interpolacao.js?v=1.016"></script>
+    <script src="hub/estatistica.js?v=1.016"></script>
+    <script src="hub/correlacao.js?v=1.016"></script>
+    <script src="hub/probabilidade.js?v=1.016"></script>
+    <script src="hub/financeira.js?v=1.016"></script>
+    <script src="hub/eletricidade.js?v=1.016"></script>
+    <script src="hub/bases.js?v=1.016"></script>
+    <script src="hub/pontoflutuante.js?v=1.016"></script>
+    <script src="hub/logica.js?v=1.016"></script>
+    <script src="hub/conversoes.js?v=1.016"></script>
+    <script src="hub/redacao.js?v=1.016"></script>
+    <script src="hub/agil.js?v=1.016"></script>
+    <script src="hub/sqlmini.js?v=1.016"></script>
+    <script src="hub/banco.js?v=1.016"></script>
+    <script src="hub/casos.js?v=1.016"></script>
+    <script src="hub/algebra.js?v=1.016"></script>
+    <script src="hub/modelagem.js?v=1.016"></script>
+    <script src="hub/transacoes.js?v=1.016"></script>
+    <script src="hub/arquitetura.js?v=1.016"></script>
+    <script src="hub/portugol.js?v=1.016"></script>
+    <script src="hub/listas.js?v=1.016"></script>
+    <script src="hub/algoritmos.js?v=1.016"></script>
+    <script src="hub/jslab.js?v=1.016"></script>
+    <script src="hub/tutoriais.js?v=1.016"></script>
+    <script src="hub/pdf.js?v=1.016"></script>
+    <script src="hub/markdown.js?v=1.016"></script>
 </body>
 </html>

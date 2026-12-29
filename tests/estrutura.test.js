@@ -17,6 +17,10 @@ test("cada ferramenta e cada tutorial tem um arquivo e uma seção", () => {
     secoes.forEach((s) => assert.match(ler(s.arquivo), /parent\.postMessage\(/, s.arquivo));
 });
 
+test("não sobra Markdown no texto das páginas", () => {
+    secoes.forEach((s) => assert.doesNotMatch(ler(s.arquivo).replace(/<(pre|textarea)[\s\S]*?<\/\1>/g, ""), /^\s*(\||#{1,6} |[-*] |```)|\*\*\p{L}/mu, s.arquivo));
+});
+
 test("ids não se repetem", () => {
     const lista = [index, ...secoes.map((s) => ler(s.arquivo))].flatMap(ids);
     assert.deepEqual(lista.filter((id, i) => lista.indexOf(id) !== i), []);
@@ -38,6 +42,14 @@ test("links internos levam à página certa", () => {
             if (alvo) assert.equal(dono.get(alvo), pagina, `${arquivo}: ${tag}`);
         }
     });
+});
+
+test("as caixas têm borda igual nos quatro lados", () => {
+    // Um lado só, grosso ou colorido, foge do padrão. Divisórias finas e neutras (tabelas, árvore, colchete da matriz) podem.
+    const css = ["hub.css", "mathacs.css"].map((f) => ler(`hub/${f}`)).join("\n");
+    const lados = todos(/(border-(?:top|left|right)(?:-color|-width)?:[^;]+);/g, css);
+    assert.ok(lados.length > 0);
+    assert.deepEqual(lados.filter((b) => /--accent|--brand|\b[3-9]px/.test(b)), []);
 });
 
 test("o modo offline guarda tudo o que o app usa", () => {

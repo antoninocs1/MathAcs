@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-javascript, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de JavaScript</h2>
+    <p class="lead">A linguagem do navegador, do primeiro comando a uma página que funciona: variáveis, decisões, laços, funções, arrays, objetos, classes, eventos, promessas e um projeto completo. Você pode rodar e alterar os exemplos aqui mesmo.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-javascript" data-ir="jsc-conceito">1. O que é JavaScript</a>
+        <a href="#tutorial-javascript" data-ir="jsc-rodar">2. Como rodar</a>
+        <a href="#tutorial-javascript" data-ir="jsc-primeiro">3. Primeiro programa</a>
+        <a href="#tutorial-javascript" data-ir="jsc-variaveis">4. Variáveis: let e const</a>
+        <a href="#tutorial-javascript" data-ir="jsc-tipos">5. Tipos e conversões</a>
+        <a href="#tutorial-javascript" data-ir="jsc-operadores">6. Operadores</a>
+        <a href="#tutorial-javascript" data-ir="jsc-decisoes">7. Decisões</a>
+        <a href="#tutorial-javascript" data-ir="jsc-lacos">8. Repetições</a>
+        <a href="#tutorial-javascript" data-ir="jsc-textos">9. Textos</a>
+        <a href="#tutorial-javascript" data-ir="jsc-numeros">10. Números, dinheiro e datas</a>
+        <a href="#tutorial-javascript" data-ir="jsc-funcoes">11. Funções</a>
+        <a href="#tutorial-javascript" data-ir="jsc-escopo">12. Escopo e closures</a>
+        <a href="#tutorial-javascript" data-ir="jsc-arrays">13. Arrays</a>
+        <a href="#tutorial-javascript" data-ir="jsc-funcional">14. map, filter e reduce</a>
+        <a href="#tutorial-javascript" data-ir="jsc-objetos">15. Objetos e JSON</a>
+        <a href="#tutorial-javascript" data-ir="jsc-colecoes">16. Map e Set</a>
+        <a href="#tutorial-javascript" data-ir="jsc-classes">17. Classes, this e protótipos</a>
+        <a href="#tutorial-javascript" data-ir="jsc-erros">18. Tratar erros</a>
+        <a href="#tutorial-javascript" data-ir="jsc-modulos">19. Módulos</a>
+        <a href="#tutorial-javascript" data-ir="jsc-async">20. Assíncrono: promessas e await</a>
+        <a href="#tutorial-javascript" data-ir="jsc-fetch">21. Buscar dados com fetch</a>
+        <a href="#tutorial-javascript" data-ir="jsc-dom">22. A página: DOM</a>
+        <a href="#tutorial-javascript" data-ir="jsc-eventos">23. Eventos</a>
+        <a href="#tutorial-javascript" data-ir="jsc-formularios">24. Formulários</a>
+        <a href="#tutorial-javascript" data-ir="jsc-guardar">25. Guardar no navegador</a>
+        <a href="#tutorial-javascript" data-ir="jsc-projeto">26. Projeto: lista de tarefas</a>
+        <a href="#tutorial-javascript" data-ir="jsc-java">27. JavaScript e Java, lado a lado</a>
+        <a href="#tutorial-javascript" data-ir="jsc-comuns">28. Erros comuns e boas práticas</a>
+        <a class="tut-toc-destaque" href="#tutorial-javascript" data-ir="jsc-resumo">Quadro-resumo de JavaScript</a>
+        <a href="#tutorial-javascript" data-ir="jsc-exercicios">Exercícios resolvidos</a>
+        <a href="#tutorial-javascript" data-ir="jsc-lab">Laboratório de JavaScript</a>
+    </nav>
+
+    <article class="tut" id="jsc-conceito">
+        <h3>1. O que é JavaScript</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> JavaScript é a linguagem que faz a página reagir.</p>
+            <p><strong>No dia a dia:</strong> numa casa, o HTML é a estrutura, com paredes e portas; o CSS é a pintura; o JavaScript é a instalação elétrica: você aperta o botão e algo acontece.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 150" style="width:560px" role="img" aria-label="O HTML dá a estrutura, o CSS dá a aparência e o JavaScript dá o comportamento; os três formam a página"><rect class="er-ent" x="10" y="20" width="120" height="60" rx="6"/><text x="70" y="45">HTML</text><text x="70" y="66" class="er-card">estrutura</text><rect class="er-rel" x="150" y="20" width="120" height="60" rx="6"/><text x="210" y="45">CSS</text><text x="210" y="66" class="er-card">aparência</text><rect class="er-atr" x="290" y="20" width="120" height="60" rx="6"/><text x="350" y="45">JavaScript</text><text x="350" y="66" class="er-card">comportamento</text><line x1="410" y1="50" x2="438" y2="50"/><path class="er-linha" d="M430 46 L438 50 L430 54"/><rect class="er-ent" x="440" y="20" width="110" height="60" rx="6"/><text x="495" y="45">página</text><text x="495" y="66" class="er-card">no navegador</text><text x="280" y="120" class="er-card">as paredes, a pintura e a eletricidade</text></svg></div></figure>
+        <p>Quando um formulário avisa que falta o e-mail, um menu abre ou um mapa se move, quase sempre há JavaScript trabalhando. Este aplicativo, o MathAcs, também é feito com ele.</p>
+        <h4>Onde ele roda</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Lugar</th><th>Para quê</th><th>Exemplos</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Navegador</td><td>Páginas interativas</td><td>Chrome, Firefox, Safari, Edge</td></tr>
+                <tr><td class="res">Servidor</td><td>APIs, sites, automação</td><td>Node.js, Deno, Bun</td></tr>
+                <tr><td class="res">Celular</td><td>Aplicativos</td><td>React Native, Ionic</td></tr>
+                <tr><td class="res">Computador</td><td>Programas com janela</td><td>Electron, usado no VS Code</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Uma história curta</h4>
+        <ul>
+            <li><strong>1995:</strong> Brendan Eich cria a primeira versão em cerca de dez dias, na Netscape. Ela se chamou Mocha, depois LiveScript e, por fim, JavaScript.</li>
+            <li><strong>1997:</strong> vira padrão com o nome <strong>ECMAScript</strong>, o documento que define a linguagem.</li>
+            <li><strong>2009:</strong> sai o ES5, com o modo estrito e o JSON. No mesmo ano nasce o Node.js.</li>
+            <li><strong>2015:</strong> o ES6 muda o jeito de escrever: <code>let</code>, <code>const</code>, classes, módulos, promessas e arrow functions. Desde então, sai uma edição por ano.</li>
+        </ul>
+        <p><strong>JavaScript não é Java.</strong> O nome foi uma jogada de marketing da época. As duas parecem na escrita, com chaves e ponto e vírgula, mas funcionam de modos bem diferentes. Há uma comparação <a href="#tutorial-javascript" data-ir="jsc-java">mais adiante</a>.</p>
+        <h4>O jeito de ser da linguagem</h4>
+        <ul>
+            <li><strong>Tipagem dinâmica:</strong> o tipo é do valor, não da variável. A mesma variável pode guardar um número e depois um texto.</li>
+            <li><strong>Multiparadigma:</strong> aceita programação estruturada, orientada a objetos e funcional, no mesmo arquivo.</li>
+            <li><strong>Uma tarefa por vez:</strong> o código roda numa fila única, e o que demora é avisado depois. É o assunto do capítulo <a href="#tutorial-javascript" data-ir="jsc-async">Assíncrono</a>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="jsc-rodar">
+        <h3>2. Como rodar</h3>
+        <p>Há quatro caminhos. Para começar, use o primeiro.</p>
+        <ol>
+            <li><strong>Aqui mesmo:</strong> aperte <strong>▶ Rodar no laboratório</strong> embaixo de um exemplo. O triângulo no alto da caixa a expande ou oculta. O código vai para o <a href="#tutorial-javascript" data-ir="jsc-lab">laboratório</a>, onde você pode mudá-lo.</li>
+            <li><strong>Console do navegador:</strong> aperte <kbd>F12</kbd> e abra a aba Console. Escreva <code>2 + 2</code> e tecle Enter.</li>
+            <li><strong>Numa página:</strong> com a tag <code>script</code>.</li>
+            <li><strong>No Node.js:</strong> instale a versão LTS de <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, salve o código em <code>app.js</code> e rode no terminal.</li>
+        </ol>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>node --version
+node app.js</pre></details>
+        <h4>Numa página</h4>
+        <p>Salve como <code>pagina.html</code> e abra com dois cliques:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Minha página&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 id=&quot;titulo&quot;&gt;Carregando…&lt;/h1&gt;
+    &lt;script&gt;
+        document.querySelector(&quot;#titulo&quot;).textContent = &quot;Olá, JavaScript!&quot;;
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+        <p>Em projetos maiores, o código fica num arquivo separado. O <code>defer</code> faz o navegador esperar a página ficar pronta antes de rodar:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar>&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</pre></details>
+        <p>Material antigo usa <code>document.write()</code> e atributos como <code>onload="…"</code> dentro das tags. Ainda funciona, mas mistura tudo e atrapalha a manutenção. Prefira o arquivo separado e o <code>addEventListener</code>, do capítulo <a href="#tutorial-javascript" data-ir="jsc-eventos">Eventos</a>.</p>
+    </article>
+
+    <article class="tut" id="jsc-primeiro">
+        <h3>3. Primeiro programa</h3>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>// Comentário de uma linha
+
+/* Comentário
+   de várias linhas */
+
+console.log("Olá, JavaScript!");
+console.log("Soma:", 2 + 3);
+
+const nome = "Ana";
+console.log(`${nome} tem ${10 * 2} anos`);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Olá, JavaScript!
+Soma: 5
+Ana tem 20 anos</pre></details>
+        <p><code>console.log</code> mostra valores no console. É a melhor ferramenta para entender o que um programa está fazendo.</p>
+        <h4>Regras da escrita</h4>
+        <ul>
+            <li>Maiúsculas e minúsculas são diferentes: <code>nome</code> não é <code>Nome</code>.</li>
+            <li>Blocos ficam entre <strong>chaves</strong>.</li>
+            <li>O <strong>ponto e vírgula</strong> separa os comandos. A linguagem tenta colocá-lo sozinha quando falta, mas às vezes erra. Escreva sempre.</li>
+            <li>Um nome começa com letra, <code>_</code> ou <code>$</code>; depois, também aceita números. Não pode ter espaço nem ser palavra reservada, como <code>class</code> ou <code>return</code>.</li>
+            <li>O costume é <code>nomeAssim</code> para variáveis e funções, <code>NomeAssim</code> para classes e <code>NOME_ASSIM</code> para valores fixos do programa.</li>
+        </ul>
+        <h4>O ponto e vírgula que apareceu sozinho</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function errado() {
+    return          // a linguagem põe um ; aqui
+    "chegou";
+}
+function certo() {
+    return "chegou";
+}
+console.log(errado(), certo());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">undefined chegou</pre></details>
+        <p>Por isso, o valor do <code>return</code> começa sempre na mesma linha.</p>
+        <h4>Do Portugol para o JavaScript</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Portugol</th><th>JavaScript</th></tr></thead>
+            <tbody>
+                <tr><td><code>idade: inteiro</code></td><td><code>let idade;</code></td></tr>
+                <tr><td><code>idade &lt;- 20</code></td><td><code>idade = 20;</code></td></tr>
+                <tr><td><code>escreval("Oi")</code></td><td><code>console.log("Oi");</code></td></tr>
+                <tr><td><code>leia(nome)</code></td><td><code>nome = prompt("Nome?");</code> (no navegador)</td></tr>
+                <tr><td><code>se x &gt; 0 entao … senao … fimse</code></td><td><code>if (x &gt; 0) { … } else { … }</code></td></tr>
+                <tr><td><code>para i de 1 ate 10 faca … fimpara</code></td><td><code>for (let i = 1; i &lt;= 10; i++) { … }</code></td></tr>
+                <tr><td><code>enquanto x &gt; 0 faca … fimenquanto</code></td><td><code>while (x &gt; 0) { … }</code></td></tr>
+                <tr><td><code>x = 5</code>, <code>x &lt;&gt; 5</code></td><td><code>x === 5</code>, <code>x !== 5</code></td></tr>
+                <tr><td><code>e</code>, <code>ou</code>, <code>nao</code></td><td><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td></tr>
+                <tr><td><code>7 \ 2</code>, <code>7 % 2</code></td><td><code>Math.trunc(7 / 2)</code>, <code>7 % 2</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>Se a lógica ainda é novidade, comece pelo <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a>.</p>
+    </article>
+
+    <article class="tut" id="jsc-variaveis">
+        <h3>4. Variáveis: let e const</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> variável é um nome para um valor.</p>
+            <p><strong>No dia a dia:</strong> <code>let</code> é uma etiqueta que você pode trocar de caixa; <code>const</code> é uma etiqueta colada com cola forte.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>let pontos = 0;             // pode mudar
+pontos = 10;
+pontos = pontos + 5;
+
+const cidade = "Salvador";  // não pode receber outro valor
+console.log(pontos, cidade);
+
+try {
+    cidade = "Recife";
+} catch (erro) {
+    console.log(erro.name + ": " + erro.message);
+}
+
+let vazia;                  // criada sem valor
+console.log(vazia);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">15 Salvador
+TypeError: Assignment to constant variable.
+undefined</pre></details>
+        <p>A regra prática: <strong>use <code>const</code> sempre; troque por <code>let</code> só quando precisar mudar o valor</strong>. Quem lê já sabe o que vai variar.</p>
+        <h4>E o var?</h4>
+        <p>É a forma antiga, que você verá em livros e códigos de antes de 2015. Ele ignora as chaves do bloco e aceita ser declarado duas vezes, o que esconde erros:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>if (true) {
+    var antiga = "escapei do bloco";
+    let nova = "fico no bloco";
+}
+console.log(antiga);
+console.log(typeof nova);   // nova já não existe aqui</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">escapei do bloco
+undefined</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>const</th><th>let</th><th>var</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Receber outro valor</td><td>Não</td><td>Sim</td><td>Sim</td></tr>
+                <tr><td class="res">Declarar de novo</td><td>Não</td><td>Não</td><td>Sim</td></tr>
+                <tr><td class="res">Onde vale</td><td>No bloco</td><td>No bloco</td><td>Na função inteira</td></tr>
+                <tr><td class="res">Usar antes de declarar</td><td>Erro</td><td>Erro</td><td><code>undefined</code></td></tr>
+                <tr><td class="res">Quando usar</td><td>Quase sempre</td><td>Quando muda</td><td>Evite</td></tr>
+            </tbody>
+        </table></div>
+        <h4>const não congela o conteúdo</h4>
+        <p>O que fica preso é a etiqueta. Um objeto ou array guardado numa <code>const</code> ainda pode mudar por dentro:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const compras = ["pão"];
+compras.push("leite");      // pode: a caixa é a mesma
+console.log(compras);
+// compras = [];            // não pode: seria outra caixa</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 'pão', 'leite' ]</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-tipos">
+        <h3>5. Tipos e conversões</h3>
+        <p>O <code>typeof</code> diz o tipo de um valor. São sete tipos <strong>primitivos</strong>; todo o resto é <strong>objeto</strong>, inclusive arrays e funções.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(typeof "texto");
+console.log(typeof 3.14, typeof 42);
+console.log(typeof true);
+console.log(typeof undefined);
+console.log(typeof 10n);
+console.log(typeof { nome: "Ana" });
+console.log(typeof [1, 2], Array.isArray([1, 2]));
+console.log(typeof null);      // falha antiga da linguagem, mantida até hoje</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">string
+number number
+boolean
+undefined
+bigint
+object
+object true
+object</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">string</td><td>Texto</td><td><code>"Olá"</code></td></tr>
+                <tr><td class="res">number</td><td>Número, inteiro ou decimal</td><td><code>42</code>, <code>3.14</code></td></tr>
+                <tr><td class="res">boolean</td><td>Verdadeiro ou falso</td><td><code>true</code></td></tr>
+                <tr><td class="res"><code>undefined</code></td><td>Ainda não recebeu valor</td><td><code>let x;</code></td></tr>
+                <tr><td class="res"><code>null</code></td><td>Vazio de propósito</td><td><code>let foto = null;</code></td></tr>
+                <tr><td class="res">bigint</td><td>Inteiro de qualquer tamanho</td><td><code>10n</code></td></tr>
+                <tr><td class="res">symbol</td><td>Identificador único, de uso avançado</td><td><code>Symbol("id")</code></td></tr>
+                <tr><td class="res">object</td><td>Todo o resto</td><td><code>{ }</code>, <code>[ ]</code></td></tr>
+            </tbody>
+        </table></div>
+        <p><strong><code>undefined</code> ou <code>null</code>?</strong> Pense numa ficha de cadastro. <code>undefined</code> é o campo que ninguém preencheu; <code>null</code> é o campo em que alguém escreveu “não tem”.</p>
+        <h4>Converter de propósito</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(Number("42") + 1);
+console.log(Number("4,5"));          // a vírgula não serve: use ponto
+console.log(parseInt("42px", 10));   // lê até onde der
+console.log(String(42) + "1");
+console.log((3.14159).toFixed(2));   // devolve texto
+console.log(Boolean("oi"), Boolean(""));
+console.log(Number(""), Number("abc"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">43
+NaN
+42
+421
+3.14
+true false
+0 NaN</pre></details>
+        <p><code>NaN</code> quer dizer “não é um número”. Ele aparece quando a conta não faz sentido. Para testá-lo, use <code>Number.isNaN(x)</code>, porque <code>NaN === NaN</code> dá <code>false</code>.</p>
+        <h4>A conversão que ninguém pediu</h4>
+        <p>Quando os tipos não combinam, a linguagem converte sozinha. O nome disso é <strong>coerção</strong>:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log("5" + 3);     // com texto, + junta
+console.log("5" - 3);     // com -, * e /, vira conta
+console.log(1 + 2 + "3"); // da esquerda para a direita
+console.log("1" + 2 + 3);
+console.log(true + 1);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">53
+2
+33
+123
+2</pre></details>
+        <p>O caso mais comum é ler dois números de um formulário e somar: <code>"2" + "3"</code> dá <code>"23"</code>. O que vem de campos é sempre texto; converta com <code>Number()</code> antes de fazer contas.</p>
+        <h4>Valor e referência</h4>
+        <p>Primitivos são copiados. Objetos, não: a variável guarda o endereço, e duas variáveis podem apontar para a mesma coisa.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 160" style="width:560px" role="img" aria-label="À esquerda, a e b guardam cópias independentes, 10 e 99; à direita, casa e mesmaCasa apontam para o mesmo objeto, de cor verde"><text x="110" y="18">Primitivo: cópia</text><rect class="er-atr" x="20" y="40" width="80" height="50" rx="6"/><text x="60" y="60">a</text><text x="60" y="80">10</text><rect class="er-atr" x="120" y="40" width="80" height="50" rx="6"/><text x="160" y="60">b</text><text x="160" y="80">99</text><text x="110" y="120" class="er-card">mudar b não muda a</text><text x="410" y="18">Objeto: mesmo endereço</text><rect class="er-rel" x="260" y="35" width="90" height="32" rx="6"/><text x="305" y="56">casa</text><rect class="er-rel" x="260" y="90" width="90" height="32" rx="6"/><text x="305" y="111">mesmaCasa</text><rect class="er-ent" x="430" y="50" width="120" height="55" rx="16"/><text x="490" y="72">objeto</text><text x="490" y="92">cor: verde</text><line x1="350" y1="51" x2="428" y2="70"/><path class="er-linha" d="M421 64 L428 70 L419 72"/><line x1="350" y1="106" x2="428" y2="86"/><path class="er-linha" d="M419 84 L428 86 L421 92"/></svg></div></figure>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>let a = 10;
+let b = a;         // cópia do número
+b = 99;
+console.log(a, b);
+
+const casa = { cor: "azul" };
+const mesmaCasa = casa;        // cópia do endereço
+mesmaCasa.cor = "verde";
+console.log(casa.cor);
+console.log(casa === mesmaCasa, casa === { cor: "verde" });</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">10 99
+verde
+true false</pre></details>
+        <p>Na última comparação, as casas são iguais na cor, mas são duas casas. O <code>===</code> entre objetos pergunta se é <em>a mesma</em>, e não se são parecidas.</p>
+    </article>
+
+    <article class="tut" id="jsc-operadores">
+        <h3>6. Operadores</h3>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(7 + 2, 7 - 2, 7 * 2, 7 / 2);
+console.log(7 % 2);              // resto da divisão
+console.log(2 ** 10);            // potência
+console.log(Math.trunc(7 / 2));  // divisão inteira
+
+let n = 10;
+n += 5;      // n = n + 5
+n++;         // n = n + 1
+console.log(n);
+
+let i = 5;
+console.log(i++, i);   // usa e depois soma
+console.log(++i, i);   // soma e depois usa</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">9 5 14 3.5
+1
+1024
+3
+16
+5 6
+7 7</pre></details>
+        <h4>Igualdade: use três sinais</h4>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> <code>===</code> compara valor e tipo; <code>==</code> converte antes de comparar, e aí surpreende.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(5 == "5", 5 === "5");
+console.log(0 == "", 0 === "");
+console.log(null == undefined, null === undefined);
+console.log("10" &gt; "9", 10 &gt; 9);   // textos: compara letra por letra</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true false
+true false
+true false
+false true</pre></details>
+        <h4>Lógicos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>A</th><th>B</th><th>A &amp;&amp; B (e)</th><th>A || B (ou)</th><th>!A (não)</th></tr></thead>
+            <tbody>
+                <tr><td>true</td><td>true</td><td class="res">true</td><td class="res">true</td><td class="res">false</td></tr>
+                <tr><td>true</td><td>false</td><td class="res">false</td><td class="res">true</td><td class="res">false</td></tr>
+                <tr><td>false</td><td>true</td><td class="res">false</td><td class="res">true</td><td class="res">true</td></tr>
+                <tr><td>false</td><td>false</td><td class="res">false</td><td class="res">false</td><td class="res">true</td></tr>
+            </tbody>
+        </table></div>
+        <p>A teoria está no <a href="#tutorial-logica">Tutorial de Lógica</a>.</p>
+        <h4>O que conta como falso</h4>
+        <p>Numa condição, qualquer valor serve. Poucos contam como falso: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code> e <code>NaN</code> (e ainda <code>-0</code> e <code>0n</code>). <strong>Todo o resto conta como verdadeiro</strong>, até o array vazio e o texto <code>"0"</code>.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>for (const valor of [0, "", null, "0", [], "oi"]) {
+    console.log(valor, "→", valor ? "verdadeiro" : "falso");
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">0 → falso
+ → falso
+null → falso
+0 → verdadeiro
+[] → verdadeiro
+oi → verdadeiro</pre></details>
+        <h4>Valor reserva: || e ??</h4>
+        <p>O <code>||</code> usa a reserva quando o primeiro conta como falso. O <code>??</code> só a usa quando o primeiro é <code>null</code> ou <code>undefined</code>. A diferença aparece com o zero:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const gols = 0;
+console.log(gols || "sem jogo");   // errado: zero gols é resposta válida
+console.log(gols ?? "sem jogo");   // certo
+
+const pessoa = { nome: "Ana" };
+console.log(pessoa.endereco?.rua);              // ?. para se não existir
+console.log(pessoa.endereco?.rua ?? "sem rua");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">sem jogo
+0
+undefined
+sem rua</pre></details>
+        <p>Sem o <code>?.</code>, <code>pessoa.endereco.rua</code> daria erro, porque <code>endereco</code> não existe.</p>
+        <h4>O decimal que não fecha</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(0.1 + 0.2);
+console.log(0.1 + 0.2 === 0.3);
+console.log(Math.abs(0.1 + 0.2 - 0.3) &lt; 1e-9);  // compare com folga
+console.log((10 + 20) / 100);                   // ou conte em centavos</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">0.30000000000000004
+false
+true
+0.3</pre></details>
+        <p>O computador guarda decimais em binário, e 0,1 não cabe exato. O motivo está na ferramenta <a href="#bases">Bases numéricas</a>.</p>
+    </article>
+
+    <article class="tut" id="jsc-decisoes">
+        <h3>7. Decisões</h3>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const nota = 6.5;
+
+if (nota &gt;= 7) {
+    console.log("Aprovado");
+} else if (nota &gt;= 5) {
+    console.log("Recuperação");
+} else {
+    console.log("Reprovado");
+}
+
+// Ternário: um if curto que devolve valor
+const situacao = nota &gt;= 5 ? "ainda no jogo" : "fora";
+console.log(situacao);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Recuperação
+ainda no jogo</pre></details>
+        <p>As condições são testadas de cima para baixo, e só a primeira verdadeira roda. Por isso, a ordem importa: se <code>nota &gt;= 5</code> viesse antes, ninguém seria aprovado.</p>
+        <h4>switch: escolher entre valores exatos</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function tipoDeDia(dia) {
+    switch (dia) {
+        case "sábado":
+        case "domingo":          // dois casos, mesma resposta
+            return "descanso";
+        case "sexta":
+            return "quase lá";
+        default:
+            return "trabalho";
+    }
+}
+console.log(tipoDeDia("domingo"), "|", tipoDeDia("sexta"), "|", tipoDeDia("terça"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">descanso | quase lá | trabalho</pre></details>
+        <p>Fora de uma função, cada caso termina com <code>break</code>. Sem ele, a execução escorrega para o caso seguinte:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const fruta = "maçã";
+switch (fruta) {
+    case "maçã":
+        console.log("vermelha");     // faltou o break
+    case "banana":
+        console.log("amarela");      // roda também!
+        break;
+    default:
+        console.log("não sei");
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">vermelha
+amarela</pre></details>
+        <h4>Sair cedo deixa o código plano</h4>
+        <p>Em vez de um <code>if</code> dentro do outro, trate os problemas primeiro:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function entrar(idade, temIngresso) {
+    if (!temIngresso) return "Compre o ingresso";
+    if (idade &lt; 16) return "Só com responsável";
+    return "Bom show!";
+}
+console.log(entrar(20, false));
+console.log(entrar(15, true));
+console.log(entrar(20, true));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Compre o ingresso
+Só com responsável
+Bom show!</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-lacos">
+        <h3>8. Repetições</h3>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>// for: quando se sabe quantas vezes
+let linha = "";
+for (let i = 1; i &lt;= 5; i++) linha += i + " ";
+console.log(linha);
+
+// while: enquanto a condição for verdadeira
+let saldo = 100, meses = 0;
+while (saldo &lt; 200) {
+    saldo *= 1.1;
+    meses++;
+}
+console.log(`Dobrou em ${meses} meses`);
+
+// do...while: roda pelo menos uma vez
+let dado, jogadas = 0;
+do {
+    dado = Math.floor(Math.random() * 6) + 1;
+    jogadas++;
+} while (dado !== 6);
+console.log(jogadas &gt;= 1 ? "Saiu o seis!" : "impossível");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 3 4 5 
+Dobrou em 8 meses
+Saiu o seis!</pre></details>
+        <h4>Percorrer coleções</h4>
+        <div class="tut-nota"><p><strong>Para lembrar:</strong> <code>for…of</code> dá os <strong>valores</strong>; <code>for…in</code> dá as <strong>chaves</strong>. Para arrays, use <code>for…of</code>.</p></div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const frutas = ["uva", "manga", "caju"];
+for (const f of frutas) console.log(f);
+
+for (const [i, f] of frutas.entries()) console.log(i, f);
+
+const aluno = { nome: "Bia", nota: 9 };
+for (const chave in aluno) console.log(chave, "=", aluno[chave]);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">uva
+manga
+caju
+0 uva
+1 manga
+2 caju
+nome = Bia
+nota = 9</pre></details>
+        <h4>break e continue</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const achados = [];
+for (let n = 1; n &lt;= 100; n++) {
+    if (n % 2 === 0) continue;       // pula os pares
+    if (achados.length === 4) break; // já tem o bastante
+    achados.push(n);
+}
+console.log(achados);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 1, 3, 5, 7 ]</pre></details>
+        <h4>Um laço dentro do outro</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>for (let i = 1; i &lt;= 4; i++) {
+    let linha = "";
+    for (let j = 1; j &lt;= i; j++) linha += "*";
+    console.log(linha);
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">*
+**
+***
+****</pre></details>
+        <p>Se a condição nunca ficar falsa, o laço não acaba e a página trava. O <a href="#tutorial-javascript" data-ir="jsc-lab">laboratório</a> interrompe sozinho depois de três segundos.</p>
+    </article>
+
+    <article class="tut" id="jsc-textos">
+        <h3>9. Textos</h3>
+        <p>Aspas duplas, simples ou crases criam textos. A <strong>crase</strong> é a mais versátil: aceita <code>${…}</code> com qualquer conta dentro e pode ter várias linhas.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const produto = "caderno", preco = 12.5, qtd = 3;
+console.log("Total: R$ " + preco * qtd);
+console.log(`${qtd}x ${produto}: R$ ${(preco * qtd).toFixed(2)}`);
+console.log(`Linha 1
+Linha 2`);
+console.log('Ela disse "oi"', "copo d'água");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Total: R$ 37.5
+3x caderno: R$ 37.50
+Linha 1
+Linha 2
+Ela disse "oi" copo d'água</pre></details>
+        <h4>Ferramentas do dia a dia</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const frase = "  JavaScript é legal  ";
+const t = frase.trim();                  // tira os espaços das pontas
+console.log(t.length, t[0], t.at(-1));
+console.log(t.toUpperCase());
+console.log(t.includes("legal"), t.startsWith("Java"));
+console.log(t.indexOf("é"), t.indexOf("xyz"));   // -1: não achou
+console.log(t.slice(0, 4), "|", t.slice(-5));
+console.log(t.replace("legal", "ótimo"));
+console.log("a-b-c".replaceAll("-", "+"));
+console.log("ana,bia,caio".split(","));
+console.log(["2025", "03", "01"].join("/"));
+console.log("7".padStart(3, "0"), "=".repeat(10));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">18 J l
+JAVASCRIPT É LEGAL
+true true
+11 -1
+Java | legal
+JavaScript é ótimo
+a+b+c
+[ 'ana', 'bia', 'caio' ]
+2025/03/01
+007 ==========</pre></details>
+        <p>Um texto nunca muda. Os métodos devolvem <strong>outro texto</strong>: chamar <code>nome.toUpperCase()</code> sem guardar o resultado não tem efeito.</p>
+        <h4>Ordenar e comparar com acentos</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const nomes = ["Zeca", "Érica", "ana", "Bruno"];
+console.log(nomes.toSorted());                                  // pelo código da letra
+console.log(nomes.toSorted((a, b) =&gt; a.localeCompare(b, "pt-BR")));  // como na lista de chamada</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 'Bruno', 'Zeca', 'ana', 'Érica' ]
+[ 'ana', 'Bruno', 'Érica', 'Zeca' ]</pre></details>
+        <h4>Expressões regulares: procurar por formato</h4>
+        <p>Uma expressão regular, escrita entre barras, descreve um <strong>formato</strong> de texto. É útil em validações e buscas.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const cep = /^\d{5}-?\d{3}$/;
+console.log(cep.test("40000-000"), cep.test("4000-000"));
+
+const texto = "Ligue 71 3333-1234 ou 71 98888-4321";
+console.log(texto.match(/\d{4,5}-\d{4}/g));
+
+console.log("529.982.247-25".replace(/\D/g, ""));   // só os números</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true false
+[ '3333-1234', '98888-4321' ]
+52998224725</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Símbolo</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>\d</code> e <code>\D</code></td><td>Um algarismo; qualquer coisa menos algarismo</td></tr>
+                <tr><td class="res"><code>\s</code></td><td>Espaço, tabulação ou quebra de linha</td></tr>
+                <tr><td class="res"><code>[abc]</code></td><td>Uma destas letras</td></tr>
+                <tr><td class="res"><code>+</code>, <code>*</code>, <code>?</code></td><td>Um ou mais; zero ou mais; zero ou um</td></tr>
+                <tr><td class="res"><code>{3}</code>, <code>{2,5}</code></td><td>Três vezes; de duas a cinco</td></tr>
+                <tr><td class="res"><code>^</code> e <code>$</code></td><td>Começo e fim do texto</td></tr>
+                <tr><td class="res"><code>g</code>, <code>i</code> depois da barra</td><td>Todas as ocorrências; sem diferenciar maiúsculas</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jsc-numeros">
+        <h3>10. Números, dinheiro e datas</h3>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(Math.round(2.5), Math.floor(2.9), Math.ceil(2.1));
+console.log(Math.max(3, 9, 4), Math.min(...[3, 9, 4]));
+console.log(Math.sqrt(144), Math.abs(-7), Math.PI.toFixed(4));
+
+const sorteio = Math.floor(Math.random() * 6) + 1;   // de 1 a 6
+console.log(sorteio &gt;= 1 &amp;&amp; sorteio &lt;= 6);
+
+console.log(1 / 0, 0 / 0);       // não dá erro
+console.log(Number.MAX_SAFE_INTEGER);
+console.log(2n ** 100n);         // bigint: sem limite de tamanho</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3 2 3
+9 3
+12 7 3.1416
+true
+Infinity NaN
+9007199254740991
+1267650600228229401496703205376n</pre></details>
+        <h4>Mostrar do jeito brasileiro</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+console.log(reais.format(1234.5));
+console.log((0.075).toLocaleString("pt-BR", { style: "percent", minimumFractionDigits: 1 }));
+console.log((1234567.891).toLocaleString("pt-BR"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">R$ 1.234,50
+7,5%
+1.234.567,891</pre></details>
+        <h4>Datas</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const prova = new Date(2025, 2, 15);       // 15 de março: o mês começa em zero!
+console.log(prova.toLocaleDateString("pt-BR"));
+console.log(prova.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }));
+
+const depois = new Date(prova);
+depois.setDate(depois.getDate() + 20);     // passa de um mês para o outro sozinho
+console.log(depois.toLocaleDateString("pt-BR"));
+
+const dias = Math.round((depois - prova) / (1000 * 60 * 60 * 24));
+console.log(dias, "dias");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">15/03/2025
+sábado, 15 de março
+04/04/2025
+20 dias</pre></details>
+        <p>A diferença entre duas datas vem em <strong>milissegundos</strong>; a divisão a transforma em dias. Para a data de agora, use <code>new Date()</code>.</p>
+    </article>
+
+    <article class="tut" id="jsc-funcoes">
+        <h3>11. Funções</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> função é um pedaço de código com nome, que recebe dados e devolve um resultado.</p>
+            <p><strong>No dia a dia:</strong> é um liquidificador. Entra fruta, sai suco. Você não precisa abri-lo para usar.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function somar(a, b) {      // a e b são os parâmetros
+    return a + b;           // devolve e encerra a função
+}
+const total = somar(2, 3);  // 2 e 3 são os argumentos
+console.log(total);
+
+function avisar(texto) {
+    console.log("Aviso:", texto);
+}
+console.log(avisar("sem return"));   // devolve undefined</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">5
+Aviso: sem return
+undefined</pre></details>
+        <p>Mostrar não é devolver. <code>console.log</code> escreve na tela; <code>return</code> entrega o valor para quem chamou, que pode guardar e fazer outras contas.</p>
+        <h4>Três jeitos de escrever</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function dobroA(n) { return n * 2; }            // declaração
+const dobroB = function (n) { return n * 2; };  // expressão
+const dobroC = (n) =&gt; n * 2;                    // arrow function (seta)
+
+console.log(dobroA(4), dobroB(4), dobroC(4));
+
+// Seta com mais de uma linha precisa de chaves e return
+const media = (a, b) =&gt; {
+    const soma = a + b;
+    return soma / 2;
+};
+console.log(media(7, 8));
+
+// Para devolver um objeto, ponha parênteses em volta
+const criar = (nome) =&gt; ({ nome, ativo: true });
+console.log(criar("Ana"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">8 8 8
+7.5
+{ nome: 'Ana', ativo: true }</pre></details>
+        <p>A declaração pode ser chamada antes da linha em que aparece, porque a linguagem a lê primeiro. Esse comportamento se chama <strong>hoisting</strong> (içamento). As outras duas, não: são variáveis comuns.</p>
+        <h4>Parâmetros flexíveis</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const saudar = (nome = "visitante") =&gt; `Olá, ${nome}!`;   // valor padrão
+console.log(saudar("Bia"), saudar());
+
+const somarTudo = (...numeros) =&gt; {        // junta todos num array
+    let s = 0;
+    for (const n of numeros) s += n;
+    return s;
+};
+console.log(somarTudo(1, 2, 3, 4), somarTudo());
+
+const notas = [7, 9, 8];
+console.log(Math.max(...notas));           // espalha o array em argumentos</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Olá, Bia! Olá, visitante!
+10 0
+9</pre></details>
+        <p>Os três pontos fazem duas coisas: na <strong>definição</strong>, juntam; na <strong>chamada</strong>, espalham.</p>
+        <h4>Função é um valor</h4>
+        <p>Você pode guardar uma função, passá-la para outra e recebê-la de volta. A função que é passada para ser chamada depois se chama <strong>callback</strong>.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function repetir(vezes, acao) {
+    for (let i = 1; i &lt;= vezes; i++) acao(i);
+}
+repetir(3, (i) =&gt; console.log("volta", i));
+
+const contas = {
+    "+": (a, b) =&gt; a + b,
+    "-": (a, b) =&gt; a - b,
+    "*": (a, b) =&gt; a * b,
+};
+console.log(contas["*"](6, 7));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">volta 1
+volta 2
+volta 3
+42</pre></details>
+        <p>Repare na diferença entre <code>acao</code>, a função, e <code>acao()</code>, o resultado de chamá-la. Trocar uma pela outra é um erro muito comum.</p>
+        <h4>Recursão</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const fatorial = (n) =&gt; (n &lt;= 1 ? 1 : n * fatorial(n - 1));
+console.log(fatorial(5));   // 5 × 4 × 3 × 2 × 1</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">120</pre></details>
+        <p>A função chama a si mesma com um problema menor, até chegar ao caso que tem resposta direta.</p>
+    </article>
+
+    <article class="tut" id="jsc-escopo">
+        <h3>12. Escopo e closures</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> de dentro se vê o que está fora; de fora não se vê o que está dentro.</p>
+            <p><strong>No dia a dia:</strong> é um vidro espelhado. Quem está na sala enxerga o corredor, mas quem passa no corredor não vê a sala.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 480 210" style="width:480px" role="img" aria-label="Três caixas, uma dentro da outra: o global contém a função visitar, que contém o bloco if; de dentro se vê tudo que está fora"><rect class="er-ent" x="10" y="10" width="460" height="190" rx="10"/><text x="110" y="34">global: cidade</text><rect class="er-rel" x="50" y="48" width="390" height="140" rx="10"/><text x="160" y="72">função: lugar</text><rect class="er-atr" x="100" y="88" width="300" height="86" rx="10"/><text x="250" y="116">bloco if: hora</text><text x="250" y="144" class="er-card">daqui se vê hora, lugar e cidade</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const cidade = "Salvador";              // global: todos veem
+
+function visitar() {
+    const lugar = "Pelourinho";         // só dentro da função
+    if (lugar) {
+        const hora = "10h";             // só dentro do bloco
+        console.log(cidade, lugar, hora);
+    }
+    console.log(typeof hora);
+}
+visitar();
+console.log(typeof lugar);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Salvador Pelourinho 10h
+undefined
+undefined</pre></details>
+        <p>Para achar um nome, a linguagem procura no bloco atual; se não achar, sobe um nível, e assim até o global. É a <strong>cadeia de escopo</strong>.</p>
+        <h4>Closure: a função que lembra</h4>
+        <p>Uma função continua enxergando as variáveis do lugar <strong>onde nasceu</strong>, mesmo depois que esse lugar terminou. É como uma mochila que ela leva consigo.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function criarContador() {
+    let n = 0;                 // vai na mochila
+    return () =&gt; ++n;          // a função devolvida enxerga n
+}
+const cliques = criarContador();
+const visitas = criarContador();   // outra mochila
+
+console.log(cliques(), cliques(), cliques());
+console.log(visitas());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 3
+1</pre></details>
+        <p>Ninguém de fora consegue mexer em <code>n</code>. É um jeito de proteger dados sem usar classes. Outra visão do mesmo conceito, agora para fabricar funções:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const multiplicarPor = (fator) =&gt; (n) =&gt; n * fator;
+const dobro = multiplicarPor(2);
+const triplo = multiplicarPor(3);
+console.log(dobro(10), triplo(10));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">20 30</pre></details>
+        <p>E um terceiro ângulo: um cofre com senha.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function criarCofre(senha, segredo) {
+    let tentativas = 3;
+    return (palpite) =&gt; {
+        if (tentativas === 0) return "bloqueado";
+        if (palpite === senha) return segredo;
+        tentativas--;
+        return `errou, restam ${tentativas}`;
+    };
+}
+const abrir = criarCofre("1234", "receita da vovó");
+console.log(abrir("0000"));
+console.log(abrir("1234"));
+console.log(abrir.senha);        // não há caminho até a senha</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">errou, restam 2
+receita da vovó
+undefined</pre></details>
+        <h4>A IIFE dos códigos antigos</h4>
+        <p>Antes do <code>let</code> e dos módulos, criava-se uma função só para isolar variáveis e ela era chamada na hora. Você ainda verá esse formato, chamado <strong>IIFE</strong>:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>(function () {
+    var secreto = "não vazo para fora";
+    console.log(secreto);
+})();</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">não vazo para fora</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-arrays">
+        <h3>13. Arrays</h3>
+        <p>Array é uma lista em ordem. A contagem começa em <strong>zero</strong>, então o último índice é <code>length - 1</code>.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const cores = ["azul", "verde", "rosa"];
+console.log(cores[0], cores.at(-1), cores.length);
+console.log(cores[10]);            // não existe: undefined, sem erro
+
+cores[1] = "verde-limão";
+cores.push("preto");               // põe no fim
+cores.unshift("branco");           // põe no começo
+console.log(cores);
+
+console.log(cores.pop(), cores.shift());   // tira do fim e do começo
+console.log(cores);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">azul rosa 3
+undefined
+[ 'branco', 'azul', 'verde-limão', 'rosa', 'preto' ]
+preto branco
+[ 'azul', 'verde-limão', 'rosa' ]</pre></details>
+        <h4>Pilha e fila</h4>
+        <p>Com <code>push</code> e <code>pop</code>, o array é uma <strong>pilha</strong> de pratos: o último a entrar é o primeiro a sair. Com <code>push</code> e <code>shift</code>, é uma <strong>fila</strong> de banco: o primeiro a chegar é o primeiro a sair.</p>
+        <h4>Procurar, cortar e juntar</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const n = [10, 20, 30, 40, 50];
+console.log(n.includes(30), n.indexOf(40), n.indexOf(99));
+console.log(n.slice(1, 3));        // copia um pedaço; n não muda
+console.log(n.splice(1, 2), n);    // arranca do original
+console.log([...n, 60, ...[70, 80]]);
+console.log([1, [2, [3]]].flat(Infinity));
+console.log(Array.from({ length: 5 }, (_, i) =&gt; i * i));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true 3 -1
+[ 20, 30 ]
+[ 20, 30 ] [ 10, 40, 50 ]
+[ 10, 40, 50, 60, 70, 80 ]
+[ 1, 2, 3 ]
+[ 0, 1, 4, 9, 16 ]</pre></details>
+        <p><code>slice</code> tira foto; <code>splice</code> passa a tesoura. Só um <code>p</code> separa os dois.</p>
+        <h4>Ordenar números tem pegadinha</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const v = [10, 9, 1, 100];
+console.log(v.toSorted());                  // compara como texto!
+console.log(v.toSorted((a, b) =&gt; a - b));   // crescente
+console.log(v.toSorted((a, b) =&gt; b - a));   // decrescente
+console.log(v);                             // o original ficou igual</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 1, 10, 100, 9 ]
+[ 1, 9, 10, 100 ]
+[ 100, 10, 9, 1 ]
+[ 10, 9, 1, 100 ]</pre></details>
+        <p>O <code>sort()</code> faz o mesmo, mas <strong>altera o array original</strong>. O <code>toSorted()</code> devolve uma cópia e existe nos navegadores desde 2023.</p>
+        <h4>Desmontar um array</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const [ouro, prata, ...resto] = ["Ana", "Bia", "Caio", "Davi"];
+console.log(ouro, prata, resto);
+
+let x = 1, y = 2;
+[x, y] = [y, x];             // troca sem variável auxiliar
+console.log(x, y);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana Bia [ 'Caio', 'Davi' ]
+2 1</pre></details>
+        <h4>Matriz: array de arrays</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const matriz = [
+    [1, 2, 3],
+    [4, 5, 6],
+];
+console.log(matriz[1][2]);   // linha 1, coluna 2
+for (const linha of matriz) console.log(linha.join(" "));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">6
+1 2 3
+4 5 6</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-funcional">
+        <h3>14. map, filter e reduce</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> <code>map</code> transforma cada item, <code>filter</code> escolhe alguns e <code>reduce</code> resume tudo em um valor.</p>
+            <p><strong>No dia a dia:</strong> na cozinha, <code>filter</code> separa as laranjas boas, <code>map</code> espreme cada uma e <code>reduce</code> junta o suco numa jarra só.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 600 120" style="width:600px" role="img" aria-label="De 5, 20, 12, 40, o filter deixa 20, 12, 40; o map transforma em 18, 10,8 e 36; o reduce soma 64,8"><rect class="er-ent" x="5" y="30" width="115" height="40" rx="6"/><text x="62.5" y="55">5, 20, 12, 40</text><rect class="er-ent" x="185" y="30" width="95" height="40" rx="6"/><text x="232.5" y="55">20, 12, 40</text><rect class="er-ent" x="345" y="30" width="105" height="40" rx="6"/><text x="397.5" y="55">18, 10,8, 36</text><rect class="er-atr" x="520" y="30" width="70" height="40" rx="6"/><text x="555.0" y="55">64,8</text><line x1="120" y1="50" x2="183" y2="50"/><path class="er-linha" d="M175 46 L183 50 L175 54"/><text x="151.5" y="20" class="er-card">filter</text><line x1="280" y1="50" x2="343" y2="50"/><path class="er-linha" d="M335 46 L343 50 L335 54"/><text x="311.5" y="20" class="er-card">map</text><line x1="450" y1="50" x2="518" y2="50"/><path class="er-linha" d="M510 46 L518 50 L510 54"/><text x="484.0" y="20" class="er-card">reduce</text><text x="300" y="102" class="er-card">escolhe, transforma e resume</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const precos = [5, 20, 12, 40];
+
+const caros = precos.filter((p) =&gt; p &gt; 10);
+const comDesconto = caros.map((p) =&gt; p * 0.9);
+const total = comDesconto.reduce((soma, p) =&gt; soma + p, 0);
+
+console.log(caros);
+console.log(comDesconto);
+console.log(total.toFixed(2));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 20, 12, 40 ]
+[ 18, 10.8, 36 ]
+64.80</pre></details>
+        <h4>O reduce passo a passo</h4>
+        <p>Ele carrega um acumulador, que começa no valor dado no fim, aqui o zero:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const resultado = [3, 5, 2].reduce((acc, n) =&gt; {
+    console.log(`acumulado ${acc}, chegou ${n}, vira ${acc + n}`);
+    return acc + n;
+}, 0);
+console.log(resultado);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">acumulado 0, chegou 3, vira 3
+acumulado 3, chegou 5, vira 8
+acumulado 8, chegou 2, vira 10
+10</pre></details>
+        <h4>O mesmo problema, dois estilos</h4>
+        <p>Compare: a soma dos quadrados dos números pares. Primeiro com laço, que diz <strong>como</strong> fazer; depois com funções, que dizem <strong>o que</strong> se quer.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const nums = [1, 2, 3, 4];
+
+let soma = 0;
+for (const n of nums) {
+    if (n % 2 === 0) soma += n * n;
+}
+console.log(soma);
+
+console.log(nums.filter((n) =&gt; n % 2 === 0).map((n) =&gt; n * n).reduce((a, b) =&gt; a + b, 0));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">20
+20</pre></details>
+        <h4>Outros da mesma família</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const alunos = [
+    { nome: "Ana", nota: 9, turma: "A" },
+    { nome: "Bia", nota: 4, turma: "B" },
+    { nome: "Caio", nota: 7, turma: "A" },
+];
+console.log(alunos.find((a) =&gt; a.nota &lt; 5));       // o primeiro que serve
+console.log(alunos.findIndex((a) =&gt; a.nome === "Caio"));
+console.log(alunos.some((a) =&gt; a.nota === 10));    // algum?
+console.log(alunos.every((a) =&gt; a.nota &gt;= 4));     // todos?
+alunos.forEach((a, i) =&gt; console.log(i + 1, a.nome));
+
+const porTurma = Object.groupBy(alunos, (a) =&gt; a.turma);
+console.log(porTurma.A.map((a) =&gt; a.nome));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{ nome: 'Bia', nota: 4, turma: 'B' }
+2
+false
+true
+1 Ana
+2 Bia
+3 Caio
+[ 'Ana', 'Caio' ]</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Quero…</th><th>Use</th><th>Devolve</th></tr></thead>
+            <tbody>
+                <tr><td>Transformar cada item</td><td class="res">map</td><td>Array do mesmo tamanho</td></tr>
+                <tr><td>Ficar com alguns</td><td class="res">filter</td><td>Array igual ou menor</td></tr>
+                <tr><td>Um valor só</td><td class="res">reduce</td><td>Qualquer coisa</td></tr>
+                <tr><td>O primeiro que serve</td><td class="res">find</td><td>Item ou <code>undefined</code></td></tr>
+                <tr><td>Saber se algum serve</td><td class="res">some</td><td><code>true</code> ou <code>false</code></td></tr>
+                <tr><td>Saber se todos servem</td><td class="res">every</td><td><code>true</code> ou <code>false</code></td></tr>
+                <tr><td>Só fazer algo com cada um</td><td class="res">forEach</td><td>Nada</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="jsc-objetos">
+        <h3>15. Objetos e JSON</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o objeto junta, numa coisa só, dados com nome.</p>
+            <p><strong>No dia a dia:</strong> é uma ficha de cadastro: cada linha tem um rótulo (a chave) e um valor.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const livro = {
+    titulo: "Dom Casmurro",
+    paginas: 256,
+    autor: { nome: "Machado de Assis" },      // objeto dentro de objeto
+    resumo() {                                // método: função do objeto
+        return `${this.titulo}, de ${this.autor.nome}`;
+    },
+};
+
+console.log(livro.titulo, livro["paginas"]);
+console.log(livro.resumo());
+
+livro.ano = 1899;            // cria a propriedade
+livro.paginas = 208;         // altera
+delete livro.ano;            // remove
+console.log("ano" in livro, livro.editora);
+
+const campo = "titulo";
+console.log(livro[campo]);   // colchetes: quando o nome está numa variável</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Dom Casmurro 256
+Dom Casmurro, de Machado de Assis
+false undefined
+Dom Casmurro</pre></details>
+        <h4>Desmontar, copiar e juntar</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const aluno = { nome: "Ana", nota: 9, turma: "A" };
+
+const { nome, nota: media, foto = "sem foto" } = aluno;
+console.log(nome, media, foto);
+
+const copia = { ...aluno, nota: 10 };      // copia e troca a nota
+console.log(copia);
+console.log(aluno.nota);                   // o original não mudou
+
+const cidade = "Ilhéus";
+console.log({ cidade });                   // o mesmo que { cidade: cidade }</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana 9 sem foto
+{ nome: 'Ana', nota: 10, turma: 'A' }
+9
+{ cidade: 'Ilhéus' }</pre></details>
+        <h4>Percorrer</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const estoque = { lápis: 30, caneta: 12, borracha: 0 };
+console.log(Object.keys(estoque));
+console.log(Object.values(estoque));
+for (const [item, qtd] of Object.entries(estoque)) {
+    if (qtd === 0) console.log(`Acabou: ${item}`);
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 'lápis', 'caneta', 'borracha' ]
+[ 30, 12, 0 ]
+Acabou: borracha</pre></details>
+        <h4>Cópia rasa e cópia completa</h4>
+        <p>Os três pontos copiam só o primeiro nível. O que está mais fundo continua compartilhado. Para copiar tudo, use <code>structuredClone</code>:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const original = { nome: "Ana", endereco: { cidade: "Salvador" } };
+const rasa = { ...original };
+const completa = structuredClone(original);
+
+original.endereco.cidade = "Recife";
+console.log(rasa.endereco.cidade);       // mudou junto
+console.log(completa.endereco.cidade);   // independente</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Recife
+Salvador</pre></details>
+        <h4>JSON: o objeto em forma de texto</h4>
+        <p>Para guardar um objeto ou mandá-lo pela internet, ele precisa virar texto. O formato é o <strong>JSON</strong>, aceito por quase toda linguagem.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const pedido = { id: 7, itens: ["pão", "café"], pago: false };
+
+const texto = JSON.stringify(pedido);     // objeto → texto
+console.log(texto);
+console.log(typeof texto);
+
+const volta = JSON.parse(texto);          // texto → objeto
+console.log(volta.itens[1]);
+
+console.log(JSON.stringify({ a: 1, b: [2, 3] }, null, 2));   // arrumado, para ler</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{"id":7,"itens":["pão","café"],"pago":false}
+string
+café
+{
+  "a": 1,
+  "b": [
+    2,
+    3
+  ]
+}</pre></details>
+        <p>No JSON, as chaves têm sempre aspas duplas, e não há comentários nem funções.</p>
+    </article>
+
+    <article class="tut" id="jsc-colecoes">
+        <h3>16. Map e Set</h3>
+        <p><strong>Set</strong> é um conjunto sem repetidos. <strong>Map</strong> liga chaves a valores, como o objeto, mas aceita chave de qualquer tipo e sabe o próprio tamanho.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const presentes = new Set(["Ana", "Bia", "Ana"]);
+presentes.add("Caio");
+console.log(presentes.size, presentes.has("Bia"));
+console.log([...new Set([3, 1, 3, 2, 1])]);     // tira repetidos
+
+const votos = new Map();
+for (const v of ["azul", "rosa", "azul"]) {
+    votos.set(v, (votos.get(v) ?? 0) + 1);
+}
+console.log(votos);
+for (const [cor, qtd] of votos) console.log(cor, qtd);
+
+const a = new Set([1, 2, 3]), b = new Set([2, 3, 4]);
+console.log(a.union(b), a.intersection(b), a.difference(b));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3 true
+[ 3, 1, 2 ]
+Map(2) { 'azul' =&gt; 2, 'rosa' =&gt; 1 }
+azul 2
+rosa 1
+Set(4) { 1, 2, 3, 4 } Set(2) { 2, 3 } Set(1) { 1 }</pre></details>
+        <p>As operações de conjunto, como <code>union</code>, e o <code>Object.groupBy</code> chegaram aos navegadores em 2024: num aparelho antigo, podem faltar.</p>
+        <p>Use objeto para uma ficha de campos conhecidos; <code>Map</code>, para uma tabela que cresce; array, para uma lista em ordem.</p>
+    </article>
+
+    <article class="tut" id="jsc-classes">
+        <h3>17. Classes, this e protótipos</h3>
+        <p>A classe é o molde, e o objeto é o que sai dele. Os conceitos, com calma e muitos exemplos, estão no <a href="#tutorial-poo">Tutorial de POO</a>. Aqui está como o JavaScript os escreve.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Conta {
+    #saldo = 0;                       // # torna o campo privado de verdade
+    static total = 0;                 // da classe, não de cada conta
+
+    constructor(dono) {               // roda no new
+        this.dono = dono;
+        Conta.total++;
+    }
+    depositar(valor) {
+        if (valor &lt;= 0) throw new Error("Valor inválido");
+        this.#saldo += valor;
+        return this;                  // permite encadear
+    }
+    get saldo() { return this.#saldo; }   // lê-se sem parênteses
+}
+
+class ContaEspecial extends Conta {
+    constructor(dono, limite) {
+        super(dono);                  // primeiro, constrói a parte de Conta
+        this.limite = limite;
+    }
+    get disponivel() { return this.saldo + this.limite; }
+}
+
+const ana = new Conta("Ana").depositar(100).depositar(50);
+const bia = new ContaEspecial("Bia", 500);
+bia.depositar(80);
+
+console.log(ana.dono, ana.saldo);
+console.log(bia.disponivel, bia instanceof Conta);
+console.log(Conta.total);
+
+try {
+    ana.saldo = 999999;               // só há get: não aceita
+} catch (e) {
+    console.log(e.name, ana.saldo);
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana 150
+580 true
+2
+TypeError 150</pre></details>
+        <p>O erro aparece porque módulos e classes usam o <strong>modo estrito</strong>. Num script comum, a atribuição seria ignorada em silêncio. Para ter o modo estrito nele, ponha <code>"use strict";</code> na primeira linha.</p>
+        <h4>Polimorfismo sem cerimônia</h4>
+        <p>Em JavaScript não é preciso uma interface. Se o objeto tem o método, serve. O apelido disso é <em>duck typing</em>: se anda e grasna como pato, trate como pato.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Gato { som() { return "Miau"; } }
+class Vaca { som() { return "Muu"; } }
+const robo = { som: () =&gt; "Bip" };          // nem classe tem
+
+for (const x of [new Gato(), new Vaca(), robo]) console.log(x.som());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Miau
+Muu
+Bip</pre></details>
+        <h4>Quem é o this?</h4>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> <code>this</code> é quem está <strong>antes do ponto</strong> na hora da chamada.</p>
+            <p><strong>No dia a dia:</strong> é a palavra “eu”. O significado depende de quem está falando.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const ana = { nome: "Ana", falar() { return `Eu sou ${this?.nome}`; } };
+const bia = { nome: "Bia", falar: ana.falar };
+console.log(ana.falar(), "|", bia.falar());
+
+const solta = ana.falar;           // guardou só a função: perdeu o dono
+console.log(solta());
+
+const presa = ana.falar.bind(ana); // amarra o this
+console.log(presa());
+console.log(ana.falar.call({ nome: "Caio" }));   // empresta o método</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Eu sou Ana | Eu sou Bia
+Eu sou undefined
+Eu sou Ana
+Eu sou Caio</pre></details>
+        <p>A <strong>arrow function não tem <code>this</code> próprio</strong>: usa o do lugar onde foi escrita. Por isso ela é boa como callback dentro de um método e ruim como método de objeto.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Turma {
+    constructor(prefixo) { this.prefixo = prefixo; }
+    listar(nomes) {
+        return nomes.map((n) =&gt; `${this.prefixo}-${n}`);   // this é a turma
+    }
+}
+console.log(new Turma("3A").listar(["Ana", "Bia"]));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ '3A-Ana', '3A-Bia' ]</pre></details>
+        <h4>Por baixo: protótipos</h4>
+        <p>A classe é uma forma confortável de usar um mecanismo mais antigo. Cada objeto tem um <strong>protótipo</strong>, outro objeto a quem ele recorre quando não tem o que lhe pedem. É como perguntar algo em casa: se você não sabe, pergunta à mãe; se ela não sabe, à avó.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 580 120" style="width:580px" role="img" aria-label="O gato não tem descrever; procura no protótipo, animal, que tem; se não achasse, iria a Object.prototype e depois a null"><rect class="er-atr" x="5" y="25" width="110" height="50" rx="6"/><text x="60.0" y="46">gato</text><text x="60.0" y="65" class="er-card">nome, patas</text><rect class="er-ent" x="165" y="25" width="130" height="50" rx="6"/><text x="230.0" y="46">animal</text><text x="230.0" y="65" class="er-card">respira, descrever</text><rect class="er-ent" x="345" y="25" width="140" height="50" rx="6"/><text x="415.0" y="46">Object.prototype</text><text x="415.0" y="65" class="er-card">toString…</text><rect class="er-rel" x="530" y="25" width="45" height="50" rx="6"/><text x="552.5" y="46">null</text><text x="552.5" y="65" class="er-card">fim</text><line x1="115" y1="50" x2="163" y2="50"/><path class="er-linha" d="M155 46 L163 50 L155 54"/><line x1="295" y1="50" x2="343" y2="50"/><path class="er-linha" d="M335 46 L343 50 L335 54"/><line x1="485" y1="50" x2="528" y2="50"/><path class="er-linha" d="M520 46 L528 50 L520 54"/><text x="290" y="102" class="er-card">não achou? pergunta ao próximo</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const animal = { respira: true, descrever() { return `${this.nome} tem ${this.patas} patas`; } };
+const gato = Object.create(animal);    // o protótipo de gato é animal
+gato.nome = "Mimi";
+gato.patas = 4;
+
+console.log(gato.descrever());         // achou no protótipo
+console.log(Object.hasOwn(gato, "respira"), gato.respira);
+
+class Ave { voar() { return "voando"; } }
+const pardal = new Ave();
+console.log(Object.getPrototypeOf(pardal) === Ave.prototype);
+console.log(Object.hasOwn(pardal, "voar"), pardal.voar());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Mimi tem 4 patas
+false true
+true
+false voando</pre></details>
+        <p>Antes das classes, escrevia-se uma função construtora e penduravam-se os métodos no <code>prototype</code>. O resultado é o mesmo:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function Carro(modelo) {
+    this.modelo = modelo;
+}
+Carro.prototype.buzinar = function () {
+    return `${this.modelo}: bi-bi!`;
+};
+console.log(new Carro("Fusca").buzinar());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Fusca: bi-bi!</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-erros">
+        <h3>18. Tratar erros</h3>
+        <p>O <code>try</code> tenta; se algo der errado, o <code>catch</code> recebe o erro; o <code>finally</code> roda nos dois casos. É a rede de proteção do trapezista.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function ler(texto) {
+    try {
+        const dados = JSON.parse(texto);
+        return `ok: ${dados.nome}`;
+    } catch (erro) {
+        return `falhou: ${erro.name}`;
+    } finally {
+        console.log("terminei de tentar");
+    }
+}
+console.log(ler('{"nome":"Ana"}'));
+console.log(ler("{nome:"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">terminei de tentar
+ok: Ana
+terminei de tentar
+falhou: SyntaxError</pre></details>
+        <h4>Avisar com throw e criar seus erros</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class SaldoInsuficiente extends Error {
+    constructor(falta) {
+        super(`Faltam R$ ${falta}`);
+        this.name = "SaldoInsuficiente";
+        this.falta = falta;
+    }
+}
+function sacar(saldo, valor) {
+    if (typeof valor !== "number") throw new TypeError("Valor deve ser número");
+    if (valor &gt; saldo) throw new SaldoInsuficiente(valor - saldo);
+    return saldo - valor;
+}
+for (const v of [30, 150, "dez"]) {
+    try {
+        console.log("Saldo:", sacar(100, v));
+    } catch (e) {
+        if (e instanceof SaldoInsuficiente) console.log(e.message, "| falta:", e.falta);
+        else console.log(e.name, "|", e.message);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Saldo: 70
+Faltam R$ 50 | falta: 50
+TypeError | Valor deve ser número</pre></details>
+        <h4>Ler a mensagem já resolve metade</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Mensagem</th><th>Costuma ser</th></tr></thead>
+            <tbody>
+                <tr><td><code>x is not defined</code></td><td>Nome errado, ou variável de outro escopo</td></tr>
+                <tr><td><code>Cannot read properties of undefined (reading 'nome')</code></td><td>O que vem antes de <code>.nome</code> não existe</td></tr>
+                <tr><td><code>Cannot read properties of null</code></td><td>O <code>querySelector</code> não achou o elemento</td></tr>
+                <tr><td><code>x is not a function</code></td><td>Chamou com <code>()</code> algo que não é função</td></tr>
+                <tr><td><code>Assignment to constant variable</code></td><td>Tentou trocar o valor de uma <code>const</code></td></tr>
+                <tr><td><code>Unexpected token</code></td><td>Falta ou sobra parêntese, chave ou vírgula</td></tr>
+            </tbody>
+        </table></div>
+        <p>A mensagem traz também o arquivo e a linha. Comece por ela. No <kbd>F12</kbd>, a aba <strong>Sources</strong> (Fontes) permite parar o programa numa linha e ver os valores, um passo de cada vez.</p>
+        <p>Não deixe um <code>catch</code> vazio: ele esconde o problema de você mesmo.</p>
+    </article>
+
+    <article class="tut" id="jsc-modulos">
+        <h3>19. Módulos</h3>
+        <p>Módulo é um arquivo que decide o que mostra aos outros. O que não tem <code>export</code> fica escondido. É a vitrine da loja: só aparece o que foi posto nela.</p>
+        <details class="cod-caixa" open><summary>JavaScript: calculos.js</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript: calculos.js" data-copiar>const TAXA = 0.1;                           // só existe aqui dentro
+
+export const comTaxa = (v) =&gt; v * (1 + TAXA);
+export function dividir(total, pessoas) {
+    return total / pessoas;
+}</pre></details>
+        <details class="cod-caixa" open><summary>JavaScript: app.js</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript: app.js" data-copiar>import { comTaxa, dividir } from "./calculos.js";
+
+const conta = comTaxa(200);
+console.log(dividir(conta, 4).toFixed(2));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">55.00</pre></details>
+        <p>Na página, avise que o arquivo é um módulo:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar>&lt;script type=&quot;module&quot; src=&quot;app.js&quot;&gt;&lt;/script&gt;</pre></details>
+        <ul>
+            <li>O navegador só carrega módulos por um servidor. Abrir o arquivo com dois cliques não basta: use, por exemplo, a extensão Live Server do VS Code.</li>
+            <li>No Node.js, use a extensão <code>.mjs</code> ou ponha <code>"type": "module"</code> no <code>package.json</code>.</li>
+            <li>Em código mais antigo de Node você verá <code>require("./calculos")</code> e <code>module.exports</code>. É o sistema anterior, o CommonJS, que ainda funciona.</li>
+            <li>O <strong>npm</strong> baixa módulos prontos, feitos por outras pessoas: <code>npm install nome-do-pacote</code>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="jsc-async">
+        <h3>20. Assíncrono: promessas e await</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o JavaScript não fica parado esperando; ele segue em frente e volta quando a resposta chega.</p>
+            <p><strong>No dia a dia:</strong> na lanchonete, você pede, recebe uma senha e vai sentar. A senha é a <strong>promessa</strong>. Quando o lanche fica pronto, chamam você.</p>
+        </div>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log("1. Peço o lanche");
+setTimeout(() =&gt; console.log("3. O lanche chegou"), 100);
+console.log("2. Converso enquanto espero");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1. Peço o lanche
+2. Converso enquanto espero
+3. O lanche chegou</pre></details>
+        <p>O <code>setTimeout</code> agenda uma função para daqui a alguns milissegundos. O <code>setInterval</code> repete, até você chamar <code>clearInterval</code>:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>let falta = 3;
+const relogio = setInterval(() =&gt; {
+    console.log(falta || "Já!");
+    if (falta-- === 0) clearInterval(relogio);
+}, 50);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3
+2
+1
+Já!</pre></details>
+        <h4>Por que o zero não é imediato</h4>
+        <p>Há um só funcionário no balcão. Ele termina todo o código atual, depois atende a fila das promessas e só então chama a dos temporizadores e cliques. Esse ciclo é o <strong>event loop</strong>.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 190" style="width:560px" role="img" aria-label="O código atual roda primeiro; depois a fila das promessas, inteira; depois um item da fila dos temporizadores e cliques; e o ciclo recomeça"><rect class="er-atr" x="10" y="50" width="150" height="60" rx="6"/><text x="85" y="75">1. Código atual</text><text x="85" y="96" class="er-card">até o fim</text><rect class="er-rel" x="205" y="50" width="150" height="60" rx="6"/><text x="280" y="75">2. Promessas</text><text x="280" y="96" class="er-card">a fila inteira</text><rect class="er-ent" x="400" y="50" width="150" height="60" rx="6"/><text x="475" y="75">3. Tempo e cliques</text><text x="475" y="96" class="er-card">um de cada vez</text><line x1="160" y1="80" x2="203" y2="80"/><path class="er-linha" d="M195 76 L203 80 L195 84"/><line x1="355" y1="80" x2="398" y2="80"/><path class="er-linha" d="M390 76 L398 80 L390 84"/><path class="er-linha" d="M475 110 L475 150 L280 150"/><line x1="280" y1="150" x2="280" y2="112"/><path class="er-linha" d="M276 120 L280 112 L284 120"/><text x="378" y="170" class="er-card">antes do próximo, olha as promessas de novo</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log("A");
+setTimeout(() =&gt; console.log("D: temporizador"), 0);
+Promise.resolve().then(() =&gt; console.log("C: promessa"));
+console.log("B");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">A
+B
+C: promessa
+D: temporizador</pre></details>
+        <h4>Promessa</h4>
+        <p>Uma promessa está <strong>pendente</strong>, e depois é <strong>cumprida</strong>, com um valor, ou <strong>rejeitada</strong>, com um erro.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const cozinhar = (prato, ms) =&gt; new Promise((cumprir, rejeitar) =&gt; {
+    setTimeout(() =&gt; {
+        if (prato === "pedra") rejeitar(new Error("Não se cozinha pedra"));
+        else cumprir(`${prato} pronto`);
+    }, ms);
+});
+
+cozinhar("arroz", 50)
+    .then((r) =&gt; { console.log(r); return cozinhar("pedra", 50); })
+    .then((r) =&gt; console.log("nunca chega aqui", r))
+    .catch((e) =&gt; console.log("Problema:", e.message))
+    .finally(() =&gt; console.log("Cozinha fechada"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">arroz pronto
+Problema: Não se cozinha pedra
+Cozinha fechada</pre></details>
+        <h4>async e await: o mesmo, em linha reta</h4>
+        <p>O <code>await</code> espera a promessa sem travar a página. Ele só pode ser usado dentro de uma função <code>async</code> ou no nível de fora de um módulo.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const esperar = (ms, valor) =&gt; new Promise((r) =&gt; setTimeout(r, ms, valor));
+
+async function jantar() {
+    console.log("Começando");
+    const arroz = await esperar(50, "arroz");
+    const feijao = await esperar(50, "feijão");
+    return `${arroz} com ${feijao}`;
+}
+jantar().then((r) =&gt; console.log(r));
+console.log("Enquanto isso, ponho a mesa");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Começando
+Enquanto isso, ponho a mesa
+arroz com feijão</pre></details>
+        <h4>Um depois do outro, ou todos juntos?</h4>
+        <p>Se uma tarefa não depende da outra, comece todas de uma vez. <code>Promise.all</code> espera pela mais demorada, em vez de somar os tempos:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const esperar = (ms, valor) =&gt; new Promise((r) =&gt; setTimeout(r, ms, valor));
+
+const inicio = Date.now();
+const [a, b, c] = await Promise.all([esperar(100, "arroz"), esperar(150, "feijão"), esperar(120, "salada")]);
+const tempo = Date.now() - inicio;
+
+console.log(a, b, c);
+console.log(tempo &lt; 350 ? "todos juntos" : "um por vez");
+
+// allSettled espera todas, mesmo que alguma falhe
+const r = await Promise.allSettled([esperar(10, "ok"), Promise.reject(new Error("queimou"))]);
+console.log(r.map((x) =&gt; x.status));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">arroz feijão salada
+todos juntos
+[ 'fulfilled', 'rejected' ]</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-fetch">
+        <h3>21. Buscar dados com fetch</h3>
+        <p><code>fetch</code> pede algo a um servidor e devolve uma promessa. São duas esperas: uma pela resposta e outra pela leitura do conteúdo.</p>
+        <p>Esta página consulta um CEP no ViaCEP, um serviço público brasileiro. Precisa de internet:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;label&gt;CEP: &lt;input id=&quot;cep&quot; value=&quot;01001000&quot;&gt;&lt;/label&gt;
+&lt;button id=&quot;buscar&quot;&gt;Buscar&lt;/button&gt;
+&lt;p id=&quot;saida&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+    const saida = document.querySelector(&quot;#saida&quot;);
+
+    async function buscarCep(cep) {
+        const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+        if (!resposta.ok) throw new Error(`O servidor respondeu ${resposta.status}`);
+        const dados = await resposta.json();
+        if (dados.erro) throw new Error(&quot;CEP não encontrado&quot;);
+        return dados;
+    }
+
+    document.querySelector(&quot;#buscar&quot;).addEventListener(&quot;click&quot;, async () =&gt; {
+        const cep = document.querySelector(&quot;#cep&quot;).value.replace(/\D/g, &quot;&quot;);
+        if (cep.length !== 8) { saida.textContent = &quot;O CEP tem 8 algarismos&quot;; return; }
+        saida.textContent = &quot;Buscando…&quot;;
+        try {
+            const d = await buscarCep(cep);
+            saida.textContent = `${d.logradouro}, ${d.bairro}, ${d.localidade} - ${d.uf}`;
+        } catch (erro) {
+            saida.textContent = `Não deu certo: ${erro.message}`;
+        }
+    });
+&lt;/script&gt;</pre></details>
+        <p><strong>Atenção:</strong> o <code>fetch</code> só falha sozinho quando não há conexão. Uma resposta 404 ou 500 conta como resposta, e é você quem confere o <code>ok</code>.</p>
+        <h4>Enviar dados</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar>const resposta = await fetch("/api/tarefas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ texto: "Estudar", feita: false }),
+});</pre></details>
+        <p>Os métodos, os códigos de resposta e o outro lado da conversa, o servidor, estão no <a href="#tutorial-api">Tutorial de API REST</a>. Um detalhe de segurança: o navegador só deixa ler a resposta de <em>outro</em> site se ele permitir. É a regra chamada <strong>CORS</strong>.</p>
+    </article>
+
+    <article class="tut" id="jsc-dom">
+        <h3>22. A página: DOM</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o DOM é a página transformada em objetos, que o JavaScript lê e altera.</p>
+            <p><strong>No dia a dia:</strong> o HTML é a planta da casa; o DOM é a casa construída. Você muda os móveis de lugar na casa, e não no papel.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 520 240" style="width:520px" role="img" aria-label="Árvore da página: document contém html; html contém head e body; head contém title; body contém h1 e ul; ul contém dois li"><rect class="er-atr" x="200" y="5" width="120" height="30" rx="6"/><text x="260" y="25">document</text><line x1="260" y1="35" x2="260" y2="55"/><rect class="er-ent" x="215" y="55" width="90" height="30" rx="6"/><text x="260" y="75">html</text><line x1="260" y1="85" x2="130" y2="105"/><line x1="260" y1="85" x2="370" y2="105"/><line x1="130" y1="135" x2="130" y2="155"/><line x1="370" y1="135" x2="280" y2="155"/><line x1="370" y1="135" x2="450" y2="155"/><line x1="450" y1="185" x2="405" y2="205"/><line x1="450" y1="185" x2="495" y2="205"/><rect class="er-ent" x="85.0" y="105" width="90" height="30" rx="6"/><text x="130" y="125">head</text><rect class="er-ent" x="325.0" y="105" width="90" height="30" rx="6"/><text x="370" y="125">body</text><rect class="er-ent" x="85.0" y="155" width="90" height="30" rx="6"/><text x="130" y="175">title</text><rect class="er-ent" x="245.0" y="155" width="70" height="30" rx="6"/><text x="280" y="175">h1</text><rect class="er-ent" x="415.0" y="155" width="70" height="30" rx="6"/><text x="450" y="175">ul</text><rect class="er-ent" x="380.0" y="205" width="50" height="30" rx="6"/><text x="405" y="225">li</text><rect class="er-ent" x="465.0" y="205" width="50" height="30" rx="6"/><text x="490" y="225">li</text></svg></div></figure>
+        <h4>Achar e alterar</h4>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;style&gt;
+    .destaque { background: gold; padding: 4px; }
+&lt;/style&gt;
+&lt;h1&gt;Lista de compras&lt;/h1&gt;
+&lt;ul id=&quot;lista&quot;&gt;
+    &lt;li&gt;Pão&lt;/li&gt;
+    &lt;li&gt;Leite&lt;/li&gt;
+&lt;/ul&gt;
+&lt;img id=&quot;foto&quot; alt=&quot;&quot;&gt;
+
+&lt;script&gt;
+    const titulo = document.querySelector(&quot;h1&quot;);           // o primeiro que combina
+    const itens = document.querySelectorAll(&quot;#lista li&quot;);  // todos
+
+    titulo.textContent = `Lista com ${itens.length} itens`;
+    titulo.classList.add(&quot;destaque&quot;);                      // liga uma classe do CSS
+    itens[0].style.color = &quot;green&quot;;                        // muda um estilo direto
+    document.querySelector(&quot;#foto&quot;).alt = &quot;Sem foto&quot;;      // muda um atributo
+
+    const novo = document.createElement(&quot;li&quot;);             // cria
+    novo.textContent = &quot;Café&quot;;
+    document.querySelector(&quot;#lista&quot;).append(novo);         // e põe na página
+
+    itens[1].remove();                                     // tira o leite
+&lt;/script&gt;</pre></details>
+        <p>O <code>querySelector</code> usa os mesmos seletores do CSS: <code>h1</code> para a tag, <code>#lista</code> para o id e <code>.destaque</code> para a classe. Se não achar, devolve <code>null</code>.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Quero…</th><th>Escrevo</th></tr></thead>
+            <tbody>
+                <tr><td>Achar um elemento</td><td><code>document.querySelector("#id")</code></td></tr>
+                <tr><td>Achar todos</td><td><code>document.querySelectorAll(".classe")</code></td></tr>
+                <tr><td>Mudar o texto</td><td><code>el.textContent = "…"</code></td></tr>
+                <tr><td>Ligar, desligar ou alternar uma classe</td><td><code>el.classList.add</code>, <code>remove</code>, <code>toggle</code></td></tr>
+                <tr><td>Esconder</td><td><code>el.hidden = true</code></td></tr>
+                <tr><td>Criar e pôr na página</td><td><code>document.createElement("li")</code>, <code>pai.append(el)</code></td></tr>
+                <tr><td>Remover</td><td><code>el.remove()</code></td></tr>
+                <tr><td>Ler um atributo <code>data-id</code></td><td><code>el.dataset.id</code></td></tr>
+                <tr><td>Subir até o ancestral que combina</td><td><code>el.closest("li")</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>textContent ou innerHTML?</h4>
+        <p>O <code>innerHTML</code> interpreta o texto como HTML. Se o texto veio de uma pessoa, ela pode escrever código que rodará na página de outras. O ataque se chama <strong>XSS</strong>. Para mostrar texto, use sempre <code>textContent</code>.</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;p id=&quot;perigo&quot;&gt;&lt;/p&gt;
+&lt;p id=&quot;seguro&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+    const digitado = &quot;&lt;img src=x onerror=\&quot;document.querySelector('#perigo').textContent = 'Rodei código seu!'\&quot;&gt;&quot;;
+
+    document.querySelector(&quot;#perigo&quot;).innerHTML = digitado;     // interpreta: o código roda
+    document.querySelector(&quot;#seguro&quot;).textContent = digitado;   // mostra como texto
+&lt;/script&gt;</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-eventos">
+        <h3>23. Eventos</h3>
+        <p>Evento é um aviso de que algo aconteceu: um clique, uma tecla, um campo alterado. Você deixa uma função de plantão, e o navegador a chama.</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;button id=&quot;menos&quot;&gt;−&lt;/button&gt;
+&lt;strong id=&quot;valor&quot;&gt;0&lt;/strong&gt;
+&lt;button id=&quot;mais&quot;&gt;+&lt;/button&gt;
+
+&lt;script&gt;
+    let n = 0;
+    const mostrar = () =&gt; {
+        document.querySelector(&quot;#valor&quot;).textContent = n;
+    };
+    document.querySelector(&quot;#mais&quot;).addEventListener(&quot;click&quot;, () =&gt; { n++; mostrar(); });
+    document.querySelector(&quot;#menos&quot;).addEventListener(&quot;click&quot;, () =&gt; { n--; mostrar(); });
+&lt;/script&gt;</pre></details>
+        <p>Este é o padrão de quase toda página interativa, e vale decorar: <strong>guarde o dado numa variável, mude o dado no evento e redesenhe a partir dele</strong>.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Evento</th><th>Acontece quando</th></tr></thead>
+            <tbody>
+                <tr><td class="res">click</td><td>Clicou ou tocou</td></tr>
+                <tr><td class="res">input</td><td>O campo mudou, a cada letra</td></tr>
+                <tr><td class="res">change</td><td>O campo mudou e a pessoa terminou</td></tr>
+                <tr><td class="res">submit</td><td>O formulário foi enviado</td></tr>
+                <tr><td class="res">keydown</td><td>Uma tecla foi apertada</td></tr>
+                <tr><td class="res">DOMContentLoaded</td><td>O HTML terminou de ser lido</td></tr>
+            </tbody>
+        </table></div>
+        <h4>O objeto do evento</h4>
+        <p>A função recebe um objeto com os detalhes: <code>e.target</code> é o elemento em que aconteceu, e <code>e.key</code>, a tecla.</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;input id=&quot;campo&quot; placeholder=&quot;Digite algo&quot;&gt;
+&lt;p id=&quot;conta&quot;&gt;0 letras&lt;/p&gt;
+
+&lt;script&gt;
+    const campo = document.querySelector(&quot;#campo&quot;);
+    campo.addEventListener(&quot;input&quot;, (e) =&gt; {
+        document.querySelector(&quot;#conta&quot;).textContent = `${e.target.value.length} letras`;
+    });
+    campo.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+        if (e.key === &quot;Escape&quot;) {
+            campo.value = &quot;&quot;;
+            document.querySelector(&quot;#conta&quot;).textContent = &quot;0 letras&quot;;
+        }
+    });
+&lt;/script&gt;</pre></details>
+        <h4>Um ouvinte para muitos itens</h4>
+        <p>O clique num item também chega ao pai, ao avô e assim por diante, como uma bolha que sobe. Com isso, um só ouvinte na lista atende todos os itens, até os criados depois. O nome é <strong>delegação</strong>.</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;ul id=&quot;tarefas&quot;&gt;
+    &lt;li&gt;Lavar a louça&lt;/li&gt;
+    &lt;li&gt;Estudar&lt;/li&gt;
+&lt;/ul&gt;
+&lt;button id=&quot;nova&quot;&gt;Nova tarefa&lt;/button&gt;
+
+&lt;script&gt;
+    const tarefas = document.querySelector(&quot;#tarefas&quot;);
+    tarefas.addEventListener(&quot;click&quot;, (e) =&gt; {
+        const item = e.target.closest(&quot;li&quot;);
+        if (item) item.style.textDecoration = &quot;line-through&quot;;
+    });
+    document.querySelector(&quot;#nova&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+        const li = document.createElement(&quot;li&quot;);
+        li.textContent = &quot;Tarefa criada depois&quot;;
+        tarefas.append(li);
+    });
+&lt;/script&gt;</pre></details>
+    </article>
+
+    <article class="tut" id="jsc-formularios">
+        <h3>24. Formulários</h3>
+        <p>Ouça o <code>submit</code> do formulário, e não o clique do botão: assim a tecla Enter também funciona. O <code>preventDefault()</code> impede a página de recarregar.</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;form id=&quot;cadastro&quot; novalidate&gt;
+    &lt;p&gt;&lt;label&gt;Nome &lt;input name=&quot;nome&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;label&gt;Idade &lt;input name=&quot;idade&quot; inputmode=&quot;numeric&quot;&gt;&lt;/label&gt;&lt;/p&gt;
+    &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;aviso&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+    function validar({ nome, idade }) {
+        const erros = [];
+        if (nome.trim().length &lt; 2) erros.push(&quot;Escreva o nome.&quot;);
+        const n = Number(idade);
+        if (idade.trim() === &quot;&quot; || !Number.isInteger(n) || n &lt; 0) erros.push(&quot;A idade deve ser um número inteiro.&quot;);
+        return erros;
+    }
+
+    document.querySelector(&quot;#cadastro&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+        e.preventDefault();
+        const dados = Object.fromEntries(new FormData(e.target));
+        const erros = validar(dados);
+        document.querySelector(&quot;#aviso&quot;).textContent =
+            erros.length ? erros.join(&quot; &quot;) : `Obrigado, ${dados.nome}! Daqui a 10 anos, você terá ${Number(dados.idade) + 10}.`;
+    });
+&lt;/script&gt;</pre></details>
+        <p>Repare que <code>validar</code> não mexe na página. Ela só recebe dados e devolve erros, então pode ser testada sozinha.</p>
+        <p>O HTML já sabe validar o básico, com atributos como <code>required</code>, <code>type="email"</code> e <code>min</code>. Aqui, o <code>novalidate</code> desliga isso para o exemplo usar as próprias mensagens. E lembre-se: a validação na página ajuda a pessoa, mas não protege o sistema. <strong>O servidor precisa validar de novo.</strong></p>
+    </article>
+
+    <article class="tut" id="jsc-guardar">
+        <h3>25. Guardar no navegador</h3>
+        <p>O <code>localStorage</code> guarda textos que continuam lá depois de fechar a página. Para objetos, converta com JSON.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar>localStorage.setItem("nome", "Ana");
+console.log(localStorage.getItem("nome"));     // Ana
+console.log(localStorage.getItem("nada"));     // null
+
+const config = { tema: "escuro", fonte: 18 };
+localStorage.setItem("config", JSON.stringify(config));
+
+const lida = JSON.parse(localStorage.getItem("config")) ?? {};
+console.log(lida.tema);                        // escuro
+
+localStorage.removeItem("nome");</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Onde</th><th>Dura</th><th>Para quê</th></tr></thead>
+            <tbody>
+                <tr><td class="res">localStorage</td><td>Até ser apagado</td><td>Preferências e listas pequenas</td></tr>
+                <tr><td class="res">sessionStorage</td><td>Até fechar a aba</td><td>Dados de passagem</td></tr>
+                <tr><td class="res">Cookies</td><td>Até a data marcada</td><td>Login; vão ao servidor em cada pedido</td></tr>
+                <tr><td class="res">IndexedDB</td><td>Até ser apagado</td><td>Muitos dados, arquivos</td></tr>
+            </tbody>
+        </table></div>
+        <p>Não guarde senhas nem dados sigilosos no <code>localStorage</code>: qualquer script da página consegue ler.</p>
+    </article>
+
+    <article class="tut" id="jsc-projeto">
+        <h3>26. Projeto: lista de tarefas</h3>
+        <p>Este projeto junta quase tudo: arrays, objetos, funções, DOM, eventos, formulário e armazenamento. A ideia é a do contador: <strong>o dado manda, e a tela é um retrato dele</strong>.</p>
+        <ol>
+            <li>A lista fica num array de objetos.</li>
+            <li>Cada ação cria uma nova lista e chama <code>atualizar</code>.</li>
+            <li><code>atualizar</code> grava e desenha tudo de novo.</li>
+        </ol>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 520 150" style="width:520px" role="img" aria-label="Ciclo: o evento muda o dado; o dado é gravado e desenha a tela; a tela recebe o próximo evento"><rect class="er-rel" x="10" y="30" width="130" height="46" rx="6"/><text x="75" y="58">evento</text><rect class="er-atr" x="195" y="30" width="130" height="46" rx="6"/><text x="260" y="58">dado (lista)</text><rect class="er-ent" x="380" y="30" width="130" height="46" rx="6"/><text x="445" y="58">tela</text><line x1="140" y1="53" x2="193" y2="53"/><path class="er-linha" d="M185 49 L193 53 L185 57"/><text x="167" y="44" class="er-card">muda</text><line x1="325" y1="53" x2="378" y2="53"/><path class="er-linha" d="M370 49 L378 53 L370 57"/><text x="352" y="44" class="er-card">desenha</text><path class="er-linha" d="M445 76 L445 112 L75 112"/><line x1="75" y1="112" x2="75" y2="78"/><path class="er-linha" d="M71 86 L75 78 L79 86"/><text x="260" y="132" class="er-card">a pessoa clica de novo</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Tarefas&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: system-ui, sans-serif; max-width: 420px; margin: 16px auto; padding: 0 12px; }
+        ul { list-style: none; padding: 0; }
+        li { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #ccc; }
+        li span { flex: 1; }
+        .feita span { text-decoration: line-through; color: #666; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tarefas&lt;/h1&gt;
+    &lt;form id=&quot;form&quot;&gt;
+        &lt;input id=&quot;texto&quot; aria-label=&quot;Nova tarefa&quot; placeholder=&quot;O que fazer?&quot; required&gt;
+        &lt;button&gt;Adicionar&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul id=&quot;lista&quot;&gt;&lt;/ul&gt;
+    &lt;p id=&quot;resumo&quot;&gt;&lt;/p&gt;
+
+    &lt;script&gt;
+        // 1. Armazenamento: pode estar bloqueado, então a página segue sem ele
+        const CHAVE = &quot;minhas-tarefas&quot;;
+        const ler = () =&gt; {
+            try { return JSON.parse(localStorage.getItem(CHAVE)) ?? []; } catch { return []; }
+        };
+        const gravar = (lista) =&gt; {
+            try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch { /* só não guarda */ }
+        };
+
+        // 2. Regras: recebem uma lista e devolvem outra, sem tocar na página
+        const adicionar = (lista, texto) =&gt;
+            [...lista, { id: Math.max(0, ...lista.map((t) =&gt; t.id)) + 1, texto, feita: false }];
+        const alternar = (lista, id) =&gt; lista.map((t) =&gt; (t.id === id ? { ...t, feita: !t.feita } : t));
+        const remover = (lista, id) =&gt; lista.filter((t) =&gt; t.id !== id);
+
+        // 3. Tela: desenha a lista inteira
+        const $ = (seletor) =&gt; document.querySelector(seletor);
+        const criar = (tag, props) =&gt; Object.assign(document.createElement(tag), props);
+        function desenhar() {
+            $(&quot;#lista&quot;).replaceChildren(...tarefas.map((t) =&gt; {
+                const li = criar(&quot;li&quot;, { className: t.feita ? &quot;feita&quot; : &quot;&quot; });
+                li.dataset.id = t.id;
+                li.append(
+                    criar(&quot;input&quot;, { type: &quot;checkbox&quot;, checked: t.feita, ariaLabel: `Concluir ${t.texto}` }),
+                    criar(&quot;span&quot;, { textContent: t.texto }),
+                    criar(&quot;button&quot;, { textContent: &quot;Apagar&quot;, ariaLabel: `Apagar ${t.texto}` }),
+                );
+                return li;
+            }));
+            const faltam = tarefas.filter((t) =&gt; !t.feita).length;
+            $(&quot;#resumo&quot;).textContent = tarefas.length ? `Faltam ${faltam} de ${tarefas.length}` : &quot;Nada por aqui&quot;;
+        }
+
+        // 4. Ligação: o evento muda o dado, e o dado redesenha a tela
+        let tarefas = ler();
+        const atualizar = (nova) =&gt; { tarefas = nova; gravar(tarefas); desenhar(); };
+
+        $(&quot;#form&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+            e.preventDefault();
+            const texto = $(&quot;#texto&quot;).value.trim();
+            if (texto) atualizar(adicionar(tarefas, texto));
+            e.target.reset();
+        });
+        $(&quot;#lista&quot;).addEventListener(&quot;click&quot;, (e) =&gt; {
+            const id = Number(e.target.closest(&quot;li&quot;)?.dataset.id);
+            if (e.target.type === &quot;checkbox&quot;) atualizar(alternar(tarefas, id));
+            else if (e.target.tagName === &quot;BUTTON&quot;) atualizar(remover(tarefas, id));
+        });
+        desenhar();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details>
+        <p>Aqui dentro o projeto roda numa área isolada, que não guarda nada. Salve como <code>tarefas.html</code> e abra no navegador: a lista estará lá quando você voltar.</p>
+        <h4>Testar as regras sem abrir a página</h4>
+        <p>Como as regras não tocam na tela, dá para conferi-las em poucas linhas:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const adicionar = (lista, texto) =&gt;
+    [...lista, { id: Math.max(0, ...lista.map((t) =&gt; t.id)) + 1, texto, feita: false }];
+const alternar = (lista, id) =&gt; lista.map((t) =&gt; (t.id === id ? { ...t, feita: !t.feita } : t));
+const remover = (lista, id) =&gt; lista.filter((t) =&gt; t.id !== id);
+
+const confere = (nome, ok) =&gt; console.log(ok ? "✔" : "✘", nome);
+
+const uma = adicionar([], "Estudar");
+const duas = adicionar(uma, "Correr");
+confere("adiciona no fim", duas.length === 2 &amp;&amp; duas[1].texto === "Correr");
+confere("cada uma tem um id", duas[0].id !== duas[1].id);
+confere("conclui só a pedida", alternar(duas, 1)[0].feita &amp;&amp; !alternar(duas, 1)[1].feita);
+confere("não altera a lista antiga", duas[0].feita === false);
+confere("remove", remover(duas, 1).length === 1);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">✔ adiciona no fim
+✔ cada uma tem um id
+✔ conclui só a pedida
+✔ não altera a lista antiga
+✔ remove</pre></details>
+        <h4>Para ir além</h4>
+        <ul>
+            <li>Um filtro com “todas”, “abertas” e “feitas”.</li>
+            <li>Editar o texto com dois cliques (evento <code>dblclick</code>).</li>
+            <li>Ordenar, com as abertas primeiro.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="jsc-java">
+        <h3>27. JavaScript e Java, lado a lado</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>JavaScript</th><th>Java</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Tipos</td><td>Dinâmicos: descobertos ao rodar</td><td>Estáticos: conferidos ao compilar</td></tr>
+                <tr><td class="res">Onde roda</td><td>Navegador e Node.js</td><td>JVM</td></tr>
+                <tr><td class="res">Menor programa</td><td>Uma linha solta</td><td>Classe com <code>main</code></td></tr>
+                <tr><td class="res">Objetos</td><td>Podem nascer sem classe</td><td>Sempre de uma classe</td></tr>
+                <tr><td class="res">Herança</td><td>Por protótipos, com <code>class</code> por cima</td><td>Por classes</td></tr>
+                <tr><td class="res">Inteiros e decimais</td><td>Um só tipo, <code>number</code></td><td><code>int</code>, <code>long</code>, <code>double</code>…</td></tr>
+                <tr><td class="res"><code>7 / 2</code></td><td>3.5</td><td>3</td></tr>
+                <tr><td class="res">Comparar textos</td><td><code>a === b</code></td><td><code>a.equals(b)</code></td></tr>
+                <tr><td class="res">Tarefas demoradas</td><td>Fila de eventos e promessas</td><td>Threads</td></tr>
+            </tbody>
+        </table></div>
+        <p>O mesmo programa nas duas linguagens:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const notas = [7, 9, 5];
+const media = notas.reduce((s, n) =&gt; s + n, 0) / notas.length;
+console.log(media &gt;= 6 ? "Aprovado" : "Reprovado", media);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Aprovado 7</pre></details>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        int[] notas = {7, 9, 5};
+        int soma = 0;
+        for (int n : notas) soma += n;
+        double media = (double) soma / notas.length;
+        System.out.println((media &gt;= 6 ? "Aprovado " : "Reprovado ") + media);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Aprovado 7.0</pre></details>
+        <p>Quem sente falta dos tipos do Java pode usar <strong>TypeScript</strong>: é JavaScript com tipos, conferidos antes de rodar. Aprenda primeiro o JavaScript, porque o TypeScript vira JavaScript no final. Para Java, veja o <a href="#tutorial-java">Tutorial de Java</a>.</p>
+    </article>
+
+    <article class="tut" id="jsc-comuns">
+        <h3>28. Erros comuns e boas práticas</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Erro</th><th>O que acontece</th><th>Certo</th></tr></thead>
+            <tbody>
+                <tr><td><code>if (x = 5)</code></td><td>Atribui, e a condição é sempre verdadeira</td><td><code>if (x === 5)</code></td></tr>
+                <tr><td><code>campo.value + 1</code></td><td>Junta textos: <code>"21"</code></td><td><code>Number(campo.value) + 1</code></td></tr>
+                <tr><td><code>onclick = salvar()</code></td><td>Chama já e guarda o resultado</td><td><code>addEventListener("click", salvar)</code></td></tr>
+                <tr><td><code>numeros.sort()</code></td><td>Ordena como texto</td><td><code>sort((a, b) =&gt; a - b)</code></td></tr>
+                <tr><td><code>(n) =&gt; { n * 2 }</code></td><td>Com chaves e sem <code>return</code>: <code>undefined</code></td><td><code>(n) =&gt; n * 2</code></td></tr>
+                <tr><td>Esquecer o <code>await</code></td><td>Recebe a promessa, e não o valor</td><td><code>const r = await buscar()</code></td></tr>
+                <tr><td><code>lista.forEach(async …)</code></td><td>Não espera por ninguém</td><td><code>for…of</code> com <code>await</code>, ou <code>Promise.all</code></td></tr>
+                <tr><td><code>[] === []</code></td><td><code>false</code>: são dois arrays</td><td>Compare os itens</td></tr>
+                <tr><td>Script antes do HTML</td><td><code>querySelector</code> devolve <code>null</code></td><td><code>defer</code>, ou script no fim</td></tr>
+                <tr><td><code>new Date(2025, 12, 1)</code></td><td>O mês 12 já é janeiro de 2026</td><td><code>new Date(2025, 11, 1)</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>A armadilha do var no laço</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log("var", i));   // um só i para todos
+for (let j = 0; j &lt; 3; j++) setTimeout(() =&gt; console.log("let", j));   // um j por volta</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">var 3
+var 3
+var 3
+let 0
+let 1
+let 2</pre></details>
+        <p>Quando os temporizadores rodam, o laço já acabou. Com <code>var</code>, todas as funções olham para a mesma variável, que terminou em 3.</p>
+        <h4>Bons hábitos</h4>
+        <ul>
+            <li><code>const</code> por padrão, <code>let</code> quando precisar, <code>var</code> nunca.</li>
+            <li>Sempre <code>===</code>.</li>
+            <li>Funções curtas, com nome que diz o que fazem.</li>
+            <li>Separe o cálculo da tela, como no projeto.</li>
+            <li>Use um <strong>formatador</strong> (Prettier) e um <strong>verificador</strong> (ESLint).</li>
+            <li>Não use <code>eval</code> com texto de fora, nem <code>innerHTML</code> com texto de pessoas.</li>
+        </ul>
+        <h4>Por onde seguir</h4>
+        <ol>
+            <li>Refaça os exemplos sem olhar e mude algo em cada um.</li>
+            <li>Faça projetos pequenos: calculadora, jogo da velha, relógio, conversor.</li>
+            <li>Consulte a <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript" target="_blank" rel="noopener">MDN</a>, a documentação de referência, em português.</li>
+            <li>Só depois escolha uma biblioteca de telas, como React, Vue ou Angular. Todas supõem que você já sabe o que está aqui.</li>
+        </ol>
+    </article>
+
+    <article class="tut" id="jsc-resumo">
+        <h3>Quadro-resumo de JavaScript</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>Em uma frase</th><th>Para lembrar</th><th>Código</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Variável</td><td>Nome para um valor</td><td>Etiqueta</td><td><code>const a = 1; let b = 2;</code></td></tr>
+                <tr><td class="res">Tipos</td><td>Texto, número, lógico, vazio, objeto…</td><td>O tipo é do valor</td><td><code>typeof x</code></td></tr>
+                <tr><td class="res">Igualdade</td><td>Compara valor e tipo</td><td>Três sinais</td><td><code>a === b</code></td></tr>
+                <tr><td class="res">Decisão</td><td>Escolhe um caminho</td><td>Bifurcação</td><td><code>if (x &gt; 0) { … } else { … }</code></td></tr>
+                <tr><td class="res">Repetição</td><td>Faz de novo</td><td>Volta na pista</td><td><code>for (const x of lista) { … }</code></td></tr>
+                <tr><td class="res">Template</td><td>Texto com contas dentro</td><td>Crase</td><td><code>`Olá, ${nome}`</code></td></tr>
+                <tr><td class="res">Função</td><td>Recebe dados e devolve resultado</td><td>Liquidificador</td><td><code>const f = (x) =&gt; x * 2;</code></td></tr>
+                <tr><td class="res">Escopo</td><td>Onde o nome existe</td><td>Vidro espelhado</td><td><code>{ let x; }</code></td></tr>
+                <tr><td class="res">Closure</td><td>Função que lembra de onde nasceu</td><td>Mochila</td><td><code>() =&gt; ++n</code></td></tr>
+                <tr><td class="res">Array</td><td>Lista em ordem, desde o zero</td><td>Fila de caixas</td><td><code>[1, 2, 3]</code></td></tr>
+                <tr><td class="res">map, filter, reduce</td><td>Transforma, escolhe, resume</td><td>Suco de laranja</td><td><code>v.filter(f).map(g)</code></td></tr>
+                <tr><td class="res">Objeto</td><td>Dados com nome</td><td>Ficha</td><td><code>{ nome: "Ana" }</code></td></tr>
+                <tr><td class="res">Espalhar e desmontar</td><td>Copia e separa partes</td><td>Três pontos</td><td><code>{ ...o }</code>, <code>const { nome } = o</code></td></tr>
+                <tr><td class="res">JSON</td><td>Objeto em forma de texto</td><td>Carta</td><td><code>JSON.stringify(o)</code></td></tr>
+                <tr><td class="res">Classe</td><td>Molde de objetos</td><td>Receita</td><td><code>class Conta { … }</code></td></tr>
+                <tr><td class="res">this</td><td>Quem está antes do ponto</td><td>A palavra “eu”</td><td><code>this.nome</code></td></tr>
+                <tr><td class="res">Protótipo</td><td>A quem o objeto recorre</td><td>Perguntar à mãe</td><td><code>Object.create(p)</code></td></tr>
+                <tr><td class="res">Erros</td><td>Tenta e trata a falha</td><td>Rede do trapezista</td><td><code>try { … } catch (e) { … }</code></td></tr>
+                <tr><td class="res">Módulo</td><td>Arquivo que escolhe o que mostra</td><td>Vitrine</td><td><code>export</code>, <code>import</code></td></tr>
+                <tr><td class="res">Promessa</td><td>Resposta que ainda vai chegar</td><td>Senha da lanchonete</td><td><code>await buscar()</code></td></tr>
+                <tr><td class="res">DOM</td><td>A página como objetos</td><td>Casa construída</td><td><code>document.querySelector("#id")</code></td></tr>
+                <tr><td class="res">Evento</td><td>Aviso de que algo aconteceu</td><td>Campainha</td><td><code>el.addEventListener("click", f)</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tudo junto, em um programa curto</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Produto {                                         // classe
+    constructor(nome, preco) { Object.assign(this, { nome, preco }); }
+}
+const buscarProdutos = async () =&gt; {                    // assíncrono
+    const json = '[["pão",1.5],["café",18],["queijo",32]]';
+    return JSON.parse(json).map(([n, p]) =&gt; new Produto(n, p));   // JSON, map, desmontar
+};
+const criarFiltro = (max) =&gt; (p) =&gt; p.preco &lt;= max;     // closure
+
+try {                                                   // erros
+    const produtos = await buscarProdutos();            // promessa
+    const baratos = produtos.filter(criarFiltro(20));   // filter
+    const total = baratos.reduce((s, p) =&gt; s + p.preco, 0);   // reduce
+    for (const { nome, preco } of baratos) {            // repetição
+        console.log(`${nome.padEnd(6)} ${preco.toFixed(2)}`);   // template
+    }
+    console.log(total &gt; 10 ? `Total: ${total}` : "Comprou pouco");   // decisão
+} catch (erro) {
+    console.log("Falhou:", erro.message);
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">pão    1.50
+café   18.00
+Total: 19.5</pre></details>
+        <h4>Perguntas para fixar</h4>
+        <ol>
+            <li>Por que <code>const lista = []</code> aceita <code>push</code>? <em>Porque a etiqueta não muda de caixa; só o conteúdo muda.</em></li>
+            <li>Qual a diferença entre <code>f</code> e <code>f()</code>? <em>A primeira é a função; a segunda é o resultado dela.</em></li>
+            <li>Quando usar <code>??</code> em vez de <code>||</code>? <em>Quando zero ou texto vazio são respostas válidas.</em></li>
+            <li>O que uma closure guarda? <em>As variáveis do lugar onde a função nasceu.</em></li>
+            <li>Por que <code>setTimeout(f, 0)</code> não roda na hora? <em>Porque o código atual e as promessas passam na frente.</em></li>
+        </ol>
+    </article>
+
+    <article class="tut" id="jsc-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <p>Tente no <a href="#tutorial-javascript" data-ir="jsc-lab">laboratório</a> antes de abrir a resposta. Eles vão do mais simples ao mais difícil.</p>
+        <details><summary>1. Converta 25 °C para Fahrenheit.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const paraF = (c) =&gt; c * 9 / 5 + 32;
+console.log(paraF(25));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">77</pre></details>
+        </details>
+        <details><summary>2. Diga se um número é par ou ímpar.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const paridade = (n) =&gt; (n % 2 === 0 ? "par" : "ímpar");
+console.log(paridade(7), paridade(10), paridade(-3));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">ímpar par ímpar</pre></details>
+            <p>Testar <code>n % 2 === 1</code> falharia com <code>-3</code>, cujo resto é <code>-1</code>.</p></details>
+        <details><summary>3. Sem rodar, diga o que aparece: <code>"3" + 4 + 5</code>, <code>3 + 4 + "5"</code> e <code>"3" * "4"</code>.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log("3" + 4 + 5);
+console.log(3 + 4 + "5");
+console.log("3" * "4");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">345
+75
+12</pre></details>
+            <p>A conta vai da esquerda para a direita. No segundo caso, 3 + 4 já virou 7 quando o texto chega.</p></details>
+        <details><summary>4. FizzBuzz: de 1 a 15, mostre Fizz nos múltiplos de 3, Buzz nos de 5 e FizzBuzz nos dois.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const saida = [];
+for (let i = 1; i &lt;= 15; i++) {
+    const palavra = (i % 3 ? "" : "Fizz") + (i % 5 ? "" : "Buzz");
+    saida.push(palavra || i);      // texto vazio conta como falso
+}
+console.log(saida.join(" "));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</pre></details>
+        </details>
+        <details><summary>5. Mostre a tabuada de um número.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const tabuada = (n) =&gt; Array.from({ length: 10 }, (_, i) =&gt; `${n} x ${i + 1} = ${n * (i + 1)}`);
+console.log(tabuada(7).join("\n"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+7 x 6 = 42
+7 x 7 = 49
+7 x 8 = 56
+7 x 9 = 63
+7 x 10 = 70</pre></details>
+        </details>
+        <details><summary>6. Conte as vogais de uma frase, com ou sem acento.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function contarVogais(frase) {
+    const semAcento = frase.normalize("NFD").replace(/\p{M}/gu, "");
+    return (semAcento.match(/[aeiou]/gi) ?? []).length;
+}
+console.log(contarVogais("Programação é útil"), contarVogais("xyz"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">8 0</pre></details>
+            <p><code>normalize("NFD")</code> separa a letra do acento, e a expressão regular remove o acento. O <code>?? []</code> cobre o caso sem vogais, em que <code>match</code> devolve <code>null</code>.</p></details>
+        <details><summary>7. Verifique se uma frase é palíndromo.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function palindromo(frase) {
+    const limpo = frase.normalize("NFD").replace(/[^a-z]/gi, "").toLowerCase();
+    return limpo === [...limpo].reverse().join("");
+}
+console.log(palindromo("Socorram-me, subi no ônibus em Marrocos"));
+console.log(palindromo("JavaScript"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false</pre></details>
+        </details>
+        <details><summary>8. Ache o maior número de um array sem usar Math.max.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function maior(v) {
+    if (v.length === 0) return null;
+    let m = v[0];                    // começa com um item da lista, não com zero
+    for (const n of v) if (n &gt; m) m = n;
+    return m;
+}
+console.log(maior([3, 9, 4]), maior([-5, -2, -8]), maior([]));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">9 -2 null</pre></details>
+            <p>Começar com zero daria errado na lista só de negativos.</p></details>
+        <details><summary>9. Dada uma lista de alunos, mostre os nomes dos aprovados (nota 6 ou mais), da maior para a menor nota.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const alunos = [
+    { nome: "Ana", nota: 7 }, { nome: "Bia", nota: 4 },
+    { nome: "Caio", nota: 9.5 }, { nome: "Davi", nota: 6 },
+];
+const aprovados = alunos
+    .filter((a) =&gt; a.nota &gt;= 6)
+    .toSorted((a, b) =&gt; b.nota - a.nota)
+    .map((a) =&gt; a.nome);
+console.log(aprovados);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 'Caio', 'Ana', 'Davi' ]</pre></details>
+        </details>
+        <details><summary>10. Conte quantas vezes cada palavra aparece num texto.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function contarPalavras(texto) {
+    const conta = new Map();
+    for (const p of texto.toLowerCase().match(/\p{L}+/gu) ?? []) conta.set(p, (conta.get(p) ?? 0) + 1);
+    return conta;
+}
+for (const [p, n] of contarPalavras("O rato roeu a roupa. O rato fugiu.")) console.log(p, n);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">o 2
+rato 2
+roeu 1
+a 1
+roupa 1
+fugiu 1</pre></details>
+        </details>
+        <details><summary>11. Some os itens de um carrinho, com 10% de desconto acima de R$ 100.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function totalCarrinho(itens) {
+    const centavos = itens.reduce((s, i) =&gt; s + Math.round(i.preco * 100) * i.qtd, 0);
+    return (centavos &gt; 10000 ? Math.round(centavos * 0.9) : centavos) / 100;
+}
+console.log(totalCarrinho([{ preco: 19.9, qtd: 2 }, { preco: 5, qtd: 1 }]));
+console.log(totalCarrinho([{ preco: 60, qtd: 2 }]));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">44.8
+108</pre></details>
+            <p>A conta em centavos evita os decimais que não fecham.</p></details>
+        <details><summary>12. Crie um gerador de senhas de atendimento: A001, A002…</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function criarSenhas(letra) {
+    let n = 0;
+    return () =&gt; letra + String(++n).padStart(3, "0");
+}
+const caixa = criarSenhas("A");
+const gerente = criarSenhas("G");
+console.log(caixa(), caixa(), gerente(), caixa());</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">A001 A002 G001 A003</pre></details>
+            <p>Cada gerador tem o seu <code>n</code>: é a closure.</p></details>
+        <details><summary>13. Implemente o seu próprio map.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function meuMap(lista, transformar) {
+    const nova = [];
+    for (let i = 0; i &lt; lista.length; i++) nova.push(transformar(lista[i], i));
+    return nova;
+}
+console.log(meuMap(["a", "b"], (x, i) =&gt; x.toUpperCase() + i));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 'A0', 'B1' ]</pre></details>
+        </details>
+        <details><summary>14. Crie uma classe Fila com entrar, sair e tamanho, sem deixar mexer na lista por fora.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Fila {
+    #itens = [];
+    entrar(x) { this.#itens.push(x); return this; }
+    sair() { return this.#itens.shift(); }
+    get tamanho() { return this.#itens.length; }
+}
+const banco = new Fila().entrar("Ana").entrar("Bia");
+console.log(banco.sair(), banco.tamanho, banco.itens);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana 1 undefined</pre></details>
+        </details>
+        <details><summary>15. Sem rodar, diga a ordem em que as letras aparecem.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>async function f() {
+    console.log("B");
+    await null;
+    console.log("D");
+}
+console.log("A");
+setTimeout(() =&gt; console.log("E"), 0);
+f();
+console.log("C");</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">A
+B
+C
+D
+E</pre></details>
+            <p>A função roda direto até o <code>await</code>. O resto dela entra na fila das promessas, que passa na frente do temporizador.</p></details>
+        <details><summary>16. Tente uma tarefa até três vezes antes de desistir.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>async function insistir(tarefa, vezes = 3) {
+    for (let i = 1; ; i++) {
+        try {
+            return await tarefa(i);
+        } catch (erro) {
+            console.log(`tentativa ${i}: ${erro.message}`);
+            if (i === vezes) throw erro;
+        }
+    }
+}
+const instavel = async (n) =&gt; {
+    if (n &lt; 3) throw new Error("sem sinal");
+    return "conectado";
+};
+console.log(await insistir(instavel));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">tentativa 1: sem sinal
+tentativa 2: sem sinal
+conectado</pre></details>
+            <p>Sem o <code>await</code> em <code>return await tarefa(i)</code>, o erro escaparia do <code>try</code>.</p></details>
+        <details><summary>17. Espere a pessoa parar de digitar antes de buscar (debounce).</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function esperarParar(acao, ms) {
+    let relogio;
+    return (...args) =&gt; {
+        clearTimeout(relogio);                       // cancela o anterior
+        relogio = setTimeout(() =&gt; acao(...args), ms);
+    };
+}
+const buscar = esperarParar((t) =&gt; console.log("Buscando:", t), 50);
+buscar("j");
+buscar("ja");
+buscar("java");       // só esta vale</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Buscando: java</pre></details>
+        </details>
+        <details><summary>18. Valide um CPF pelos dígitos verificadores.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>function cpfValido(texto) {
+    const d = texto.replace(/\D/g, "").split("").map(Number);
+    if (d.length !== 11 || new Set(d).size === 1) return false;
+    const digito = (n) =&gt; {
+        const soma = d.slice(0, n).reduce((s, x, i) =&gt; s + x * (n + 1 - i), 0);
+        return ((soma * 10) % 11) % 10;
+    };
+    return digito(9) === d[9] &amp;&amp; digito(10) === d[10];
+}
+console.log(cpfValido("529.982.247-25"));      // número de exemplo
+console.log(cpfValido("529.982.247-26"));
+console.log(cpfValido("111.111.111-11"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false
+false</pre></details>
+            <p>Dígitos corretos não provam que o CPF existe.</p></details>
+        <details><summary>19. Faça uma página que troca entre tema claro e escuro.</summary>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;style&gt;
+    body { background: white; color: black; }
+    body.escuro { background: #1e1e2e; color: white; }
+&lt;/style&gt;
+&lt;p&gt;Um texto qualquer.&lt;/p&gt;
+&lt;button id=&quot;tema&quot; aria-pressed=&quot;false&quot;&gt;Tema escuro&lt;/button&gt;
+
+&lt;script&gt;
+    const botao = document.querySelector(&quot;#tema&quot;);
+    botao.addEventListener(&quot;click&quot;, () =&gt; {
+        const escuro = document.body.classList.toggle(&quot;escuro&quot;);   // devolve se ligou
+        botao.setAttribute(&quot;aria-pressed&quot;, escuro);
+        botao.textContent = escuro ? &quot;Tema claro&quot; : &quot;Tema escuro&quot;;
+    });
+&lt;/script&gt;</pre></details>
+            <p>As cores ficam no CSS; o JavaScript só liga e desliga a classe.</p></details>
+        <details><summary>20. Faça um jogo de adivinhar um número de 1 a 50.</summary>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;form id=&quot;jogo&quot;&gt;
+    &lt;label&gt;Seu palpite (1 a 50): &lt;input id=&quot;palpite&quot; type=&quot;number&quot; min=&quot;1&quot; max=&quot;50&quot; required&gt;&lt;/label&gt;
+    &lt;button&gt;Tentar&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id=&quot;dica&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+
+&lt;script&gt;
+    let segredo, tentativas;
+    const novoJogo = () =&gt; { segredo = Math.floor(Math.random() * 50) + 1; tentativas = 0; };
+    novoJogo();
+
+    document.querySelector(&quot;#jogo&quot;).addEventListener(&quot;submit&quot;, (e) =&gt; {
+        e.preventDefault();
+        const campo = document.querySelector(&quot;#palpite&quot;);
+        const n = Number(campo.value);
+        tentativas++;
+        let texto = n &lt; segredo ? &quot;É maior.&quot; : &quot;É menor.&quot;;
+        if (n === segredo) {
+            texto = `Acertou em ${tentativas}! Já pensei em outro número.`;
+            novoJogo();
+        }
+        document.querySelector(&quot;#dica&quot;).textContent = texto;
+        campo.select();
+    });
+&lt;/script&gt;</pre></details>
+            <p>Dica para jogar: chute sempre o meio do que resta. Com 50 números, seis palpites bastam. É a busca binária.</p></details>
+    </article>
+
+    <article class="tut" id="jsc-lab">
+        <h3>Laboratório de JavaScript</h3>
+        <p>Escreva e rode. O código fica no seu navegador e não é enviado para lugar nenhum. O atalho é <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p>
+        <label class="sql-rotulo" for="jsc-codigo">Código</label>
+        <textarea id="jsc-codigo" class="sql-area sql-editor" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off">const nomes = ["Ana", "Bia", "Caio"];
+for (const nome of nomes) {
+    console.log(`Olá, ${nome}!`);
+}</textarea>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="jsc-rodar-codigo">▶ Rodar</button>
+            <button type="button" class="btn-ghost" id="jsc-limpar">Limpar</button>
+        </div>
+        <p class="sql-rotulo">Console</p>
+        <pre class="pgl-tela" id="jsc-console" data-rotulo="Saída" role="log" aria-live="polite"></pre>
+        <p>O laboratório tem os comandos da linguagem, mas não a página: <code>document</code> e <code>prompt</code> não existem aqui. Para eles, use os exemplos de HTML com o botão <strong>▶ Ver a página</strong>.</p>
+    </article>
+
+    <p><strong>Continue estudando:</strong> aprofunde os objetos no <a href="#tutorial-poo">Tutorial de POO</a>, compare com o <a href="#tutorial-java">Tutorial de Java</a> e veja o servidor no <a href="#tutorial-api">Tutorial de API REST</a>.</p>
+    <p class="red-ref"><strong>Referências:</strong> FLANAGAN, David. <em>JavaScript: o guia definitivo</em>. 6. ed. Porto Alegre: Bookman, 2013. MADEIRA, Afonso. <em>Desenvolvimento de Website (TADEW): introdução a JavaScript</em> (slides de aula). BIFFI, Kelvin Baumhardt. <em>JavaScript: básico ao avançado</em>. MDN Web Docs. <em>JavaScript</em>. Mozilla. ECMA INTERNATIONAL. <em>ECMA-262: ECMAScript Language Specification</em>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

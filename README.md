@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.013**
+**Versão 1.016**
 
 ## Ferramentas
 
@@ -29,11 +29,11 @@ menu lateral, tema claro/escuro, PWA e modo offline.
 | Laboratório SQL | Oito bancos de exemplo em memória, com a estrutura das tabelas, consultas e alterações, e script para o MySQL |
 | Conversões | Temperatura (°C, °F, K, °Ra, °Ré — as do n7), comprimento, área (alqueires), volume, massa, tempo, velocidade, pressão, energia, potência, ângulo e dados |
 
-Todos os tutoriais têm o botão **Salvar em PDF**.
+Todos os tutoriais têm o botão **Salvar em PDF** e o botão **Salvar em Markdown** (arquivo `.md` com índice, tabelas e código).
 
 Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Tutorial de Metodologia Ágil** com Scrum (valores, papéis, fases, artefatos, cerimônias, histórias, Planning Poker e métricas, com planejador de Sprint e gerador de histórias), **Tutorial de Banco de Dados e SQL** (modelo relacional, normalização, álgebra relacional, DDL, DML, consultas, junções, subconsultas, visões, permissões, gatilhos e procedimentos, com exercícios corrigidos e laboratório SQL offline), **Sobre**, **Nos apoie** (PIX)
 
-Trilha de computação: **Algoritmos e Lógica de Programação** (Portugol no estilo VisuAlg, com interpretador passo a passo, teste de mesa automático, 22 exercícios, mais 85 das listas do curso, com correção, e laboratório), **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
+Trilha de computação: **Algoritmos e Lógica de Programação** (Portugol no estilo VisuAlg, com interpretador passo a passo, teste de mesa automático, 22 exercícios, mais 85 das listas do curso, com correção, e laboratório), **Programação Orientada a Objetos** (quatro pilares, interfaces, composição, SOLID, padrões, testes, projeto, quadro-resumo e exercícios, com cada exemplo em Java, Kotlin, JavaScript e Python), **Java** (da sintaxe a coleções, exceções, arquivos e threads, com dois projetos e exercícios), **JavaScript** (da sintaxe a promessas, DOM e eventos, com laboratório que roda os exemplos, projeto e exercícios), **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
 e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
@@ -60,7 +60,7 @@ celular, na mesma rede, defina a variável de ambiente `HOST=0.0.0.0`. O `index.
 npm test           # Node 22 ou mais novo
 ```
 
-Conferem os números exatos, as 16 ferramentas com resultados conhecidos, o PDF dos tutoriais, o gabarito de todos os exercícios (SQL, álgebra relacional e Portugol),
+Conferem os números exatos, as 16 ferramentas com resultados conhecidos, o PDF e o Markdown dos tutoriais, o gabarito de todos os exercícios (SQL, álgebra relacional e Portugol),
 o servidor local e a organização dos arquivos: ids, links internos, lista do modo offline e versão.
 
 ## Nova versão

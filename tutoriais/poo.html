@@ -1,0 +1,3348 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-poo, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Programação Orientada a Objetos</h2>
+    <p class="lead">Classe, objeto, mensagem e os quatro pilares: <strong>abstração</strong>, <strong>encapsulamento</strong>, <strong>herança</strong> e <strong>polimorfismo</strong>. Cada ideia aparece em uma frase, numa comparação do dia a dia, num desenho e no código, em <strong>Java</strong>, com as versões em <strong>Kotlin</strong>, <strong>JavaScript</strong> e <strong>Python</strong> a um clique. No fim há um quadro-resumo e exercícios resolvidos.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-poo" data-ir="oo-conceito">1. Por que orientação a objetos</a>
+        <a href="#tutorial-poo" data-ir="oo-teatro">2. O teatro dos objetos</a>
+        <a href="#tutorial-poo" data-ir="oo-classe">3. Classe e objeto</a>
+        <a href="#tutorial-poo" data-ir="oo-objeto">4. Identidade, estado e referência</a>
+        <a href="#tutorial-poo" data-ir="oo-metodos">5. Métodos e mensagens</a>
+        <a href="#tutorial-poo" data-ir="oo-construtor">6. Construtores e membros da classe</a>
+        <a href="#tutorial-poo" data-ir="oo-encapsulamento">7. Encapsulamento</a>
+        <a href="#tutorial-poo" data-ir="oo-heranca">8. Herança</a>
+        <a href="#tutorial-poo" data-ir="oo-sobreposicao">9. Sobreposição e sobrecarga</a>
+        <a href="#tutorial-poo" data-ir="oo-polimorfismo">10. Polimorfismo</a>
+        <a href="#tutorial-poo" data-ir="oo-abstracao">11. Abstração: classes abstratas e interfaces</a>
+        <a href="#tutorial-poo" data-ir="oo-object">12. O que todo objeto já sabe fazer</a>
+        <a href="#tutorial-poo" data-ir="oo-relacoes">13. Relações entre classes</a>
+        <a href="#tutorial-poo" data-ir="oo-solid">14. SOLID: cinco princípios de projeto</a>
+        <a href="#tutorial-poo" data-ir="oo-padroes">15. Padrões de projeto</a>
+        <a href="#tutorial-poo" data-ir="oo-projeto">16. Projeto: uma pequena loja</a>
+        <a href="#tutorial-poo" data-ir="oo-testes">17. Testar uma classe</a>
+        <a href="#tutorial-poo" data-ir="oo-linguagens">18. As quatro linguagens lado a lado</a>
+        <a href="#tutorial-poo" data-ir="oo-erros">19. Erros comuns</a>
+        <a class="tut-toc-destaque" href="#tutorial-poo" data-ir="oo-resumo">Quadro-resumo de POO</a>
+        <a href="#tutorial-poo" data-ir="oo-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="oo-conceito">
+        <h3>1. Por que orientação a objetos</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o objeto junta os dados e as ações que mexem neles.</p>
+            <p><strong>No dia a dia:</strong> para mudar de canal, você aperta um botão do controle. Não abre a televisão para mexer nos fios.</p>
+        </div>
+        <p>Na programação <strong>estruturada</strong>, os dados ficam de um lado e as funções, de outro. Funciona bem em programas pequenos. Quando o sistema cresce, muitas funções mexem nos mesmos dados, e uma mudança num ponto quebra outro.</p>
+        <p>Na <strong>Programação Orientada a Objetos</strong> (POO), dados e funções ficam no mesmo lugar: o <strong>objeto</strong>. O programa vira um conjunto de objetos que conversam entre si.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 210" style="width:560px" role="img" aria-label="Na programação estruturada, três funções mexem nos mesmos dados; na orientada a objetos, cada objeto tem os seus dados e métodos, e eles trocam mensagens"><text x="130" y="18">Estruturada</text><rect class="er-rel" x="80" y="130" width="100" height="40" rx="6"/><text x="130" y="155">dados</text><rect class="er-ent" x="6" y="40" width="76" height="34" rx="6"/><text x="44" y="62">função 1</text><line x1="44" y1="74" x2="100" y2="128"/><path class="er-linha" d="M97 120 L100 128 L91 125"/><rect class="er-ent" x="92" y="40" width="76" height="34" rx="6"/><text x="130" y="62">função 2</text><line x1="130" y1="74" x2="130" y2="128"/><path class="er-linha" d="M134 120 L130 128 L126 120"/><rect class="er-ent" x="178" y="40" width="76" height="34" rx="6"/><text x="216" y="62">função 3</text><line x1="216" y1="74" x2="160" y2="128"/><path class="er-linha" d="M169 125 L160 128 L163 120"/><text x="130" y="192" class="er-card">todas mexem nos mesmos dados</text><text x="430" y="18">Orientada a objetos</text><rect class="er-ent" x="300" y="50" width="110" height="90" rx="6"/><text x="355" y="70">objeto A</text><rect class="er-rel" x="310" y="80" width="90" height="22" rx="6"/><text x="355" y="96">dados</text><rect class="er-atr" x="310" y="110" width="90" height="22" rx="6"/><text x="355" y="126">métodos</text><rect class="er-ent" x="446" y="50" width="110" height="90" rx="6"/><text x="501" y="70">objeto B</text><rect class="er-rel" x="456" y="80" width="90" height="22" rx="6"/><text x="501" y="96">dados</text><rect class="er-atr" x="456" y="110" width="90" height="22" rx="6"/><text x="501" y="126">métodos</text><line x1="410" y1="121" x2="444" y2="121"/><path class="er-linha" d="M436 117 L444 121 L436 125"/><text x="430" y="192" class="er-card">cada um cuida dos seus dados</text></svg></div></figure>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Estruturada</th><th>Orientada a objetos</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Pergunta inicial</td><td>O que o programa faz?</td><td>Quem participa, e o que cada um sabe fazer?</td></tr>
+                <tr><td class="res">Peça básica</td><td>Função</td><td>Objeto</td></tr>
+                <tr><td class="res">Dados</td><td>Passam de função em função</td><td>Ficam guardados no objeto</td></tr>
+                <tr><td class="res">Sacar dinheiro</td><td><code>sacar(conta, 50)</code></td><td><code>conta.sacar(50)</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>O que se ganha</h4>
+        <ul>
+            <li><strong>Código parecido com o problema:</strong> cliente, pedido e conta existem na conversa e também no programa.</li>
+            <li><strong>Dados protegidos:</strong> só o próprio objeto altera o que é seu.</li>
+            <li><strong>Reaproveitamento:</strong> uma classe pronta serve em outros programas.</li>
+            <li><strong>Partes menores:</strong> cada classe pode ser entendida, testada e trocada sozinha.</li>
+        </ul>
+        <h4>Os quatro pilares</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pilar</th><th>Ideia</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Abstração</td><td>Ficar só com o que importa</td><td>Para a escola, o aluno tem matrícula; a cor preferida não interessa</td></tr>
+                <tr><td class="res">Encapsulamento</td><td>O objeto protege os seus dados</td><td>O saldo só muda por saque ou depósito</td></tr>
+                <tr><td class="res">Herança</td><td>Uma classe aproveita e especializa outra</td><td>Gerente é um Funcionário</td></tr>
+                <tr><td class="res">Polimorfismo</td><td>O mesmo pedido, respostas diferentes</td><td>Cada animal emite o seu som</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Como rodar os exemplos</h4>
+        <p>O nome da linguagem está no alto de cada caixa. Só o <strong>Java</strong> começa aberto. Clique no triângulo para <strong>expandir ou ocultar</strong> as versões em Kotlin, JavaScript e Python. As quatro versões fazem o mesmo. Quando uma linguagem escreve o resultado de outro jeito, como <code>True</code> em vez de <code>true</code>, a saída dela aparece à parte.</p>
+        <ul>
+            <li><strong>Kotlin:</strong> cole em <a href="https://play.kotlinlang.org" target="_blank" rel="noopener">play.kotlinlang.org</a>.</li>
+            <li><strong>Java:</strong> salve como <code>Main.java</code> e rode <code>java Main.java</code>. Veja como instalar no <a href="#tutorial-java" data-ir="jv-ambiente">Tutorial de Java</a>.</li>
+            <li><strong>JavaScript:</strong> aperte <strong>▶ Rodar no laboratório</strong>, no fim da caixa.</li>
+            <li><strong>Python:</strong> salve como <code>exemplo.py</code> e rode <code>python exemplo.py</code>.</li>
+        </ul>
+        <p>Se variáveis, decisões e laços ainda são novidade, comece pelo <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a>.</p>
+        <h4>O mesmo problema, dos dois jeitos</h4>
+        <p>A tarefa é guardar notas e calcular a média, sem aceitar nota fora de 0 a 10. No jeito estruturado, cada parte do programa precisa <strong>lembrar</strong> de conferir. No orientado a objetos, a conferência mora num lugar só.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.ArrayList;
+import java.util.List;
+
+// Orientado a objetos: a lista e a regra moram juntas
+class Boletim {
+    private final List&lt;Integer&gt; notas = new ArrayList&lt;&gt;();
+
+    void lancar(int nota) {
+        if (nota &gt;= 0 &amp;&amp; nota &lt;= 10) notas.add(nota);
+        else System.out.println("Recusada: " + nota);
+    }
+
+    int media() { return Main.media(notas); }
+}
+
+public class Main {
+    // Estruturado: a lista fica solta, e qualquer um põe o que quiser
+    static int media(List&lt;Integer&gt; notas) {
+        int soma = 0;
+        for (int nota : notas) soma += nota;
+        return soma / notas.size();
+    }
+
+    public static void main(String[] args) {
+        List&lt;Integer&gt; notas = new ArrayList&lt;&gt;(List.of(8, 6));
+        notas.add(100);                 // ninguém conferiu
+        System.out.println(media(notas));
+
+        Boletim boletim = new Boletim();
+        boletim.lancar(8);
+        boletim.lancar(6);
+        boletim.lancar(100);            // o objeto se defende
+        System.out.println(boletim.media());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>// Estruturado: a lista fica solta, e qualquer um põe o que quiser
+fun media(notas: List&lt;Int&gt;) = notas.sum() / notas.size
+
+// Orientado a objetos: a lista e a regra moram juntas
+class Boletim {
+    private val notas = mutableListOf&lt;Int&gt;()
+
+    fun lancar(nota: Int) {
+        if (nota in 0..10) notas.add(nota) else println("Recusada: $nota")
+    }
+
+    fun media() = notas.sum() / notas.size
+}
+
+fun main() {
+    val notas = mutableListOf(8, 6)
+    notas.add(100)                  // ninguém conferiu
+    println(media(notas))
+
+    val boletim = Boletim()
+    boletim.lancar(8)
+    boletim.lancar(6)
+    boletim.lancar(100)             // o objeto se defende
+    println(boletim.media())
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>// Estruturado: a lista fica solta, e qualquer um põe o que quiser
+const media = (notas) =&gt; notas.reduce((s, n) =&gt; s + n, 0) / notas.length;
+
+// Orientado a objetos: a lista e a regra moram juntas
+class Boletim {
+    #notas = [];
+
+    lancar(nota) {
+        if (nota &gt;= 0 &amp;&amp; nota &lt;= 10) this.#notas.push(nota);
+        else console.log(`Recusada: ${nota}`);
+    }
+
+    media() {
+        return this.#notas.reduce((s, n) =&gt; s + n, 0) / this.#notas.length;
+    }
+}
+
+const notas = [8, 6];
+notas.push(100);                // ninguém conferiu
+console.log(media(notas));
+
+const boletim = new Boletim();
+boletim.lancar(8);
+boletim.lancar(6);
+boletim.lancar(100);            // o objeto se defende
+console.log(boletim.media());</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar># Estruturado: a lista fica solta, e qualquer um põe o que quiser
+def media(notas):
+    return sum(notas) // len(notas)
+
+
+# Orientado a objetos: a lista e a regra moram juntas
+class Boletim:
+    def __init__(self):
+        self._notas = []
+
+    def lancar(self, nota):
+        if 0 &lt;= nota &lt;= 10:
+            self._notas.append(nota)
+        else:
+            print(f"Recusada: {nota}")
+
+    def media(self):
+        return sum(self._notas) // len(self._notas)
+
+
+notas = [8, 6]
+notas.append(100)               # ninguém conferiu
+print(media(notas))
+
+boletim = Boletim()
+boletim.lancar(8)
+boletim.lancar(6)
+boletim.lancar(100)             # o objeto se defende
+print(boletim.media())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">38
+Recusada: 100
+7</pre></details>
+        <h4>De onde veio</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Época</th><th>Linguagem</th><th>Contribuição</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Anos 1960</td><td>Simula</td><td>As primeiras classes e objetos, para simulações</td></tr>
+                <tr><td class="res">Anos 1970</td><td>Smalltalk</td><td>Popularizou o termo e a ideia de mensagem entre objetos</td></tr>
+                <tr><td class="res">Anos 1980</td><td>C++</td><td>Levou as classes para a família do C</td></tr>
+                <tr><td class="res">Anos 1990</td><td>Python e Java</td><td>Tornaram a POO comum em escolas e empresas</td></tr>
+                <tr><td class="res">Anos 2010</td><td>Kotlin</td><td>Classes mais curtas, junto com ideias da programação funcional</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="oo-teatro">
+        <h3>2. O teatro dos objetos</h3>
+        <p>Um jeito de enxergar a POO sem código: imagine uma peça de teatro sobre uma <strong>disputa de pênaltis</strong>. Cada ator recebe um cartão com o seu papel, os seus dados e as falas a que responde.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>No teatro</th><th>Na POO</th><th>Na disputa de pênaltis</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Papel</td><td>Classe</td><td>Batedor</td></tr>
+                <tr><td class="res">Ator no palco</td><td>Objeto</td><td>A camisa 10 do time azul</td></tr>
+                <tr><td class="res">Dados do cartão</td><td>Atributos</td><td>Time e número da camisa</td></tr>
+                <tr><td class="res">Fala dirigida ao ator</td><td>Mensagem</td><td>“Cobrança autorizada!”</td></tr>
+                <tr><td class="res">O que o roteiro manda fazer</td><td>Método</td><td>Chutar a bola</td></tr>
+                <tr><td class="res">Entregar o cartão preenchido</td><td>Construtor</td><td>“Você é do azul, camisa 10”</td></tr>
+                <tr><td class="res">Papel com variações</td><td>Herança</td><td>Goleiro e batedor são jogadores</td></tr>
+                <tr><td class="res">Mesma fala, reações diferentes</td><td>Polimorfismo</td><td>O juiz autoriza: um chuta, o outro defende</td></tr>
+                <tr><td class="res">Ninguém lê o roteiro do outro</td><td>Encapsulamento</td><td>O batedor não conta o canto</td></tr>
+            </tbody>
+        </table></div>
+        <p>O juiz só diz “cobrança autorizada”. Ele não explica como se chuta nem como se defende: <strong>quem recebe a mensagem sabe o que fazer</strong>. Volte a esta tabela sempre que um conceito parecer abstrato.</p>
+        <h4>Experimente em grupo</h4>
+        <p>Distribuam os papéis de juiz, batedor, goleiro e torcedor. Regra: só vale agir ao receber uma mensagem. Depois, escrevam no papel uma classe para cada um.</p>
+        <details><summary>Quais mensagens um torcedor entende, e quais atributos ele tem?</summary><p>Uma resposta possível: o atributo é o <strong>time</strong>, e a mensagem é <strong>fim de jogo, venceu o time X</strong>. Se X for o time dele, comemora; se não for, lamenta. O código está no capítulo de <a href="#tutorial-poo" data-ir="oo-polimorfismo">polimorfismo</a>.</p></details>
+    </article>
+
+    <article class="tut" id="oo-classe">
+        <h3>3. Classe e objeto</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> a classe é o molde; o objeto é o que sai do molde.</p>
+            <p><strong>No dia a dia:</strong> a receita é a classe e cada bolo é um objeto. Uma receita rende muitos bolos, e pôr cobertura num deles não muda os outros.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 520 210" style="width:520px" role="img" aria-label="A classe Carro é o molde; dela saem dois objetos, o Fusca a 40 quilômetros por hora e o Gol a 80"><rect class="er-ent" x="10" y="60" width="150" height="90" rx="6"/><text x="85" y="82">classe Carro</text><line x1="10" y1="92" x2="160" y2="92"/><text x="85" y="112">modelo, velocidade</text><text x="85" y="134">acelerar()</text><text x="85" y="45" class="er-card">o molde</text><rect class="er-atr" x="330" y="20" width="170" height="70" rx="16"/><text x="415" y="42">objeto</text><text x="415" y="62">modelo = Fusca</text><text x="415" y="80">velocidade = 40</text><line x1="160" y1="95" x2="328" y2="55"/><path class="er-linha" d="M319 53 L328 55 L321 61"/><rect class="er-atr" x="330" y="120" width="170" height="70" rx="16"/><text x="415" y="142">objeto</text><text x="415" y="162">modelo = Gol</text><text x="415" y="180">velocidade = 80</text><line x1="160" y1="115" x2="328" y2="155"/><path class="er-linha" d="M321 149 L328 155 L319 157"/><text x="245" y="110" class="er-card">instanciar</text></svg></div></figure>
+        <ul>
+            <li><strong>Atributos:</strong> as características, isto é, os dados. Carro: modelo, cor, velocidade.</li>
+            <li><strong>Métodos:</strong> os comportamentos, isto é, as ações. Carro: acelerar, frear.</li>
+            <li><strong>Instanciar:</strong> criar um objeto a partir da classe. Por isso o objeto também se chama <strong>instância</strong>.</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Classe</th><th>Atributos</th><th>Métodos</th><th>Um objeto</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Lâmpada</td><td>potência, acesa</td><td>ligar, desligar</td><td>A lâmpada da sala</td></tr>
+                <tr><td class="res">Professor</td><td>nome, disciplina</td><td>dar aula, corrigir prova</td><td>A professora Marta, de História</td></tr>
+                <tr><td class="res">Carro</td><td>modelo, velocidade</td><td>acelerar, frear</td><td>O Fusca do vizinho</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Carro {
+    String modelo;
+    int velocidade = 0;
+
+    Carro(String modelo) {
+        this.modelo = modelo;
+    }
+
+    void acelerar(int aumento) {
+        velocidade += aumento;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Carro fusca = new Carro("Fusca");
+        Carro gol = new Carro("Gol");
+        fusca.acelerar(40);
+        gol.acelerar(60);
+        gol.acelerar(20);
+        System.out.println(fusca.modelo + ": " + fusca.velocidade + " km/h");
+        System.out.println(gol.modelo + ": " + gol.velocidade + " km/h");
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Carro(val modelo: String) {
+    var velocidade = 0
+
+    fun acelerar(aumento: Int) {
+        velocidade += aumento
+    }
+}
+
+fun main() {
+    val fusca = Carro("Fusca")
+    val gol = Carro("Gol")
+    fusca.acelerar(40)
+    gol.acelerar(60)
+    gol.acelerar(20)
+    println("${fusca.modelo}: ${fusca.velocidade} km/h")
+    println("${gol.modelo}: ${gol.velocidade} km/h")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Carro {
+    constructor(modelo) {
+        this.modelo = modelo;
+        this.velocidade = 0;
+    }
+
+    acelerar(aumento) {
+        this.velocidade += aumento;
+    }
+}
+
+const fusca = new Carro("Fusca");
+const gol = new Carro("Gol");
+fusca.acelerar(40);
+gol.acelerar(60);
+gol.acelerar(20);
+console.log(`${fusca.modelo}: ${fusca.velocidade} km/h`);
+console.log(`${gol.modelo}: ${gol.velocidade} km/h`);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Carro:
+    def __init__(self, modelo):        # o construtor
+        self.modelo = modelo           # self é o próprio objeto
+        self.velocidade = 0
+
+    def acelerar(self, aumento):
+        self.velocidade += aumento
+
+
+fusca = Carro("Fusca")
+gol = Carro("Gol")
+fusca.acelerar(40)
+gol.acelerar(60)
+gol.acelerar(20)
+print(f"{fusca.modelo}: {fusca.velocidade} km/h")
+print(f"{gol.modelo}: {gol.velocidade} km/h")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Fusca: 40 km/h
+Gol: 80 km/h</pre></details>
+        <p>Uma classe, dois objetos. Cada um guarda a sua velocidade: acelerar o Gol não muda o Fusca. Em Java, <code>new</code> cria o objeto; em Kotlin, basta o nome da classe com parênteses.</p>
+        <h4>A classe em UML</h4>
+        <p>No diagrama de classes, a caixa tem três partes: nome, atributos e métodos. O sinal <strong>+</strong> quer dizer público; <strong>−</strong>, privado; <strong>#</strong>, protegido.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 260 130" style="width:260px" role="img" aria-label="Classe Carro em UML: atributos públicos modelo, do tipo String, e velocidade, do tipo Int; método público acelerar, que recebe aumento, do tipo Int"><rect class="er-ent" x="10" y="8" width="240" height="114" rx="4"/><line x1="10" y1="38" x2="250" y2="38"/><line x1="10" y1="88" x2="250" y2="88"/><text x="130" y="28">Carro</text><text x="130" y="58">+ modelo: String</text><text x="130" y="77">+ velocidade: Int</text><text x="130" y="110">+ acelerar(aumento: Int)</text></svg></div></figure>
+        <h4>Para fixar</h4>
+        <details><summary>“Cachorro” e “Rex, o cachorro da Ana”: qual é a classe e qual é o objeto?</summary><p>“Cachorro” é a classe, a ideia geral. Rex é o objeto, um cachorro específico.</p></details>
+    </article>
+
+    <article class="tut" id="oo-objeto">
+        <h3>4. Identidade, estado e referência</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> todo objeto tem identidade (qual é), estado (como está) e comportamento (o que faz).</p>
+            <p><strong>No dia a dia:</strong> duas canetas iguais continuam sendo duas canetas. Riscar com uma gasta a tinta só dela.</p>
+        </div>
+        <ul>
+            <li><strong>Identidade:</strong> distingue um objeto de outro, mesmo com todos os valores iguais. Quem cuida dela é a linguagem.</li>
+            <li><strong>Estado:</strong> os valores dos atributos neste momento. Mudou um valor, mudou o estado.</li>
+            <li><strong>Comportamento:</strong> os métodos.</li>
+        </ul>
+        <h4>A variável aponta para o objeto</h4>
+        <p>A variável não contém o objeto: ela guarda uma <strong>referência</strong>, como um endereço anotado num papel. Copiar o papel não constrói outra casa.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 480 140" style="width:480px" role="img" aria-label="As variáveis a e b guardam a mesma referência e apontam para o mesmo objeto Contador, com valor 5"><rect class="er-rel" x="20" y="20" width="70" height="34" rx="6"/><text x="55" y="42">a</text><rect class="er-rel" x="20" y="86" width="70" height="34" rx="6"/><text x="55" y="108">b</text><rect class="er-atr" x="290" y="40" width="160" height="60" rx="16"/><text x="370" y="64">objeto Contador</text><text x="370" y="84">valor = 5</text><line x1="90" y1="37" x2="288" y2="62"/><path class="er-linha" d="M280 57 L288 62 L279 65"/><line x1="90" y1="103" x2="288" y2="78"/><path class="er-linha" d="M279 75 L288 78 L280 83"/><text x="190" y="74" class="er-card">mesma referência</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Contador { int valor = 0; }
+
+record Ponto(int x, int y) {}
+
+public class Main {
+    public static void main(String[] args) {
+        Contador a = new Contador();
+        Contador b = a;                      // mesma referência, não é uma cópia
+        b.valor = 5;
+        System.out.println(a.valor);
+
+        Ponto p = new Ponto(1, 2);
+        Ponto q = new Ponto(1, 2);
+        System.out.println(p.equals(q));     // mesmo conteúdo?
+        System.out.println(p == q);          // mesmo objeto?
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Contador { var valor = 0 }
+
+data class Ponto(val x: Int, val y: Int)
+
+fun main() {
+    val a = Contador()
+    val b = a            // mesma referência, não é uma cópia
+    b.valor = 5
+    println(a.valor)
+
+    val p = Ponto(1, 2)
+    val q = Ponto(1, 2)
+    println(p == q)      // mesmo conteúdo?
+    println(p === q)     // mesmo objeto?
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Contador { valor = 0; }
+
+class Ponto {
+    constructor(x, y) { this.x = x; this.y = y; }
+    igual(outro) { return this.x === outro.x &amp;&amp; this.y === outro.y; }
+}
+
+const a = new Contador();
+const b = a;                   // mesma referência, não é uma cópia
+b.valor = 5;
+console.log(a.valor);
+
+const p = new Ponto(1, 2);
+const q = new Ponto(1, 2);
+console.log(p.igual(q));       // mesmo conteúdo? é preciso escrever o método
+console.log(p === q);          // mesmo objeto?</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from dataclasses import dataclass
+
+
+class Contador:
+    def __init__(self):
+        self.valor = 0
+
+
+@dataclass
+class Ponto:                   # já compara pelo conteúdo
+    x: int
+    y: int
+
+
+a = Contador()
+b = a                          # mesma referência, não é uma cópia
+b.valor = 5
+print(a.valor)
+
+p = Ponto(1, 2)
+q = Ponto(1, 2)
+print(p == q)                  # mesmo conteúdo?
+print(p is q)                  # mesmo objeto?</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">5
+true
+false</pre></details>
+        <details class="cod-caixa" open><summary>Saída em Python</summary><pre class="pgl-tela" data-rotulo="Saída em Python">5
+True
+False</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pergunta</th><th>Kotlin</th><th>Java</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Têm o mesmo conteúdo?</td><td><code>p == q</code></td><td><code>p.equals(q)</code></td></tr>
+                <tr><td class="res">São o mesmo objeto?</td><td><code>p === q</code></td><td><code>p == q</code></td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Cuidado:</strong> o <code>==</code> tem sentidos diferentes nas duas linguagens. A <code>data class</code> e o <code>record</code> já comparam pelo conteúdo. Numa classe comum, <code>equals</code> só dá verdadeiro para o mesmo objeto, até você escrever a sua versão.</p>
+        <h4>A vida de um objeto</h4>
+        <ol>
+            <li><strong>Nasce</strong> com <code>new</code> em Java ou com <code>Carro()</code> em Kotlin. A memória é reservada e o construtor roda.</li>
+            <li><strong>Vive</strong> enquanto o programa consegue chegar até ele por alguma variável, atributo ou lista.</li>
+            <li><strong>Fica inalcançável</strong> quando a última referência some ou muda.</li>
+            <li><strong>É recolhido</strong> pelo <strong>coletor de lixo</strong> (<em>garbage collector</em>), que libera a memória sozinho, sem hora marcada.</li>
+        </ol>
+        <h4>null: a variável que não aponta para nada</h4>
+        <p>Um papel sem endereço escrito não leva a casa nenhuma. Em Java, usar uma referência <code>null</code> lança <code>NullPointerException</code>. Em Kotlin, o compilador exige declarar que o valor pode faltar, com <code>?</code>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Pessoa {
+    final String nome;
+    final Pessoa conjuge;                 // pode ser null
+
+    Pessoa(String nome, Pessoa conjuge) {
+        this.nome = nome;
+        this.conjuge = conjuge;
+    }
+
+    String nomeDoConjuge() {
+        return conjuge != null ? conjuge.nome : "sem cônjuge";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Pessoa ana = new Pessoa("Ana", null);
+        Pessoa bruno = new Pessoa("Bruno", ana);
+        System.out.println(bruno.nomeDoConjuge());
+        System.out.println(ana.nomeDoConjuge());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Pessoa(val nome: String, val conjuge: Pessoa? = null)     // ? : pode não ter
+
+fun main() {
+    val ana = Pessoa("Ana")
+    val bruno = Pessoa("Bruno", ana)
+    println(bruno.conjuge?.nome ?: "sem cônjuge")
+    println(ana.conjuge?.nome ?: "sem cônjuge")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Pessoa {
+    constructor(nome, conjuge = null) {     // null: pode não ter
+        this.nome = nome;
+        this.conjuge = conjuge;
+    }
+}
+
+const ana = new Pessoa("Ana");
+const bruno = new Pessoa("Bruno", ana);
+console.log(bruno.conjuge?.nome ?? "sem cônjuge");
+console.log(ana.conjuge?.nome ?? "sem cônjuge");</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Pessoa:
+    def __init__(self, nome, conjuge=None):     # None: pode não ter
+        self.nome = nome
+        self.conjuge = conjuge
+
+
+ana = Pessoa("Ana")
+bruno = Pessoa("Bruno", ana)
+print(bruno.conjuge.nome if bruno.conjuge else "sem cônjuge")
+print(ana.conjuge.nome if ana.conjuge else "sem cônjuge")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana
+sem cônjuge</pre></details>
+        <p>Repare: o atributo <code>conjuge</code> é do tipo <code>Pessoa</code>. Um objeto pode guardar outro, até da mesma classe.</p>
+    </article>
+
+    <article class="tut" id="oo-metodos">
+        <h3>5. Métodos e mensagens</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> objetos conversam chamando os métodos uns dos outros. Cada chamada é uma <strong>mensagem</strong>.</p>
+            <p><strong>No dia a dia:</strong> o motorista pede “ligue” e o carro sabe como ligar. O motorista não precisa entender de velas e pistões.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 500 130" style="width:500px" role="img" aria-label="O motorista envia ao carro a mensagem ligar, e o carro devolve a resposta"><rect class="er-atr" x="10" y="35" width="120" height="56" rx="16"/><text x="70" y="68">motorista</text><rect class="er-atr" x="370" y="35" width="120" height="56" rx="16"/><text x="430" y="68">carro</text><line x1="130" y1="52" x2="368" y2="52"/><path class="er-linha" d="M360 48 L368 52 L360 56"/><text x="250" y="42">mensagem: ligar()</text><line x1="370" y1="78" x2="132" y2="78"/><path class="er-linha" d="M140 82 L132 78 L140 74"/><text x="250" y="100" class="er-card">resposta: “Sem combustível”</text></svg></div></figure>
+        <p>Uma mensagem tem três partes: <strong>quem</strong> recebe, <strong>o que</strong> se pede e <strong>com quais dados</strong>. Em <code>carro.abastecer(20)</code>, são o carro, abastecer e 20.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Carro {
+    private int litros = 0;
+
+    void abastecer(int quantidade) {     // quantidade é o parâmetro
+        litros += quantidade;
+    }
+
+    String ligar() {                     // devolve um texto
+        if (litros == 0) return "Sem combustível";
+        return "Ligado com " + litros + " litros";
+    }
+}
+
+class Motorista {
+    String nome;
+
+    Motorista(String nome) {
+        this.nome = nome;
+    }
+
+    void viajar(Carro carro) {
+        System.out.println(nome + " tenta: " + carro.ligar());
+        carro.abastecer(20);             // 20 é o argumento
+        System.out.println(nome + " tenta: " + carro.ligar());
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Motorista("Ana").viajar(new Carro());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Carro {
+    private var litros = 0
+
+    fun abastecer(quantidade: Int) {     // quantidade é o parâmetro
+        litros += quantidade
+    }
+
+    fun ligar(): String {                // devolve um texto
+        if (litros == 0) return "Sem combustível"
+        return "Ligado com $litros litros"
+    }
+}
+
+class Motorista(val nome: String) {
+    fun viajar(carro: Carro) {
+        println("$nome tenta: ${carro.ligar()}")
+        carro.abastecer(20)              // 20 é o argumento
+        println("$nome tenta: ${carro.ligar()}")
+    }
+}
+
+fun main() {
+    Motorista("Ana").viajar(Carro())
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Carro {
+    #litros = 0;
+
+    abastecer(quantidade) {              // quantidade é o parâmetro
+        this.#litros += quantidade;
+    }
+
+    ligar() {                            // devolve um texto
+        if (this.#litros === 0) return "Sem combustível";
+        return `Ligado com ${this.#litros} litros`;
+    }
+}
+
+class Motorista {
+    constructor(nome) { this.nome = nome; }
+
+    viajar(carro) {
+        console.log(`${this.nome} tenta: ${carro.ligar()}`);
+        carro.abastecer(20);             // 20 é o argumento
+        console.log(`${this.nome} tenta: ${carro.ligar()}`);
+    }
+}
+
+new Motorista("Ana").viajar(new Carro());</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Carro:
+    def __init__(self):
+        self._litros = 0
+
+    def abastecer(self, quantidade):     # quantidade é o parâmetro
+        self._litros += quantidade
+
+    def ligar(self):                     # devolve um texto
+        if self._litros == 0:
+            return "Sem combustível"
+        return f"Ligado com {self._litros} litros"
+
+
+class Motorista:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def viajar(self, carro):
+        print(f"{self.nome} tenta: {carro.ligar()}")
+        carro.abastecer(20)              # 20 é o argumento
+        print(f"{self.nome} tenta: {carro.ligar()}")
+
+
+Motorista("Ana").viajar(Carro())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana tenta: Sem combustível
+Ana tenta: Ligado com 20 litros</pre></details>
+        <h4>Palavras que se confundem</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Termo</th><th>O que é</th><th>No exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Parâmetro</td><td>A variável declarada no método</td><td><code>quantidade</code></td></tr>
+                <tr><td class="res">Argumento</td><td>O valor enviado na chamada</td><td><code>20</code></td></tr>
+                <tr><td class="res">Operação</td><td>O que se pode pedir</td><td>“ligar”</td></tr>
+                <tr><td class="res">Método</td><td>O código que atende ao pedido</td><td>O corpo de <code>ligar()</code></td></tr>
+                <tr><td class="res">Retorno</td><td>A resposta; <code>void</code> em Java e <code>Unit</code> em Kotlin indicam que não há</td><td>O texto devolvido por <code>ligar()</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>Diga, não pergunte</h4>
+        <p>Um bom hábito é <strong>pedir</strong> ao objeto que faça, em vez de tirar os dados dele e decidir por fora.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Evite</th><th>Prefira</th></tr></thead>
+            <tbody>
+                <tr><td>“Qual o seu saldo? É maior que 50? Então anote saldo menos 50.”</td><td class="res">“Saque 50.”</td></tr>
+                <tr><td><code>if (conta.getSaldo() &gt;= 50) conta.setSaldo(conta.getSaldo() - 50);</code></td><td class="res"><code>conta.sacar(50);</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>No primeiro jeito, a regra do saque se espalha pelo programa. No segundo, ela continua dentro da conta.</p>
+    </article>
+
+    <article class="tut" id="oo-construtor">
+        <h3>6. Construtores e membros da classe</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o construtor prepara o objeto na hora em que ele nasce.</p>
+            <p><strong>No dia a dia:</strong> ninguém se matricula sem nome. A ficha de matrícula é o construtor: sem o obrigatório, o aluno nem entra no sistema.</p>
+        </div>
+        <p>Em Java, o construtor tem o nome da classe e não tem tipo de retorno, nem <code>void</code>. Em Kotlin, os parâmetros vêm ao lado do nome da classe, e o bloco <code>init</code> faz as conferências.</p>
+        <p>Alguns membros são da <strong>classe</strong>, e não de cada objeto: o total de alunos é um só. Em Java, são os <code>static</code>; em Kotlin, ficam no <code>companion object</code>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Aluno {
+    private static int total = 0;       // um só para a classe toda
+
+    final String nome;                  // um para cada objeto
+    final String curso;
+    final int matricula;
+
+    Aluno(String nome, String curso) {
+        if (nome.isBlank()) throw new IllegalArgumentException("O nome é obrigatório");
+        this.nome = nome;               // this.nome é o atributo; nome, o parâmetro
+        this.curso = curso;
+        total++;
+        matricula = 1000 + total;
+    }
+
+    Aluno(String nome) {                // outro construtor: usa o curso padrão
+        this(nome, "Computação");
+    }
+
+    static int getTotal() { return total; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Aluno ana = new Aluno("Ana");
+        Aluno bia = new Aluno("Bia", "Matemática");
+        System.out.println(ana.matricula + " " + ana.nome + ", " + ana.curso);
+        System.out.println(bia.matricula + " " + bia.nome + ", " + bia.curso);
+        System.out.println("Total: " + Aluno.getTotal());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Aluno(val nome: String, val curso: String = "Computação") {
+    val matricula: Int
+
+    init {
+        require(nome.isNotBlank()) { "O nome é obrigatório" }
+        total++
+        matricula = 1000 + total
+    }
+
+    companion object {
+        var total = 0
+            private set
+    }
+}
+
+fun main() {
+    val ana = Aluno("Ana")
+    val bia = Aluno("Bia", "Matemática")
+    println("${ana.matricula} ${ana.nome}, ${ana.curso}")
+    println("${bia.matricula} ${bia.nome}, ${bia.curso}")
+    println("Total: ${Aluno.total}")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Aluno {
+    static #total = 0;                   // da classe, não de cada aluno
+    static get total() { return Aluno.#total; }
+
+    constructor(nome, curso = "Computação") {
+        if (!nome.trim()) throw new Error("O nome é obrigatório");
+        this.nome = nome;
+        this.curso = curso;
+        this.matricula = 1000 + ++Aluno.#total;
+    }
+}
+
+const ana = new Aluno("Ana");
+const bia = new Aluno("Bia", "Matemática");
+console.log(`${ana.matricula} ${ana.nome}, ${ana.curso}`);
+console.log(`${bia.matricula} ${bia.nome}, ${bia.curso}`);
+console.log(`Total: ${Aluno.total}`);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Aluno:
+    total = 0                            # da classe, não de cada aluno
+
+    def __init__(self, nome, curso="Computação"):
+        if not nome.strip():
+            raise ValueError("O nome é obrigatório")
+        self.nome = nome
+        self.curso = curso
+        Aluno.total += 1
+        self.matricula = 1000 + Aluno.total
+
+
+ana = Aluno("Ana")
+bia = Aluno("Bia", "Matemática")
+print(f"{ana.matricula} {ana.nome}, {ana.curso}")
+print(f"{bia.matricula} {bia.nome}, {bia.curso}")
+print(f"Total: {Aluno.total}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1001 Ana, Computação
+1002 Bia, Matemática
+Total: 2</pre></details>
+        <h4>O que é o this</h4>
+        <p><code>this</code> quer dizer “<strong>este objeto</strong>”. É indispensável quando o parâmetro tem o mesmo nome do atributo: em <code>this.nome = nome</code>, o da esquerda é o atributo.</p>
+        <h4>Para fixar</h4>
+        <details><summary>O total de alunos deve ser um atributo de cada aluno ou da classe?</summary><p>Da <strong>classe</strong>. Se cada aluno tivesse o seu total, todos precisariam ser atualizados a cada matrícula.</p></details>
+        <h4>O que acontece ao criar um objeto</h4>
+        <ol>
+            <li>A memória é reservada, e os atributos recebem zero, <code>false</code> ou <code>null</code>.</li>
+            <li>Roda o construtor da mãe.</li>
+            <li>Rodam os valores iniciais escritos nos atributos.</li>
+            <li>Roda o resto do construtor da própria classe.</li>
+            <li>A referência é entregue à variável.</li>
+        </ol>
+        <p><strong>Construtor padrão:</strong> se você não escrever nenhum, a linguagem oferece um sem parâmetros. Em Java, ao escrever o primeiro, esse presente some: <code>new Aluno()</code> deixa de compilar.</p>
+    </article>
+
+    <article class="tut" id="oo-encapsulamento">
+        <h3>7. Encapsulamento</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> os dados ficam escondidos, e só se mexe neles pelos métodos.</p>
+            <p><strong>No dia a dia:</strong> no caixa eletrônico você pede o dinheiro. A máquina confere a senha e o saldo; ninguém põe a mão no cofre.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 480 190" style="width:480px" role="img" aria-label="O saldo fica no centro da conta, protegido; de fora, só se chega a ele pelos métodos depositar, sacar e consultar"><rect class="er-ent" x="170" y="10" width="290" height="170" rx="16"/><text x="315" y="32">Conta</text><rect class="er-rel" x="350" y="70" width="95" height="60" rx="6"/><text x="397" y="96">saldo</text><text x="397" y="115" class="er-card">private</text><rect class="er-atr" x="180" y="45" width="120" height="30" rx="6"/><text x="240" y="65">depositar()</text><line x1="300" y1="60" x2="348" y2="100"/><path class="er-linha" d="M344 92 L348 100 L339 98"/><rect class="er-atr" x="180" y="85" width="120" height="30" rx="6"/><text x="240" y="105">sacar()</text><line x1="300" y1="100" x2="348" y2="100"/><path class="er-linha" d="M340 96 L348 100 L340 104"/><rect class="er-atr" x="180" y="125" width="120" height="30" rx="6"/><text x="240" y="145">getSaldo()</text><line x1="300" y1="140" x2="348" y2="100"/><path class="er-linha" d="M339 102 L348 100 L344 108"/><rect class="er-ent" x="10" y="82" width="80" height="36" rx="6"/><text x="50" y="105">quem usa</text><line x1="90" y1="100" x2="178" y2="60"/><path class="er-linha" d="M169 60 L178 60 L172 67"/><line x1="90" y1="100" x2="178" y2="100"/><path class="er-linha" d="M170 96 L178 100 L170 104"/><line x1="90" y1="100" x2="178" y2="140"/><path class="er-linha" d="M172 133 L178 140 L169 140"/></svg></div></figure>
+        <p>São dois ganhos: <strong>proteção</strong>, porque a regra é sempre conferida, e <strong>liberdade para mudar</strong>, porque quem está fora não depende do que está escondido.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Conta {
+    private final String titular;
+    private double saldo = 0.0;          // só a classe altera
+
+    Conta(String titular) {
+        this.titular = titular;
+    }
+
+    String getTitular() { return titular; }
+
+    double getSaldo() { return saldo; }  // todos leem
+
+    void depositar(double valor) {
+        if (valor &lt;= 0) throw new IllegalArgumentException("O valor deve ser positivo");
+        saldo += valor;
+    }
+
+    void sacar(double valor) {
+        if (valor &lt;= 0) throw new IllegalArgumentException("O valor deve ser positivo");
+        if (valor &gt; saldo) throw new IllegalStateException("Saldo insuficiente");
+        saldo -= valor;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Conta conta = new Conta("Ana");
+        conta.depositar(100);
+        conta.sacar(30);
+        System.out.println(conta.getSaldo());
+        // conta.saldo = 1000;   não compila: o atributo é privado
+        try {
+            conta.sacar(500);
+        } catch (IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+        System.out.println(conta.getSaldo());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Conta(val titular: String) {
+    var saldo = 0.0
+        private set      // todos leem, só a classe altera
+
+    fun depositar(valor: Double) {
+        require(valor &gt; 0) { "O valor deve ser positivo" }
+        saldo += valor
+    }
+
+    fun sacar(valor: Double) {
+        require(valor &gt; 0) { "O valor deve ser positivo" }
+        check(valor &lt;= saldo) { "Saldo insuficiente" }
+        saldo -= valor
+    }
+}
+
+fun main() {
+    val conta = Conta("Ana")
+    conta.depositar(100.0)
+    conta.sacar(30.0)
+    println(conta.saldo)
+    // conta.saldo = 1000.0   não compila: a alteração é privada
+    try {
+        conta.sacar(500.0)
+    } catch (e: IllegalStateException) {
+        println("Erro: ${e.message}")
+    }
+    println(conta.saldo)
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Conta {
+    #saldo = 0;                          // privado: só a classe altera
+
+    constructor(titular) { this.titular = titular; }
+
+    get saldo() { return this.#saldo; }  // todos leem
+
+    depositar(valor) {
+        if (valor &lt;= 0) throw new Error("O valor deve ser positivo");
+        this.#saldo += valor;
+    }
+
+    sacar(valor) {
+        if (valor &lt;= 0) throw new Error("O valor deve ser positivo");
+        if (valor &gt; this.#saldo) throw new Error("Saldo insuficiente");
+        this.#saldo -= valor;
+    }
+}
+
+const conta = new Conta("Ana");
+conta.depositar(100);
+conta.sacar(30);
+console.log(conta.saldo);
+// conta.#saldo = 1000;   erro de sintaxe: o campo é privado
+try {
+    conta.sacar(500);
+} catch (e) {
+    console.log(`Erro: ${e.message}`);
+}
+console.log(conta.saldo);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Conta:
+    def __init__(self, titular):
+        self.titular = titular
+        self._saldo = 0.0                # o _ avisa: não mexa por fora
+
+    @property
+    def saldo(self):                     # todos leem
+        return self._saldo
+
+    def depositar(self, valor):
+        if valor &lt;= 0:
+            raise ValueError("O valor deve ser positivo")
+        self._saldo += valor
+
+    def sacar(self, valor):
+        if valor &lt;= 0:
+            raise ValueError("O valor deve ser positivo")
+        if valor &gt; self._saldo:
+            raise RuntimeError("Saldo insuficiente")
+        self._saldo -= valor
+
+
+conta = Conta("Ana")
+conta.depositar(100.0)
+conta.sacar(30.0)
+print(conta.saldo)
+# conta.saldo = 1000   dá AttributeError: a propriedade só permite ler
+try:
+    conta.sacar(500.0)
+except RuntimeError as e:
+    print(f"Erro: {e}")
+print(conta.saldo)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">70.0
+Erro: Saldo insuficiente
+70.0</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">70
+Erro: Saldo insuficiente
+70</pre></details>
+        <p>O <code>double</code> aparece aqui só para simplificar. Em sistemas reais, use <code>BigDecimal</code> para dinheiro, como no <a href="#tutorial-api" data-ir="ap-modelo">Tutorial de API REST</a>.</p>
+        <h4>Métodos get e set</h4>
+        <p>O <strong>get</strong> lê e o <strong>set</strong> altera um atributo privado. O valor do <em>set</em> está em <strong>conferir antes de gravar</strong>. Nem todo atributo precisa dos dois: o saldo tem leitura, mas não tem <em>set</em>, porque só muda por saque ou depósito.</p>
+        <h4>Quem enxerga o quê</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nível</th><th>UML</th><th>Em Java</th><th>Em Kotlin</th></tr></thead>
+            <tbody>
+                <tr><td class="res">private</td><td>−</td><td>Só a própria classe</td><td>Só a própria classe</td></tr>
+                <tr><td class="res">Do pacote</td><td>~</td><td>As classes do mesmo pacote; é o padrão, sem palavra nenhuma</td><td>Não existe; <code>internal</code> vale para o módulo</td></tr>
+                <tr><td class="res">protected</td><td>#</td><td>O mesmo pacote e as filhas</td><td>Só a classe e as filhas</td></tr>
+                <tr><td class="res">public</td><td>+</td><td>Todos</td><td>Todos; é o padrão</td></tr>
+            </tbody>
+        </table></div>
+        <p>Comece por <code>private</code> e abra só o necessário. Os <strong>pacotes</strong> são explicados no <a href="#tutorial-java" data-ir="jv-pacotes">Tutorial de Java</a>.</p>
+        <h4>Para fixar</h4>
+        <details><summary>Uma classe tem todos os atributos privados, mas com set público sem conferência nenhuma. Está encapsulada?</summary><p>Quase nada. Qualquer um continua gravando qualquer valor; só mudou a escrita.</p></details>
+        <h4>Um objeto pede a outro: transferência</h4>
+        <p>Uma transferência é um saque numa conta e um depósito na outra. Como as duas operações já conferem as regras, o método novo só as reaproveita.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Conta {
+    private final String titular;
+    private int saldo;
+
+    Conta(String titular, int saldo) {
+        this.titular = titular;
+        this.saldo = saldo;
+    }
+
+    boolean sacar(int valor) {
+        if (valor &lt;= 0 || valor &gt; saldo) return false;
+        saldo -= valor;
+        return true;
+    }
+
+    void depositar(int valor) {
+        if (valor &gt; 0) saldo += valor;
+    }
+
+    boolean transferir(int valor, Conta destino) {
+        if (!sacar(valor)) return false;     // sem saldo, nada muda
+        destino.depositar(valor);
+        return true;
+    }
+
+    void extrato() { System.out.println(titular + ": " + saldo); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Conta ana = new Conta("Ana", 100);
+        Conta bia = new Conta("Bia", 20);
+        System.out.println(ana.transferir(70, bia));
+        System.out.println(ana.transferir(70, bia));
+        ana.extrato();
+        bia.extrato();
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Conta(val titular: String, private var saldo: Int) {
+    fun sacar(valor: Int): Boolean {
+        if (valor &lt;= 0 || valor &gt; saldo) return false
+        saldo -= valor
+        return true
+    }
+
+    fun depositar(valor: Int) {
+        if (valor &gt; 0) saldo += valor
+    }
+
+    fun transferir(valor: Int, destino: Conta): Boolean {
+        if (!sacar(valor)) return false      // sem saldo, nada muda
+        destino.depositar(valor)
+        return true
+    }
+
+    fun extrato() = println("$titular: $saldo")
+}
+
+fun main() {
+    val ana = Conta("Ana", 100)
+    val bia = Conta("Bia", 20)
+    println(ana.transferir(70, bia))
+    println(ana.transferir(70, bia))
+    ana.extrato()
+    bia.extrato()
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Conta {
+    #saldo;
+
+    constructor(titular, saldo) {
+        this.titular = titular;
+        this.#saldo = saldo;
+    }
+
+    sacar(valor) {
+        if (valor &lt;= 0 || valor &gt; this.#saldo) return false;
+        this.#saldo -= valor;
+        return true;
+    }
+
+    depositar(valor) {
+        if (valor &gt; 0) this.#saldo += valor;
+    }
+
+    transferir(valor, destino) {
+        if (!this.sacar(valor)) return false;    // sem saldo, nada muda
+        destino.depositar(valor);
+        return true;
+    }
+
+    extrato() { console.log(`${this.titular}: ${this.#saldo}`); }
+}
+
+const ana = new Conta("Ana", 100);
+const bia = new Conta("Bia", 20);
+console.log(ana.transferir(70, bia));
+console.log(ana.transferir(70, bia));
+ana.extrato();
+bia.extrato();</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Conta:
+    def __init__(self, titular, saldo):
+        self.titular = titular
+        self._saldo = saldo
+
+    def sacar(self, valor):
+        if valor &lt;= 0 or valor &gt; self._saldo:
+            return False
+        self._saldo -= valor
+        return True
+
+    def depositar(self, valor):
+        if valor &gt; 0:
+            self._saldo += valor
+
+    def transferir(self, valor, destino):
+        if not self.sacar(valor):                # sem saldo, nada muda
+            return False
+        destino.depositar(valor)
+        return True
+
+    def extrato(self):
+        print(f"{self.titular}: {self._saldo}")
+
+
+ana = Conta("Ana", 100)
+bia = Conta("Bia", 20)
+print(ana.transferir(70, bia))
+print(ana.transferir(70, bia))
+ana.extrato()
+bia.extrato()</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false
+Ana: 30
+Bia: 90</pre></details>
+        <details class="cod-caixa" open><summary>Saída em Python</summary><pre class="pgl-tela" data-rotulo="Saída em Python">True
+False
+Ana: 30
+Bia: 90</pre></details>
+        <p>Se amanhã houver tarifa de saque, muda só <code>sacar</code>, e a transferência já acompanha.</p>
+    </article>
+
+    <article class="tut" id="oo-heranca">
+        <h3>8. Herança</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> a classe filha recebe o que a mãe tem e acrescenta o que é só dela.</p>
+            <p><strong>No dia a dia:</strong> todo gerente é um funcionário: tem nome e salário como os outros, e mais o bônus.</p>
+        </div>
+        <p>A classe que cede chama-se <strong>superclasse</strong>, mãe ou base. A que recebe é a <strong>subclasse</strong>, filha ou derivada. De baixo para cima, <strong>generaliza-se</strong>; de cima para baixo, <strong>especializa-se</strong>.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 540 240" style="width:540px" role="img" aria-label="Árvore de herança: Mamífero e Ave herdam de Animal; Cachorro e Gato herdam de Mamífero; Pinguim herda de Ave"><rect class="er-ent" x="215" y="10" width="110" height="34" rx="6"/><text x="270" y="32">Animal</text><path class="er-ent" d="M270 44 L261 59 L279 59 Z"/><line x1="270" y1="59" x2="270" y2="79"/><line x1="150" y1="79" x2="430" y2="79"/><line x1="150" y1="79" x2="150" y2="100"/><line x1="430" y1="79" x2="430" y2="100"/><rect class="er-ent" x="90" y="100" width="120" height="34" rx="6"/><text x="150" y="122">Mamífero</text><rect class="er-ent" x="370" y="100" width="120" height="34" rx="6"/><text x="430" y="122">Ave</text><path class="er-ent" d="M150 134 L141 149 L159 149 Z"/><line x1="150" y1="149" x2="150" y2="169"/><line x1="75" y1="169" x2="225" y2="169"/><line x1="75" y1="169" x2="75" y2="190"/><line x1="225" y1="169" x2="225" y2="190"/><path class="er-ent" d="M430 134 L421 149 L439 149 Z"/><line x1="430" y1="149" x2="430" y2="169"/><line x1="430" y1="169" x2="430" y2="169"/><line x1="430" y1="169" x2="430" y2="190"/><rect class="er-ent" x="20" y="190" width="110" height="34" rx="6"/><text x="75" y="212">Cachorro</text><rect class="er-ent" x="170" y="190" width="110" height="34" rx="6"/><text x="225" y="212">Gato</text><rect class="er-ent" x="375" y="190" width="110" height="34" rx="6"/><text x="430" y="212">Pinguim</text><text x="400" y="32" class="er-card">mais geral</text><text x="325" y="212" class="er-card">mais específico</text></svg></div></figure>
+        <h4>O teste do “é um”</h4>
+        <p>Para saber se cabe herança entre A e B, faça duas perguntas: <strong>todo A é um B? Todo B é um A?</strong></p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Par</th><th>Resposta</th><th>Conclusão</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Funcionário e Pessoa</td><td>Todo funcionário é uma pessoa; nem toda pessoa é funcionário</td><td>Cabe herança: Funcionário é a filha</td></tr>
+                <tr><td class="res">Casa e Tijolo</td><td>Não, nos dois sentidos</td><td>Não cabe; a casa <em>tem</em> tijolos</td></tr>
+                <tr><td class="res">Automóvel e Carro</td><td>Sim, nos dois sentidos</td><td>É a mesma classe com dois nomes</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Funcionario {
+    final String nome;
+    protected final double salario;
+
+    Funcionario(String nome, double salario) {
+        this.nome = nome;
+        this.salario = salario;
+    }
+
+    double pagamento() { return salario; }
+}
+
+class Gerente extends Funcionario {
+    private final double bonus;
+
+    Gerente(String nome, double salario, double bonus) {
+        super(nome, salario);                 // chama o construtor da mãe
+        this.bonus = bonus;
+    }
+
+    @Override
+    double pagamento() { return super.pagamento() + bonus; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Funcionario ana = new Funcionario("Ana", 3000);
+        Gerente bruno = new Gerente("Bruno", 5000, 1500);
+        System.out.println(ana.nome + ": " + ana.pagamento());
+        System.out.println(bruno.nome + ": " + bruno.pagamento());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>open class Funcionario(val nome: String, protected val salario: Double) {
+    open fun pagamento() = salario
+}
+
+class Gerente(nome: String, salario: Double, private val bonus: Double) :
+    Funcionario(nome, salario) {
+    override fun pagamento() = super.pagamento() + bonus
+}
+
+fun main() {
+    val ana = Funcionario("Ana", 3000.0)
+    val bruno = Gerente("Bruno", 5000.0, 1500.0)
+    println("${ana.nome}: ${ana.pagamento()}")
+    println("${bruno.nome}: ${bruno.pagamento()}")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Funcionario {
+    constructor(nome, salario) {
+        this.nome = nome;
+        this._salario = salario;         // o _ avisa: uso interno
+    }
+    pagamento() { return this._salario; }
+}
+
+class Gerente extends Funcionario {
+    #bonus;
+    constructor(nome, salario, bonus) {
+        super(nome, salario);            // primeiro, a parte da mãe
+        this.#bonus = bonus;
+    }
+    pagamento() { return super.pagamento() + this.#bonus; }
+}
+
+const ana = new Funcionario("Ana", 3000);
+const bruno = new Gerente("Bruno", 5000, 1500);
+console.log(`${ana.nome}: ${ana.pagamento()}`);
+console.log(`${bruno.nome}: ${bruno.pagamento()}`);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Funcionario:
+    def __init__(self, nome, salario):
+        self.nome = nome
+        self._salario = salario
+
+    def pagamento(self):
+        return self._salario
+
+
+class Gerente(Funcionario):              # a mãe vai entre parênteses
+    def __init__(self, nome, salario, bonus):
+        super().__init__(nome, salario)  # primeiro, a parte da mãe
+        self._bonus = bonus
+
+    def pagamento(self):
+        return super().pagamento() + self._bonus
+
+
+ana = Funcionario("Ana", 3000.0)
+bruno = Gerente("Bruno", 5000.0, 1500.0)
+print(f"{ana.nome}: {ana.pagamento()}")
+print(f"{bruno.nome}: {bruno.pagamento()}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana: 3000.0
+Bruno: 6500.0</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">Ana: 3000
+Bruno: 6500</pre></details>
+        <p>Bruno tem <code>nome</code> sem que <code>Gerente</code> o declare: veio da mãe.</p>
+        <ul>
+            <li><strong>super</strong> é a mãe: <code>super(...)</code> chama o construtor dela, e <code>super.pagamento()</code>, o método.</li>
+            <li>Em Kotlin, a classe só aceita filhas se for <code>open</code>. Em Java é o contrário: aceita, a não ser que seja <code>final</code>.</li>
+            <li>Toda classe tem uma raiz: <code>Object</code> em Java e <code>Any</code> em Kotlin. É dela que vêm <code>equals</code> e <code>toString</code>.</li>
+            <li><strong>Herança múltipla</strong> é ter duas classes mães. Python e C++ aceitam; Java e Kotlin, não, mas permitem várias interfaces.</li>
+        </ul>
+        <h4>Classificar antes de programar</h4>
+        <p>A Biologia faz isso há séculos. Quanto mais alto, mais <strong>geral</strong>; quanto mais baixo, mais <strong>específico</strong>. O poodle é um cachorro, que é um mamífero, que é um animal, e tem tudo o que os de cima têm.</p>
+        <p>Cuidado com a classificação que mente: se <code>Ave</code> tem <code>voar()</code>, o pinguim não cabe ali. A saída é tirar <code>voar()</code> de <code>Ave</code> e criar a interface <code>Voador</code>, só para quem voa.</p>
+    </article>
+
+    <article class="tut" id="oo-sobreposicao">
+        <h3>9. Sobreposição e sobrecarga</h3>
+        <div class="tut-nota">
+            <p><strong>Sobreposição</strong> (<em>override</em>, ou sobrescrita): a filha <strong>refaz</strong> um método que herdou. Mesmo nome e mesmos parâmetros.</p>
+            <p><strong>Sobrecarga</strong> (<em>overload</em>): métodos com o <strong>mesmo nome e parâmetros diferentes</strong>.</p>
+            <p><strong>No dia a dia:</strong> a filha que faz o bolo da mãe do seu jeito está <em>sobrepondo</em>. “Abrir a porta” e “abrir uma conta” têm o mesmo verbo: <em>sobrecarga</em>.</p>
+        </div>
+        <h4>Sobreposição: a conta especial</h4>
+        <p>A conta comum recusa saque acima do saldo. A especial aceita até o limite. O pedido é o mesmo, <code>sacar</code>; muda a regra.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Conta {
+    protected int saldo;
+
+    Conta(int saldo) {
+        this.saldo = saldo;
+    }
+
+    void sacar(int valor) {
+        if (valor &gt; saldo) {
+            System.out.println("Saldo insuficiente");
+            return;
+        }
+        saldo -= valor;
+        System.out.println("Saque de " + valor + ", saldo " + saldo);
+    }
+}
+
+class ContaEspecial extends Conta {
+    private final int limite;
+
+    ContaEspecial(int saldo, int limite) {
+        super(saldo);
+        this.limite = limite;
+    }
+
+    @Override
+    void sacar(int valor) {
+        if (valor &gt; saldo + limite) {
+            System.out.println("Acima do limite");
+            return;
+        }
+        saldo -= valor;
+        System.out.println("Saque de " + valor + ", saldo " + saldo);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Conta(100).sacar(150);
+        new ContaEspecial(100, 200).sacar(150);
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>open class Conta(protected var saldo: Int) {
+    open fun sacar(valor: Int) {
+        if (valor &gt; saldo) {
+            println("Saldo insuficiente")
+            return
+        }
+        saldo -= valor
+        println("Saque de $valor, saldo $saldo")
+    }
+}
+
+class ContaEspecial(saldo: Int, private val limite: Int) : Conta(saldo) {
+    override fun sacar(valor: Int) {
+        if (valor &gt; saldo + limite) {
+            println("Acima do limite")
+            return
+        }
+        saldo -= valor
+        println("Saque de $valor, saldo $saldo")
+    }
+}
+
+fun main() {
+    Conta(100).sacar(150)
+    ContaEspecial(100, 200).sacar(150)
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Conta {
+    constructor(saldo) { this._saldo = saldo; }
+
+    sacar(valor) {
+        if (valor &gt; this._saldo) {
+            console.log("Saldo insuficiente");
+            return;
+        }
+        this._saldo -= valor;
+        console.log(`Saque de ${valor}, saldo ${this._saldo}`);
+    }
+}
+
+class ContaEspecial extends Conta {
+    #limite;
+    constructor(saldo, limite) {
+        super(saldo);
+        this.#limite = limite;
+    }
+
+    sacar(valor) {                       // mesmo nome: substitui o da mãe
+        if (valor &gt; this._saldo + this.#limite) {
+            console.log("Acima do limite");
+            return;
+        }
+        this._saldo -= valor;
+        console.log(`Saque de ${valor}, saldo ${this._saldo}`);
+    }
+}
+
+new Conta(100).sacar(150);
+new ContaEspecial(100, 200).sacar(150);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Conta:
+    def __init__(self, saldo):
+        self._saldo = saldo
+
+    def sacar(self, valor):
+        if valor &gt; self._saldo:
+            print("Saldo insuficiente")
+            return
+        self._saldo -= valor
+        print(f"Saque de {valor}, saldo {self._saldo}")
+
+
+class ContaEspecial(Conta):
+    def __init__(self, saldo, limite):
+        super().__init__(saldo)
+        self._limite = limite
+
+    def sacar(self, valor):              # mesmo nome: substitui o da mãe
+        if valor &gt; self._saldo + self._limite:
+            print("Acima do limite")
+            return
+        self._saldo -= valor
+        print(f"Saque de {valor}, saldo {self._saldo}")
+
+
+Conta(100).sacar(150)
+ContaEspecial(100, 200).sacar(150)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Saldo insuficiente
+Saque de 150, saldo -50</pre></details>
+        <p>Escreva sempre <code>@Override</code> em Java. É opcional, mas com ele o compilador avisa se você errou o nome ou os parâmetros. Em Kotlin, <code>override</code> é obrigatório.</p>
+        <h4>Sobrecarga: comprar com ou sem desconto</h4>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Produto {
+    private final int preco;
+    private int estoque;
+
+    Produto(int preco, int estoque) {
+        this.preco = preco;
+        this.estoque = estoque;
+    }
+
+    void comprar() {
+        estoque--;
+        System.out.println("Pagou " + preco + ", restam " + estoque);
+    }
+
+    void comprar(int desconto) {         // mesmo nome, outro parâmetro
+        estoque--;
+        System.out.println("Pagou " + (preco - desconto) + ", restam " + estoque);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Produto livro = new Produto(50, 10);
+        livro.comprar();
+        livro.comprar(5);
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Produto(private val preco: Int, private var estoque: Int) {
+    fun comprar() {
+        estoque--
+        println("Pagou $preco, restam $estoque")
+    }
+
+    fun comprar(desconto: Int) {         // mesmo nome, outro parâmetro
+        estoque--
+        println("Pagou ${preco - desconto}, restam $estoque")
+    }
+}
+
+fun main() {
+    val livro = Produto(50, 10)
+    livro.comprar()
+    livro.comprar(5)
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Produto {
+    #preco;
+    #estoque;
+    constructor(preco, estoque) {
+        this.#preco = preco;
+        this.#estoque = estoque;
+    }
+
+    // Não há sobrecarga: um método só, com valor padrão
+    comprar(desconto = 0) {
+        this.#estoque--;
+        console.log(`Pagou ${this.#preco - desconto}, restam ${this.#estoque}`);
+    }
+}
+
+const livro = new Produto(50, 10);
+livro.comprar();
+livro.comprar(5);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Produto:
+    def __init__(self, preco, estoque):
+        self._preco = preco
+        self._estoque = estoque
+
+    # Não há sobrecarga: um método só, com valor padrão
+    def comprar(self, desconto=0):
+        self._estoque -= 1
+        print(f"Pagou {self._preco - desconto}, restam {self._estoque}")
+
+
+livro = Produto(50, 10)
+livro.comprar()
+livro.comprar(5)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Pagou 50, restam 9
+Pagou 45, restam 8</pre></details>
+        <h4>Lado a lado</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Sobreposição (<em>override</em>)</th><th>Sobrecarga (<em>overload</em>)</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Nome do método</td><td>Igual</td><td>Igual</td></tr>
+                <tr><td class="res">Parâmetros</td><td>Iguais</td><td>Diferentes, na quantidade ou no tipo</td></tr>
+                <tr><td class="res">Precisa de herança?</td><td>Sim, ou de uma interface</td><td>Não</td></tr>
+                <tr><td class="res">Quem escolhe a versão</td><td>O objeto, durante a execução</td><td>O compilador, pelos argumentos</td></tr>
+                <tr><td class="res">Para lembrar</td><td>Põe uma versão <strong>por cima</strong> da outra</td><td><strong>Carrega</strong> o mesmo nome com mais versões</td></tr>
+            </tbody>
+        </table></div>
+        <p>Mudar só o tipo de retorno não é sobrecarga: o compilador recusa.</p>
+    </article>
+
+    <article class="tut" id="oo-polimorfismo">
+        <h3>10. Polimorfismo</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> a mesma mensagem, enviada a objetos diferentes, tem respostas diferentes.</p>
+            <p><strong>No dia a dia:</strong> diga “trabalhe” a um jogador, a um advogado e a um médico. A ordem é a mesma; cada um faz o seu ofício.</p>
+        </div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 500 190" style="width:500px" role="img" aria-label="A mesma mensagem, som(), chega ao cachorro, ao gato e à vaca; cada um responde do seu jeito"><rect class="er-ent" x="10" y="75" width="120" height="40" rx="6"/><text x="70" y="100">animal.som()</text><line x1="130" y1="95" x2="248" y2="35"/><path class="er-linha" d="M239 35 L248 35 L243 42"/><rect class="er-atr" x="250" y="15" width="100" height="40" rx="16"/><text x="300" y="40">Cachorro</text><line x1="350" y1="35" x2="398" y2="35"/><path class="er-linha" d="M390 31 L398 35 L390 39"/><text x="445" y="40">“Au au”</text><line x1="130" y1="95" x2="248" y2="95"/><path class="er-linha" d="M240 91 L248 95 L240 99"/><rect class="er-atr" x="250" y="75" width="100" height="40" rx="16"/><text x="300" y="100">Gato</text><line x1="350" y1="95" x2="398" y2="95"/><path class="er-linha" d="M390 91 L398 95 L390 99"/><text x="445" y="100">“Miau”</text><line x1="130" y1="95" x2="248" y2="155"/><path class="er-linha" d="M243 148 L248 155 L239 155"/><rect class="er-atr" x="250" y="135" width="100" height="40" rx="16"/><text x="300" y="160">Vaca</text><line x1="350" y1="155" x2="398" y2="155"/><path class="er-linha" d="M390 151 L398 155 L390 159"/><text x="445" y="160">“Muu”</text></svg></div></figure>
+        <p>Quem decide o método é o <strong>objeto</strong>, e não o tipo da variável. A escolha acontece durante a execução e tem nome: <strong>ligação tardia</strong>, ou <em>late binding</em>.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
+
+class Animal {
+    final String nome;
+
+    Animal(String nome) {
+        this.nome = nome;
+    }
+
+    String som() { return "..."; }
+}
+
+class Cachorro extends Animal {
+    Cachorro(String nome) { super(nome); }
+
+    @Override
+    String som() { return "Au au"; }
+}
+
+class Gato extends Animal {
+    Gato(String nome) { super(nome); }
+
+    @Override
+    String som() { return "Miau"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Animal&gt; animais = List.of(new Cachorro("Rex"), new Gato("Mimi"));
+        for (Animal animal : animais) {
+            System.out.println(animal.nome + ": " + animal.som());
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>open class Animal(val nome: String) {
+    open fun som() = "..."
+}
+
+class Cachorro(nome: String) : Animal(nome) {
+    override fun som() = "Au au"
+}
+
+class Gato(nome: String) : Animal(nome) {
+    override fun som() = "Miau"
+}
+
+fun main() {
+    val animais: List&lt;Animal&gt; = listOf(Cachorro("Rex"), Gato("Mimi"))
+    for (animal in animais) {
+        println("${animal.nome}: ${animal.som()}")
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Animal {
+    constructor(nome) { this.nome = nome; }
+    som() { return "..."; }
+}
+
+class Cachorro extends Animal {
+    som() { return "Au au"; }
+}
+
+class Gato extends Animal {
+    som() { return "Miau"; }
+}
+
+const animais = [new Cachorro("Rex"), new Gato("Mimi")];
+for (const animal of animais) {
+    console.log(`${animal.nome}: ${animal.som()}`);
+}</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Animal:
+    def __init__(self, nome):
+        self.nome = nome
+
+    def som(self):
+        return "..."
+
+
+class Cachorro(Animal):
+    def som(self):
+        return "Au au"
+
+
+class Gato(Animal):
+    def som(self):
+        return "Miau"
+
+
+animais = [Cachorro("Rex"), Gato("Mimi")]
+for animal in animais:
+    print(f"{animal.nome}: {animal.som()}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Rex: Au au
+Mimi: Miau</pre></details>
+        <h4>O que se ganha</h4>
+        <p>Para incluir uma vaca, cria-se a classe <code>Vaca</code>, e o laço continua igual. Sem polimorfismo, haveria um <code>if</code> perguntando o tipo do animal, e seria preciso mexer nele a cada bicho novo.</p>
+        <h4>Herança, sobreposição e polimorfismo juntos</h4>
+        <ol>
+            <li>A <strong>herança</strong> (ou uma interface) dá um tipo em comum: todos são <code>Animal</code>.</li>
+            <li>A <strong>sobreposição</strong> dá a cada classe a sua versão de <code>som()</code>.</li>
+            <li>O <strong>polimorfismo</strong> é o resultado: uma só chamada, <code>animal.som()</code>, e a versão certa roda.</li>
+        </ol>
+        <h4>Para fixar</h4>
+        <details><summary>Em Java, com Animal a = new Gato("Mimi"), o que imprime a.som()?</summary><p><strong>Miau.</strong> A variável é do tipo <code>Animal</code>, mas o objeto é um <code>Gato</code>.</p></details>
+        <h4>De volta ao teatro</h4>
+        <p>Acabou a disputa de pênaltis. O juiz anuncia o vencedor <strong>uma vez</strong>, e cada participante reage do seu jeito.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
+
+class Participante {
+    protected final String time;
+
+    Participante(String time) {
+        this.time = time;
+    }
+
+    String fimDeJogo(String vencedor) {
+        return vencedor.equals(time) ? "comemora" : "lamenta";
+    }
+}
+
+class Batedor extends Participante {                             // usa a reação da mãe
+    Batedor(String time) { super(time); }
+}
+
+class TorcedorEducado extends Participante {
+    TorcedorEducado(String time) { super(time); }
+
+    @Override
+    String fimDeJogo(String vencedor) {
+        return vencedor.equals(time) ? "aplaude o seu time" : "elogia o adversário";
+    }
+}
+
+class Juiz extends Participante {
+    Juiz() { super("nenhum"); }
+
+    @Override
+    String fimDeJogo(String vencedor) { return "guarda o apito"; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Participante&gt; elenco = List.of(
+            new Batedor("azul"), new Batedor("verde"), new TorcedorEducado("verde"), new Juiz());
+        for (Participante p : elenco) System.out.println(p.fimDeJogo("azul"));
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>open class Participante(protected val time: String) {
+    open fun fimDeJogo(vencedor: String): String =
+        if (vencedor == time) "comemora" else "lamenta"
+}
+
+class Batedor(time: String) : Participante(time)                 // usa a reação da mãe
+
+class TorcedorEducado(time: String) : Participante(time) {
+    override fun fimDeJogo(vencedor: String) =
+        if (vencedor == time) "aplaude o seu time" else "elogia o adversário"
+}
+
+class Juiz : Participante("nenhum") {
+    override fun fimDeJogo(vencedor: String) = "guarda o apito"
+}
+
+fun main() {
+    val elenco = listOf(Batedor("azul"), Batedor("verde"), TorcedorEducado("verde"), Juiz())
+    for (p in elenco) println(p.fimDeJogo("azul"))
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Participante {
+    constructor(time) { this.time = time; }
+    fimDeJogo(vencedor) {
+        return vencedor === this.time ? "comemora" : "lamenta";
+    }
+}
+
+class Batedor extends Participante {}            // usa a reação da mãe
+
+class TorcedorEducado extends Participante {
+    fimDeJogo(vencedor) {
+        return vencedor === this.time ? "aplaude o seu time" : "elogia o adversário";
+    }
+}
+
+class Juiz extends Participante {
+    constructor() { super("nenhum"); }
+    fimDeJogo() { return "guarda o apito"; }
+}
+
+const elenco = [new Batedor("azul"), new Batedor("verde"), new TorcedorEducado("verde"), new Juiz()];
+for (const p of elenco) console.log(p.fimDeJogo("azul"));</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Participante:
+    def __init__(self, time):
+        self._time = time
+
+    def fim_de_jogo(self, vencedor):
+        return "comemora" if vencedor == self._time else "lamenta"
+
+
+class Batedor(Participante):
+    pass                                         # usa a reação da mãe
+
+
+class TorcedorEducado(Participante):
+    def fim_de_jogo(self, vencedor):
+        return "aplaude o seu time" if vencedor == self._time else "elogia o adversário"
+
+
+class Juiz(Participante):
+    def __init__(self):
+        super().__init__("nenhum")
+
+    def fim_de_jogo(self, vencedor):
+        return "guarda o apito"
+
+
+elenco = [Batedor("azul"), Batedor("verde"), TorcedorEducado("verde"), Juiz()]
+for p in elenco:
+    print(p.fim_de_jogo("azul"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">comemora
+lamenta
+elogia o adversário
+guarda o apito</pre></details>
+        <p>Dois batedores da <strong>mesma classe</strong> deram respostas diferentes porque têm <strong>estados</strong> diferentes. O torcedor e o juiz diferem porque têm <strong>métodos</strong> diferentes. Só o segundo caso é polimorfismo.</p>
+    </article>
+
+    <article class="tut" id="oo-abstracao">
+        <h3>11. Abstração: classes abstratas e interfaces</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o contrato diz <em>o que</em> fazer; cada classe decide <em>como</em>.</p>
+            <p><strong>No dia a dia:</strong> a tomada é uma interface. Serve para a geladeira e para o abajur, e não quer saber o que cada um faz com a energia.</p>
+        </div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Dá para criar objeto?</th><th>Para que serve</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Classe concreta</td><td>Sim</td><td>Está completa: <code>Retangulo</code></td></tr>
+                <tr><td class="res">Classe abstrata</td><td>Não</td><td>Base incompleta para as filhas: <code>Forma</code></td></tr>
+                <tr><td class="res">Interface</td><td>Não</td><td>Lista do que a classe se compromete a fazer: <code>Desenhavel</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>Não existe “uma forma” qualquer desenhada no papel: existe um retângulo, um triângulo. Por isso <code>Forma</code> é abstrata. O <strong>método abstrato</strong> não tem corpo, e a filha concreta é obrigada a escrevê-lo.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
+
+interface Desenhavel {
+    String desenhar();
+}
+
+abstract class Forma {
+    private final String nome;
+
+    Forma(String nome) {
+        this.nome = nome;
+    }
+
+    abstract double area();                          // cada filha calcula a sua
+
+    String descricao() {                             // comum a todas
+        return nome + " com área " + area();
+    }
+}
+
+class Retangulo extends Forma implements Desenhavel {
+    private final double base, altura;
+
+    Retangulo(double base, double altura) {
+        super("Retângulo");
+        this.base = base;
+        this.altura = altura;
+    }
+
+    @Override
+    double area() { return base * altura; }
+
+    @Override
+    public String desenhar() { return "[]"; }
+}
+
+class Triangulo extends Forma {
+    private final double base, altura;
+
+    Triangulo(double base, double altura) {
+        super("Triângulo");
+        this.base = base;
+        this.altura = altura;
+    }
+
+    @Override
+    double area() { return base * altura / 2; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Forma&gt; formas = List.of(new Retangulo(4, 3), new Triangulo(4, 3));
+        for (Forma forma : formas) {
+            System.out.println(forma.descricao());
+            if (forma instanceof Desenhavel d) System.out.println(d.desenhar());
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>interface Desenhavel {
+    fun desenhar(): String
+}
+
+abstract class Forma(val nome: String) {
+    abstract fun area(): Double                    // cada filha calcula a sua
+    fun descricao() = "$nome com área ${area()}"   // comum a todas
+}
+
+class Retangulo(private val base: Double, private val altura: Double) :
+    Forma("Retângulo"), Desenhavel {
+    override fun area() = base * altura
+    override fun desenhar() = "[]"
+}
+
+class Triangulo(private val base: Double, private val altura: Double) : Forma("Triângulo") {
+    override fun area() = base * altura / 2
+}
+
+fun main() {
+    val formas = listOf(Retangulo(4.0, 3.0), Triangulo(4.0, 3.0))
+    for (forma in formas) {
+        println(forma.descricao())
+        if (forma is Desenhavel) println(forma.desenhar())
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Forma {                                    // faz papel de abstrata
+    constructor(nome) {
+        if (new.target === Forma) throw new TypeError("Forma é abstrata");
+        this.nome = nome;
+    }
+    area() { throw new Error("cada filha calcula a sua"); }
+    descricao() { return `${this.nome} com área ${this.area()}`; }
+}
+
+class Retangulo extends Forma {
+    constructor(base, altura) { super("Retângulo"); Object.assign(this, { base, altura }); }
+    area() { return this.base * this.altura; }
+    desenhar() { return "[]"; }
+}
+
+class Triangulo extends Forma {
+    constructor(base, altura) { super("Triângulo"); Object.assign(this, { base, altura }); }
+    area() { return (this.base * this.altura) / 2; }
+}
+
+for (const forma of [new Retangulo(4, 3), new Triangulo(4, 3)]) {
+    console.log(forma.descricao());
+    // Não há interface: pergunta-se se o objeto tem o método
+    if (typeof forma.desenhar === "function") console.log(forma.desenhar());
+}</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from abc import ABC, abstractmethod
+
+
+class Desenhavel(ABC):                           # faz papel de interface
+    @abstractmethod
+    def desenhar(self): ...
+
+
+class Forma(ABC):
+    def __init__(self, nome):
+        self.nome = nome
+
+    @abstractmethod
+    def area(self): ...                          # cada filha calcula a sua
+
+    def descricao(self):                         # comum a todas
+        return f"{self.nome} com área {self.area()}"
+
+
+class Retangulo(Forma, Desenhavel):
+    def __init__(self, base, altura):
+        super().__init__("Retângulo")
+        self._base, self._altura = base, altura
+
+    def area(self):
+        return self._base * self._altura
+
+    def desenhar(self):
+        return "[]"
+
+
+class Triangulo(Forma):
+    def __init__(self, base, altura):
+        super().__init__("Triângulo")
+        self._base, self._altura = base, altura
+
+    def area(self):
+        return self._base * self._altura / 2
+
+
+for forma in [Retangulo(4.0, 3.0), Triangulo(4.0, 3.0)]:
+    print(forma.descricao())
+    if isinstance(forma, Desenhavel):
+        print(forma.desenhar())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Retângulo com área 12.0
+[]
+Triângulo com área 6.0</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">Retângulo com área 12
+[]
+Triângulo com área 6</pre></details>
+        <h4>Qual das duas usar</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Classe abstrata</th><th>Interface</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Diz que a classe…</td><td>É um tipo de…</td><td>É capaz de…</td></tr>
+                <tr><td class="res">Guarda estado</td><td>Sim</td><td>Não; em Java, só constantes</td></tr>
+                <tr><td class="res">Tem construtor</td><td>Sim</td><td>Não</td></tr>
+                <tr><td class="res">Métodos prontos</td><td>Sim</td><td>Sim: em Kotlin e, em Java, com <code>default</code></td></tr>
+                <tr><td class="res">Quantas por classe</td><td>Uma</td><td>Várias</td></tr>
+            </tbody>
+        </table></div>
+        <p>Na dúvida, comece pela interface. Use a classe abstrata quando as filhas tiverem dados e código em comum.</p>
+    </article>
+
+    <article class="tut" id="oo-object">
+        <h3>12. O que todo objeto já sabe fazer</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> toda classe herda da raiz (<code>Object</code> em Java, <code>Any</code> em Kotlin) alguns métodos prontos, que você pode sobrepor.</p>
+        </div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Método</th><th>Responde</th><th>Se você não sobrepuser</th></tr></thead>
+            <tbody>
+                <tr><td class="res">toString()</td><td>Como o objeto vira texto?</td><td>Sai o nome da classe e um código, como <code>Livro@1b6d3586</code></td></tr>
+                <tr><td class="res">equals()</td><td>Este objeto equivale a outro?</td><td>Só se for o mesmo objeto</td></tr>
+                <tr><td class="res">hashCode()</td><td>Em qual “gaveta” procurar o objeto?</td><td>Um número próprio de cada objeto</td></tr>
+            </tbody>
+        </table></div>
+        <p>Dois livros com o mesmo ISBN são o mesmo livro para a biblioteca. É a <strong>classe</strong> que precisa dizer isso.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.HashSet;
+import java.util.Set;
+
+class Livro {
+    private final String isbn, titulo;
+
+    Livro(String isbn, String titulo) {
+        this.isbn = isbn;
+        this.titulo = titulo;
+    }
+
+    @Override
+    public String toString() { return titulo + " (" + isbn + ")"; }
+
+    @Override
+    public boolean equals(Object outro) {
+        return outro instanceof Livro livro &amp;&amp; livro.isbn.equals(isbn);
+    }
+
+    @Override
+    public int hashCode() { return isbn.hashCode(); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Livro a = new Livro("111", "Dom Casmurro");
+        Livro b = new Livro("111", "Dom Casmurro, 2ª impressão");
+        System.out.println(a);
+        System.out.println(a.equals(b));
+        Set&lt;Livro&gt; livros = new HashSet&lt;&gt;();
+        livros.add(a);
+        livros.add(b);
+        System.out.println(livros.size());       // o conjunto não repete iguais
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Livro(val isbn: String, val titulo: String) {
+    override fun toString() = "$titulo ($isbn)"
+    override fun equals(other: Any?) = other is Livro &amp;&amp; other.isbn == isbn
+    override fun hashCode() = isbn.hashCode()
+}
+
+fun main() {
+    val a = Livro("111", "Dom Casmurro")
+    val b = Livro("111", "Dom Casmurro, 2ª impressão")
+    println(a)
+    println(a == b)
+    println(setOf(a, b).size)       // o conjunto não repete iguais
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Livro {
+    constructor(isbn, titulo) {
+        this.isbn = isbn;
+        this.titulo = titulo;
+    }
+    toString() { return `${this.titulo} (${this.isbn})`; }
+    igual(outro) { return outro instanceof Livro &amp;&amp; outro.isbn === this.isbn; }
+}
+
+const a = new Livro("111", "Dom Casmurro");
+const b = new Livro("111", "Dom Casmurro, 2ª impressão");
+console.log(String(a));
+console.log(a.igual(b));                         // o === não pode ser mudado
+console.log(new Map([a, b].map((l) =&gt; [l.isbn, l])).size);   // um por ISBN</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Livro:
+    def __init__(self, isbn, titulo):
+        self.isbn = isbn
+        self.titulo = titulo
+
+    def __str__(self):
+        return f"{self.titulo} ({self.isbn})"
+
+    def __eq__(self, outro):
+        return isinstance(outro, Livro) and outro.isbn == self.isbn
+
+    def __hash__(self):
+        return hash(self.isbn)
+
+
+a = Livro("111", "Dom Casmurro")
+b = Livro("111", "Dom Casmurro, 2ª impressão")
+print(a)
+print(a == b)
+print(len({a, b}))                               # o conjunto não repete iguais</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Dom Casmurro (111)
+true
+1</pre></details>
+        <details class="cod-caixa" open><summary>Saída em Python</summary><pre class="pgl-tela" data-rotulo="Saída em Python">Dom Casmurro (111)
+True
+1</pre></details>
+        <p><strong>Regra:</strong> quem sobrepõe <code>equals</code> sobrepõe também <code>hashCode</code>, usando os mesmos atributos. Sem isso, conjuntos e mapas deixam de achar o objeto. A <code>data class</code> e o <code>record</code> fazem os três métodos por você.</p>
+    </article>
+
+    <article class="tut" id="oo-relacoes">
+        <h3>13. Relações entre classes</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> herança é “<strong>é um</strong>”; composição é “<strong>tem um</strong>”.</p>
+            <p><strong>No dia a dia:</strong> um carro não <em>é um</em> motor. Ele <em>tem um</em> motor, e a oficina pode trocá-lo.</p>
+        </div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Relação</th><th>Significa</th><th>Exemplo</th><th>Em UML</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Dependência</td><td>Usa por um momento</td><td>Relatório usa Impressora</td><td>Seta tracejada</td></tr>
+                <tr><td class="res">Associação</td><td>Conhece o outro</td><td>Médico atende Paciente</td><td>Linha simples</td></tr>
+                <tr><td class="res">Agregação</td><td>Tem, mas a parte vive sem o todo</td><td>Time tem Jogadores</td><td>Losango vazio no todo</td></tr>
+                <tr><td class="res">Composição</td><td>Tem, e a parte só existe com o todo</td><td>Pedido tem Itens</td><td>Losango cheio no todo</td></tr>
+                <tr><td class="res">Herança</td><td>É um</td><td>Gerente é Funcionário</td><td>Triângulo vazio na mãe</td></tr>
+                <tr><td class="res">Realização</td><td>Cumpre o contrato</td><td>Pix realiza Pagamento</td><td>Tracejada, com triângulo vazio</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Prefira “tem um” a “é um”</h4>
+        <p>A herança prende a filha aos detalhes da mãe. Quando a intenção é só reaproveitar código, guarde um objeto dentro do outro.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>interface Motor {
+    String ligar();
+}
+
+class MotorFlex implements Motor {
+    @Override
+    public String ligar() { return "Vrum"; }
+}
+
+class MotorEletrico implements Motor {
+    @Override
+    public String ligar() { return "Zzz"; }
+}
+
+class Veiculo {
+    private Motor motor;
+
+    Veiculo(Motor motor) {
+        this.motor = motor;
+    }
+
+    String partir() { return motor.ligar(); }
+
+    void trocarMotor(Motor novo) {
+        motor = novo;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Veiculo veiculo = new Veiculo(new MotorFlex());
+        System.out.println(veiculo.partir());
+        veiculo.trocarMotor(new MotorEletrico());
+        System.out.println(veiculo.partir());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>interface Motor {
+    fun ligar(): String
+}
+
+class MotorFlex : Motor {
+    override fun ligar() = "Vrum"
+}
+
+class MotorEletrico : Motor {
+    override fun ligar() = "Zzz"
+}
+
+class Veiculo(private var motor: Motor) {
+    fun partir() = motor.ligar()
+    fun trocarMotor(novo: Motor) {
+        motor = novo
+    }
+}
+
+fun main() {
+    val veiculo = Veiculo(MotorFlex())
+    println(veiculo.partir())
+    veiculo.trocarMotor(MotorEletrico())
+    println(veiculo.partir())
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class MotorFlex {
+    ligar() { return "Vrum"; }
+}
+
+class MotorEletrico {
+    ligar() { return "Zzz"; }
+}
+
+class Veiculo {
+    #motor;                              // serve qualquer objeto com ligar()
+    constructor(motor) { this.#motor = motor; }
+    partir() { return this.#motor.ligar(); }
+    trocarMotor(novo) { this.#motor = novo; }
+}
+
+const veiculo = new Veiculo(new MotorFlex());
+console.log(veiculo.partir());
+veiculo.trocarMotor(new MotorEletrico());
+console.log(veiculo.partir());</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class MotorFlex:
+    def ligar(self):
+        return "Vrum"
+
+
+class MotorEletrico:
+    def ligar(self):
+        return "Zzz"
+
+
+class Veiculo:
+    def __init__(self, motor):           # serve qualquer objeto com ligar()
+        self._motor = motor
+
+    def partir(self):
+        return self._motor.ligar()
+
+    def trocar_motor(self, novo):
+        self._motor = novo
+
+
+veiculo = Veiculo(MotorFlex())
+print(veiculo.partir())
+veiculo.trocar_motor(MotorEletrico())
+print(veiculo.partir())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Vrum
+Zzz</pre></details>
+        <p>Um bom projeto tem <strong>alta coesão</strong> (cada classe cuida de um assunto) e <strong>baixo acoplamento</strong> (uma classe sabe pouco dos detalhes das outras).</p>
+    </article>
+
+    <article class="tut" id="oo-solid">
+        <h3>14. SOLID: cinco princípios de projeto</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Letra</th><th>Princípio</th><th>Na prática</th></tr></thead>
+            <tbody>
+                <tr><td class="res">S</td><td>Responsabilidade única</td><td>A classe tem um só motivo para mudar: quem calcula o pedido não envia e-mail</td></tr>
+                <tr><td class="res">O</td><td>Aberto e fechado</td><td>Um tipo novo entra como classe nova, sem alterar o que já funciona</td></tr>
+                <tr><td class="res">L</td><td>Substituição de Liskov</td><td>A filha serve em qualquer lugar em que a mãe serve, sem surpresas</td></tr>
+                <tr><td class="res">I</td><td>Segregação de interfaces</td><td>Interfaces pequenas: ninguém implementa método que não usa</td></tr>
+                <tr><td class="res">D</td><td>Inversão de dependência</td><td>Depender do contrato, e não da implementação</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Inversão de dependência no código</h4>
+        <p>O cadastro recebe pronto o avisador de que precisa. Isso se chama <strong>injeção de dependência</strong>, e é o que o Spring faz sozinho. Nos testes, basta entregar um avisador falso.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.ArrayList;
+import java.util.List;
+
+interface Avisador {
+    void avisar(String texto);
+}
+
+class AvisadorNaTela implements Avisador {
+    @Override
+    public void avisar(String texto) { System.out.println("AVISO: " + texto); }
+}
+
+class AvisadorFalso implements Avisador {
+    final List&lt;String&gt; recebidos = new ArrayList&lt;&gt;();
+
+    @Override
+    public void avisar(String texto) { recebidos.add(texto); }
+}
+
+class Cadastro {
+    private final Avisador avisador;
+
+    Cadastro(Avisador avisador) {
+        this.avisador = avisador;
+    }
+
+    void incluir(String nome) { avisador.avisar(nome + " entrou"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        new Cadastro(new AvisadorNaTela()).incluir("Ana");
+
+        AvisadorFalso falso = new AvisadorFalso();
+        new Cadastro(falso).incluir("Bia");
+        System.out.println(falso.recebidos);
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>interface Avisador {
+    fun avisar(texto: String)
+}
+
+class AvisadorNaTela : Avisador {
+    override fun avisar(texto: String) = println("AVISO: $texto")
+}
+
+class AvisadorFalso : Avisador {
+    val recebidos = mutableListOf&lt;String&gt;()
+    override fun avisar(texto: String) {
+        recebidos.add(texto)
+    }
+}
+
+class Cadastro(private val avisador: Avisador) {
+    fun incluir(nome: String) = avisador.avisar("$nome entrou")
+}
+
+fun main() {
+    Cadastro(AvisadorNaTela()).incluir("Ana")
+
+    val falso = AvisadorFalso()
+    Cadastro(falso).incluir("Bia")
+    println(falso.recebidos)
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class AvisadorNaTela {
+    avisar(texto) { console.log(`AVISO: ${texto}`); }
+}
+
+class AvisadorFalso {
+    recebidos = [];
+    avisar(texto) { this.recebidos.push(texto); }
+}
+
+class Cadastro {
+    #avisador;
+    constructor(avisador) { this.#avisador = avisador; }
+    incluir(nome) { this.#avisador.avisar(`${nome} entrou`); }
+}
+
+new Cadastro(new AvisadorNaTela()).incluir("Ana");
+
+const falso = new AvisadorFalso();
+new Cadastro(falso).incluir("Bia");
+console.log(falso.recebidos);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class AvisadorNaTela:
+    def avisar(self, texto):
+        print(f"AVISO: {texto}")
+
+
+class AvisadorFalso:
+    def __init__(self):
+        self.recebidos = []
+
+    def avisar(self, texto):
+        self.recebidos.append(texto)
+
+
+class Cadastro:
+    def __init__(self, avisador):
+        self._avisador = avisador
+
+    def incluir(self, nome):
+        self._avisador.avisar(f"{nome} entrou")
+
+
+Cadastro(AvisadorNaTela()).incluir("Ana")
+
+falso = AvisadorFalso()
+Cadastro(falso).incluir("Bia")
+print(falso.recebidos)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">AVISO: Ana entrou
+[Bia entrou]</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">AVISO: Ana entrou
+[ 'Bia entrou' ]</pre></details>
+        <details class="cod-caixa" open><summary>Saída em Python</summary><pre class="pgl-tela" data-rotulo="Saída em Python">AVISO: Ana entrou
+['Bia entrou']</pre></details>
+        <p>SOLID é um guia, e não uma lei. Num programa pequeno, uma interface para cada classe só atrapalha a leitura.</p>
+    </article>
+
+    <article class="tut" id="oo-padroes">
+        <h3>15. Padrões de projeto</h3>
+        <p>São soluções com nome para problemas que se repetem. O nome ajuda na conversa: “use um Observer aqui” já diz muita coisa.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Padrão</th><th>Problema</th><th>Solução</th><th>No dia a dia</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Strategy</td><td>Vários jeitos de fazer a mesma conta</td><td>Uma interface, e uma classe para cada jeito</td><td>Rota a pé, de carro ou de ônibus</td></tr>
+                <tr><td class="res">Template Method</td><td>Os passos são os mesmos, muda um detalhe</td><td>A mãe fixa a ordem; a filha preenche a parte que falta</td><td>Formulário com campos em branco</td></tr>
+                <tr><td class="res">Observer</td><td>Muitos querem saber quando algo muda</td><td>Quem quer saber se inscreve e é avisado</td><td>Seguir um canal</td></tr>
+                <tr><td class="res">Factory</td><td>Escolher qual classe criar</td><td>Um método cria e devolve pelo tipo geral</td><td>Pedir “um café” no balcão</td></tr>
+                <tr><td class="res">Decorator</td><td>Somar recursos sem criar muitas filhas</td><td>Um objeto embrulha outro do mesmo tipo</td><td>Café, com leite, com canela</td></tr>
+                <tr><td class="res">Singleton</td><td>Só pode haver um</td><td>A classe guarda a sua única instância</td><td>A diretoria da escola</td></tr>
+            </tbody>
+        </table></div>
+        <p>Você já usou um deles: as formas de pagamento do projeto da loja, no próximo capítulo, são um <strong>Strategy</strong>. Este é o <strong>Observer</strong>:</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.ArrayList;
+import java.util.List;
+
+interface Seguidor {
+    void avisar(String video);
+}
+
+class Aluno implements Seguidor {
+    private final String nome;
+
+    Aluno(String nome) { this.nome = nome; }
+
+    @Override
+    public void avisar(String video) { System.out.println(nome + " vai assistir: " + video); }
+}
+
+class Arquivo implements Seguidor {
+    private int total = 0;
+
+    @Override
+    public void avisar(String video) { System.out.println("Arquivo: " + (++total) + " vídeo(s)"); }
+}
+
+class Canal {
+    private final List&lt;Seguidor&gt; seguidores = new ArrayList&lt;&gt;();
+
+    void seguir(Seguidor s) { seguidores.add(s); }
+
+    void publicar(String video) {
+        for (Seguidor s : seguidores) s.avisar(video);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Canal canal = new Canal();
+        canal.seguir(new Aluno("Ana"));
+        canal.seguir(new Arquivo());
+        canal.publicar("Herança");
+        canal.publicar("Interfaces");
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>interface Seguidor {
+    fun avisar(video: String)
+}
+
+class Aluno(private val nome: String) : Seguidor {
+    override fun avisar(video: String) = println("$nome vai assistir: $video")
+}
+
+class Arquivo : Seguidor {
+    private var total = 0
+    override fun avisar(video: String) = println("Arquivo: ${++total} vídeo(s)")
+}
+
+class Canal {
+    private val seguidores = mutableListOf&lt;Seguidor&gt;()
+    fun seguir(s: Seguidor) { seguidores.add(s) }
+    fun publicar(video: String) = seguidores.forEach { it.avisar(video) }
+}
+
+fun main() {
+    val canal = Canal()
+    canal.seguir(Aluno("Ana"))
+    canal.seguir(Arquivo())
+    canal.publicar("Herança")
+    canal.publicar("Interfaces")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Aluno {
+    #nome;
+    constructor(nome) { this.#nome = nome; }
+    avisar(video) { console.log(`${this.#nome} vai assistir: ${video}`); }
+}
+
+class Arquivo {
+    #total = 0;
+    avisar() { console.log(`Arquivo: ${++this.#total} vídeo(s)`); }
+}
+
+class Canal {
+    #seguidores = [];
+    seguir(s) { this.#seguidores.push(s); }
+    publicar(video) { this.#seguidores.forEach((s) =&gt; s.avisar(video)); }
+}
+
+const canal = new Canal();
+canal.seguir(new Aluno("Ana"));
+canal.seguir(new Arquivo());
+canal.publicar("Herança");
+canal.publicar("Interfaces");</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Aluno:
+    def __init__(self, nome):
+        self._nome = nome
+
+    def avisar(self, video):
+        print(f"{self._nome} vai assistir: {video}")
+
+
+class Arquivo:
+    def __init__(self):
+        self._total = 0
+
+    def avisar(self, video):
+        self._total += 1
+        print(f"Arquivo: {self._total} vídeo(s)")
+
+
+class Canal:
+    def __init__(self):
+        self._seguidores = []
+
+    def seguir(self, s):
+        self._seguidores.append(s)
+
+    def publicar(self, video):
+        for s in self._seguidores:
+            s.avisar(video)
+
+
+canal = Canal()
+canal.seguir(Aluno("Ana"))
+canal.seguir(Arquivo())
+canal.publicar("Herança")
+canal.publicar("Interfaces")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana vai assistir: Herança
+Arquivo: 1 vídeo(s)
+Ana vai assistir: Interfaces
+Arquivo: 2 vídeo(s)</pre></details>
+        <p>O canal não sabe quem são os seguidores: só que eles entendem <code>avisar</code>. Não procure lugar para usar padrões. Espere o problema aparecer.</p>
+    </article>
+
+    <article class="tut" id="oo-projeto">
+        <h3>16. Projeto: uma pequena loja</h3>
+        <p>Antes do código, vêm as decisões:</p>
+        <ol>
+            <li>Procure os <strong>substantivos</strong> do problema: produto, item, pedido, pagamento. São candidatos a classes.</li>
+            <li>Procure os <strong>verbos</strong>: adicionar, totalizar, pagar. São candidatos a métodos.</li>
+            <li>Dê cada método à classe que tem os dados: o item calcula o subtotal; o pedido, o total.</li>
+            <li>Separe o que varia: as formas de pagamento cumprem um contrato em comum.</li>
+        </ol>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.ArrayList;
+import java.util.List;
+
+record Produto(String nome, int centavos) {}
+
+class Item {
+    private final Produto produto;
+    private final int quantidade;
+
+    Item(Produto produto, int quantidade) {
+        if (quantidade &lt;= 0) throw new IllegalArgumentException("Quantidade inválida");
+        this.produto = produto;
+        this.quantidade = quantidade;
+    }
+
+    int subtotal() { return produto.centavos() * quantidade; }
+}
+
+// Abstração: o pedido só sabe que existe um valor final e um nome
+interface Pagamento {
+    String nome();
+    int valorFinal(int centavos);
+}
+
+class Pix implements Pagamento {
+    @Override
+    public String nome() { return "Pix"; }
+
+    @Override
+    public int valorFinal(int centavos) { return centavos * 95 / 100; }  // 5% de desconto
+}
+
+class Cartao implements Pagamento {
+    private final int parcelas;
+
+    Cartao(int parcelas) {
+        this.parcelas = parcelas;
+    }
+
+    @Override
+    public String nome() { return "Cartão em " + parcelas + "x"; }
+
+    @Override
+    public int valorFinal(int centavos) {
+        return parcelas &lt;= 3 ? centavos : centavos * 110 / 100;          // 10% de acréscimo
+    }
+}
+
+// Encapsulamento: a lista é privada, e pedido pago não muda
+class Pedido {
+    private final List&lt;Item&gt; itens = new ArrayList&lt;&gt;();
+    private boolean pago = false;
+
+    void adicionar(Produto produto, int quantidade) {
+        if (pago) throw new IllegalStateException("O pedido já foi pago");
+        itens.add(new Item(produto, quantidade));
+    }
+
+    int total() {
+        int soma = 0;
+        for (Item item : itens) soma += item.subtotal();
+        return soma;
+    }
+
+    int pagar(Pagamento forma) {
+        if (itens.isEmpty()) throw new IllegalStateException("O pedido está vazio");
+        if (pago) throw new IllegalStateException("O pedido já foi pago");
+        pago = true;
+        return forma.valorFinal(total());        // polimorfismo
+    }
+}
+
+public class Main {
+    static String reais(int centavos) {
+        return String.format("R$ %d,%02d", centavos / 100, centavos % 100);
+    }
+
+    public static void main(String[] args) {
+        Produto caderno = new Produto("Caderno", 2000);
+        Produto caneta = new Produto("Caneta", 350);
+
+        for (Pagamento forma : List.of(new Pix(), new Cartao(2), new Cartao(6))) {
+            Pedido pedido = new Pedido();
+            pedido.adicionar(caderno, 2);
+            pedido.adicionar(caneta, 4);
+            System.out.println(forma.nome() + ": " + reais(pedido.total()) + " -&gt; " + reais(pedido.pagar(forma)));
+        }
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>data class Produto(val nome: String, val centavos: Int)
+
+class Item(val produto: Produto, val quantidade: Int) {
+    init {
+        require(quantidade &gt; 0) { "Quantidade inválida" }
+    }
+    val subtotal get() = produto.centavos * quantidade
+}
+
+// Abstração: o pedido só sabe que existe um valor final e um nome
+interface Pagamento {
+    val nome: String
+    fun valorFinal(centavos: Int): Int
+}
+
+class Pix : Pagamento {
+    override val nome = "Pix"
+    override fun valorFinal(centavos: Int) = centavos * 95 / 100   // 5% de desconto
+}
+
+class Cartao(private val parcelas: Int) : Pagamento {
+    override val nome = "Cartão em ${parcelas}x"
+    override fun valorFinal(centavos: Int) =
+        if (parcelas &lt;= 3) centavos else centavos * 110 / 100      // 10% de acréscimo
+}
+
+// Encapsulamento: a lista é privada, e pedido pago não muda
+class Pedido {
+    private val itens = mutableListOf&lt;Item&gt;()
+    var pago = false
+        private set
+
+    fun adicionar(produto: Produto, quantidade: Int = 1) {
+        check(!pago) { "O pedido já foi pago" }
+        itens.add(Item(produto, quantidade))
+    }
+
+    fun total() = itens.sumOf { it.subtotal }
+
+    fun pagar(forma: Pagamento): Int {
+        check(itens.isNotEmpty()) { "O pedido está vazio" }
+        check(!pago) { "O pedido já foi pago" }
+        pago = true
+        return forma.valorFinal(total())       // polimorfismo
+    }
+}
+
+fun reais(centavos: Int) = "R$ ${centavos / 100},${(centavos % 100).toString().padStart(2, '0')}"
+
+fun main() {
+    val caderno = Produto("Caderno", 2000)
+    val caneta = Produto("Caneta", 350)
+
+    for (forma in listOf(Pix(), Cartao(2), Cartao(6))) {
+        val pedido = Pedido()
+        pedido.adicionar(caderno, 2)
+        pedido.adicionar(caneta, 4)
+        println("${forma.nome}: ${reais(pedido.total())} -&gt; ${reais(pedido.pagar(forma))}")
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Produto {
+    constructor(nome, centavos) { Object.assign(this, { nome, centavos }); }
+}
+
+class Item {
+    constructor(produto, quantidade) {
+        if (quantidade &lt;= 0) throw new Error("Quantidade inválida");
+        Object.assign(this, { produto, quantidade });
+    }
+    get subtotal() { return this.produto.centavos * this.quantidade; }
+}
+
+// Abstração: o pedido só sabe que existe um nome e um valorFinal()
+class Pix {
+    nome = "Pix";
+    valorFinal(centavos) { return Math.trunc(centavos * 95 / 100); }   // 5% de desconto
+}
+
+class Cartao {
+    #parcelas;
+    constructor(parcelas) { this.#parcelas = parcelas; }
+    get nome() { return `Cartão em ${this.#parcelas}x`; }
+    valorFinal(centavos) {
+        return this.#parcelas &lt;= 3 ? centavos : Math.trunc(centavos * 110 / 100);   // 10% de acréscimo
+    }
+}
+
+// Encapsulamento: a lista é privada, e pedido pago não muda
+class Pedido {
+    #itens = [];
+    #pago = false;
+
+    adicionar(produto, quantidade = 1) {
+        if (this.#pago) throw new Error("O pedido já foi pago");
+        this.#itens.push(new Item(produto, quantidade));
+    }
+
+    total() { return this.#itens.reduce((s, i) =&gt; s + i.subtotal, 0); }
+
+    pagar(forma) {
+        if (this.#itens.length === 0) throw new Error("O pedido está vazio");
+        if (this.#pago) throw new Error("O pedido já foi pago");
+        this.#pago = true;
+        return forma.valorFinal(this.total());       // polimorfismo
+    }
+}
+
+const reais = (centavos) =&gt; `R$ ${(centavos / 100).toFixed(2).replace(".", ",")}`;
+
+const caderno = new Produto("Caderno", 2000);
+const caneta = new Produto("Caneta", 350);
+
+for (const forma of [new Pix(), new Cartao(2), new Cartao(6)]) {
+    const pedido = new Pedido();
+    pedido.adicionar(caderno, 2);
+    pedido.adicionar(caneta, 4);
+    console.log(`${forma.nome}: ${reais(pedido.total())} -&gt; ${reais(pedido.pagar(forma))}`);
+}</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from abc import ABC, abstractmethod
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Produto:
+    nome: str
+    centavos: int
+
+
+class Item:
+    def __init__(self, produto, quantidade):
+        if quantidade &lt;= 0:
+            raise ValueError("Quantidade inválida")
+        self.produto = produto
+        self.quantidade = quantidade
+
+    @property
+    def subtotal(self):
+        return self.produto.centavos * self.quantidade
+
+
+# Abstração: o pedido só sabe que existe um nome e um valor final
+class Pagamento(ABC):
+    nome = ""
+
+    @abstractmethod
+    def valor_final(self, centavos): ...
+
+
+class Pix(Pagamento):
+    nome = "Pix"
+
+    def valor_final(self, centavos):
+        return centavos * 95 // 100                  # 5% de desconto
+
+
+class Cartao(Pagamento):
+    def __init__(self, parcelas):
+        self._parcelas = parcelas
+        self.nome = f"Cartão em {parcelas}x"
+
+    def valor_final(self, centavos):
+        return centavos if self._parcelas &lt;= 3 else centavos * 110 // 100   # 10% de acréscimo
+
+
+# Encapsulamento: a lista é interna, e pedido pago não muda
+class Pedido:
+    def __init__(self):
+        self._itens = []
+        self._pago = False
+
+    def adicionar(self, produto, quantidade=1):
+        if self._pago:
+            raise RuntimeError("O pedido já foi pago")
+        self._itens.append(Item(produto, quantidade))
+
+    def total(self):
+        return sum(i.subtotal for i in self._itens)
+
+    def pagar(self, forma):
+        if not self._itens:
+            raise RuntimeError("O pedido está vazio")
+        if self._pago:
+            raise RuntimeError("O pedido já foi pago")
+        self._pago = True
+        return forma.valor_final(self.total())       # polimorfismo
+
+
+def reais(centavos):
+    return f"R$ {centavos // 100},{centavos % 100:02d}"
+
+
+caderno = Produto("Caderno", 2000)
+caneta = Produto("Caneta", 350)
+
+for forma in [Pix(), Cartao(2), Cartao(6)]:
+    pedido = Pedido()
+    pedido.adicionar(caderno, 2)
+    pedido.adicionar(caneta, 4)
+    print(f"{forma.nome}: {reais(pedido.total())} -&gt; {reais(pedido.pagar(forma))}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Pix: R$ 54,00 -&gt; R$ 51,30
+Cartão em 2x: R$ 54,00 -&gt; R$ 54,00
+Cartão em 6x: R$ 54,00 -&gt; R$ 59,40</pre></details>
+        <h4>Onde está cada conceito</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>No projeto</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Abstração</td><td>A interface <code>Pagamento</code> diz só o que o pedido precisa saber</td></tr>
+                <tr><td class="res">Encapsulamento</td><td>A lista <code>itens</code> é privada; só <code>adicionar</code> mexe nela</td></tr>
+                <tr><td class="res">Polimorfismo</td><td><code>forma.valorFinal(...)</code> muda conforme o objeto recebido</td></tr>
+                <tr><td class="res">Composição</td><td>O pedido tem itens, e cada item aponta para um produto</td></tr>
+                <tr><td class="res">Herança de classes</td><td>Não foi usada: nenhuma relação “é um” apareceu entre classes</td></tr>
+            </tbody>
+        </table></div>
+        <p>Os valores estão em <strong>centavos</strong>, em números inteiros, para não haver erro de arredondamento binário. Para aceitar boleto, crie uma classe <code>Boleto</code>: <code>Pedido</code> não muda.</p>
+    </article>
+
+    <article class="tut" id="oo-testes">
+        <h3>17. Testar uma classe</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> teste automático é um programa que usa a sua classe e confere as respostas.</p>
+            <p><strong>No dia a dia:</strong> o alarme de incêndio fica calado quando está tudo bem e só toca quando há problema.</p>
+        </div>
+        <p>Teste três tipos de caso: o <strong>comum</strong>, o do <strong>limite</strong> e o <strong>inválido</strong>. É no limite que mora a maioria dos erros. Para aprovar com 7, teste 6, 7 e 8.</p>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Prova {
+    private final int nota;
+
+    Prova(int nota) {
+        if (nota &lt; 0 || nota &gt; 10) throw new IllegalArgumentException("Nota inválida");
+        this.nota = nota;
+    }
+
+    boolean aprovado() { return nota &gt;= 7; }
+}
+
+public class Main {
+    static int falhas = 0;
+
+    static void conferir(String caso, boolean esperado, boolean obtido) {
+        if (esperado != obtido) {
+            falhas++;
+            System.out.println("FALHOU: " + caso + ". Esperado " + esperado + ", veio " + obtido);
+        }
+    }
+
+    static boolean recusa(int nota) {
+        try {
+            new Prova(nota);
+            return false;
+        } catch (IllegalArgumentException e) {
+            return true;
+        }
+    }
+
+    public static void main(String[] args) {
+        conferir("comum", true, new Prova(9).aprovado());
+        conferir("logo abaixo do limite", false, new Prova(6).aprovado());
+        conferir("no limite", true, new Prova(7).aprovado());
+        conferir("nota inválida", true, recusa(11));
+        System.out.println("Testes concluídos, falhas: " + falhas);
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Prova(private val nota: Int) {
+    init { require(nota in 0..10) { "Nota inválida" } }
+    fun aprovado() = nota &gt;= 7
+}
+
+var falhas = 0
+fun conferir(caso: String, esperado: Any, obtido: Any) {
+    if (esperado != obtido) {
+        falhas++
+        println("FALHOU: $caso. Esperado $esperado, veio $obtido")
+    }
+}
+
+fun recusa(nota: Int) = try { Prova(nota); false } catch (e: IllegalArgumentException) { true }
+
+fun main() {
+    conferir("comum", true, Prova(9).aprovado())
+    conferir("logo abaixo do limite", false, Prova(6).aprovado())
+    conferir("no limite", true, Prova(7).aprovado())
+    conferir("nota inválida", true, recusa(11))
+    println("Testes concluídos, falhas: $falhas")
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Prova {
+    #nota;
+    constructor(nota) {
+        if (nota &lt; 0 || nota &gt; 10) throw new RangeError("Nota inválida");
+        this.#nota = nota;
+    }
+    aprovado() { return this.#nota &gt;= 7; }
+}
+
+let falhas = 0;
+function conferir(caso, esperado, obtido) {
+    if (esperado !== obtido) {
+        falhas++;
+        console.log(`FALHOU: ${caso}. Esperado ${esperado}, veio ${obtido}`);
+    }
+}
+
+function recusa(nota) {
+    try { new Prova(nota); return false; } catch (e) { return e instanceof RangeError; }
+}
+
+conferir("comum", true, new Prova(9).aprovado());
+conferir("logo abaixo do limite", false, new Prova(6).aprovado());
+conferir("no limite", true, new Prova(7).aprovado());
+conferir("nota inválida", true, recusa(11));
+console.log(`Testes concluídos, falhas: ${falhas}`);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Prova:
+    def __init__(self, nota):
+        if not 0 &lt;= nota &lt;= 10:
+            raise ValueError("Nota inválida")
+        self._nota = nota
+
+    def aprovado(self):
+        return self._nota &gt;= 7
+
+
+falhas = 0
+
+
+def conferir(caso, esperado, obtido):
+    global falhas
+    if esperado != obtido:
+        falhas += 1
+        print(f"FALHOU: {caso}. Esperado {esperado}, veio {obtido}")
+
+
+def recusa(nota):
+    try:
+        Prova(nota)
+        return False
+    except ValueError:
+        return True
+
+
+conferir("comum", True, Prova(9).aprovado())
+conferir("logo abaixo do limite", False, Prova(6).aprovado())
+conferir("no limite", True, Prova(7).aprovado())
+conferir("nota inválida", True, recusa(11))
+print(f"Testes concluídos, falhas: {falhas}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Testes concluídos, falhas: 0</pre></details>
+        <p>Troque <code>&gt;=</code> por <code>&gt;</code> e rode de novo: o teste do limite acusa o erro. Em projetos reais, usa-se o <strong>JUnit</strong>, mostrado no <a href="#tutorial-java" data-ir="jv-testes">Tutorial de Java</a>. Classes pequenas e com dependências injetadas são fáceis de testar; é mais um motivo para seguir o SOLID.</p>
+    </article>
+
+    <article class="tut" id="oo-linguagens">
+        <h3>18. As quatro linguagens lado a lado</h3>
+        <p>As ideias são as mesmas; muda a escrita. Compare o tamanho desta conta em <strong>Python</strong> com as do capítulo de encapsulamento:</p>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Conta:
+    def __init__(self, titular):
+        self.titular = titular
+        self._saldo = 0.0
+
+    @property
+    def saldo(self):
+        return self._saldo
+
+    def depositar(self, valor):
+        if valor &lt;= 0:
+            raise ValueError("O valor deve ser positivo")
+        self._saldo += valor
+
+
+conta = Conta("Ana")
+conta.depositar(100)
+print(f"{conta.titular}: {conta.saldo}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana: 100.0</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>Kotlin</th><th>Java</th><th>JavaScript</th><th>Python</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Criar objeto</td><td><code>Conta("Ana")</code></td><td><code>new Conta("Ana")</code></td><td><code>new Conta("Ana")</code></td><td><code>Conta("Ana")</code></td></tr>
+                <tr><td class="res">Construtor</td><td>Ao lado do nome e <code>init</code></td><td>Bloco com o nome da classe</td><td><code>constructor</code></td><td><code>__init__</code></td></tr>
+                <tr><td class="res">Próprio objeto</td><td><code>this</code></td><td><code>this</code></td><td><code>this</code></td><td><code>self</code></td></tr>
+                <tr><td class="res">Privado</td><td><code>private</code></td><td><code>private</code></td><td><code>#nome</code></td><td><code>_nome</code>, só por convenção</td></tr>
+                <tr><td class="res">Herdar</td><td><code>: Mae()</code></td><td><code>extends Mae</code></td><td><code>extends Mae</code></td><td><code>class Filha(Mae)</code></td></tr>
+                <tr><td class="res">Cumprir interface</td><td><code>: Contrato</code></td><td><code>implements Contrato</code></td><td>Não há: basta ter o método</td><td>Classe abstrata (<code>ABC</code>) ou <code>Protocol</code></td></tr>
+                <tr><td class="res">Sobrepor</td><td><code>override</code></td><td><code>@Override</code></td><td>Basta repetir o nome</td><td>Basta repetir o nome</td></tr>
+                <tr><td class="res">Chamar a mãe</td><td><code>super.metodo()</code></td><td><code>super.metodo()</code></td><td><code>super.metodo()</code></td><td><code>super().metodo()</code></td></tr>
+                <tr><td class="res">Membro da classe</td><td><code>companion object</code></td><td><code>static</code></td><td><code>static</code></td><td>Atributo no corpo da classe</td></tr>
+                <tr><td class="res">Classe só de dados</td><td><code>data class</code></td><td><code>record</code></td><td>Objeto literal: <code>{ x: 1 }</code></td><td><code>@dataclass</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>O que muda de verdade</h4>
+        <ul>
+            <li><strong>Quando o erro aparece:</strong> Kotlin e Java conferem os tipos ao compilar. JavaScript e Python só descobrem quando a linha roda.</li>
+            <li><strong>Polimorfismo:</strong> em Kotlin e Java, a classe declara que cumpre a interface. Em JavaScript e Python, basta o objeto ter o método. É o <em>duck typing</em>: se anda e grasna como pato, serve como pato.</li>
+            <li><strong>Privado:</strong> em Python, o <code>_</code> é só um aviso entre programadores. Em JavaScript, o <code>#</code> bloqueia de verdade.</li>
+            <li><strong>Sobrecarga:</strong> JavaScript e Python não têm. O segundo método com o mesmo nome substitui o primeiro; usam-se valores padrão.</li>
+            <li><strong>Igualdade:</strong> Python permite mudar o <code>==</code> com <code>__eq__</code>. Em JavaScript, escreve-se um método próprio.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="oo-erros">
+        <h3>19. Erros comuns</h3>
+        <ul>
+            <li><strong>Classe que faz tudo:</strong> se o nome termina em “Gerenciador” e ela tem dezenas de métodos, divida por assunto.</li>
+            <li><strong>Herança só para reaproveitar código:</strong> se a frase “é um” soa estranha, use composição.</li>
+            <li><strong>Árvore de herança funda:</strong> com três ou mais níveis, fica difícil saber qual método roda.</li>
+            <li><strong>Filha que quebra a promessa da mãe:</strong> se <code>Pinguim</code> herda <code>voar()</code> de <code>Ave</code> e lança erro, a hierarquia está errada.</li>
+            <li><strong>Perguntar o tipo com <code>if</code>:</strong> uma sequência de testes de tipo costuma pedir polimorfismo.</li>
+            <li><strong>Conferir a variável errada no set:</strong> teste o <em>parâmetro</em> que chegou, e não o atributo, que ainda tem o valor antigo.</li>
+            <li><strong>Comparar objetos com <code>==</code> em Java:</strong> para conteúdo, use <code>equals</code>.</li>
+            <li><strong>Entregar a lista interna:</strong> devolva uma cópia ou uma lista só de leitura, ou qualquer um altera o objeto por fora.</li>
+            <li><strong>Objeto para tudo:</strong> uma função simples resolve muita coisa.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="oo-resumo">
+        <h3>Quadro-resumo de POO</h3>
+        <h4>Os conceitos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>Em uma frase</th><th>Para lembrar</th><th>Kotlin</th><th>Java</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Classe</td><td>Molde com atributos e métodos</td><td>A receita</td><td><code>class</code></td><td><code>class</code></td></tr>
+                <tr><td class="res">Objeto</td><td>Exemplar criado a partir da classe</td><td>O bolo</td><td><code>Carro()</code></td><td><code>new Carro()</code></td></tr>
+                <tr><td class="res">Atributo</td><td>Dado que o objeto guarda</td><td>O que ele tem</td><td><code>val</code>, <code>var</code></td><td><code>int idade;</code></td></tr>
+                <tr><td class="res">Método</td><td>Ação que o objeto sabe fazer</td><td>O que ele faz</td><td><code>fun</code></td><td><code>void ligar()</code></td></tr>
+                <tr><td class="res">Estado</td><td>Valores dos atributos agora</td><td>Como ele está</td><td>—</td><td>—</td></tr>
+                <tr><td class="res">Mensagem</td><td>Chamada de um método de outro objeto</td><td>O pedido</td><td><code>carro.ligar()</code></td><td><code>carro.ligar()</code></td></tr>
+                <tr><td class="res">Construtor</td><td>Prepara o objeto ao nascer</td><td>A ficha de matrícula</td><td><code>init</code></td><td><code>Carro() { }</code></td></tr>
+                <tr><td class="res">Membro da classe</td><td>Um só para todos os objetos</td><td>O total de alunos</td><td><code>companion object</code></td><td><code>static</code></td></tr>
+                <tr><td class="res">Abstração</td><td>Mostrar só o que importa</td><td>O mapa não mostra cada árvore</td><td><code>abstract</code></td><td><code>abstract</code></td></tr>
+                <tr><td class="res">Encapsulamento</td><td>Esconder os dados e oferecer métodos</td><td>O caixa eletrônico</td><td><code>private</code></td><td><code>private</code></td></tr>
+                <tr><td class="res">Herança</td><td>A filha recebe o que é da mãe</td><td>“É um”</td><td><code>: Mae()</code></td><td><code>extends</code></td></tr>
+                <tr><td class="res">Sobreposição</td><td>A filha refaz um método herdado</td><td>O bolo da mãe, do seu jeito</td><td><code>override</code></td><td><code>@Override</code></td></tr>
+                <tr><td class="res">Sobrecarga</td><td>Mesmo nome, parâmetros diferentes</td><td>“Abrir” a porta e a conta</td><td>Repetir <code>fun</code></td><td>Repetir o nome</td></tr>
+                <tr><td class="res">Polimorfismo</td><td>Mesmo pedido, respostas diferentes</td><td>“Trabalhe!”</td><td><code>animal.som()</code></td><td><code>animal.som()</code></td></tr>
+                <tr><td class="res">Interface</td><td>Contrato do que a classe faz</td><td>A tomada</td><td><code>: Contrato</code></td><td><code>implements</code></td></tr>
+                <tr><td class="res">Composição</td><td>Um objeto guarda outro</td><td>“Tem um”</td><td>Atributo</td><td>Atributo</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Os mesmos conceitos em JavaScript e Python</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>JavaScript</th><th>Python</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Classe</td><td><code>class Carro { }</code></td><td><code>class Carro:</code></td></tr>
+                <tr><td class="res">Objeto</td><td><code>new Carro()</code></td><td><code>Carro()</code></td></tr>
+                <tr><td class="res">Atributo</td><td><code>this.cor = "azul"</code></td><td><code>self.cor = "azul"</code></td></tr>
+                <tr><td class="res">Método</td><td><code>ligar() { }</code></td><td><code>def ligar(self):</code></td></tr>
+                <tr><td class="res">Construtor</td><td><code>constructor(cor) { }</code></td><td><code>def __init__(self, cor):</code></td></tr>
+                <tr><td class="res">Membro da classe</td><td><code>static total = 0</code></td><td><code>total = 0</code> no corpo da classe</td></tr>
+                <tr><td class="res">Abstração</td><td><code>throw</code> no método da mãe</td><td><code>ABC</code> e <code>@abstractmethod</code></td></tr>
+                <tr><td class="res">Encapsulamento</td><td><code>#saldo</code> e <code>get saldo()</code></td><td><code>_saldo</code> e <code>@property</code></td></tr>
+                <tr><td class="res">Herança</td><td><code>class Gato extends Animal</code></td><td><code>class Gato(Animal):</code></td></tr>
+                <tr><td class="res">Sobreposição</td><td>Repetir o nome do método</td><td>Repetir o nome do método</td></tr>
+                <tr><td class="res">Sobrecarga</td><td>Não há: <code>comprar(desconto = 0)</code></td><td>Não há: <code>comprar(self, desconto=0)</code></td></tr>
+                <tr><td class="res">Polimorfismo</td><td><code>animal.som()</code></td><td><code>animal.som()</code></td></tr>
+                <tr><td class="res">Interface</td><td>Não há: basta ter o método</td><td><code>ABC</code>, ou basta ter o método</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Qual conceito resolve</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Se a necessidade é…</th><th>Use</th></tr></thead>
+            <tbody>
+                <tr><td>Impedir que alterem um dado sem passar pela regra</td><td class="res">Encapsulamento</td></tr>
+                <tr><td>Representar “X é um tipo de Y”</td><td class="res">Herança</td></tr>
+                <tr><td>Representar “X tem um Y”</td><td class="res">Composição</td></tr>
+                <tr><td>Mudar na filha um comportamento da mãe</td><td class="res">Sobreposição</td></tr>
+                <tr><td>Oferecer a mesma ação com dados diferentes</td><td class="res">Sobrecarga</td></tr>
+                <tr><td>Tratar objetos diferentes com o mesmo código</td><td class="res">Polimorfismo</td></tr>
+                <tr><td>Exigir que classes sem parentesco saibam fazer algo</td><td class="res">Interface</td></tr>
+                <tr><td>Reunir código comum sem permitir criar o objeto genérico</td><td class="res">Classe abstrata</td></tr>
+                <tr><td>Garantir que o objeto nasça completo</td><td class="res">Construtor</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tudo numa história</h4>
+        <p>A <strong>classe</strong> Conta descreve o que toda conta tem e faz. A conta da Ana é um <strong>objeto</strong>, criado pelo <strong>construtor</strong>. O saldo é um <strong>atributo</strong> privado: isso é <strong>encapsulamento</strong>. O aplicativo envia a <strong>mensagem</strong> sacar. A conta especial <strong>herda</strong> da comum e <strong>sobrepõe</strong> o saque. O aplicativo chama <code>sacar</code> sem saber qual conta recebeu, e a regra certa roda: é o <strong>polimorfismo</strong>. E tudo começou pela <strong>abstração</strong>, ao escolher o que uma conta precisa ter no programa.</p>
+    </article>
+
+    <article class="tut" id="oo-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <h4>Conceitos</h4>
+        <details><summary>1. Qual a diferença entre classe e objeto?</summary><p>A classe é o molde, escrito uma vez no código. O objeto é uma instância dela, criada durante a execução, com o seu próprio estado.</p></details>
+        <details><summary>2. Se b recebe a, e depois b.valor passa a ser 9, quanto vale a.valor?</summary><p><strong>9.</strong> As duas variáveis apontam para o mesmo objeto.</p></details>
+        <details><summary>3. Herança ou composição? a) Cachorro e Animal; b) Casa e Quarto; c) Professor e Pessoa; d) Computador e Processador.</summary><p>a) <strong>herança</strong>; b) <strong>composição</strong>; c) <strong>herança</strong>; d) <strong>composição</strong>, porque o computador tem um processador.</p></details>
+        <details><summary>4. Certo ou errado: sobrecarga é redefinir na filha um método da mãe com os mesmos parâmetros.</summary><p><strong>Errado.</strong> Isso é sobreposição. Na sobrecarga, o nome se repete, mas os parâmetros mudam.</p></details>
+        <details><summary>5. Uma variável do tipo Animal guarda um Gato. Ao chamar som(), qual versão roda?</summary><p>A do <strong>Gato</strong>: quem decide é o objeto, durante a execução.</p></details>
+        <details><summary>6. Por que um atributo público e alterável fere o encapsulamento?</summary><p>Porque qualquer parte do programa pode pôr nele um valor inválido, sem passar pelas regras da classe.</p></details>
+        <details><summary>7. Quando usar interface em vez de classe abstrata?</summary><p>Quando as classes têm em comum uma <strong>capacidade</strong>, e não dados. Também quando a classe já tem uma mãe, pois só pode haver uma.</p></details>
+        <details><summary>8. Quadrado herda de Retângulo, que permite mudar a base e a altura separadamente. Qual princípio é ferido?</summary><p>O de <strong>Liskov</strong>. Quem muda só a base de um retângulo espera que a altura fique igual, e no quadrado isso não acontece. Uma saída é tornar as duas formas imutáveis, ligadas por uma interface <code>Forma</code>.</p></details>
+        <details><summary>9. Associe: a) “só o médico altera o prontuário”; b) “ambulância é um veículo”; c) “todo aparelho tem ligar(), e cada um liga do seu jeito”.</summary><p>a) <strong>encapsulamento</strong>; b) <strong>herança</strong>; c) <strong>polimorfismo</strong>.</p></details>
+        <details><summary>10. Em lampada.ajustar(70), quem é o objeto, o método e o argumento?</summary><p>Objeto: <code>lampada</code>. Método: <code>ajustar</code>. Argumento: <code>70</code>.</p></details>
+        <details><summary>11. Dois objetos têm todos os atributos iguais. São o mesmo objeto?</summary><p><strong>Não.</strong> Têm o mesmo estado, mas identidades diferentes. Mudar um não muda o outro.</p></details>
+        <details><summary>12. O que acontece com um objeto quando a única variável que apontava para ele passa a apontar para outro?</summary><p>Ele fica <strong>inalcançável</strong>, e o coletor de lixo pode liberar a sua memória.</p></details>
+        <details><summary>13. Você escreveu Aluno(String nome) em Java, e new Aluno() parou de compilar. Por quê?</summary><p>O construtor padrão, sem parâmetros, só existe quando não há nenhum outro. Se precisar dele, escreva-o.</p></details>
+        <details><summary>14. Qual padrão? a) avisar todos os inscritos; b) trocar o cálculo do imposto conforme o país; c) somar cobertura e granola ao açaí, com o preço de cada um.</summary><p>a) <strong>Observer</strong>; b) <strong>Strategy</strong>; c) <strong>Decorator</strong>.</p></details>
+        <details><summary>15. Verdadeiro ou falso? a) Toda herança permite polimorfismo; b) sem herança de classes não há polimorfismo; c) uma classe abstrata pode ter métodos prontos.</summary><p>a) <strong>Verdadeiro</strong>, desde que a filha possa sobrepor o método; b) <strong>falso</strong>: interfaces também permitem; c) <strong>verdadeiro</strong>.</p></details>
+        <h4>Programas</h4>
+        <details><summary>16. Crie a classe Termometro, que guarda a temperatura em Celsius, recusa valores abaixo do zero absoluto e informa o valor em Fahrenheit.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Termometro {
+    private double celsius;
+
+    Termometro(double inicial) {
+        setCelsius(inicial);
+    }
+
+    final void setCelsius(double valor) {
+        if (valor &lt; -273.15) throw new IllegalArgumentException("Abaixo do zero absoluto");
+        celsius = valor;
+    }
+
+    double getFahrenheit() { return celsius * 9 / 5 + 32; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Termometro t = new Termometro(25);
+        System.out.println(t.getFahrenheit());
+        t.setCelsius(100);
+        System.out.println(t.getFahrenheit());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Termometro(inicial: Double) {
+    var celsius = inicial
+        set(valor) {
+            validar(valor)
+            field = valor
+        }
+
+    init {
+        validar(inicial)
+    }
+
+    val fahrenheit get() = celsius * 9 / 5 + 32
+
+    private fun validar(valor: Double) =
+        require(valor &gt;= -273.15) { "Abaixo do zero absoluto" }
+}
+
+fun main() {
+    val t = Termometro(25.0)
+    println(t.fahrenheit)
+    t.celsius = 100.0
+    println(t.fahrenheit)
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Termometro {
+    #celsius;
+    constructor(inicial) { this.celsius = inicial; }    // passa pelo set
+
+    get celsius() { return this.#celsius; }
+    set celsius(valor) {
+        if (valor &lt; -273.15) throw new RangeError("Abaixo do zero absoluto");
+        this.#celsius = valor;
+    }
+
+    get fahrenheit() { return this.#celsius * 9 / 5 + 32; }
+}
+
+const t = new Termometro(25);
+console.log(t.fahrenheit);
+t.celsius = 100;
+console.log(t.fahrenheit);</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Termometro:
+    def __init__(self, inicial):
+        self.celsius = inicial               # passa pelo setter
+
+    @property
+    def celsius(self):
+        return self._celsius
+
+    @celsius.setter
+    def celsius(self, valor):
+        if valor &lt; -273.15:
+            raise ValueError("Abaixo do zero absoluto")
+        self._celsius = valor
+
+    @property
+    def fahrenheit(self):
+        return self._celsius * 9 / 5 + 32
+
+
+t = Termometro(25.0)
+print(t.fahrenheit)
+t.celsius = 100.0
+print(t.fahrenheit)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">77.0
+212.0</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">77
+212</pre></details>
+            <p>Em Kotlin, o <code>set</code> não roda no valor inicial; por isso o <code>init</code> também confere. Em Java, o construtor chama o próprio <code>setCelsius</code>.</p></details>
+        <details><summary>17. Troque por polimorfismo: se o tipo é “comum”, o frete é 10; se é “expresso”, é 25; se é “retirada”, é 0.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
+
+interface Frete {
+    int valor();
+}
+
+class Comum implements Frete {
+    @Override
+    public int valor() { return 10; }
+}
+
+class Expresso implements Frete {
+    @Override
+    public int valor() { return 25; }
+}
+
+class Retirada implements Frete {
+    @Override
+    public int valor() { return 0; }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        List&lt;Frete&gt; fretes = List.of(new Comum(), new Expresso(), new Retirada());
+        System.out.println(fretes.stream().map(Frete::valor).toList());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>interface Frete {
+    fun valor(): Int
+}
+
+class Comum : Frete {
+    override fun valor() = 10
+}
+
+class Expresso : Frete {
+    override fun valor() = 25
+}
+
+class Retirada : Frete {
+    override fun valor() = 0
+}
+
+fun main() {
+    val fretes = listOf(Comum(), Expresso(), Retirada())
+    println(fretes.map { it.valor() })
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Comum {
+    valor() { return 10; }
+}
+
+class Expresso {
+    valor() { return 25; }
+}
+
+class Retirada {
+    valor() { return 0; }
+}
+
+const fretes = [new Comum(), new Expresso(), new Retirada()];
+console.log(fretes.map((f) =&gt; f.valor()));</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from abc import ABC, abstractmethod
+
+
+class Frete(ABC):
+    @abstractmethod
+    def valor(self): ...
+
+
+class Comum(Frete):
+    def valor(self):
+        return 10
+
+
+class Expresso(Frete):
+    def valor(self):
+        return 25
+
+
+class Retirada(Frete):
+    def valor(self):
+        return 0
+
+
+fretes = [Comum(), Expresso(), Retirada()]
+print([f.valor() for f in fretes])</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[10, 25, 0]</pre></details>
+        <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">[ 10, 25, 0 ]</pre></details>
+            <p>Um frete novo entra como classe nova. Se cada tipo tivesse só um número fixo, um <code>enum</code> com o valor já bastaria.</p></details>
+        <details><summary>18. Uma maternidade atende famílias de vários países. Escreva as mensagens sobre o bebê de modo que incluir um idioma não mude o resto do programa.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>record Bebe(String nome, int gramas) {}
+
+interface Mensagens {
+    String nome(Bebe b);
+    String peso(Bebe b);
+}
+
+class Portugues implements Mensagens {
+    @Override
+    public String nome(Bebe b) { return "O nome do bebê é " + b.nome(); }
+
+    @Override
+    public String peso(Bebe b) { return "O peso é " + b.gramas() + " gramas"; }
+}
+
+class Ingles implements Mensagens {
+    @Override
+    public String nome(Bebe b) { return "The baby's name is " + b.nome(); }
+
+    @Override
+    public String peso(Bebe b) { return "The weight is " + b.gramas() + " grams"; }
+}
+
+public class Main {
+    static void imprimir(Bebe b, Mensagens m) {
+        System.out.println(m.nome(b));
+        System.out.println(m.peso(b));
+    }
+
+    public static void main(String[] args) {
+        Bebe bebe = new Bebe("Davi", 3140);
+        imprimir(bebe, new Portugues());
+        imprimir(bebe, new Ingles());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Bebe(val nome: String, val gramas: Int)
+
+interface Mensagens {
+    fun nome(b: Bebe): String
+    fun peso(b: Bebe): String
+}
+
+class Portugues : Mensagens {
+    override fun nome(b: Bebe) = "O nome do bebê é ${b.nome}"
+    override fun peso(b: Bebe) = "O peso é ${b.gramas} gramas"
+}
+
+class Ingles : Mensagens {
+    override fun nome(b: Bebe) = "The baby's name is ${b.nome}"
+    override fun peso(b: Bebe) = "The weight is ${b.gramas} grams"
+}
+
+fun imprimir(b: Bebe, m: Mensagens) {
+    println(m.nome(b))
+    println(m.peso(b))
+}
+
+fun main() {
+    val bebe = Bebe("Davi", 3140)
+    imprimir(bebe, Portugues())
+    imprimir(bebe, Ingles())
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Bebe {
+    constructor(nome, gramas) { this.nome = nome; this.gramas = gramas; }
+}
+
+class Portugues {
+    nome(b) { return `O nome do bebê é ${b.nome}`; }
+    peso(b) { return `O peso é ${b.gramas} gramas`; }
+}
+
+class Ingles {
+    nome(b) { return `The baby's name is ${b.nome}`; }
+    peso(b) { return `The weight is ${b.gramas} grams`; }
+}
+
+function imprimir(b, m) {
+    console.log(m.nome(b));
+    console.log(m.peso(b));
+}
+
+const bebe = new Bebe("Davi", 3140);
+imprimir(bebe, new Portugues());
+imprimir(bebe, new Ingles());</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from dataclasses import dataclass
+
+
+@dataclass
+class Bebe:
+    nome: str
+    gramas: int
+
+
+class Portugues:
+    def nome(self, b):
+        return f"O nome do bebê é {b.nome}"
+
+    def peso(self, b):
+        return f"O peso é {b.gramas} gramas"
+
+
+class Ingles:
+    def nome(self, b):
+        return f"The baby's name is {b.nome}"
+
+    def peso(self, b):
+        return f"The weight is {b.gramas} grams"
+
+
+def imprimir(b, m):
+    print(m.nome(b))
+    print(m.peso(b))
+
+
+bebe = Bebe("Davi", 3140)
+imprimir(bebe, Portugues())
+imprimir(bebe, Ingles())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">O nome do bebê é Davi
+O peso é 3140 gramas
+The baby's name is Davi
+The weight is 3140 grams</pre></details>
+            <p>Para o espanhol, basta a classe <code>Espanhol</code>. <code>imprimir</code> não muda: é o princípio aberto e fechado.</p></details>
+        <details><summary>19. Modele uma biblioteca em que o livro só pode ser emprestado se estiver livre, e em que a regra fique no próprio livro.</summary>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Livro {
+    private final String titulo;
+    private String leitor = null;
+
+    Livro(String titulo) { this.titulo = titulo; }
+
+    boolean emprestar(String para) {
+        if (leitor != null) return false;
+        leitor = para;
+        return true;
+    }
+
+    void devolver() { leitor = null; }
+
+    String situacao() { return titulo + (leitor == null ? ": livre" : ": com " + leitor); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Livro livro = new Livro("Vidas Secas");
+        System.out.println(livro.emprestar("Ana"));
+        System.out.println(livro.emprestar("Bia"));
+        System.out.println(livro.situacao());
+        livro.devolver();
+        System.out.println(livro.situacao());
+    }
+}</pre></details>
+        <details class="cod-caixa"><summary>Kotlin</summary><pre class="sql-code" data-ling="kotlin" data-rotulo="Kotlin" data-copiar>class Livro(val titulo: String) {
+    private var leitor: String? = null
+
+    fun emprestar(para: String): Boolean {
+        if (leitor != null) return false
+        leitor = para
+        return true
+    }
+
+    fun devolver() { leitor = null }
+
+    fun situacao() = leitor?.let { "$titulo: com $it" } ?: "$titulo: livre"
+}
+
+fun main() {
+    val livro = Livro("Vidas Secas")
+    println(livro.emprestar("Ana"))
+    println(livro.emprestar("Bia"))
+    println(livro.situacao())
+    livro.devolver()
+    println(livro.situacao())
+}</pre></details>
+        <details class="cod-caixa"><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>class Livro {
+    #leitor = null;
+    constructor(titulo) { this.titulo = titulo; }
+
+    emprestar(para) {
+        if (this.#leitor) return false;
+        this.#leitor = para;
+        return true;
+    }
+
+    devolver() { this.#leitor = null; }
+
+    situacao() {
+        return this.#leitor ? `${this.titulo}: com ${this.#leitor}` : `${this.titulo}: livre`;
+    }
+}
+
+const livro = new Livro("Vidas Secas");
+console.log(livro.emprestar("Ana"));
+console.log(livro.emprestar("Bia"));
+console.log(livro.situacao());
+livro.devolver();
+console.log(livro.situacao());</pre></details>
+        <details class="cod-caixa"><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Livro:
+    def __init__(self, titulo):
+        self.titulo = titulo
+        self._leitor = None
+
+    def emprestar(self, para):
+        if self._leitor is not None:
+            return False
+        self._leitor = para
+        return True
+
+    def devolver(self):
+        self._leitor = None
+
+    def situacao(self):
+        if self._leitor is None:
+            return f"{self.titulo}: livre"
+        return f"{self.titulo}: com {self._leitor}"
+
+
+livro = Livro("Vidas Secas")
+print(livro.emprestar("Ana"))
+print(livro.emprestar("Bia"))
+print(livro.situacao())
+livro.devolver()
+print(livro.situacao())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true
+false
+Vidas Secas: com Ana
+Vidas Secas: livre</pre></details>
+        <details class="cod-caixa" open><summary>Saída em Python</summary><pre class="pgl-tela" data-rotulo="Saída em Python">True
+False
+Vidas Secas: com Ana
+Vidas Secas: livre</pre></details>
+            <p>Não há <code>setLeitor</code>. Quem usa a classe só empresta e devolve, e nunca deixa o livro em situação impossível.</p></details>
+    </article>
+
+    <p><strong>Continue estudando:</strong> aprofunde a linguagem no <a href="#tutorial-java">Tutorial de Java</a> ou no <a href="#tutorial-javascript">Tutorial de JavaScript</a>, use as classes num sistema de verdade no <a href="#tutorial-api">Tutorial de API REST com Kotlin</a> e veja como elas viram tabelas em <a href="#tutorial-modelagem">Modelagem e Normalização</a>.</p>
+    <p class="red-ref"><strong>Referências:</strong> PORTUGAL, André. <em>Análise e Projeto de Sistemas I</em> e <em>Desenvolvimento de Sistemas I</em> (slides de aula). Faculdade Visconde de Cairu, 2021. GOLDMAN, A.; KON, F.; SILVA, P. J. S. <em>Introdução à Ciência da Computação com Java e Orientação a Objetos</em>. IME-USP, 2006. RICARTE, I. L. M. <em>Programação Orientada a Objetos: uma abordagem com Java</em>. Unicamp, 2001. CAELUM. <em>Java e Orientação a Objetos</em> (apostila FJ-11). GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. <em>Padrões de Projeto</em>. Bookman, 2000. MARTIN, R. C. <em>Arquitetura Limpa</em>. Alta Books, 2019. Documentação do <a href="https://kotlinlang.org/docs/classes.html" target="_blank" rel="noopener">Kotlin</a> e do <a href="https://dev.java/learn/" target="_blank" rel="noopener">Java</a>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

@@ -970,6 +970,9 @@ span.sci-flag {
 
 /* ---------- Caixas e tutorial ---------- */
 
+/* Padrão das caixas internas (código, fórmula, cartão, resposta): borda contínua de 1px nos quatro lados, em --border,
+   e cantos de 10px. Nada de um lado só mais grosso ou colorido (tests/estrutura.test.js confere). */
+
 .calc-nav,
 .tut-toc {
     display: flex;
@@ -1065,7 +1068,7 @@ span.sci-flag {
     margin: 10px 0;
     padding: 10px 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     background: color-mix(in srgb, var(--brand) 9%, transparent);
     font: 600 1rem Georgia, "Times New Roman", serif;
     font-variant-numeric: lining-nums;
@@ -1076,7 +1079,7 @@ span.sci-flag {
     margin: 8px 0;
     padding: 8px 12px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .tut summary {
@@ -1582,7 +1585,7 @@ details.legenda {
     align-items: center;
     padding: 12px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--bg);
 }
 
@@ -1797,8 +1800,8 @@ details.legenda {
 .r3-linha {
     margin: 8px 0;
     padding: 10px 12px;
-    border: 1px dashed var(--border);
-    border-radius: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
 
 .r3-exemplos {
@@ -2098,7 +2101,6 @@ details.legenda {
     gap: 4px;
     padding: 12px 10px;
     border: 1px solid var(--border);
-    border-top: 3px solid var(--accent);
     border-radius: 10px;
     background: var(--bg);
     font-size: 0.85rem;
@@ -2171,7 +2173,6 @@ details.legenda {
     margin: 12px 0;
     padding: 14px 16px;
     border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
     border-radius: 10px;
     background: var(--bg);
     overflow-wrap: anywhere;
@@ -2201,14 +2202,118 @@ details.legenda {
     margin: 10px 0;
     padding: 12px 14px;
     border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg);
     color: var(--text);
     font: 0.88rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace;
     white-space: pre;
     overflow-x: auto;
     tab-size: 4;
+}
+
+/* Nome da linguagem (ou "Saída") no alto da caixa; fica parado quando o código rola para o lado. */
+pre[data-rotulo]::before {
+    content: attr(data-rotulo);
+    position: sticky;
+    left: 0;
+    display: block;
+    width: max-content;
+    margin-bottom: 8px;
+    padding: 1px 10px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font: 700 0.72rem/1.6 system-ui, sans-serif;
+}
+
+/* Caixa de código que abre e fecha: o triângulo aponta para a direita (fechada) ou para baixo (aberta). */
+.tut details.cod-caixa {
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+}
+
+.tut details.cod-caixa:has(> .pgl-tela) {
+    background: #0b0f19;
+    color: #e5e7eb;
+}
+
+.cod-caixa > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    font: 700 0.8rem/1.5 system-ui, sans-serif;
+    list-style: none;
+}
+
+.cod-caixa > summary::-webkit-details-marker {
+    display: none;
+}
+
+.cod-caixa > summary::before {
+    content: "";
+    flex: none;
+    width: 13px;
+    height: 13px;
+    background: var(--accent);
+    clip-path: path("M1.4 1.1C1.4 .1 2 -.2 2.6 .2L11.3 5.8C11.8 6.2 11.8 6.8 11.3 7.2L2.6 12.8C2 13.2 1.4 12.9 1.4 11.9Z");
+    transition: transform 0.15s;
+}
+
+.cod-caixa[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.cod-caixa > summary::after {
+    content: "expandir";
+    margin-left: auto;
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+.cod-caixa[open] > summary::after {
+    content: "ocultar";
+}
+
+.cod-caixa > summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: 10px;
+}
+
+.cod-caixa > pre {
+    margin: 0;
+    padding-top: 2px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.cod-caixa > pre::before {
+    display: none;
+}
+
+.cod-caixa > .sql-barra {
+    margin: 0;
+    padding: 4px 14px 12px;
+}
+
+/* Laboratório de JavaScript e páginas de exemplo. */
+.js-erro {
+    color: #fca5a5;
+}
+
+.js-pagina {
+    display: block;
+    width: calc(100% - 28px);
+    height: 260px;
+    margin: 0 14px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color-scheme: light;
+    resize: vertical;
 }
 
 .sql-pal {
@@ -2247,18 +2352,18 @@ details.legenda {
     margin: -2px 0 12px;
 }
 
-.btn-pdf {
+.btn-baixar {
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 
-.btn-pdf span {
+.btn-baixar span {
     width: 18px;
     height: 18px;
 }
 
-.btn-pdf svg {
+.btn-baixar svg {
     display: block;
     width: 100%;
     height: 100%;
@@ -2272,8 +2377,8 @@ details.legenda {
 .sql-saida {
     margin: 0 0 14px;
     padding: 4px 12px 8px;
-    border: 1px dashed var(--border);
-    border-radius: 8px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
 }
 
 .sql-tab th {
@@ -2539,8 +2644,7 @@ details.legenda {
 .bd-tabela {
     padding: 8px 12px;
     border: 1px solid var(--border);
-    border-top: 3px solid var(--accent);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg-elev);
     font-size: 0.86rem;
     overflow-wrap: anywhere;
@@ -2580,7 +2684,7 @@ details.legenda {
     gap: 4px;
     padding: 10px 6px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--bg-elev);
 }
 
@@ -2651,7 +2755,7 @@ details.legenda {
     margin: 8px 0;
     padding: 10px 14px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     background: #0b0f19;
     color: #e5e7eb;
     font: 0.88rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
