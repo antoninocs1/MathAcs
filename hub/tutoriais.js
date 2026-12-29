@@ -9,7 +9,7 @@
     const PALAVRAS = {
         kotlin: KOTLIN,
         java: palavras("package import class interface enum record extends implements new this super public protected private static final abstract void int long short byte char boolean double float var return throw throws try catch finally if else switch case default break continue for while do instanceof synchronized null true false"),
-        python: palavras("class def self return raise if elif else for while in is not and or import from None True False super pass global lambda with as try except finally"),
+        python: palavras("class def self return raise if elif else for while in is not and or import from None True False super pass global lambda nonlocal yield del assert with as try except finally match case"),
         bash: new Set(),
         text: new Set(),
     };
@@ -22,7 +22,7 @@
     const colorir = (texto, lista = KOTLIN) => texto.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|(?<=^|\s)#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(@[\w:]+)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu, (t, com, txt, nota, id) =>
         (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>` : nota ? `<span class="sql-num">${M.esc(t)}</span>`
             : id && lista.has(t) ? `<b class="sql-pal">${t}</b>` : M.esc(t)));
-    ["tutorial-api", "tutorial-poo", "tutorial-java", "tutorial-javascript"].forEach((id) => M.aoCarregar(id, (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
+    ["tutorial-api", "tutorial-poo", "tutorial-java", "tutorial-javascript", "tutorial-python"].forEach((id) => M.aoCarregar(id, (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
         const texto = pre.textContent;
         pre.innerHTML = /^CREATE /.test(texto) ? UI.colorir(texto) : /^(javascript|html)$/.test(pre.dataset.ling) ? colorirJs(texto) : colorir(texto, PALAVRAS[pre.dataset.ling]);
         if (!pre.hasAttribute("data-copiar")) return;

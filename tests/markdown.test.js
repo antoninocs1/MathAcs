@@ -50,8 +50,8 @@ test("Markdown: código, tabela, negrito e barra", () => {
     assert.match(abrir("tutorial-logica").md, /A·A\u0305 = 0/);
 });
 
-test("POO, Java e JavaScript: toda caixa diz a linguagem e abre e fecha; no POO, cada exemplo vem nas quatro linguagens e só o Java começa aberto", () => {
-    ["tutorial-poo", "tutorial-java", "tutorial-javascript"].forEach((id) => {
+test("POO, Java, JavaScript e Python: toda caixa diz a linguagem e abre e fecha; no POO, cada exemplo vem nas quatro linguagens e só o Java começa aberto", () => {
+    ["tutorial-poo", "tutorial-java", "tutorial-javascript", "tutorial-python"].forEach((id) => {
         const caixas = [...abrir(id).pagina.querySelectorAll("pre")];
         assert.ok(caixas.length > 30);
         caixas.forEach((pre, i) => {

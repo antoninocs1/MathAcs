@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-python, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Python</h2>
+    <p class="lead">Uma linguagem que se lê quase como uma frase. Do primeiro <code>print</code> a um projeto completo: decisões, laços, listas, dicionários, funções, arquivos, classes e banco de dados. Cada exemplo mostra a saída que ele produz de verdade.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-python" data-ir="py-conceito">1. O que é Python</a>
+        <a href="#tutorial-python" data-ir="py-rodar">2. Instalar e rodar</a>
+        <a href="#tutorial-python" data-ir="py-primeiro">3. Primeiro programa</a>
+        <a href="#tutorial-python" data-ir="py-variaveis">4. Variáveis</a>
+        <a href="#tutorial-python" data-ir="py-tipos">5. Tipos e conversões</a>
+        <a href="#tutorial-python" data-ir="py-operadores">6. Operadores</a>
+        <a href="#tutorial-python" data-ir="py-entrada">7. Ler do teclado</a>
+        <a href="#tutorial-python" data-ir="py-decisoes">8. Decisões</a>
+        <a href="#tutorial-python" data-ir="py-lacos">9. Repetições</a>
+        <a href="#tutorial-python" data-ir="py-textos">10. Textos</a>
+        <a href="#tutorial-python" data-ir="py-listas">11. Listas</a>
+        <a href="#tutorial-python" data-ir="py-tuplas">12. Tuplas e conjuntos</a>
+        <a href="#tutorial-python" data-ir="py-dicionarios">13. Dicionários</a>
+        <a href="#tutorial-python" data-ir="py-compreensoes">14. Compreensões</a>
+        <a href="#tutorial-python" data-ir="py-funcoes">15. Funções</a>
+        <a href="#tutorial-python" data-ir="py-escopo">16. Escopo, lambda e decoradores</a>
+        <a href="#tutorial-python" data-ir="py-erros">17. Tratar erros</a>
+        <a href="#tutorial-python" data-ir="py-arquivos">18. Arquivos, CSV e JSON</a>
+        <a href="#tutorial-python" data-ir="py-modulos">19. Módulos e pacotes</a>
+        <a href="#tutorial-python" data-ir="py-biblioteca">20. O que já vem na caixa</a>
+        <a href="#tutorial-python" data-ir="py-classes">21. Classes e objetos</a>
+        <a href="#tutorial-python" data-ir="py-geradores">22. Geradores</a>
+        <a href="#tutorial-python" data-ir="py-qualidade">23. Anotar tipos e testar</a>
+        <a href="#tutorial-python" data-ir="py-banco">24. Banco de dados com SQLite</a>
+        <a href="#tutorial-python" data-ir="py-projeto">25. Projeto: controle de gastos</a>
+        <a href="#tutorial-python" data-ir="py-comparar">26. Python, Java e JavaScript</a>
+        <a href="#tutorial-python" data-ir="py-comuns">27. Erros comuns e boas práticas</a>
+        <a class="tut-toc-destaque" href="#tutorial-python" data-ir="py-resumo">Quadro-resumo de Python</a>
+        <a href="#tutorial-python" data-ir="py-exercicios">Exercícios resolvidos</a>
+    </nav>
+
+    <article class="tut" id="py-conceito">
+        <h3>1. O que é Python</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> Python é uma linguagem de uso geral, feita para ser fácil de ler.</p>
+            <p><strong>No dia a dia:</strong> é um canivete suíço: não é a melhor faca nem a melhor chave de fenda, mas resolve quase tudo e cabe no bolso.</p>
+        </div>
+        <p>Foi criada pelo holandês Guido van Rossum e publicada em 1991. O nome não vem da cobra, e sim do grupo de humor inglês <em>Monty Python</em>. A versão atual é a 3; a 2, que você ainda verá em textos antigos, foi encerrada em 2020.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Área</th><th>Para quê</th><th>Ferramentas conhecidas</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Ciência de dados</td><td>Tabelas, gráficos, estatística</td><td>pandas, NumPy, Matplotlib</td></tr>
+                <tr><td class="res">Inteligência artificial</td><td>Treinar e usar modelos</td><td>scikit-learn, PyTorch</td></tr>
+                <tr><td class="res">Web</td><td>Sites e APIs</td><td>Django, Flask, FastAPI</td></tr>
+                <tr><td class="res">Automação</td><td>Planilhas, arquivos, tarefas repetidas</td><td>A própria biblioteca padrão</td></tr>
+                <tr><td class="res">Ensino</td><td>Primeira linguagem</td><td>IDLE, Thonny, Jupyter</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Como o programa roda</h4>
+        <p>Você entrega o arquivo ao <strong>interpretador</strong>. Ele traduz o texto para um código intermediário, o <em>bytecode</em>, e o executa em seguida. Não há uma etapa de compilação separada, como no Java.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 600 130" style="width:600px" role="img" aria-label="O arquivo ola.py entra no interpretador, que o traduz para bytecode e o executa; sai o resultado na tela"><rect class="er-ent" x="6" y="35" width="100" height="50" rx="6"/><text x="56" y="65">ola.py</text><line x1="106" y1="60" x2="143" y2="60"/><path class="er-linha" d="M135 56 L143 60 L135 64"/><rect class="er-linha" x="145" y="12" width="300" height="96" rx="12"/><text x="295" y="32" class="er-card">interpretador python</text><rect class="er-rel" x="160" y="42" width="120" height="48" rx="6"/><text x="220" y="71">bytecode</text><line x1="280" y1="66" x2="308" y2="66"/><path class="er-linha" d="M300 62 L308 66 L300 70"/><rect class="er-rel" x="310" y="42" width="120" height="48" rx="6"/><text x="370" y="71">execução</text><line x1="445" y1="60" x2="478" y2="60"/><path class="er-linha" d="M470 56 L478 60 L470 64"/><rect class="er-atr" x="480" y="35" width="114" height="50" rx="6"/><text x="537" y="65">resultado</text></svg></div></figure>
+        <h4>O jeito de ser da linguagem</h4>
+        <ul>
+            <li><strong>O recuo faz parte da escrita:</strong> os espaços no começo da linha dizem o que está dentro do quê. Não há chaves.</li>
+            <li><strong>Tipagem dinâmica e forte:</strong> a variável aceita qualquer tipo, mas a linguagem não mistura texto com número por conta própria.</li>
+            <li><strong>Pilhas incluídas:</strong> a biblioteca que vem junto já trata datas, arquivos, JSON, banco de dados e muito mais.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="py-rodar">
+        <h3>2. Instalar e rodar</h3>
+        <ol>
+            <li>Baixe em <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. No Windows, marque <strong>Add python.exe to PATH</strong> na primeira tela.</li>
+            <li>Abra o terminal e confira a versão. No Linux e no macOS, o comando costuma ser <code>python3</code>.</li>
+            <li>Salve o programa com a extensão <code>.py</code> e rode.</li>
+        </ol>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>python --version
+python ola.py</pre></details>
+        <h4>Modo interativo: uma calculadora que programa</h4>
+        <p>Digite só <code>python</code> no terminal. Aparece o sinal <code>&gt;&gt;&gt;</code>, e cada linha é respondida na hora. É ótimo para testar uma ideia. Para sair, digite <code>exit()</code>.</p>
+        <details class="cod-caixa" open><summary>Texto</summary><pre class="sql-code" data-ling="text" data-rotulo="Texto" data-copiar>&gt;&gt;&gt; 2 + 3 * 4
+14
+&gt;&gt;&gt; "abc".upper()
+'ABC'
+&gt;&gt;&gt; help(len)      # explica a função</pre></details>
+        <h4>Onde escrever</h4>
+        <ul>
+            <li><strong>IDLE:</strong> vem com o Python e basta para começar.</li>
+            <li><strong>VS Code</strong> com a extensão Python, ou <strong>PyCharm</strong>: para projetos.</li>
+            <li><strong>Jupyter</strong> ou <strong>Google Colab:</strong> misturam texto, código e gráficos. O Colab roda no navegador, sem instalar nada.</li>
+        </ul>
+        <p>Os exemplos deste tutorial foram executados no Python 3.15 e usam só o que já vem instalado, com recursos disponíveis desde o 3.10. Clique no triângulo no alto de cada caixa para expandi-la ou ocultá-la: uma boa forma de estudar é fechar a <strong>Saída</strong> e tentar adivinhar.</p>
+    </article>
+
+    <article class="tut" id="py-primeiro">
+        <h3>3. Primeiro programa</h3>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar># Comentário: a linguagem ignora o que vem depois do sinal
+
+print("Olá, Python!")
+print("Soma:", 2 + 3)
+
+nome = "Ana"
+print(f"{nome} tem {10 * 2} anos")
+print("sem pular", end=" ")
+print("linha")
+print("a", "b", "c", sep="-")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Olá, Python!
+Soma: 5
+Ana tem 20 anos
+sem pular linha
+a-b-c</pre></details>
+        <h4>O recuo é a regra número um</h4>
+        <p>Depois de dois-pontos, o bloco começa com <strong>quatro espaços</strong>. Quando o recuo acaba, o bloco acaba. É como os itens de uma lista dentro de outra: a posição mostra quem pertence a quem.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>idade = 15
+if idade &gt;= 18:
+    print("maior")
+    print("pode dirigir")      # dentro do if
+print("fim")                   # fora: roda sempre</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">fim</pre></details>
+        <h4>Outras regras</h4>
+        <ul>
+            <li>Um comando por linha, sem ponto e vírgula.</li>
+            <li>Maiúsculas e minúsculas são diferentes: <code>nome</code> não é <code>Nome</code>.</li>
+            <li>O costume é <code>nome_assim</code> para variáveis e funções, <code>NomeAssim</code> para classes e <code>NOME_ASSIM</code> para valores fixos. O guia de estilo da linguagem se chama <strong>PEP 8</strong>.</li>
+            <li>Dentro de parênteses, colchetes ou chaves, a linha pode continuar na de baixo.</li>
+        </ul>
+        <h4>Do Portugol para o Python</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Portugol</th><th>Python</th></tr></thead>
+            <tbody>
+                <tr><td><code>idade: inteiro</code></td><td>Não precisa declarar</td></tr>
+                <tr><td><code>idade &lt;- 20</code></td><td><code>idade = 20</code></td></tr>
+                <tr><td><code>escreval("Oi")</code></td><td><code>print("Oi")</code></td></tr>
+                <tr><td><code>leia(idade)</code></td><td><code>idade = int(input())</code></td></tr>
+                <tr><td><code>se x &gt; 0 entao … senao … fimse</code></td><td><code>if x &gt; 0:</code> … <code>else:</code> …</td></tr>
+                <tr><td><code>para i de 1 ate 10 faca … fimpara</code></td><td><code>for i in range(1, 11):</code> …</td></tr>
+                <tr><td><code>enquanto x &gt; 0 faca … fimenquanto</code></td><td><code>while x &gt; 0:</code> …</td></tr>
+                <tr><td><code>x = 5</code>, <code>x &lt;&gt; 5</code></td><td><code>x == 5</code>, <code>x != 5</code></td></tr>
+                <tr><td><code>e</code>, <code>ou</code>, <code>nao</code></td><td><code>and</code>, <code>or</code>, <code>not</code></td></tr>
+                <tr><td><code>7 \ 2</code>, <code>7 % 2</code></td><td><code>7 // 2</code>, <code>7 % 2</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>Se a lógica ainda é novidade, comece pelo <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a>.</p>
+    </article>
+
+    <article class="tut" id="py-variaveis">
+        <h3>4. Variáveis</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> variável é um nome colado num valor.</p>
+            <p><strong>No dia a dia:</strong> é uma etiqueta, e não uma caixa. Você pode descolar a etiqueta e pôr em outra coisa, ou colar duas etiquetas no mesmo objeto.</p>
+        </div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>pontos = 10            # cria ao receber o primeiro valor
+pontos = pontos + 5
+pontos += 1            # o mesmo que pontos = pontos + 1
+print(pontos)
+
+x, y = 1, 2            # duas de uma vez
+x, y = y, x            # troca sem variável auxiliar
+print(x, y)
+
+TAXA = 0.1             # maiúsculas: combinado de que não muda
+print(TAXA)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">16
+2 1
+0.1</pre></details>
+        <p>Não existe constante de verdade: as letras maiúsculas são só um aviso entre programadores.</p>
+        <h4>Duas etiquetas, um objeto</h4>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 460 150" style="width:460px" role="img" aria-label="Os nomes a e b apontam para a mesma lista 1, 2, 3; o nome c aponta para outra lista, a cópia, 1, 2, 3, 99"><rect class="er-rel" x="20" y="10" width="70" height="30" rx="6"/><text x="55" y="30">a</text><rect class="er-rel" x="20" y="52" width="70" height="30" rx="6"/><text x="55" y="72">b</text><rect class="er-rel" x="20" y="108" width="70" height="30" rx="6"/><text x="55" y="128">c</text><rect class="er-atr" x="270" y="24" width="160" height="44" rx="14"/><text x="350" y="51">[1, 2, 3]</text><rect class="er-ent" x="270" y="101" width="160" height="44" rx="14"/><text x="350" y="128">[1, 2, 3, 99]</text><line x1="90" y1="25" x2="268" y2="40"/><path class="er-linha" d="M260 35 L268 40 L260 43"/><line x1="90" y1="67" x2="268" y2="52"/><path class="er-linha" d="M260 49 L268 52 L260 57"/><line x1="90" y1="123" x2="268" y2="123"/><path class="er-linha" d="M260 119 L268 123 L260 127"/><text x="180" y="114" class="er-card">cópia</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>a = [1, 2]
+b = a                  # outra etiqueta na mesma lista
+b.append(3)
+print(a)
+print(a is b)          # é o mesmo objeto?
+
+c = a.copy()           # agora, sim, uma cópia
+c.append(99)
+print(a, c)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[1, 2, 3]
+True
+[1, 2, 3] [1, 2, 3, 99]</pre></details>
+        <p>Com números e textos isso nunca surpreende, porque eles são <strong>imutáveis</strong>: não dá para mudá-los por dentro, só trocar a etiqueta. Com listas, dicionários e conjuntos, que são <strong>mutáveis</strong>, lembre-se de copiar.</p>
+    </article>
+
+    <article class="tut" id="py-tipos">
+        <h3>5. Tipos e conversões</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th><th>Muda por dentro?</th></tr></thead>
+            <tbody>
+                <tr><td class="res">int</td><td>Inteiro, de qualquer tamanho</td><td><code>42</code></td><td>Não</td></tr>
+                <tr><td class="res">float</td><td>Decimal</td><td><code>3.14</code></td><td>Não</td></tr>
+                <tr><td class="res">bool</td><td>Verdadeiro ou falso</td><td><code>True</code></td><td>Não</td></tr>
+                <tr><td class="res">str</td><td>Texto</td><td><code>"Olá"</code></td><td>Não</td></tr>
+                <tr><td class="res">NoneType</td><td>Ausência de valor</td><td><code>None</code></td><td>Não</td></tr>
+                <tr><td class="res">list</td><td>Lista em ordem</td><td><code>[1, 2]</code></td><td>Sim</td></tr>
+                <tr><td class="res">tuple</td><td>Lista que não muda</td><td><code>(1, 2)</code></td><td>Não</td></tr>
+                <tr><td class="res">dict</td><td>Chaves e valores</td><td><code>{"nome": "Ana"}</code></td><td>Sim</td></tr>
+                <tr><td class="res">set</td><td>Conjunto sem repetidos</td><td><code>{1, 2}</code></td><td>Sim</td></tr>
+            </tbody>
+        </table></div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>print(type(42), type(3.14), type("oi"))
+print(isinstance(42, int))
+
+print(int("42") + 1)
+print(float("4.5"))          # ponto, e não vírgula
+print(int(3.99))             # corta, não arredonda
+print(round(3.99), round(3.14159, 2))
+print(str(42) + "1")
+print(2 ** 100)              # inteiro não tem limite</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">&lt;class 'int'&gt; &lt;class 'float'&gt; &lt;class 'str'&gt;
+True
+43
+4.5
+3
+4 3.14
+421
+1267650600228229401496703205376</pre></details>
+        <h4>A linguagem não adivinha</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>try:
+    print("Idade: " + 20)
+except TypeError as erro:
+    print("TypeError:", erro)
+
+print("Idade: " + str(20))   # converta
+print(f"Idade: {20}")        # ou use f-string
+
+try:
+    int("vinte")
+except ValueError as erro:
+    print("ValueError:", erro)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">TypeError: can only concatenate str (not "int") to str
+Idade: 20
+Idade: 20
+ValueError: invalid literal for int() with base 10: 'vinte'</pre></details>
+        <h4>O que conta como falso</h4>
+        <p>Numa condição, contam como falso: <code>False</code>, <code>None</code>, o zero e tudo que está <strong>vazio</strong>: <code>""</code>, <code>[]</code>, <code>{}</code>. O resto conta como verdadeiro.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>for valor in [0, "", [], None, "0", [0], -1]:
+    print(repr(valor), "-&gt;", bool(valor))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">0 -&gt; False
+'' -&gt; False
+[] -&gt; False
+None -&gt; False
+'0' -&gt; True
+[0] -&gt; True
+-1 -&gt; True</pre></details>
+        <p>Por isso o jeito comum de testar se há algo na lista é <code>if lista:</code>, sem comparar o tamanho.</p>
+    </article>
+
+    <article class="tut" id="py-operadores">
+        <h3>6. Operadores</h3>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>print(7 + 2, 7 - 2, 7 * 2)
+print(7 / 2)             # divisão: sempre dá float
+print(7 // 2, 7 % 2)     # quociente inteiro e resto
+print(divmod(7, 2))      # os dois de uma vez
+print(2 ** 10)           # potência
+print(-7 // 2)           # arredonda para baixo, não para zero</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">9 5 14
+3.5
+3 1
+(3, 1)
+1024
+-4</pre></details>
+        <h4>Comparar</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>nota = 7.5
+print(nota == 7.5, nota != 7.5, nota &gt;= 7)
+print(5 &lt;= nota &lt; 10)            # encadeado, como na matemática
+print("ana" &lt; "bia")             # ordem alfabética
+print([1, 2] == [1, 2])          # compara o conteúdo
+print([1, 2] is [1, 2])          # são o mesmo objeto?</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">True False True
+True
+True
+True
+False</pre></details>
+        <div class="tut-nota"><p><strong>Para lembrar:</strong> <code>==</code> pergunta se são <strong>iguais</strong>; <code>is</code> pergunta se são <strong>o mesmo</strong>. Dois gêmeos são iguais, mas não são a mesma pessoa. Use <code>is</code> só com <code>None</code>: <code>if x is None</code>.</p></div>
+        <h4>Lógicos e pertinência</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>idade, tem_ingresso = 20, False
+print(idade &gt;= 18 and tem_ingresso)
+print(idade &gt;= 18 or tem_ingresso)
+print(not tem_ingresso)
+
+print("a" in "casa", 3 in [1, 2], 5 not in {1, 2})
+
+apelido = ""
+print(apelido or "sem apelido")  # usa a reserva se o primeiro conta como falso</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">False
+True
+True
+True False True
+sem apelido</pre></details>
+        <p>A tabela-verdade está no <a href="#tutorial-logica">Tutorial de Lógica</a>.</p>
+        <h4>O decimal que não fecha</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import math
+from decimal import Decimal
+
+print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+print(math.isclose(0.1 + 0.2, 0.3))          # compare com folga
+print(Decimal("0.1") + Decimal("0.2"))       # exato: bom para dinheiro</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">0.30000000000000004
+False
+True
+0.3</pre></details>
+        <p>O computador guarda decimais em binário, e 0,1 não cabe exato. O motivo está na ferramenta <a href="#bases">Bases numéricas</a>.</p>
+    </article>
+
+    <article class="tut" id="py-entrada">
+        <h3>7. Ler do teclado</h3>
+        <p>O <code>input</code> mostra a pergunta e devolve o que a pessoa digitou. O resultado é <strong>sempre texto</strong>: para fazer contas, converta.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>nome = input("Seu nome: ")
+idade = int(input("Sua idade: "))
+print(f"{nome}, daqui a 10 anos você terá {idade + 10}.")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Seu nome: Ana
+Sua idade: 20
+Ana, daqui a 10 anos você terá 30.</pre></details>
+        <h4>Insistir até vir algo válido</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def ler_inteiro(pergunta):
+    while True:
+        texto = input(pergunta)
+        try:
+            numero = int(texto)
+        except ValueError:
+            print("Digite um número inteiro.")
+            continue
+        if numero &gt;= 0:
+            return numero
+        print("Não pode ser negativo.")
+
+print("Recebi", ler_inteiro("Quantidade: "))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Quantidade: abc
+Digite um número inteiro.
+Quantidade: -3
+Não pode ser negativo.
+Quantidade: 8
+Recebi 8</pre></details>
+        <h4>Vários valores na mesma linha</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>notas = [float(n) for n in input("Notas: ").split()]
+print(f"Média: {sum(notas) / len(notas):.2f}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Notas: 8 6.5 9
+Média: 7.83</pre></details>
+        <p>Quem usa vírgula decimal pode digitar 6,5. Troque antes de converter: <code>float(texto.replace(",", "."))</code>.</p>
+    </article>
+
+    <article class="tut" id="py-decisoes">
+        <h3>8. Decisões</h3>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>nota = 6.5
+
+if nota &gt;= 7:
+    print("Aprovado")
+elif nota &gt;= 5:                  # elif = else if
+    print("Recuperação")
+else:
+    print("Reprovado")
+
+situacao = "ainda no jogo" if nota &gt;= 5 else "fora"   # numa linha só
+print(situacao)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Recuperação
+ainda no jogo</pre></details>
+        <p>As condições são testadas de cima para baixo, e só a primeira verdadeira roda.</p>
+        <h4>match: escolher pelo formato</h4>
+        <p>Existe desde o Python 3.10. Além de comparar valores, ele reconhece o formato e já separa as partes. O <code>_</code> é o “qualquer outro”.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def responder(comando):
+    match comando.split():
+        case ["sair"] | ["fim"]:
+            return "Até logo"
+        case ["somar", a, b]:
+            return int(a) + int(b)
+        case ["dizer", *palavras]:
+            return " ".join(palavras)
+        case _:
+            return "Não entendi"
+
+for c in ["somar 2 3", "dizer bom dia", "fim", "voar"]:
+    print(responder(c))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">5
+bom dia
+Até logo
+Não entendi</pre></details>
+        <h4>Sair cedo deixa o código plano</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def entrar(idade, tem_ingresso):
+    if not tem_ingresso:
+        return "Compre o ingresso"
+    if idade &lt; 16:
+        return "Só com responsável"
+    return "Bom show!"
+
+print(entrar(20, False), "|", entrar(15, True), "|", entrar(20, True))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Compre o ingresso | Só com responsável | Bom show!</pre></details>
+    </article>
+
+    <article class="tut" id="py-lacos">
+        <h3>9. Repetições</h3>
+        <div class="tut-nota"><p><strong>Em uma frase:</strong> <code>for</code> passa por cada item de alguma coisa; <code>while</code> repete enquanto a condição for verdadeira.</p></div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>for fruta in ["uva", "manga", "caju"]:
+    print(fruta)
+
+for letra in "sol":
+    print(letra, end=".")
+print()</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">uva
+manga
+caju
+s.o.l.</pre></details>
+        <h4>range: uma sequência de números</h4>
+        <p>Vai do primeiro até <strong>antes</strong> do último, como o dono de um restaurante que fecha às 10: às 10 já não entra ninguém.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>print(list(range(5)))            # de 0 a 4
+print(list(range(1, 6)))         # de 1 a 5
+print(list(range(0, 20, 5)))     # de 5 em 5
+print(list(range(3, 0, -1)))     # para trás</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[0, 1, 2, 3, 4]
+[1, 2, 3, 4, 5]
+[0, 5, 10, 15]
+[3, 2, 1]</pre></details>
+        <h4>Com a posição, ou duas listas juntas</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>alunos = ["Ana", "Bia", "Caio"]
+notas = [9, 4, 7]
+
+for i, aluno in enumerate(alunos, start=1):
+    print(i, aluno)
+
+for aluno, nota in zip(alunos, notas):    # um zíper: junta par a par
+    print(f"{aluno}: {nota}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 Ana
+2 Bia
+3 Caio
+Ana: 9
+Bia: 4
+Caio: 7</pre></details>
+        <h4>while, break e continue</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>saldo, meses = 100, 0
+while saldo &lt; 200:
+    saldo *= 1.1
+    meses += 1
+print(f"Dobrou em {meses} meses")
+
+achados = []
+for n in range(1, 100):
+    if n % 2 == 0:
+        continue                 # pula os pares
+    if len(achados) == 4:
+        break                    # já tem o bastante
+    achados.append(n)
+print(achados)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Dobrou em 8 meses
+[1, 3, 5, 7]</pre></details>
+        <h4>O else do laço</h4>
+        <p>Uma curiosidade útil: o <code>else</code> de um laço roda quando ele termina <strong>sem</strong> <code>break</code>. Leia como “se não achou”.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def testar(n):
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            print(n, "é divisível por", d)
+            break
+    else:
+        print(n, "é primo")
+
+testar(97)
+testar(91)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">97 é primo
+91 é divisível por 7</pre></details>
+    </article>
+
+    <article class="tut" id="py-textos">
+        <h3>10. Textos</h3>
+        <p>Use aspas duplas ou simples, à vontade. Com três aspas, o texto ocupa várias linhas.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>produto, preco, qtd = "caderno", 12.5, 3
+print(f"{qtd}x {produto}: R$ {preco * qtd:.2f}")
+print('Ela disse "oi"', "copo d'água")
+print("""Linha 1
+Linha 2""")
+print("a" * 5, "sol" + "dado")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3x caderno: R$ 37.50
+Ela disse "oi" copo d'água
+Linha 1
+Linha 2
+aaaaa soldado</pre></details>
+        <h4>Índices e fatias</h4>
+        <p>A contagem começa em zero, e os negativos contam do fim. A fatia <code>[início:fim]</code> não inclui o fim. Imagine os números <strong>entre</strong> as letras, como marcas de corte:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 480 130" style="width:480px" role="img" aria-label="As letras de PYTHON com marcas de corte numeradas de 0 a 6 entre elas; contando do fim, de menos 6 a menos 1"><rect class="er-ent" x="30" y="40" width="70" height="44" rx="0"/><text x="65" y="68">P</text><rect class="er-ent" x="100" y="40" width="70" height="44" rx="0"/><text x="135" y="68">Y</text><rect class="er-ent" x="170" y="40" width="70" height="44" rx="0"/><text x="205" y="68">T</text><rect class="er-ent" x="240" y="40" width="70" height="44" rx="0"/><text x="275" y="68">H</text><rect class="er-ent" x="310" y="40" width="70" height="44" rx="0"/><text x="345" y="68">O</text><rect class="er-ent" x="380" y="40" width="70" height="44" rx="0"/><text x="415" y="68">N</text><text x="30" y="28" class="er-card">0</text><text x="100" y="28" class="er-card">1</text><text x="170" y="28" class="er-card">2</text><text x="240" y="28" class="er-card">3</text><text x="310" y="28" class="er-card">4</text><text x="380" y="28" class="er-card">5</text><text x="450" y="28" class="er-card">6</text><text x="30" y="104" class="er-card">−6</text><text x="100" y="104" class="er-card">−5</text><text x="170" y="104" class="er-card">−4</text><text x="240" y="104" class="er-card">−3</text><text x="310" y="104" class="er-card">−2</text><text x="380" y="104" class="er-card">−1</text><text x="240" y="124" class="er-card">[0:2] corta da marca 0 à marca 2: PY</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>s = "PYTHON"
+print(s[0], s[-1])
+print(s[0:2], s[2:], s[:2], s[-3:])
+print(s[::2])            # de dois em dois
+print(s[::-1])           # ao contrário
+print(len(s))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">P N
+PY THON PY HON
+PTO
+NOHTYP
+6</pre></details>
+        <p>As fatias funcionam igual em listas e tuplas.</p>
+        <h4>Ferramentas do dia a dia</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>t = "  Python é legal  ".strip()          # tira os espaços das pontas
+print(t.upper(), "|", t.lower(), "|", t.title())
+print(t.replace("legal", "ótimo"))
+print(t.startswith("Py"), t.find("é"), t.find("xyz"))   # -1: não achou
+print(t.count("a"))
+print("ana,bia,caio".split(","))
+print("-".join(["2025", "03", "01"]))
+print("7".zfill(3), "123".isdigit(), "12a".isdigit())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">PYTHON É LEGAL | python é legal | Python É Legal
+Python é ótimo
+True 7 -1
+1
+['ana', 'bia', 'caio']
+2025-03-01
+007 True False</pre></details>
+        <p>O texto nunca muda. Os métodos devolvem <strong>outro texto</strong>; guarde o resultado.</p>
+        <h4>Formatar com f-string</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>valor = 1234.5
+print(f"{valor:.2f}")            # duas casas
+print(f"{valor:,.2f}")           # separador de milhar
+print(f"{0.075:.1%}")            # porcentagem
+print(f"{42:05d}|{'oi':&lt;6}|{'oi':&gt;6}|{'oi':^6}|")
+print(f"{valor=}")               # mostra o nome também: bom para investigar
+
+# Jeito brasileiro: troca os sinais
+print(f"R$ {valor:,.2f}".replace(",", "x").replace(".", ",").replace("x", "."))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1234.50
+1,234.50
+7.5%
+00042|oi    |    oi|  oi  |
+valor=1234.5
+R$ 1.234,50</pre></details>
+        <h4>Expressões regulares: procurar por formato</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import re
+
+print(bool(re.fullmatch(r"\d{5}-?\d{3}", "40000-000")))
+print(re.findall(r"\d{4,5}-\d{4}", "Ligue 71 3333-1234 ou 71 98888-4321"))
+print(re.sub(r"\D", "", "529.982.247-25"))      # só os números</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">True
+['3333-1234', '98888-4321']
+52998224725</pre></details>
+        <p>O <code>r</code> antes das aspas faz a barra invertida valer como está. <code>\d</code> é um algarismo, <code>\D</code> é o que não é algarismo, e <code>{3}</code> quer dizer três vezes.</p>
+    </article>
+
+    <article class="tut" id="py-listas">
+        <h3>11. Listas</h3>
+        <div class="tut-nota"><p><strong>No dia a dia:</strong> uma lista é um trem: os vagões têm ordem, dá para engatar outro no fim, tirar um do meio e trocar a carga.</p></div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>cores = ["azul", "verde", "rosa"]
+print(cores[0], cores[-1], len(cores))
+
+cores[1] = "lima"
+cores.append("preto")            # põe no fim
+cores.insert(0, "branco")        # põe na posição 0
+print(cores)
+
+print(cores.pop())               # tira e devolve o último
+cores.remove("lima")             # tira pelo valor
+del cores[0]                     # tira pela posição
+print(cores)
+print("azul" in cores, cores.index("rosa"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">azul rosa 3
+['branco', 'azul', 'lima', 'rosa', 'preto']
+preto
+['azul', 'rosa']
+True 1</pre></details>
+        <h4>Juntar, somar, ordenar</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>v = [10, 9, 1, 100]
+print(sum(v), max(v), min(v), sum(v) / len(v))
+print(sorted(v))                 # devolve outra lista
+print(v)                         # a original ficou igual
+v.sort(reverse=True)             # muda a própria lista
+print(v)
+print([1, 2] + [3], [0] * 4)
+
+nomes = ["Zeca", "ana", "Bruno"]
+print(sorted(nomes))                       # maiúsculas vêm antes
+print(sorted(nomes, key=str.lower))        # ignora a diferença</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">120 100 1 30.0
+[1, 9, 10, 100]
+[10, 9, 1, 100]
+[100, 10, 9, 1]
+[1, 2, 3] [0, 0, 0, 0]
+['Bruno', 'Zeca', 'ana']
+['ana', 'Bruno', 'Zeca']</pre></details>
+        <p>Cuidado: <code>v = v.sort()</code> apaga a sua lista. O <code>sort</code> muda a original e devolve <code>None</code>.</p>
+        <h4>Desmontar</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>ouro, prata, *resto = ["Ana", "Bia", "Caio", "Davi"]
+print(ouro, prata, resto)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana Bia ['Caio', 'Davi']</pre></details>
+        <h4>Matriz: lista de listas</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>matriz = [
+    [1, 2, 3],
+    [4, 5, 6],
+]
+print(matriz[1][2])                      # linha 1, coluna 2
+for linha in matriz:
+    print(*linha)                        # o * espalha os itens
+print([list(c) for c in zip(*matriz)])   # transposta</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">6
+1 2 3
+4 5 6
+[[1, 4], [2, 5], [3, 6]]</pre></details>
+        <h4>A armadilha da multiplicação</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>errada = [[0] * 2] * 2          # a mesma linha, duas vezes
+errada[0][0] = 9
+print(errada)
+
+certa = [[0] * 2 for _ in range(2)]
+certa[0][0] = 9
+print(certa)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[[9, 0], [9, 0]]
+[[9, 0], [0, 0]]</pre></details>
+    </article>
+
+    <article class="tut" id="py-tuplas">
+        <h3>12. Tuplas e conjuntos</h3>
+        <p>A <strong>tupla</strong> é uma lista que não muda. Serve para dados que andam juntos, como uma coordenada ou uma data, e para devolver mais de um valor.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>ponto = (3, 4)
+x, y = ponto                     # desmonta
+print(x, y, ponto[0])
+
+try:
+    ponto[0] = 9
+except TypeError as erro:
+    print(erro)
+
+def extremos(v):
+    return min(v), max(v)        # devolve uma tupla
+
+menor, maior = extremos([5, 2, 8])
+print(menor, maior)
+print((5,), (5))                 # é a vírgula que faz a tupla</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3 4 3
+'tuple' object does not support item assignment
+2 8
+(5,) 5</pre></details>
+        <p>O <strong>conjunto</strong> não tem ordem nem repetidos. É o mesmo da matemática:</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>a = {1, 2, 3}
+b = {2, 3, 4}
+print(a | b, a &amp; b, a - b, a ^ b)   # união, interseção, diferença, só em um
+print(len(set("banana")))           # letras diferentes
+print(sorted(set([3, 1, 3, 2])))    # tira repetidos
+print({1, 2} &lt;= a)                  # está contido?
+vazio = set()                       # {} seria um dicionário</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{1, 2, 3, 4} {2, 3} {1} {1, 4}
+3
+[1, 2, 3]
+True</pre></details>
+        <p>Testar <code>x in conjunto</code> é muito mais rápido do que numa lista grande, porque ele vai direto ao lugar, em vez de olhar item por item.</p>
+    </article>
+
+    <article class="tut" id="py-dicionarios">
+        <h3>13. Dicionários</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o dicionário liga uma chave a um valor.</p>
+            <p><strong>No dia a dia:</strong> é a agenda de telefones: você procura pelo nome, e não pela página.</p>
+        </div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>aluno = {"nome": "Ana", "nota": 9}
+print(aluno["nome"])
+aluno["turma"] = "A"                 # cria
+aluno["nota"] = 10                   # altera
+del aluno["turma"]                   # remove
+print(aluno, len(aluno))
+
+print("nota" in aluno)               # existe a chave?
+print(aluno.get("foto", "sem foto")) # valor reserva, sem erro
+
+for chave, valor in aluno.items():
+    print(chave, "=", valor)
+print(list(aluno.keys()), list(aluno.values()))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana
+{'nome': 'Ana', 'nota': 10} 2
+True
+sem foto
+nome = Ana
+nota = 10
+['nome', 'nota'] ['Ana', 10]</pre></details>
+        <p>Pedir <code>aluno["foto"]</code>, sem a chave existir, dá <code>KeyError</code>. Com <code>get</code>, não.</p>
+        <h4>Contar e agrupar</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>votos = ["azul", "rosa", "azul", "azul"]
+conta = {}
+for v in votos:
+    conta[v] = conta.get(v, 0) + 1
+print(conta)
+
+alunos = [("Ana", "A"), ("Bia", "B"), ("Caio", "A")]
+turmas = {}
+for nome, turma in alunos:
+    turmas.setdefault(turma, []).append(nome)   # cria a lista na primeira vez
+print(turmas)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{'azul': 3, 'rosa': 1}
+{'A': ['Ana', 'Caio'], 'B': ['Bia']}</pre></details>
+        <h4>Juntar e combinar estruturas</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>padrao = {"tema": "claro", "fonte": 14}
+escolha = {"tema": "escuro"}
+print(padrao | escolha)              # o da direita vence
+
+escola = {
+    "nome": "Central",
+    "alunos": [{"nome": "Ana", "nota": 9}, {"nome": "Bia", "nota": 4}],
+}
+print(escola["alunos"][1]["nome"])
+melhor = max(escola["alunos"], key=lambda a: a["nota"])
+print(melhor["nome"])</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{'tema': 'escuro', 'fonte': 14}
+Bia
+Ana</pre></details>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Preciso de…</th><th>Use</th></tr></thead>
+            <tbody>
+                <tr><td>Itens em ordem, que mudam</td><td class="res">Lista <code>[ ]</code></td></tr>
+                <tr><td>Poucos valores fixos que andam juntos</td><td class="res">Tupla <code>( )</code></td></tr>
+                <tr><td>Achar pelo nome ou código</td><td class="res">Dicionário <code>{chave: valor}</code></td></tr>
+                <tr><td>Tirar repetidos, comparar grupos</td><td class="res">Conjunto <code>{ }</code></td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="py-compreensoes">
+        <h3>14. Compreensões</h3>
+        <div class="tut-nota"><p><strong>Em uma frase:</strong> é um laço que monta uma lista, escrito numa linha. Leia assim: “<em>isto</em>, para cada item, se <em>condição</em>”.</p></div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar># Com laço
+quadrados = []
+for n in range(6):
+    if n % 2 == 0:
+        quadrados.append(n * n)
+print(quadrados)
+
+# A mesma coisa
+print([n * n for n in range(6) if n % 2 == 0])</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[0, 4, 16]
+[0, 4, 16]</pre></details>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>precos = {"pão": 1.5, "café": 18, "queijo": 32}
+print([p.upper() for p in precos])
+print({p: v * 2 for p, v in precos.items() if v &lt; 20})   # dicionário
+print({len(p) for p in precos})                          # conjunto
+print(sum(v for v in precos.values()))                   # sem montar a lista
+print(["par" if n % 2 == 0 else "ímpar" for n in range(3)])</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">['PÃO', 'CAFÉ', 'QUEIJO']
+{'pão': 3.0, 'café': 36}
+{3, 4, 6}
+51.5
+['par', 'ímpar', 'par']</pre></details>
+        <p>O <code>if</code> no fim <strong>escolhe</strong> quem entra; o <code>if … else</code> no começo <strong>transforma</strong>. Se a linha ficar difícil de ler, volte para o laço comum: clareza vale mais do que economia.</p>
+    </article>
+
+    <article class="tut" id="py-funcoes">
+        <h3>15. Funções</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> função é um pedaço de código com nome, que recebe dados e devolve um resultado.</p>
+            <p><strong>No dia a dia:</strong> é uma receita com nome. Quem pede “faça um bolo” não precisa repetir todos os passos.</p>
+        </div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def somar(a, b):             # a e b são os parâmetros
+    """Devolve a soma de dois números."""
+    return a + b             # devolve e encerra a função
+
+total = somar(2, 3)          # 2 e 3 são os argumentos
+print(total)
+print(somar.__doc__)
+
+def avisar(texto):
+    print("Aviso:", texto)
+
+print(avisar("sem return"))  # devolve None</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">5
+Devolve a soma de dois números.
+Aviso: sem return
+None</pre></details>
+        <p>Mostrar não é devolver. <code>print</code> escreve na tela; <code>return</code> entrega o valor para quem chamou.</p>
+        <h4>Argumentos com nome e valor padrão</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def cadastrar(nome, curso="Computação", ativo=True):
+    return f"{nome}, {curso}, {'ativo' if ativo else 'inativo'}"
+
+print(cadastrar("Ana"))
+print(cadastrar("Bia", "Física"))
+print(cadastrar("Caio", ativo=False))      # pula o do meio</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana, Computação, ativo
+Bia, Física, ativo
+Caio, Computação, inativo</pre></details>
+        <h4>Quantos vierem: * e **</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def media(*notas):                # junta tudo numa tupla
+    return sum(notas) / len(notas)
+
+def ficha(**dados):               # junta os nomeados num dicionário
+    return ", ".join(f"{k}: {v}" for k, v in dados.items())
+
+print(media(7, 8, 9))
+print(ficha(nome="Ana", idade=20))
+
+lista = [5, 10]
+print(media(*lista))              # na chamada, o * espalha</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">8.0
+nome: Ana, idade: 20
+7.5</pre></details>
+        <h4>A armadilha do valor padrão mutável</h4>
+        <p>O valor padrão é criado <strong>uma vez só</strong>, quando a função nasce. Se for uma lista, todas as chamadas usam a mesma:</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def errada(item, lista=[]):
+    lista.append(item)
+    return lista
+
+print(errada("a"))
+print(errada("b"))                # veio com o "a" antigo!
+
+def certa(item, lista=None):
+    if lista is None:
+        lista = []                # nova a cada chamada
+    lista.append(item)
+    return lista
+
+print(certa("a"), certa("b"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">['a']
+['a', 'b']
+['a'] ['b']</pre></details>
+        <h4>Recursão</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def fatorial(n):
+    return 1 if n &lt;= 1 else n * fatorial(n - 1)
+
+print(fatorial(5))                # 5 × 4 × 3 × 2 × 1</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">120</pre></details>
+        <p>A função chama a si mesma com um problema menor, até chegar ao caso que tem resposta direta.</p>
+    </article>
+
+    <article class="tut" id="py-escopo">
+        <h3>16. Escopo, lambda e decoradores</h3>
+        <p>A variável criada dentro da função só existe ali. De dentro se vê o que está fora; de fora não se vê o que está dentro.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>cidade = "Salvador"               # global
+
+def visitar():
+    lugar = "Pelourinho"          # local
+    print(cidade, lugar)
+
+visitar()
+print("lugar" in globals())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Salvador Pelourinho
+False</pre></details>
+        <p>Diferente do Java e do JavaScript, <strong>um <code>if</code> ou um <code>for</code> não cria escopo</strong>: a variável criada neles continua existindo depois. Só funções, classes, módulos e compreensões separam nomes.</p>
+        <h4>Função também é um valor</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def aplicar(funcao, valores):
+    return [funcao(v) for v in valores]
+
+print(aplicar(abs, [-1, 2, -3]))
+print(aplicar(lambda n: n * 10, [1, 2]))    # lambda: função curta, sem nome
+
+contas = {"+": lambda a, b: a + b, "*": lambda a, b: a * b}
+print(contas["*"](6, 7))
+
+pessoas = [("Ana", 30), ("Bia", 25)]
+print(sorted(pessoas, key=lambda p: p[1]))  # ordena pela idade</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[1, 2, 3]
+[10, 20]
+42
+[('Bia', 25), ('Ana', 30)]</pre></details>
+        <h4>Closure: a função que lembra</h4>
+        <p>Uma função continua enxergando as variáveis do lugar onde nasceu. É como uma mochila que ela leva consigo.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def criar_contador():
+    n = 0
+    def contar():
+        nonlocal n                # vai mudar o n de fora
+        n += 1
+        return n
+    return contar
+
+cliques = criar_contador()
+visitas = criar_contador()        # outra mochila
+print(cliques(), cliques(), visitas())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 1</pre></details>
+        <h4>Decorador: um embrulho para a função</h4>
+        <p>O presente é o mesmo, mas agora vem com papel e laço. O <code>@nome</code> troca a função por uma versão embrulhada, que faz algo antes ou depois:</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from functools import cache, wraps
+
+def anunciar(funcao):
+    @wraps(funcao)                # mantém o nome original
+    def embrulho(*args):
+        print("Vou chamar", funcao.__name__, args)
+        resultado = funcao(*args)
+        print("Deu", resultado)
+        return resultado
+    return embrulho
+
+@anunciar
+def dobro(n):
+    return n * 2
+
+dobro(21)
+
+@cache                            # pronto: guarda respostas já calculadas
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+print(fib(80))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Vou chamar dobro (21,)
+Deu 42
+23416728348467685</pre></details>
+        <p>Sem o <code>@cache</code>, <code>fib(80)</code> refaria as mesmas contas tantas vezes que não terminaria.</p>
+    </article>
+
+    <article class="tut" id="py-erros">
+        <h3>17. Tratar erros</h3>
+        <div class="tut-nota"><p><strong>No dia a dia:</strong> o <code>try</code> é o trapezista, o <code>except</code> é a rede de proteção, e o <code>finally</code> é apagar a luz do circo no fim, dando certo ou não.</p></div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 150" style="width:560px" role="img" aria-label="O try leva ao else, se deu certo, ou ao except, se deu erro; os dois caminhos passam pelo finally"><rect class="er-rel" x="10" y="50" width="110" height="46" rx="6"/><text x="65" y="78">try</text><rect class="er-atr" x="210" y="10" width="130" height="46" rx="6"/><text x="275" y="38">else</text><rect class="er-ent" x="210" y="94" width="130" height="46" rx="6"/><text x="275" y="122">except</text><rect class="er-rel" x="430" y="50" width="120" height="46" rx="6"/><text x="490" y="78">finally</text><line x1="120" y1="65" x2="208" y2="33"/><path class="er-linha" d="M199 32 L208 33 L202 39"/><line x1="120" y1="81" x2="208" y2="117"/><path class="er-linha" d="M202 110 L208 117 L199 118"/><line x1="340" y1="33" x2="428" y2="65"/><path class="er-linha" d="M422 59 L428 65 L419 66"/><line x1="340" y1="117" x2="428" y2="81"/><path class="er-linha" d="M419 80 L428 81 L422 88"/><text x="150" y="38" class="er-card">deu certo</text><text x="150" y="122" class="er-card">deu erro</text></svg></div></figure>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def dividir(a, b):
+    try:
+        r = a / b
+    except ZeroDivisionError:
+        return "não dá para dividir por zero"
+    except TypeError as erro:
+        return f"tipo errado: {erro}"
+    else:                         # só quando não houve erro
+        return r
+    finally:                      # sempre
+        print("tentei", a, b)
+
+print(dividir(10, 4))
+print(dividir(1, 0))
+print(dividir("a", 2))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">tentei 10 4
+2.5
+tentei 1 0
+não dá para dividir por zero
+tentei a 2
+tipo errado: unsupported operand type(s) for /: 'str' and 'int'</pre></details>
+        <h4>Avisar com raise e criar seus erros</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class SaldoInsuficiente(Exception):
+    def __init__(self, falta):
+        super().__init__(f"Faltam R$ {falta}")
+        self.falta = falta
+
+def sacar(saldo, valor):
+    if valor &lt;= 0:
+        raise ValueError("O valor deve ser positivo")
+    if valor &gt; saldo:
+        raise SaldoInsuficiente(valor - saldo)
+    return saldo - valor
+
+for v in (30, 150, -1):
+    try:
+        print("Saldo:", sacar(100, v))
+    except (SaldoInsuficiente, ValueError) as erro:
+        print(type(erro).__name__, "|", erro)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Saldo: 70
+SaldoInsuficiente | Faltam R$ 50
+ValueError | O valor deve ser positivo</pre></details>
+        <h4>Os erros mais comuns</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Erro</th><th>Costuma ser</th></tr></thead>
+            <tbody>
+                <tr><td class="res">IndentationError</td><td>Recuo faltando, sobrando ou misturando Tab com espaços</td></tr>
+                <tr><td class="res">SyntaxError</td><td>Falta de dois-pontos, aspas ou parêntese</td></tr>
+                <tr><td class="res">NameError</td><td>Nome errado ou ainda não criado</td></tr>
+                <tr><td class="res">TypeError</td><td>Tipos que não combinam, ou argumentos a mais ou a menos</td></tr>
+                <tr><td class="res">ValueError</td><td>Tipo certo, valor impossível: <code>int("abc")</code></td></tr>
+                <tr><td class="res">IndexError</td><td>Posição que a lista não tem</td></tr>
+                <tr><td class="res">KeyError</td><td>Chave que o dicionário não tem</td></tr>
+                <tr><td class="res">AttributeError</td><td>Método ou atributo que o objeto não tem; muitas vezes, ele é <code>None</code></td></tr>
+                <tr><td class="res">ModuleNotFoundError</td><td>Biblioteca não instalada, ou nome errado</td></tr>
+            </tbody>
+        </table></div>
+        <p>Leia a mensagem <strong>de baixo para cima</strong>: a última linha diz qual foi o erro, e as de cima mostram o caminho até ele, com arquivo e número da linha.</p>
+        <p>Não escreva <code>except:</code> sozinho, nem <code>except Exception: pass</code>. Isso esconde o problema de você mesmo.</p>
+    </article>
+
+    <article class="tut" id="py-arquivos">
+        <h3>18. Arquivos, CSV e JSON</h3>
+        <p>O <code>with</code> abre o arquivo e garante que ele seja fechado, mesmo que dê erro no meio. É uma porta com mola: fecha sozinha.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>with open("notas.txt", "w", encoding="utf-8") as arq:    # w: escreve do zero
+    arq.write("Ana;9\n")
+    arq.write("Bia;4\n")
+
+with open("notas.txt", "a", encoding="utf-8") as arq:    # a: acrescenta
+    arq.write("Caio;7\n")
+
+with open("notas.txt", encoding="utf-8") as arq:         # sem letra: só lê
+    for linha in arq:
+        nome, nota = linha.strip().split(";")
+        print(nome, float(nota))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana 9.0
+Bia 4.0
+Caio 7.0</pre></details>
+        <p><strong>Cuidado:</strong> o modo <code>"w"</code> apaga o que havia no arquivo. E escreva sempre <code>encoding="utf-8"</code>, para os acentos não virarem símbolos estranhos.</p>
+        <h4>CSV: a planilha em texto</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import csv
+
+linhas = [{"produto": "pão", "preco": 1.5}, {"produto": "café", "preco": 18}]
+with open("precos.csv", "w", encoding="utf-8", newline="") as arq:
+    escritor = csv.DictWriter(arq, fieldnames=["produto", "preco"], delimiter=";")
+    escritor.writeheader()
+    escritor.writerows(linhas)
+
+with open("precos.csv", encoding="utf-8", newline="") as arq:
+    leitor = csv.DictReader(arq, delimiter=";")
+    print(sum(float(l["preco"]) for l in leitor))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">19.5</pre></details>
+        <p>O Excel em português separa as colunas por ponto e vírgula; por isso o <code>delimiter=";"</code>. Se os acentos saírem errados no Excel, grave com <code>encoding="utf-8-sig"</code>.</p>
+        <h4>JSON: dicionários e listas em texto</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import json
+from pathlib import Path
+
+dados = {"nome": "Ana", "notas": [9, 10], "ativo": True, "foto": None}
+texto = json.dumps(dados, ensure_ascii=False)      # Python → texto
+print(texto)
+print(json.loads(texto)["notas"][1])               # texto → Python
+
+arquivo = Path("aluno.json")
+arquivo.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+print(arquivo.exists(), arquivo.suffix, arquivo.stem)
+print(arquivo.read_text(encoding="utf-8"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">{"nome": "Ana", "notas": [9, 10], "ativo": true, "foto": null}
+10
+True .json aluno
+{
+  "nome": "Ana",
+  "notas": [
+    9,
+    10
+  ],
+  "ativo": true,
+  "foto": null
+}</pre></details>
+        <p>O <code>pathlib</code> cuida de caminhos em qualquer sistema: <code>Path("dados") / "aluno.json"</code>. Para listar arquivos de uma pasta, use <code>Path(".").glob("*.csv")</code>.</p>
+    </article>
+
+    <article class="tut" id="py-modulos">
+        <h3>19. Módulos e pacotes</h3>
+        <p>Módulo é um arquivo <code>.py</code> que outros podem usar. É a caixa de ferramentas do vizinho: você pede emprestado só o que precisa.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import math                       # a caixa inteira
+from random import randint        # só uma ferramenta
+import statistics as est          # com apelido
+
+print(math.sqrt(144), math.pi)
+print(1 &lt;= randint(1, 6) &lt;= 6)
+print(est.mean([7, 8, 10]))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">12.0 3.141592653589793
+True
+8.333333333333334</pre></details>
+        <h4>O seu módulo</h4>
+        <details class="cod-caixa" open><summary>Python: calculos.py</summary><pre class="sql-code" data-ling="python" data-rotulo="Python: calculos.py" data-copiar>TAXA = 0.1
+
+def com_taxa(valor):
+    return valor * (1 + TAXA)
+
+if __name__ == "__main__":        # só quando este arquivo é o principal
+    print("Teste:", com_taxa(100))</pre></details>
+        <details class="cod-caixa" open><summary>Python: app.py</summary><pre class="sql-code" data-ling="python" data-rotulo="Python: app.py" data-copiar>from calculos import com_taxa
+
+print(f"{com_taxa(200):.2f}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">220.00</pre></details>
+        <p>Repare que o “Teste” não apareceu. Ao ser importado, o arquivo não é o principal, e o que está dentro daquele <code>if</code> não roda.</p>
+        <h4>Instalar pacotes de outras pessoas</h4>
+        <p>O <strong>pip</strong> baixa pacotes do <a href="https://pypi.org" target="_blank" rel="noopener">PyPI</a>. Crie antes um <strong>ambiente virtual</strong>: uma pasta com os pacotes só daquele projeto, para um não atrapalhar o outro.</p>
+        <details class="cod-caixa" open><summary>Terminal</summary><pre class="sql-code" data-ling="bash" data-rotulo="Terminal" data-copiar>python -m venv .venv              # cria o ambiente
+.venv\Scripts\activate            # entra nele, no Windows
+source .venv/bin/activate         # entra nele, no Linux e no macOS
+
+pip install requests              # instala um pacote
+pip freeze &gt; requirements.txt     # anota o que o projeto usa
+pip install -r requirements.txt   # instala tudo de novo em outro lugar</pre></details>
+        <p>Confira o nome antes de instalar: há pacotes maliciosos com nomes parecidos com os famosos. E não dê ao seu arquivo o nome de um módulo, como <code>random.py</code> ou <code>csv.py</code>, porque o seu será importado no lugar do original.</p>
+    </article>
+
+    <article class="tut" id="py-biblioteca">
+        <h3>20. O que já vem na caixa</h3>
+        <h4>Datas</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from datetime import date, datetime, timedelta
+
+prova = date(2025, 3, 15)
+print(prova, prova.strftime("%d/%m/%Y"))
+print(prova + timedelta(days=20))
+print((date(2025, 12, 25) - prova).days, "dias até o Natal")
+
+dias = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+print(dias[prova.weekday()])                 # segunda é zero
+
+lida = datetime.strptime("07/09/2025 08:30", "%d/%m/%Y %H:%M")
+print(lida.hour, lida.month)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">2025-03-15 15/03/2025
+2025-04-04
+285 dias até o Natal
+sábado
+8 9</pre></details>
+        <p>Para agora, use <code>datetime.now()</code>; para hoje, <code>date.today()</code>.</p>
+        <h4>Sorteios</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import random
+
+nomes = ["Ana", "Bia", "Caio", "Davi"]
+sorteado = random.choice(nomes)              # um
+dupla = random.sample(nomes, 2)              # dois, sem repetir
+random.shuffle(nomes)                        # embaralha a própria lista
+print(sorteado in nomes, len(set(dupla)), len(nomes))
+
+print("%.1f" % (sum(random.randint(1, 6) for _ in range(100_000)) / 100_000))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">True 2 4
+3.5</pre></details>
+        <p>A última linha joga cem mil dados. A média fica perto de 3,5, como a probabilidade prevê. Para senhas e segredos, use o módulo <code>secrets</code>, porque <code>random</code> é previsível.</p>
+        <h4>Coleções prontas</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from collections import Counter, defaultdict, deque
+
+print(Counter("banana").most_common(2))      # conta sozinho
+
+grupos = defaultdict(list)                   # valor inicial automático
+for p in ["uva", "maçã", "umbu"]:
+    grupos[p[0]].append(p)
+print(dict(grupos))
+
+fila = deque(["Ana", "Bia"])                 # rápida nas duas pontas
+fila.append("Caio")
+print(fila.popleft(), list(fila))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[('a', 3), ('n', 2)]
+{'u': ['uva', 'umbu'], 'm': ['maçã']}
+Ana ['Bia', 'Caio']</pre></details>
+        <h4>Combinações</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from itertools import combinations, permutations, product
+from math import comb
+
+print(list(combinations("ABC", 2)))          # a ordem não importa
+print(len(list(permutations("ABC"))))        # a ordem importa
+print(len(list(product([1, 2, 3, 4, 5, 6], repeat=2))))   # dois dados
+print(comb(60, 6))                           # jogos possíveis da Mega-Sena</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[('A', 'B'), ('A', 'C'), ('B', 'C')]
+6
+36
+50063860</pre></details>
+        <p>Confira essas contas na ferramenta <a href="#probabilidade">Probabilidade</a>.</p>
+    </article>
+
+    <article class="tut" id="py-classes">
+        <h3>21. Classes e objetos</h3>
+        <p>A classe é o molde, e o objeto é o que sai dele. Os conceitos, com calma e muitos exemplos em Python, estão no <a href="#tutorial-poo">Tutorial de POO</a>. Aqui está o essencial.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Conta:
+    total = 0                            # da classe: um só para todas
+
+    def __init__(self, dono):            # o construtor
+        self.dono = dono                 # self é o próprio objeto
+        self._saldo = 0                  # o _ avisa: uso interno
+        Conta.total += 1
+
+    @property
+    def saldo(self):                     # lê-se sem parênteses
+        return self._saldo
+
+    def depositar(self, valor):
+        if valor &lt;= 0:
+            raise ValueError("Valor inválido")
+        self._saldo += valor
+
+    def __str__(self):                   # o que o print mostra
+        return f"{self.dono}: R$ {self._saldo}"
+
+
+class ContaEspecial(Conta):              # herda de Conta
+    def __init__(self, dono, limite):
+        super().__init__(dono)
+        self.limite = limite
+
+    @property
+    def disponivel(self):
+        return self.saldo + self.limite
+
+
+ana = Conta("Ana")
+ana.depositar(100)
+bia = ContaEspecial("Bia", 500)
+bia.depositar(80)
+print(ana)
+print(bia, "| disponível:", bia.disponivel)
+print(Conta.total, isinstance(bia, Conta))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ana: R$ 100
+Bia: R$ 80 | disponível: 580
+2 True</pre></details>
+        <h4>Classe só de dados</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from dataclasses import dataclass
+
+@dataclass
+class Produto:
+    nome: str
+    preco: float
+    qtd: int = 1
+
+    def total(self):
+        return self.preco * self.qtd
+
+p = Produto("caderno", 12.5, 3)
+print(p)                                 # já sabe se mostrar
+print(p.total(), p == Produto("caderno", 12.5, 3))   # e se comparar</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Produto(nome='caderno', preco=12.5, qtd=3)
+37.5 True</pre></details>
+        <h4>Métodos especiais: ensinar os operadores</h4>
+        <p>Os nomes com dois sublinhados de cada lado são chamados pela própria linguagem. Com eles, o seu objeto aceita <code>+</code>, <code>==</code>, <code>len()</code> e <code>for</code>.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>class Vetor:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+    def __add__(self, outro):            # v + w
+        return Vetor(self.x + outro.x, self.y + outro.y)
+
+    def __eq__(self, outro):             # v == w
+        return (self.x, self.y) == (outro.x, outro.y)
+
+    def __abs__(self):                   # abs(v): o comprimento
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+    def __repr__(self):
+        return f"Vetor({self.x}, {self.y})"
+
+print(Vetor(1, 2) + Vetor(2, 2), abs(Vetor(3, 4)))
+print(Vetor(1, 2) == Vetor(1, 2))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Vetor(3, 4) 5.0
+True</pre></details>
+    </article>
+
+    <article class="tut" id="py-geradores">
+        <h3>22. Geradores</h3>
+        <div class="tut-nota">
+            <p><strong>Em uma frase:</strong> o gerador entrega um valor de cada vez, em vez de montar a lista inteira.</p>
+            <p><strong>No dia a dia:</strong> a lista é encher a mesa com todas as panquecas; o gerador é fazer uma panqueca a cada pedido.</p>
+        </div>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def contagem(n):
+    while n &gt; 0:
+        yield n                  # entrega e fica esperando aqui
+        n -= 1
+
+for x in contagem(3):
+    print(x)
+
+g = contagem(2)
+print(next(g), next(g), next(g, "acabou"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3
+2
+1
+2 1 acabou</pre></details>
+        <p>Como nada é guardado, o gerador pode até ser infinito. Quem usa decide quando parar:</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from itertools import islice
+import sys
+
+def fibonacci():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+print(list(islice(fibonacci(), 10)))
+
+lista = [n * n for n in range(100_000)]
+gerador = (n * n for n in range(100_000))    # parênteses: gerador
+print(sys.getsizeof(lista) &gt; 1000 * sys.getsizeof(gerador))
+print(sum(gerador) == sum(lista))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+True
+True</pre></details>
+        <p>Um gerador se gasta: depois de percorrido, está vazio.</p>
+    </article>
+
+    <article class="tut" id="py-qualidade">
+        <h3>23. Anotar tipos e testar</h3>
+        <h4>Anotações de tipo</h4>
+        <p>São avisos para quem lê e para o editor. O Python <strong>não</strong> as confere ao rodar; quem confere é uma ferramenta à parte, como o <em>mypy</em>.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def media(notas: list[float]) -&gt; float:
+    return sum(notas) / len(notas)
+
+def buscar(nome: str, agenda: dict[str, str]) -&gt; str | None:
+    return agenda.get(nome)
+
+print(media([7, 8]))
+print(buscar("Bia", {"Ana": "3333"}))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">7.5
+None</pre></details>
+        <h4>Testes</h4>
+        <p>O teste é um programa que confere outro. Você muda o código sem medo, porque ele avisa se algo quebrou.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import io
+import unittest
+
+def situacao(nota):
+    if not 0 &lt;= nota &lt;= 10:
+        raise ValueError("Nota inválida")
+    return "aprovado" if nota &gt;= 7 else "reprovado"
+
+class TesteSituacao(unittest.TestCase):
+    def test_no_limite(self):
+        self.assertEqual(situacao(7), "aprovado")
+
+    def test_logo_abaixo(self):
+        self.assertEqual(situacao(6.9), "reprovado")
+
+    def test_recusa_invalida(self):
+        with self.assertRaises(ValueError):
+            situacao(11)
+
+testes = unittest.defaultTestLoader.loadTestsFromTestCase(TesteSituacao)
+r = unittest.TextTestRunner(stream=io.StringIO()).run(testes)
+print(f"{r.testsRun} testes, {len(r.failures)} falhas")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3 testes, 0 falhas</pre></details>
+        <p>Em projetos, os testes ficam em arquivos <code>test_….py</code>, e basta rodar <code>python -m unittest</code>. Muita gente usa o <strong>pytest</strong>, que se instala com o pip e é mais curto de escrever.</p>
+        <p>Teste sempre os <strong>limites</strong>: é entre 6,9 e 7 que os erros se escondem.</p>
+    </article>
+
+    <article class="tut" id="py-banco">
+        <h3>24. Banco de dados com SQLite</h3>
+        <p>O SQLite já vem com o Python e guarda o banco inteiro num arquivo só. Aqui, <code>":memory:"</code> cria um banco temporário, bom para testar.</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import sqlite3
+
+con = sqlite3.connect(":memory:")            # num projeto: "loja.db"
+con.execute("CREATE TABLE produto (id INTEGER PRIMARY KEY, nome TEXT, preco REAL)")
+con.executemany(
+    "INSERT INTO produto (nome, preco) VALUES (?, ?)",
+    [("pão", 1.5), ("café", 18), ("queijo", 32)],
+)
+con.commit()                                 # grava de vez
+
+limite = 20
+for nome, preco in con.execute("SELECT nome, preco FROM produto WHERE preco &lt; ? ORDER BY nome", (limite,)):
+    print(f"{nome}: {preco:.2f}")
+
+print(con.execute("SELECT COUNT(*), MAX(preco) FROM produto").fetchone())
+con.close()</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">café: 18.00
+pão: 1.50
+(3, 32.0)</pre></details>
+        <p><strong>Use sempre o <code>?</code></strong>. Se você montar o comando com f-string, uma pessoa pode digitar um pedaço de SQL no campo e alterar o seu banco. O ataque se chama <strong>injeção de SQL</strong>.</p>
+        <p>A linguagem SQL está no <a href="#tutorial-banco">Tutorial de Banco de Dados</a>.</p>
+    </article>
+
+    <article class="tut" id="py-projeto">
+        <h3>25. Projeto: controle de gastos</h3>
+        <p>Um programa de terminal que anota gastos, mostra o resumo por categoria e guarda tudo num arquivo. Ele junta classe de dados, dicionário, funções, erros, JSON e laço.</p>
+        <ol>
+            <li><strong>Dados:</strong> cada gasto é um objeto com descrição, categoria e valor em centavos.</li>
+            <li><strong>Regras:</strong> funções que recebem dados e devolvem resultados, sem <code>input</code> nem <code>print</code>.</li>
+            <li><strong>Arquivo:</strong> ler e gravar.</li>
+            <li><strong>Conversa:</strong> só ela fala com a pessoa.</li>
+        </ol>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+ARQUIVO = Path("gastos.json")
+
+
+# 1. Dados
+@dataclass
+class Gasto:
+    descricao: str
+    categoria: str
+    centavos: int                 # inteiro: sem erro de arredondamento
+
+
+# 2. Regras
+def para_centavos(texto: str) -&gt; int:
+    """Aceita 7,50 ou 7.50 e devolve 750."""
+    valor = round(float(texto.replace(",", ".")) * 100)
+    if valor &lt;= 0:
+        raise ValueError("o valor deve ser positivo")
+    return valor
+
+def reais(centavos: int) -&gt; str:
+    return f"R$ {centavos // 100},{centavos % 100:02d}"
+
+def por_categoria(gastos: list[Gasto]) -&gt; dict[str, int]:
+    totais: dict[str, int] = {}
+    for g in gastos:
+        totais[g.categoria] = totais.get(g.categoria, 0) + g.centavos
+    return dict(sorted(totais.items(), key=lambda par: par[1], reverse=True))
+
+
+# 3. Arquivo
+def carregar() -&gt; list[Gasto]:
+    if not ARQUIVO.exists():
+        return []
+    return [Gasto(**g) for g in json.loads(ARQUIVO.read_text(encoding="utf-8"))]
+
+def salvar(gastos: list[Gasto]) -&gt; None:
+    texto = json.dumps([asdict(g) for g in gastos], ensure_ascii=False, indent=2)
+    ARQUIVO.write_text(texto, encoding="utf-8")
+
+
+# 4. Conversa
+def principal() -&gt; None:
+    gastos = carregar()
+    print("Comandos: add &lt;descrição&gt; &lt;valor&gt; &lt;categoria&gt;, resumo, sair")
+    while True:
+        match input("&gt; ").split():
+            case ["sair"]:
+                break
+            case ["resumo"]:
+                for categoria, total in por_categoria(gastos).items():
+                    print(f"  {categoria:&lt;12}{reais(total):&gt;10}")
+                print(f"  {'total':&lt;12}{reais(sum(g.centavos for g in gastos)):&gt;10}")
+            case ["add", *descricao, valor, categoria] if descricao:
+                try:
+                    gastos.append(Gasto(" ".join(descricao), categoria, para_centavos(valor)))
+                except ValueError:
+                    print("  Valor inválido:", valor)
+                else:
+                    salvar(gastos)
+                    print("  Anotado.")
+            case _:
+                print("  Não entendi.")
+
+if __name__ == "__main__":
+    principal()</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Comandos: add &lt;descrição&gt; &lt;valor&gt; &lt;categoria&gt;, resumo, sair
+&gt; add pão 7,50 comida
+  Anotado.
+&gt; add ônibus 5 transporte
+  Anotado.
+&gt; add feira abc comida
+  Valor inválido: abc
+&gt; add café 18,00 comida
+  Anotado.
+&gt; resumo
+  comida        R$ 25,50
+  transporte     R$ 5,00
+  total         R$ 30,50
+&gt; sair</pre></details>
+        <h4>Para ir além</h4>
+        <ul>
+            <li>Guarde a data de cada gasto e mostre só os deste mês.</li>
+            <li>Crie os comandos <code>listar</code> e <code>apagar</code>.</li>
+            <li>Exporte para CSV e abra no Excel.</li>
+            <li>Escreva testes para <code>para_centavos</code>: <code>"7,5"</code>, <code>"0"</code>, <code>"-3"</code> e <code>"abc"</code>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="py-comparar">
+        <h3>26. Python, Java e JavaScript</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Python</th><th>Java</th><th>JavaScript</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Blocos</td><td>Recuo</td><td>Chaves</td><td>Chaves</td></tr>
+                <tr><td class="res">Tipos</td><td>Dinâmicos, sem mistura automática</td><td>Estáticos</td><td>Dinâmicos, com conversão automática</td></tr>
+                <tr><td class="res"><code>"5" + 3</code></td><td>Erro</td><td><code>"53"</code></td><td><code>"53"</code></td></tr>
+                <tr><td class="res"><code>7 / 2</code></td><td>3.5</td><td>3</td><td>3.5</td></tr>
+                <tr><td class="res"><code>-7 % 3</code></td><td>2</td><td>-1</td><td>-1</td></tr>
+                <tr><td class="res">Lista vazia numa condição</td><td>Falso</td><td>Não compila</td><td>Verdadeiro</td></tr>
+                <tr><td class="res">Vazio</td><td><code>None</code></td><td><code>null</code></td><td><code>null</code>, <code>undefined</code></td></tr>
+                <tr><td class="res">Mostrar</td><td><code>print(x)</code></td><td><code>System.out.println(x);</code></td><td><code>console.log(x);</code></td></tr>
+                <tr><td class="res">Texto com valores</td><td><code>f"{x}"</code></td><td><code>"" + x</code></td><td><code>`${x}`</code></td></tr>
+                <tr><td class="res">Transformar lista</td><td><code>[f(x) for x in v]</code></td><td><code>v.stream().map(…)</code></td><td><code>v.map(f)</code></td></tr>
+                <tr><td class="res">Ponto forte</td><td>Dados, IA, automação</td><td>Sistemas grandes, Android</td><td>Navegador</td></tr>
+            </tbody>
+        </table></div>
+        <p>O mesmo programa nas três linguagens:</p>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>notas = [7, 9, 5]
+media = sum(notas) / len(notas)
+print("Aprovado" if media &gt;= 6 else "Reprovado", media)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Aprovado 7.0</pre></details>
+        <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>public class Main {
+    public static void main(String[] args) {
+        int[] notas = {7, 9, 5};
+        int soma = 0;
+        for (int n : notas) soma += n;
+        double media = (double) soma / notas.length;
+        System.out.println((media &gt;= 6 ? "Aprovado " : "Reprovado ") + media);
+    }
+}</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Aprovado 7.0</pre></details>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const notas = [7, 9, 5];
+const media = notas.reduce((s, n) =&gt; s + n, 0) / notas.length;
+console.log(media &gt;= 6 ? "Aprovado" : "Reprovado", media);</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Aprovado 7</pre></details>
+        <p>Continue pelo <a href="#tutorial-java">Tutorial de Java</a> ou pelo <a href="#tutorial-javascript">Tutorial de JavaScript</a>.</p>
+    </article>
+
+    <article class="tut" id="py-comuns">
+        <h3>27. Erros comuns e boas práticas</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Erro</th><th>O que acontece</th><th>Certo</th></tr></thead>
+            <tbody>
+                <tr><td><code>if x = 5:</code></td><td><code>SyntaxError</code></td><td><code>if x == 5:</code></td></tr>
+                <tr><td><code>if x &gt; 0</code> sem dois-pontos</td><td><code>SyntaxError</code></td><td><code>if x &gt; 0:</code></td></tr>
+                <tr><td><code>input() + 1</code></td><td><code>TypeError</code>: é texto</td><td><code>int(input()) + 1</code></td></tr>
+                <tr><td><code>v = v.sort()</code></td><td><code>v</code> vira <code>None</code></td><td><code>v.sort()</code> ou <code>v = sorted(v)</code></td></tr>
+                <tr><td><code>range(10)</code> esperando o 10</td><td>Vai só até 9</td><td><code>range(1, 11)</code></td></tr>
+                <tr><td><code>b = a</code> com listas</td><td>Mudar uma muda a outra</td><td><code>b = a.copy()</code></td></tr>
+                <tr><td><code>def f(x, v=[])</code></td><td>A lista é a mesma sempre</td><td><code>v=None</code> e criar dentro</td></tr>
+                <tr><td><code>if x == 1 or 2:</code></td><td>Sempre verdadeiro</td><td><code>if x in (1, 2):</code></td></tr>
+                <tr><td><code>nome.upper()</code> sem guardar</td><td>Nada muda</td><td><code>nome = nome.upper()</code></td></tr>
+                <tr><td><code>list = [1, 2]</code></td><td>Você perde a função <code>list</code></td><td>Não use nomes da linguagem</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Remover enquanto percorre</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>v = [2, 4, 6, 7]
+for n in v:
+    if n % 2 == 0:
+        v.remove(n)              # os vagões andam, e um é pulado
+print(v)
+
+v = [2, 4, 6, 7]
+print([n for n in v if n % 2 != 0])      # monte outra lista</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[4, 7]
+[7]</pre></details>
+        <h4>Bons hábitos</h4>
+        <ul>
+            <li>Quatro espaços de recuo, nunca Tab misturado.</li>
+            <li>Nomes que dizem o que a coisa é: <code>total_pago</code>, e não <code>tp2</code>.</li>
+            <li>Funções curtas, que fazem uma coisa só.</li>
+            <li>Separe o cálculo da conversa com a pessoa, como no projeto.</li>
+            <li>Um ambiente virtual por projeto.</li>
+            <li>Use um formatador e verificador, como o <strong>Ruff</strong> ou o <strong>Black</strong>.</li>
+        </ul>
+        <p>Digite <code>import this</code> no modo interativo: aparece o <em>Zen do Python</em>, as ideias que guiam a linguagem. Uma delas: explícito é melhor do que implícito.</p>
+        <h4>Por onde seguir</h4>
+        <ol>
+            <li>Refaça os exemplos sem olhar e mude algo em cada um.</li>
+            <li>Automatize algo seu: renomear fotos, somar uma planilha, organizar arquivos.</li>
+            <li>Leia o <a href="https://docs.python.org/pt-br/3/tutorial/" target="_blank" rel="noopener">tutorial oficial</a>, que está em português.</li>
+            <li>Escolha uma área: dados (pandas), web (Flask ou Django) ou IA (scikit-learn).</li>
+        </ol>
+    </article>
+
+    <article class="tut" id="py-resumo">
+        <h3>Quadro-resumo de Python</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Conceito</th><th>Em uma frase</th><th>Para lembrar</th><th>Código</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Recuo</td><td>Diz o que está dentro do quê</td><td>Lista dentro de lista</td><td>4 espaços depois de <code>:</code></td></tr>
+                <tr><td class="res">Variável</td><td>Nome colado num valor</td><td>Etiqueta</td><td><code>x = 10</code></td></tr>
+                <tr><td class="res">Igual e mesmo</td><td><code>==</code> compara o conteúdo; <code>is</code>, o objeto</td><td>Gêmeos</td><td><code>x is None</code></td></tr>
+                <tr><td class="res">Entrada</td><td>Lê texto do teclado</td><td>Sempre texto</td><td><code>int(input("Idade: "))</code></td></tr>
+                <tr><td class="res">Decisão</td><td>Escolhe um caminho</td><td>Bifurcação</td><td><code>if … elif … else</code></td></tr>
+                <tr><td class="res">Repetição</td><td>Passa por cada item</td><td>Fim fica de fora</td><td><code>for i in range(5):</code></td></tr>
+                <tr><td class="res">f-string</td><td>Texto com contas dentro</td><td>A letra f</td><td><code>f"{preco:.2f}"</code></td></tr>
+                <tr><td class="res">Fatia</td><td>Um pedaço da sequência</td><td>Marcas de corte</td><td><code>s[1:4]</code>, <code>s[::-1]</code></td></tr>
+                <tr><td class="res">Lista</td><td>Itens em ordem, que mudam</td><td>Trem</td><td><code>[1, 2, 3]</code></td></tr>
+                <tr><td class="res">Tupla</td><td>Lista que não muda</td><td>Coordenada</td><td><code>(3, 4)</code></td></tr>
+                <tr><td class="res">Dicionário</td><td>Liga chave a valor</td><td>Agenda</td><td><code>{"nome": "Ana"}</code></td></tr>
+                <tr><td class="res">Conjunto</td><td>Sem ordem nem repetidos</td><td>O da matemática</td><td><code>{1, 2}</code></td></tr>
+                <tr><td class="res">Compreensão</td><td>Laço que monta uma lista</td><td>“Isto, para cada, se”</td><td><code>[n * n for n in v if n &gt; 0]</code></td></tr>
+                <tr><td class="res">Função</td><td>Recebe dados e devolve resultado</td><td>Receita com nome</td><td><code>def f(x): return x * 2</code></td></tr>
+                <tr><td class="res">Closure</td><td>Função que lembra de onde nasceu</td><td>Mochila</td><td><code>nonlocal n</code></td></tr>
+                <tr><td class="res">Decorador</td><td>Embrulha uma função</td><td>Papel de presente</td><td><code>@cache</code></td></tr>
+                <tr><td class="res">Erros</td><td>Tenta e trata a falha</td><td>Rede do trapezista</td><td><code>try … except ValueError</code></td></tr>
+                <tr><td class="res">Arquivo</td><td>Abre e fecha sozinho</td><td>Porta com mola</td><td><code>with open(…) as arq:</code></td></tr>
+                <tr><td class="res">Módulo</td><td>Arquivo que outros usam</td><td>Caixa de ferramentas</td><td><code>from math import sqrt</code></td></tr>
+                <tr><td class="res">Classe</td><td>Molde de objetos</td><td>Receita e bolo</td><td><code>class Conta:</code></td></tr>
+                <tr><td class="res">Gerador</td><td>Entrega um valor de cada vez</td><td>Panqueca por pedido</td><td><code>yield n</code></td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tudo junto, em um programa curto</h4>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from dataclasses import dataclass
+
+@dataclass
+class Produto:                                       # classe
+    nome: str
+    preco: float
+
+def ler(linhas):                                     # gerador
+    for linha in linhas:
+        nome, preco = linha.split(";")               # texto e tupla
+        try:
+            yield Produto(nome, float(preco))
+        except ValueError:                           # erros
+            print("Ignorei:", linha)
+
+def filtro(maximo):                                  # closure
+    return lambda p: p.preco &lt;= maximo
+
+texto = ["pão;1.5", "café;18", "bolo;?", "queijo;32"]            # lista
+baratos = sorted(filter(filtro(20), ler(texto)), key=lambda p: p.nome)
+for i, p in enumerate(baratos, 1):                   # repetição
+    print(f"{i}. {p.nome:&lt;6}{p.preco:&gt;6.2f}")        # f-string
+print({p.nome: p.preco for p in baratos})            # dicionário</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Ignorei: bolo;?
+1. café   18.00
+2. pão     1.50
+{'café': 18.0, 'pão': 1.5}</pre></details>
+        <h4>Perguntas para fixar</h4>
+        <ol>
+            <li>Por que <code>input() + 1</code> dá erro? <em>Porque o que vem do teclado é texto.</em></li>
+            <li>Quantos números há em <code>range(2, 5)</code>? <em>Três: 2, 3 e 4. O fim fica de fora.</em></li>
+            <li>Depois de <code>b = a</code>, com listas, quantas listas existem? <em>Uma, com duas etiquetas.</em></li>
+            <li>Quando usar tupla em vez de lista? <em>Quando os valores andam juntos e não mudam.</em></li>
+            <li>O que acontece com <code>x</code> depois de <code>x = v.sort()</code>? <em>Vale <code>None</code>, porque o <code>sort</code> muda a própria lista.</em></li>
+        </ol>
+    </article>
+
+    <article class="tut" id="py-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <p>Tente antes de abrir a resposta. Eles vão do mais simples ao mais difícil.</p>
+        <details><summary>1. Converta 25 °C para Fahrenheit.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def para_f(c):
+    return c * 9 / 5 + 32
+
+print(para_f(25))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">77.0</pre></details>
+        </details>
+        <details><summary>2. Transforme 3.725 segundos em horas, minutos e segundos.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>minutos, segundos = divmod(3725, 60)
+horas, minutos = divmod(minutos, 60)
+print(f"{horas:02d}:{minutos:02d}:{segundos:02d}")</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">01:02:05</pre></details>
+        </details>
+        <details><summary>3. Sem rodar, diga o que aparece: <code>"3" * 4</code>, <code>7 // 2 * 2</code> e <code>[1, 2] * 2</code>.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>print("3" * 4)
+print(7 // 2 * 2)
+print([1, 2] * 2)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">3333
+6
+[1, 2, 1, 2]</pre></details>
+            <p>Texto e lista vezes um número se repetem. Na segunda conta, 7 // 2 já perdeu a metade.</p></details>
+        <details><summary>4. Diga se um ano é bissexto.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def bissexto(ano):
+    return ano % 4 == 0 and (ano % 100 != 0 or ano % 400 == 0)
+
+for ano in (2024, 2025, 1900, 2000):
+    print(ano, bissexto(ano))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">2024 True
+2025 False
+1900 False
+2000 True</pre></details>
+        </details>
+        <details><summary>5. FizzBuzz: de 1 a 15, mostre Fizz nos múltiplos de 3, Buzz nos de 5 e FizzBuzz nos dois.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>for n in range(1, 16):
+    palavra = "Fizz" * (n % 3 == 0) + "Buzz" * (n % 5 == 0)
+    print(palavra or n, end=" ")
+print()</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz </pre></details>
+            <p><code>True</code> vale 1 e <code>False</code> vale 0; por isso o texto aparece uma vez ou nenhuma. Com <code>if</code> e <code>elif</code> também está certo.</p></details>
+        <details><summary>6. Mostre a tabuada de um número.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>n = 7
+print("\n".join(f"{n} x {i:&gt;2} = {n * i:&gt;2}" for i in range(1, 11)))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">7 x  1 =  7
+7 x  2 = 14
+7 x  3 = 21
+7 x  4 = 28
+7 x  5 = 35
+7 x  6 = 42
+7 x  7 = 49
+7 x  8 = 56
+7 x  9 = 63
+7 x 10 = 70</pre></details>
+        </details>
+        <details><summary>7. Conte as vogais de uma frase, com ou sem acento.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import unicodedata
+
+def contar_vogais(frase):
+    separada = unicodedata.normalize("NFD", frase.lower())   # é vira e + acento
+    return sum(letra in "aeiou" for letra in separada)
+
+print(contar_vogais("Programação é útil"), contar_vogais("xyz"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">8 0</pre></details>
+        </details>
+        <details><summary>8. Verifique se uma frase é palíndromo.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import unicodedata
+
+def palindromo(frase):
+    letras = [c for c in unicodedata.normalize("NFD", frase.lower()) if c.isalpha()]
+    return letras == letras[::-1]
+
+print(palindromo("Socorram-me, subi no ônibus em Marrocos"))
+print(palindromo("Python"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">True
+False</pre></details>
+        </details>
+        <details><summary>9. Ache o maior número de uma lista sem usar max.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def maior(v):
+    if not v:
+        return None
+    m = v[0]                     # começa com um item da lista, não com zero
+    for n in v:
+        if n &gt; m:
+            m = n
+    return m
+
+print(maior([3, 9, 4]), maior([-5, -2, -8]), maior([]))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">9 -2 None</pre></details>
+            <p>Começar com zero daria errado na lista só de negativos.</p></details>
+        <details><summary>10. Mostre os nomes dos aprovados (nota 6 ou mais), da maior para a menor nota.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>alunos = {"Ana": 7, "Bia": 4, "Caio": 9.5, "Davi": 6}
+aprovados = [nome for nome, nota in alunos.items() if nota &gt;= 6]
+print(sorted(aprovados, key=alunos.get, reverse=True))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">['Caio', 'Ana', 'Davi']</pre></details>
+        </details>
+        <details><summary>11. Conte quantas vezes cada palavra aparece num texto.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import re
+from collections import Counter
+
+texto = "O rato roeu a roupa. O rato fugiu."
+for palavra, n in Counter(re.findall(r"\w+", texto.lower())).most_common(3):
+    print(palavra, n)</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">o 2
+rato 2
+roeu 1</pre></details>
+        </details>
+        <details><summary>12. Liste os números primos até 50 (crivo de Eratóstenes).</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def primos(limite):
+    e_primo = [True] * (limite + 1)
+    e_primo[0:2] = [False, False]                # 0 e 1 não são
+    for n in range(2, int(limite ** 0.5) + 1):
+        if e_primo[n]:
+            for m in range(n * n, limite + 1, n):
+                e_primo[m] = False               # risca os múltiplos
+    return [n for n, sim in enumerate(e_primo) if sim]
+
+print(primos(50))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]</pre></details>
+        </details>
+        <details><summary>13. Calcule o máximo divisor comum de dois números sem usar a biblioteca.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def mdc(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+print(mdc(48, 36), mdc(17, 5))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">12 1</pre></details>
+            <p>É o algoritmo de Euclides: o MDC não muda quando se troca o maior pelo resto da divisão.</p></details>
+        <details><summary>14. Multiplique duas matrizes.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def multiplicar(a, b):
+    if len(a[0]) != len(b):
+        raise ValueError("As colunas de A devem ser iguais às linhas de B")
+    return [[sum(x * y for x, y in zip(linha, coluna)) for coluna in zip(*b)] for linha in a]
+
+print(multiplicar([[1, 2], [3, 4]], [[5, 6], [7, 8]]))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[[19, 22], [43, 50]]</pre></details>
+            <p><code>zip(*b)</code> entrega as colunas de B.</p></details>
+        <details><summary>15. Escreva a busca binária numa lista ordenada.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def buscar(v, alvo):
+    ini, fim = 0, len(v) - 1
+    passos = 0
+    while ini &lt;= fim:
+        passos += 1
+        meio = (ini + fim) // 2
+        if v[meio] == alvo:
+            return meio, passos
+        if v[meio] &lt; alvo:
+            ini = meio + 1
+        else:
+            fim = meio - 1
+    return -1, passos
+
+print(buscar(list(range(0, 2000, 2)), 1500))
+print(buscar([1, 3, 5], 4))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">(750, 9)
+(-1, 2)</pre></details>
+            <p>Em mil itens, no máximo dez passos: cada um descarta metade do que resta.</p></details>
+        <details><summary>16. Crie um gerador de senhas de atendimento: A001, A002…</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from itertools import count
+
+def senhas(letra):
+    for n in count(1):
+        yield f"{letra}{n:03d}"
+
+caixa, gerente = senhas("A"), senhas("G")
+print(next(caixa), next(caixa), next(gerente), next(caixa))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">A001 A002 G001 A003</pre></details>
+        </details>
+        <details><summary>17. Verifique se parênteses, colchetes e chaves estão equilibrados.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>def equilibrado(texto):
+    pares = {")": "(", "]": "[", "}": "{"}
+    pilha = []
+    for c in texto:
+        if c in pares.values():
+            pilha.append(c)
+        elif c in pares and (not pilha or pilha.pop() != pares[c]):
+            return False
+    return not pilha                 # nada pode sobrar aberto
+
+for t in ("(a[b]{c})", "(a[b)]", "(("):
+    print(t, equilibrado(t))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">(a[b]{c}) True
+(a[b)] False
+(( False</pre></details>
+            <p>É uma pilha: o último que abriu precisa ser o primeiro a fechar.</p></details>
+        <details><summary>18. Tente uma tarefa até três vezes antes de desistir, com um decorador.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>from functools import wraps
+
+def insistir(vezes):
+    def decorador(funcao):
+        @wraps(funcao)
+        def embrulho(*args):
+            for i in range(1, vezes + 1):
+                try:
+                    return funcao(*args)
+                except ConnectionError as erro:
+                    print(f"tentativa {i}: {erro}")
+                    if i == vezes:
+                        raise
+        return embrulho
+    return decorador
+
+sinais = iter([False, False, True])
+
+@insistir(3)
+def conectar():
+    if not next(sinais):
+        raise ConnectionError("sem sinal")
+    return "conectado"
+
+print(conectar())</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">tentativa 1: sem sinal
+tentativa 2: sem sinal
+conectado</pre></details>
+        </details>
+        <details><summary>19. Valide um CPF pelos dígitos verificadores.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import re
+
+def cpf_valido(texto):
+    d = [int(c) for c in re.sub(r"\D", "", texto)]
+    if len(d) != 11 or len(set(d)) == 1:
+        return False
+    def digito(n):
+        soma = sum(x * p for x, p in zip(d[:n], range(n + 1, 1, -1)))
+        return soma * 10 % 11 % 10
+    return digito(9) == d[9] and digito(10) == d[10]
+
+print(cpf_valido("529.982.247-25"))      # número de exemplo
+print(cpf_valido("529.982.247-26"))
+print(cpf_valido("111.111.111-11"))</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">True
+False
+False</pre></details>
+            <p>Dígitos corretos não provam que o CPF existe.</p></details>
+        <details><summary>20. Faça o jogo de adivinhar um número de 1 a 50.</summary>
+        <details class="cod-caixa" open><summary>Python</summary><pre class="sql-code" data-ling="python" data-rotulo="Python" data-copiar>import random
+
+segredo = random.randint(1, 50)
+tentativas = 0
+while True:
+    palpite = int(input("Palpite: "))
+    tentativas += 1
+    if palpite == segredo:
+        print(f"Acertou em {tentativas}!")
+        break
+    print("É maior." if palpite &lt; segredo else "É menor.")</pre></details>
+            <p>Este muda a cada partida, por isso não há saída fixa. Dica para jogar: chute sempre o meio do que resta. Com 50 números, seis palpites bastam.</p></details>
+    </article>
+
+    <p><strong>Continue estudando:</strong> aprofunde os objetos no <a href="#tutorial-poo">Tutorial de POO</a>, treine a lógica no <a href="#tutorial-algoritmos">Tutorial de Algoritmos</a> e guarde dados com o <a href="#tutorial-banco">Tutorial de Banco de Dados</a>.</p>
+    <p class="red-ref"><strong>Referências:</strong> PYTHON SOFTWARE FOUNDATION. <em>Documentação do Python 3</em>. Disponível em: docs.python.org/pt-br/3. VAN ROSSUM, G.; WARSAW, B.; COGHLAN, A. <em>PEP 8: Style Guide for Python Code</em>. RAMALHO, Luciano. <em>Python fluente</em>. 2. ed. São Paulo: Novatec, 2023. MENEZES, Nilo Ney Coutinho. <em>Introdução à programação com Python</em>. 3. ed. São Paulo: Novatec, 2019. MATTHES, Eric. <em>Curso intensivo de Python</em>. 3. ed. São Paulo: Novatec, 2023.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

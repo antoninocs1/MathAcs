@@ -65,6 +65,7 @@
         "tutorial-poo": { el: $("page-tutorial-poo"), title: "Tutorial de Programação Orientada a Objetos" },
         "tutorial-java": { el: $("page-tutorial-java"), title: "Tutorial de Java" },
         "tutorial-javascript": { el: $("page-tutorial-javascript"), title: "Tutorial de JavaScript" },
+        "tutorial-python": { el: $("page-tutorial-python"), title: "Tutorial de Python" },
         "tutorial-arquitetura": { el: $("page-tutorial-arquitetura"), title: "Tutorial de Arquitetura de Computadores" },
         "tutorial-api": { el: $("page-tutorial-api"), title: "Tutorial de API REST com Kotlin e Spring Boot" },
         sobre: { el: $("page-sobre"), title: "Sobre" },

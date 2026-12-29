@@ -73,6 +73,7 @@ const APP_FILES = [
     "tutoriais/financeira.html",
     "tutoriais/java.html",
     "tutoriais/javascript.html",
+    "tutoriais/python.html",
     "tutoriais/logica.html",
     "tutoriais/matematica.html",
     "tutoriais/modelagem.html",
