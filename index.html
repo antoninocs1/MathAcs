@@ -24,9 +24,9 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.016">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.016">
-    <link rel="stylesheet" href="hub/impressao.css?v=1.016" media="print">
+    <link rel="stylesheet" href="hub/hub.css?v=1.017">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.017">
+    <link rel="stylesheet" href="hub/impressao.css?v=1.017" media="print">
 </head>
 <body>
     <div class="app">
@@ -228,35 +228,40 @@
                     <p class="ticker" aria-hidden="true"><span id="ticker-text"></span></p>
                     <a class="home-support" href="#apoie" title="Ir para Nos apoie"><span data-icon="heart"></span> Apoie o MathAcs</a>
                 </div>
+                <div class="busca" role="search">
+                    <label for="busca">Buscar tutorial ou ferramenta</label>
+                    <input type="search" id="busca" placeholder="Ex.: Python, herança, juros, redação" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-describedby="busca-aviso">
+                    <p id="busca-aviso" role="status"></p>
+                </div>
                 <h3 class="home-grupo">Ferramentas</h3>
                 <div class="cards" id="cards"></div>
                 <h3 class="home-grupo">Tutoriais de Matemática</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial" style="--accent:#8b5cf6">
+                    <a class="card" href="#tutorial" data-busca="matriz matrizes determinante derivada integral função logaritmo equação" style="--accent:#8b5cf6">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Matemática</span>
                         <span class="card-desc">Equações, Bhaskara, sistemas lineares (Gauss e método prático), interpolação de Newton, bases numéricas e unidades — teoria, fórmulas e exercícios.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-regra3" style="--accent:#d946ef">
+                    <a class="card" href="#tutorial-regra3" data-busca="porcentagem percentual escala fração" style="--accent:#d946ef">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Razão, Proporção e Regra de Três</span>
                         <span class="card-desc">Razão, proporção e suas propriedades, grandezas diretamente e inversamente proporcionais, divisão proporcional, regra de três simples e composta, porcentagem e escalas — com exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-estatistica" style="--accent:#06b6d4">
+                    <a class="card" href="#tutorial-estatistica" data-busca="média mediana moda desvio padrão histograma gráfico amostra" style="--accent:#06b6d4">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Estatística</span>
                         <span class="card-desc">Frequências, médias, dispersão, assimetria, correlação e regressão, combinatória, binomial, Poisson e distribuição normal — com exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-financeira" style="--accent:#eab308">
+                    <a class="card" href="#tutorial-financeira" data-busca="juros simples compostos desconto parcela empréstimo prestação price sac montante" style="--accent:#eab308">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Matemática Financeira</span>
                         <span class="card-desc">Juros simples e compostos, taxas, descontos, prestações, Price e SAC, VPL e TIR — teoria, fórmulas e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-logica" style="--accent:#0ea5e9">
+                    <a class="card" href="#tutorial-logica" data-busca="tabela verdade proposição boole booleana karnaugh porta lógica" style="--accent:#0ea5e9">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Lógica</span>
                         <span class="card-desc">Proposições, conectivos, tabelas-verdade, equivalências, negações, argumentos e quantificadores — no papel e com a ferramenta, como nos concursos.</span>
@@ -265,49 +270,49 @@
                 </div>
                 <h3 class="home-grupo">Programação e computação</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial-algoritmos" style="--accent:#2563eb">
+                    <a class="card" href="#tutorial-algoritmos" data-busca="portugol visualg vetor matriz laço repetição variável função recursão ordenação pseudocódigo programar iniciante" style="--accent:#2563eb">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Algoritmos</span>
                         <span class="card-desc">Lógica de programação em Portugol: decisões, laços, vetores, funções, recursão e ordenação, com teste de mesa automático, mais de 100 exercícios corrigidos e laboratório.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-poo" style="--accent:#ec4899">
+                    <a class="card" href="#tutorial-poo" data-busca="oop herança classe objeto encapsulamento polimorfismo interface abstração solid uml java kotlin javascript js python" style="--accent:#ec4899">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Programação Orientada a Objetos</span>
                         <span class="card-desc">Classes, objetos, encapsulamento, herança, polimorfismo, interfaces, SOLID e padrões, com cada exemplo em Java, Kotlin, JavaScript e Python, quadro-resumo e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-java" style="--accent:#f59e0b">
+                    <a class="card" href="#tutorial-java" data-busca="poo jdk jvm vetor laço herança exceção coleções arraylist thread arquivo programar" style="--accent:#f59e0b">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Java</span>
                         <span class="card-desc">Do primeiro programa ao Jogo da Vida: tipos, laços, textos, classes, coleções, exceções, arquivos, datas e threads, com quadro-resumo e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-javascript" style="--accent:#ca8a04">
+                    <a class="card" href="#tutorial-javascript" data-busca="js ecmascript html css dom node web site página front-end frontend json fetch ajax array closure assíncrono typescript programar" style="--accent:#ca8a04">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de JavaScript</span>
                         <span class="card-desc">Variáveis, funções, arrays, objetos, classes, promessas, páginas e eventos, com exemplos que rodam na hora, laboratório, projeto, quadro-resumo e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-python" style="--accent:#4b8bbe">
+                    <a class="card" href="#tutorial-python" data-busca="py lista dicionário tupla csv json arquivo pandas dados inteligência artificial ia automação sqlite recursão programar iniciante" style="--accent:#4b8bbe">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Python</span>
                         <span class="card-desc">Listas, dicionários, funções, arquivos, classes, geradores, testes e SQLite, com um projeto de controle de gastos, quadro-resumo e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-arquitetura" style="--accent:#f97316">
+                    <a class="card" href="#tutorial-arquitetura" data-busca="hardware processador memória cache ram binário assembly pipeline cisc risc" style="--accent:#f97316">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Arquitetura de Computadores</span>
                         <span class="card-desc">Memória, CPU, CISC e RISC, portas lógicas interativas, supercomputadores e um simulador de CPU para programar passo a passo.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-api" style="--accent:#6366f1">
+                    <a class="card" href="#tutorial-api" data-busca="http json spring boot kotlin servidor backend back-end web endpoint" style="--accent:#6366f1">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de API REST com Kotlin</span>
                         <span class="card-desc">Uma API completa com Spring Boot, MySQL no Docker, validação, erros, documentação e testes, com o código pronto para copiar.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-agil" style="--accent:#10b981">
+                    <a class="card" href="#tutorial-agil" data-busca="scrum kanban sprint backlog projeto gestão" style="--accent:#10b981">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Metodologia Ágil</span>
                         <span class="card-desc">Scrum do começo ao fim: valores, papéis, fases, artefatos, cerimônias, histórias de usuário, Planning Poker e métricas, com planejador de Sprint e gerador de histórias.</span>
@@ -316,31 +321,31 @@
                 </div>
                 <h3 class="home-grupo">Banco de Dados</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial-banco" style="--accent:#a855f7">
+                    <a class="card" href="#tutorial-banco" data-busca="sql bd select join tabela consulta mysql oracle postgres sqlite" style="--accent:#a855f7">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Banco de Dados e SQL</span>
                         <span class="card-desc">Modelo relacional, normalização, álgebra relacional e SQL completo, com exemplos que rodam na página, exercícios corrigidos na hora e um laboratório offline.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-modelagem" style="--accent:#0ea5e9">
+                    <a class="card" href="#tutorial-modelagem" data-busca="der er entidade relacionamento forma normal 1fn 2fn 3fn chave sql bd" style="--accent:#0ea5e9">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Modelagem e Normalização</span>
                         <span class="card-desc">Diagrama ER, cardinalidade, herança, passagem para tabelas e formas normais, com oito casos resolvidos e um analisador que acha chaves e decompõe tabelas.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-algebra" style="--accent:#14b8a6">
+                    <a class="card" href="#tutorial-algebra" data-busca="seleção projeção junção relacional consulta otimização sql bd" style="--accent:#14b8a6">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Álgebra Relacional</span>
                         <span class="card-desc">Seleção, projeção, junções e divisão numa calculadora com passo a passo, e o caminho da consulta no banco: árvore, otimização e plano de execução.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-transacoes" style="--accent:#f43f5e">
+                    <a class="card" href="#tutorial-transacoes" data-busca="acid commit rollback bloqueio deadlock serialização sql bd" style="--accent:#f43f5e">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Transações e Concorrência</span>
                         <span class="card-desc">ACID, log, bloqueios, impasse e níveis de isolamento, com um analisador de escalonamentos que desenha o grafo de precedência.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-casos" style="--accent:#8b5cf6">
+                    <a class="card" href="#tutorial-casos" data-busca="exercícios select join subconsulta sql bd" style="--accent:#8b5cf6">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Estudos de Caso em SQL</span>
                         <span class="card-desc">Sete bancos completos, de loja virtual a hospital, com 43 exercícios corrigidos, visões, gatilhos, procedimentos e script para o MySQL.</span>
@@ -349,13 +354,13 @@
                 </div>
                 <h3 class="home-grupo">Outros tutoriais</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial-eletricidade" style="--accent:#84cc16">
+                    <a class="card" href="#tutorial-eletricidade" data-busca="ohm resistor resistência corrente tensão potência circuito volt ampère watt física" style="--accent:#84cc16">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Eletricidade Básica</span>
                         <span class="card-desc">Grandezas elétricas, múltiplos, corrente contínua e alternada, lei de Ohm, resistores, potência, kWh e conta de luz, capacitores e Kirchhoff.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
-                    <a class="card" href="#tutorial-redacao" style="--accent:#f43f5e">
+                    <a class="card" href="#tutorial-redacao" data-busca="enem dissertação texto português argumento proposta intervenção vestibular concurso coesão crase" style="--accent:#f43f5e">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Redação</span>
                         <span class="card-desc">Para o Enem e concursos: o método em 8 passos, teses, repertórios, conectivos, proposta de intervenção, redação comentada e um esquema-resumo para montar a sua.</span>
@@ -660,40 +665,41 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.016"></script>
-    <script src="hub/numeros.js?v=1.016"></script>
-    <script src="hub/carregador.js?v=1.016"></script>
-    <script src="hub/hub.js?v=1.016"></script>
-    <script src="hub/calculadora.js?v=1.016"></script>
-    <script src="hub/operacoes.js?v=1.016"></script>
-    <script src="hub/regra3.js?v=1.016"></script>
-    <script src="hub/equacao.js?v=1.016"></script>
-    <script src="hub/sistemas.js?v=1.016"></script>
-    <script src="hub/interpolacao.js?v=1.016"></script>
-    <script src="hub/estatistica.js?v=1.016"></script>
-    <script src="hub/correlacao.js?v=1.016"></script>
-    <script src="hub/probabilidade.js?v=1.016"></script>
-    <script src="hub/financeira.js?v=1.016"></script>
-    <script src="hub/eletricidade.js?v=1.016"></script>
-    <script src="hub/bases.js?v=1.016"></script>
-    <script src="hub/pontoflutuante.js?v=1.016"></script>
-    <script src="hub/logica.js?v=1.016"></script>
-    <script src="hub/conversoes.js?v=1.016"></script>
-    <script src="hub/redacao.js?v=1.016"></script>
-    <script src="hub/agil.js?v=1.016"></script>
-    <script src="hub/sqlmini.js?v=1.016"></script>
-    <script src="hub/banco.js?v=1.016"></script>
-    <script src="hub/casos.js?v=1.016"></script>
-    <script src="hub/algebra.js?v=1.016"></script>
-    <script src="hub/modelagem.js?v=1.016"></script>
-    <script src="hub/transacoes.js?v=1.016"></script>
-    <script src="hub/arquitetura.js?v=1.016"></script>
-    <script src="hub/portugol.js?v=1.016"></script>
-    <script src="hub/listas.js?v=1.016"></script>
-    <script src="hub/algoritmos.js?v=1.016"></script>
-    <script src="hub/jslab.js?v=1.016"></script>
-    <script src="hub/tutoriais.js?v=1.016"></script>
-    <script src="hub/pdf.js?v=1.016"></script>
-    <script src="hub/markdown.js?v=1.016"></script>
+    <script src="hub/icons.js?v=1.017"></script>
+    <script src="hub/numeros.js?v=1.017"></script>
+    <script src="hub/carregador.js?v=1.017"></script>
+    <script src="hub/hub.js?v=1.017"></script>
+    <script src="hub/busca.js?v=1.017"></script>
+    <script src="hub/calculadora.js?v=1.017"></script>
+    <script src="hub/operacoes.js?v=1.017"></script>
+    <script src="hub/regra3.js?v=1.017"></script>
+    <script src="hub/equacao.js?v=1.017"></script>
+    <script src="hub/sistemas.js?v=1.017"></script>
+    <script src="hub/interpolacao.js?v=1.017"></script>
+    <script src="hub/estatistica.js?v=1.017"></script>
+    <script src="hub/correlacao.js?v=1.017"></script>
+    <script src="hub/probabilidade.js?v=1.017"></script>
+    <script src="hub/financeira.js?v=1.017"></script>
+    <script src="hub/eletricidade.js?v=1.017"></script>
+    <script src="hub/bases.js?v=1.017"></script>
+    <script src="hub/pontoflutuante.js?v=1.017"></script>
+    <script src="hub/logica.js?v=1.017"></script>
+    <script src="hub/conversoes.js?v=1.017"></script>
+    <script src="hub/redacao.js?v=1.017"></script>
+    <script src="hub/agil.js?v=1.017"></script>
+    <script src="hub/sqlmini.js?v=1.017"></script>
+    <script src="hub/banco.js?v=1.017"></script>
+    <script src="hub/casos.js?v=1.017"></script>
+    <script src="hub/algebra.js?v=1.017"></script>
+    <script src="hub/modelagem.js?v=1.017"></script>
+    <script src="hub/transacoes.js?v=1.017"></script>
+    <script src="hub/arquitetura.js?v=1.017"></script>
+    <script src="hub/portugol.js?v=1.017"></script>
+    <script src="hub/listas.js?v=1.017"></script>
+    <script src="hub/algoritmos.js?v=1.017"></script>
+    <script src="hub/jslab.js?v=1.017"></script>
+    <script src="hub/tutoriais.js?v=1.017"></script>
+    <script src="hub/pdf.js?v=1.017"></script>
+    <script src="hub/markdown.js?v=1.017"></script>
 </body>
 </html>

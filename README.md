@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.016**
+**Versão 1.017**
 
 ## Ferramentas
 

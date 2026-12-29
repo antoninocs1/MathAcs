@@ -1737,6 +1737,45 @@ details.legenda {
 }
 
 /* Títulos dos grupos da tela inicial (como os do menu) */
+/* Busca de tutoriais e ferramentas na tela inicial. */
+.busca {
+    max-width: 900px;
+    margin: 24px auto 0;
+}
+
+.busca label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.busca input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+    font-size: 1.05rem;
+}
+
+.busca input:focus {
+    outline: none;
+    border-color: var(--brand);
+}
+
+.busca p {
+    min-height: 1.5em;
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.home :is(.card, .cards, .home-extras, .home-grupo)[hidden] {
+    display: none;
+}
+
 .home-grupo {
     max-width: 900px;
     margin: 28px auto 12px;
