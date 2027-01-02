@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<!-- Texto da página #tutorial-analise, carregado por hub/carregador.js -->
+<div class="page-inner wide">
+    <span class="badge">Tutorial</span>
+    <h2>Tutorial de Análise e Projeto de Sistemas</h2>
+    <p class="lead">Da engenharia de software aos casos de uso. O tutorial trata dos modelos de processo, dos requisitos e das técnicas para levantá-los, da análise essencial, dos diagramas da UML (casos de uso, classes, componentes, implantação, sequência, atividades e estados), dos testes e da manutenção, com um sistema de matrícula real como exemplo. No fim, há um exercício para classificar requisitos e um gerador de documento de caso de uso.</p>
+
+    <nav class="tut-toc" aria-label="Capítulos">
+        <a href="#tutorial-analise" data-ir="an-software">1. O que é software</a>
+        <a href="#tutorial-analise" data-ir="an-engenharia">2. Engenharia de software</a>
+        <a href="#tutorial-analise" data-ir="an-sistemas">3. Sistemas de informação</a>
+        <a href="#tutorial-analise" data-ir="an-modelos">4. Modelos de processo</a>
+        <a href="#tutorial-analise" data-ir="an-rup">5. RUP e métodos ágeis</a>
+        <a href="#tutorial-analise" data-ir="an-escolha">6. Escolher o modelo</a>
+        <a href="#tutorial-analise" data-ir="an-requisitos">7. Requisitos</a>
+        <a href="#tutorial-analise" data-ir="an-elicitacao">8. Levantar requisitos</a>
+        <a href="#tutorial-analise" data-ir="an-essencial">9. Análise essencial</a>
+        <a href="#tutorial-analise" data-ir="an-uml">10. UML</a>
+        <a href="#tutorial-analise" data-ir="an-casos">11. Diagrama de casos de uso</a>
+        <a href="#tutorial-analise" data-ir="an-documento">12. Documentar um caso de uso</a>
+        <a href="#tutorial-analise" data-ir="an-classes">13. Diagrama de classes</a>
+        <a href="#tutorial-analise" data-ir="an-estruturais">14. Objetos, pacotes, componentes e implantação</a>
+        <a href="#tutorial-analise" data-ir="an-interacao">15. Sequência e comunicação</a>
+        <a href="#tutorial-analise" data-ir="an-atividades">16. Atividades e estados</a>
+        <a href="#tutorial-analise" data-ir="an-testes">17. Testes e manutenção</a>
+        <a href="#tutorial-analise" data-ir="an-resumo">Quadro-resumo</a>
+        <a href="#tutorial-analise" data-ir="an-exercicios">Exercícios resolvidos</a>
+        <a href="#tutorial-analise" data-ir="an-classificador" class="tut-toc-destaque">✔ Classifique os requisitos</a>
+        <a href="#tutorial-analise" data-ir="an-gerador" class="tut-toc-destaque">✎ Gerador de caso de uso</a>
+    </nav>
+
+    <article class="tut" id="an-software">
+        <h3>1. O que é software</h3>
+        <p>Software não é só o programa. Segundo Pressman, é o conjunto de:</p>
+        <ul>
+            <li><strong>instruções</strong> (programas) que, executadas, fazem a função desejada;</li>
+            <li><strong>estruturas de dados</strong> que deixam o programa manipular a informação;</li>
+            <li><strong>documentação</strong> que descreve como operar e usar o programa.</li>
+        </ul>
+        <p>Sommerville acrescenta os <strong>dados de configuração</strong> que fazem os programas funcionarem direito, como arquivos de parâmetros e tabelas. E separa dois tipos de produto:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Produto</th><th>Quem faz</th><th>Quem controla a especificação</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Genérico (pacote)</td><td>Uma empresa de software, que vende a qualquer cliente. Exemplos: editor de texto, sistema de contabilidade de prateleira</td><td>A empresa que desenvolve</td></tr>
+                <tr><td class="res">Sob encomenda</td><td>Uma equipe contratada por um cliente específico. Exemplo: o sistema de matrícula de uma faculdade</td><td>O cliente</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Software é diferente de hardware</h4>
+        <ul>
+            <li>É <strong>desenvolvido</strong>, não fabricado. Quase todo o custo está no projeto e no desenvolvimento, não em produzir cópias.</li>
+            <li><strong>Não se desgasta</strong>, mas <strong>se deteriora</strong>. Cada mudança pode trazer defeitos novos, e o programa fica mais difícil de manter.</li>
+            <li>Ainda é muito feito <strong>sob medida</strong>, embora o reúso de componentes e bibliotecas cresça a cada ano.</li>
+        </ul>
+        <h4>As curvas de falha</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Hardware</th><th>Software</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Início</td><td>Muitas falhas, por defeitos de fabricação</td><td>Muitas falhas, por defeitos que ainda não foram encontrados</td></tr>
+                <tr><td class="res">Meio da vida</td><td>Poucas falhas, em nível estável</td><td>Idealmente poucas, mas cada mudança cria um <strong>pico</strong> de falhas</td></tr>
+                <tr><td class="res">Fim</td><td>As falhas voltam a subir: as peças se desgastam (curva da “banheira”)</td><td>Os picos sobem a taxa média: o software se deteriora com as mudanças</td></tr>
+                <tr><td class="res">Conserto</td><td>Trocar a peça por outra igual</td><td>Não há peça de reposição: cada falha é um erro de projeto ou de código</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Tipos de software</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>O que faz</th><th>Exemplos</th></tr></thead>
+            <tbody>
+                <tr><td class="res">De sistema</td><td>Atende outros programas</td><td>Sistema operacional, compilador, drivers</td></tr>
+                <tr><td class="res">De aplicação</td><td>Resolve uma necessidade do negócio</td><td>Folha de pagamento, controle de estoque, PDV</td></tr>
+                <tr><td class="res">Científico e de engenharia</td><td>Cálculos numéricos pesados</td><td>Simulação, CAD, previsão do tempo</td></tr>
+                <tr><td class="res">Embarcado</td><td>Fica dentro de um produto e o controla</td><td>Micro-ondas, injeção eletrônica, marca-passo</td></tr>
+                <tr><td class="res">Linha de produtos</td><td>Serve a muitos clientes ao mesmo tempo</td><td>Planilha, editor de texto, ERP de prateleira</td></tr>
+                <tr><td class="res">Web e móvel</td><td>Roda no navegador ou no celular</td><td>Loja virtual, aplicativo de banco</td></tr>
+                <tr><td class="res">Inteligência artificial</td><td>Usa dados e modelos para decidir ou reconhecer padrões</td><td>Reconhecimento de voz, recomendação, assistentes</td></tr>
+            </tbody>
+        </table></div>
+        <h4>A “crise do software”</h4>
+        <p>No fim dos anos 1960, os projetos já eram grandes demais para o modo artesanal de programar. Sem método, atrasavam, custavam mais que o previsto, entregavam menos que o combinado e ficavam difíceis de manter. O nome desse quadro é <strong>crise do software</strong>, e foi para enfrentá-la que surgiu a engenharia de software.</p>
+        <p class="tut-nota">Pesquisas como o <em>CHAOS Report</em>, do Standish Group, ainda apontam muitos projetos atrasados, acima do orçamento ou cancelados. Os números mudam bastante conforme o ano, o método da pesquisa e o que cada uma chama de “fracasso”. Por isso, leia porcentagens desse tipo como sinal de alerta, não como medida exata.</p>
+        <h4>Mitos do software</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Quem acredita</th><th>Mito</th><th>Realidade</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Gerente</td><td>“Se o projeto atrasar, basta pôr mais programadores.”</td><td>Quem chega precisa aprender o projeto, e quem já está lá para ensinar. Pôr mais gente num projeto atrasado o atrasa ainda mais (lei de Brooks).</td></tr>
+                <tr><td class="res">Gerente</td><td>“Já temos um manual de padrões; isso basta.”</td><td>Só ajuda se estiver atualizado, se for conhecido e se for usado de fato.</td></tr>
+                <tr><td class="res">Cliente</td><td>“Uma ideia geral dos objetivos basta para começar a programar.”</td><td>Requisitos vagos são uma das maiores causas de fracasso.</td></tr>
+                <tr><td class="res">Cliente</td><td>“Mudar depois é fácil, porque software é flexível.”</td><td>O custo da mudança cresce muito com o avanço do projeto (capítulo 6).</td></tr>
+                <tr><td class="res">Desenvolvedor</td><td>“Quando o programa funcionar, o trabalho acabou.”</td><td>A maior parte do esforço vem depois da primeira entrega, na manutenção.</td></tr>
+                <tr><td class="res">Desenvolvedor</td><td>“Só dá para avaliar a qualidade com o programa rodando.”</td><td>Revisar requisitos, modelos e código acha defeitos mais cedo e custa menos.</td></tr>
+                <tr><td class="res">Desenvolvedor</td><td>“A documentação só atrasa.”</td><td>A documentação certa, na medida certa, evita retrabalho e facilita a manutenção.</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="an-engenharia">
+        <h3>2. Engenharia de software</h3>
+        <p>O termo ganhou força nas conferências da OTAN de 1968 e 1969, que discutiram a crise do software. Algumas definições clássicas:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Autor</th><th>Definição</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Fritz Bauer (OTAN, 1969)</td><td>Criação e uso de sólidos princípios de engenharia para obter, de forma econômica, software confiável que funcione bem em máquinas reais.</td></tr>
+                <tr><td class="res">Barry Boehm (1976)</td><td>Aplicação prática do conhecimento científico ao projeto e à construção de programas e da documentação necessária para desenvolvê-los, operá-los e mantê-los.</td></tr>
+                <tr><td class="res">IEEE (1990)</td><td>Aplicação de uma abordagem sistemática, disciplinada e quantificável ao desenvolvimento, à operação e à manutenção do software.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Princípios da engenharia de software</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Princípio</th><th>Ideia</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Formalidade</td><td>Seguir um método definido, com passos e documentos conhecidos, em vez de improvisar</td></tr>
+                <tr><td class="res">Abstração</td><td>Olhar só o que importa no momento e deixar os detalhes para depois</td></tr>
+                <tr><td class="res">Decomposição</td><td>Dividir um problema grande em partes menores, que se resolvem uma de cada vez</td></tr>
+                <tr><td class="res">Generalização</td><td>Procurar a solução de um problema mais geral, que possa ser reaproveitada</td></tr>
+                <tr><td class="res">Flexibilidade</td><td>Preparar o software para mudar, porque ele vai mudar</td></tr>
+            </tbody>
+        </table></div>
+        <h4>As camadas</h4>
+        <p>Pressman descreve a engenharia de software como camadas apoiadas no compromisso com a qualidade:</p>
+        <div class="tut-formula">Foco na qualidade → Processo → Métodos → Ferramentas</div>
+        <ul>
+            <li><strong>Processo:</strong> é a base. Define as etapas, a ordem delas, o que cada uma entrega e quem decide.</li>
+            <li><strong>Métodos:</strong> dizem <em>como</em> fazer cada tarefa, como levantar requisitos, modelar, programar e testar.</li>
+            <li><strong>Ferramentas:</strong> apoiam processo e métodos de forma automática ou semiautomática. São as ferramentas <strong>CASE</strong>, IDEs, controle de versão e testes automatizados.</li>
+        </ul>
+        <h4>As três fases genéricas</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Fase</th><th>Pergunta</th><th>Atividades</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Definição</td><td><em>O quê?</em></td><td>Análise do sistema, planejamento do projeto, análise de requisitos</td></tr>
+                <tr><td class="res">Desenvolvimento</td><td><em>Como?</em></td><td>Projeto, codificação e testes</td></tr>
+                <tr><td class="res">Manutenção</td><td><em>E as mudanças?</em></td><td>Corrigir, adaptar, melhorar e prevenir (capítulo 17)</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Atividades de apoio</h4>
+        <p>Elas acompanham todas as fases, do começo ao fim do projeto:</p>
+        <ul>
+            <li>acompanhamento e controle do projeto (prazo, custo e escopo);</li>
+            <li>gestão de riscos;</li>
+            <li>garantia da qualidade e revisões técnicas;</li>
+            <li>medição (métricas do processo e do produto);</li>
+            <li>gerência de configuração: versões e controle de mudanças;</li>
+            <li>gestão do reúso;</li>
+            <li>preparação e produção de documentos e outros artefatos.</li>
+        </ul>
+        <h4>Ferramentas CASE</h4>
+        <p><strong>CASE</strong> (<em>Computer-Aided Software Engineering</em>) é todo programa que apoia as atividades do processo de software. Elas podem ser classificadas por três perspectivas:</p>
+        <ul>
+            <li><strong>funcional:</strong> pela função da ferramenta, como editar diagramas ou testar;</li>
+            <li><strong>de processo:</strong> pela atividade do processo que ela apoia, como especificação ou validação;</li>
+            <li><strong>de integração:</strong> por como se juntam, de ferramentas soltas a ambientes completos.</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo de ferramenta</th><th>Exemplos de hoje</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Planejamento</td><td>Jira, Trello, MS Project</td></tr>
+                <tr><td class="res">Edição e documentação</td><td>Editores de texto, wikis, geradores de documentação</td></tr>
+                <tr><td class="res">Gestão de mudanças e de configuração</td><td>Git, GitHub, GitLab</td></tr>
+                <tr><td class="res">Prototipação</td><td>Figma, Balsamiq</td></tr>
+                <tr><td class="res">Apoio ao método (modelagem)</td><td>Astah, draw.io, Enterprise Architect</td></tr>
+                <tr><td class="res">Processamento de linguagem</td><td>Compiladores e interpretadores</td></tr>
+                <tr><td class="res">Análise de programas</td><td>Analisadores estáticos e de cobertura, linters</td></tr>
+                <tr><td class="res">Testes e depuração</td><td>Frameworks de teste, depuradores das IDEs</td></tr>
+                <tr><td class="res">Reengenharia</td><td>Ferramentas de engenharia reversa e de refatoração</td></tr>
+            </tbody>
+        </table></div>
+        <h4>O que é um bom software</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Atributo (Sommerville)</th><th>O que significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Manutenibilidade</td><td>Evolui com facilidade quando o negócio muda</td></tr>
+                <tr><td class="res">Confiança e proteção</td><td>Não falha sem motivo, não causa danos e resiste a ataques</td></tr>
+                <tr><td class="res">Eficiência</td><td>Não desperdiça memória, processador nem rede, e responde rápido</td></tr>
+                <tr><td class="res">Aceitabilidade</td><td>Os usuários o entendem, conseguem usá-lo e o acham útil</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="an-sistemas">
+        <h3>3. Sistemas de informação</h3>
+        <p>Um <strong>sistema</strong> é um conjunto de partes que interagem para atingir um objetivo comum. Todo sistema tem:</p>
+        <ul>
+            <li><strong>entradas</strong>, que recebe do ambiente;</li>
+            <li><strong>processamento</strong>, que transforma as entradas;</li>
+            <li><strong>saídas</strong>, que entrega;</li>
+            <li><strong>realimentação</strong> (<em>feedback</em>), que confere as saídas e ajusta o funcionamento;</li>
+            <li>uma <strong>fronteira</strong>, que separa o sistema do seu <strong>ambiente</strong>.</li>
+        </ul>
+        <div class="tut-formula">Entrada → Processamento → Saída, com realimentação</div>
+        <h4>Como saber se algo é um sistema</h4>
+        <p>Três perguntas, nesta ordem: dá para <strong>dividir em partes</strong>? As partes <strong>interagem</strong> entre si? Elas trabalham por uma <strong>finalidade comum</strong>?</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pergunta</th><th>Liquidificador</th><th>Sistema hospitalar</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Tem partes?</td><td>Motor, copo, corpo, tampa, botão, cabo</td><td>Hospitais, ambulâncias, médicos, enfermeiros, leitos, pacientes</td></tr>
+                <tr><td class="res">As partes interagem?</td><td>O botão liga o motor; a tampa encaixa no copo</td><td>A ambulância leva o paciente, que ocupa um leito e é atendido pelo médico</td></tr>
+                <tr><td class="res">Finalidade comum?</td><td>Triturar alimentos</td><td>Manter a saúde da população</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Classificações</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Par</th><th>Diferença</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Simples × complexo</td><td>Depende da quantidade de partes e de relações. É sempre relativo</td><td>Um caminhão é complexo perto de uma bicicleta e simples perto de um ônibus espacial</td></tr>
+                <tr><td class="res">Aberto × fechado</td><td>O aberto troca com o ambiente; o fechado não. Na prática, nenhum é totalmente fechado</td><td>Um tubo de ensaio tampado ainda recebe calor e luz de fora</td></tr>
+                <tr><td class="res">Adaptável × não adaptável</td><td>Se responde ou não às mudanças do ambiente</td><td>O camaleão; uma loja de discos de vinil que não se adaptou e fechou</td></tr>
+                <tr><td class="res">Permanente × temporário</td><td>Se deve durar ou atender só a uma situação passageira</td><td>Reforço de policiamento por causa de um evento ou por aumento de furtos</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Princípios gerais de sistemas</h4>
+        <ul>
+            <li>Quanto mais especializado, mais difícil de adaptar a uma nova realidade.</li>
+            <li>Quanto maior, mais recursos exige para manter no dia a dia.</li>
+            <li>Todo sistema faz parte de um maior e pode ser dividido em menores (subsistemas).</li>
+            <li>Os sistemas crescem.</li>
+        </ul>
+        <h4>Dado, informação e conhecimento</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nível</th><th>O que é</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Dado</td><td>Fato bruto, sem contexto</td><td>“38,5”</td></tr>
+                <tr><td class="res">Informação</td><td>Dado organizado e com significado</td><td>“O paciente João está com 38,5 °C”</td></tr>
+                <tr><td class="res">Conhecimento</td><td>Informação interpretada, que orienta a ação</td><td>“Acima de 37,8 °C é febre: medicar e observar”</td></tr>
+            </tbody>
+        </table></div>
+        <p>Um <strong>sistema de informação</strong> coleta, guarda, processa e distribui informação para apoiar a operação e as decisões de uma organização. Nem todo sistema de informação é informatizado: um arquivo de fichas também é um. O <strong>sistema informatizado</strong> é o que usa computadores, software, bancos de dados e redes. Um caixa de supermercado é um sistema de informação; ele é informatizado se usa computador e não é se usa só uma registradora manual.</p>
+        <p class="tut-nota">Na apostila do curso, a definição é mais ampla: sistema de informação é qualquer sistema em que <strong>pelo menos uma das partes é um dado ou informação</strong>. Por ela, o liquidificador é um sistema de informação, porque a velocidade escolhida no botão é uma informação passada ao motor. Já uma caixa plástica com tampa ou um carrinho de mão são sistemas, mas não de informação. Nos livros de administração e de SI, como Laudon, a definição é a do parágrafo acima, voltada às organizações.</p>
+        <h4>Tipos de sistema de informação</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Para quem</th><th>O que faz</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Transacional (SPT)</td><td>Operação</td><td>Registra as transações do dia a dia: vendas, pagamentos, matrículas</td></tr>
+                <tr><td class="res">Gerencial (SIG)</td><td>Gerência média</td><td>Resume as transações em relatórios periódicos</td></tr>
+                <tr><td class="res">Apoio à decisão (SAD)</td><td>Analistas e gerentes</td><td>Simula cenários e responde “e se…?” sobre problemas pouco estruturados</td></tr>
+                <tr><td class="res">Executivo (SIE)</td><td>Alta direção</td><td>Painéis com indicadores estratégicos</td></tr>
+                <tr><td class="res">Especialista</td><td>Quem precisa de um especialista</td><td>Usa regras e uma base de conhecimento para sugerir diagnósticos ou soluções</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Pelo modo de processar</h4>
+        <ul>
+            <li><strong>Em lote</strong> (<em>batch</em>): junta as transações e as processa de uma vez. Exemplos: a folha de pagamento e a compensação bancária da noite.</li>
+            <li><strong><em>On-line</em></strong>: processa cada transação na hora, com o usuário esperando. Exemplo: um saque no caixa eletrônico.</li>
+            <li><strong>De tempo real</strong>: precisa responder dentro de um prazo rígido, ou falha. Exemplos: o freio ABS e o controle de tráfego aéreo. O que define o tempo real é o <strong>prazo garantido</strong>, não só a velocidade: um sistema que responde em um segundo, mas sempre dentro do prazo, é de tempo real; um muito rápido que às vezes atrasa, não.</li>
+        </ul>
+        <h4>Quem participa</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Papel</th><th>Responsabilidade</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Patrocinador</td><td>Paga o projeto e decide as prioridades do negócio</td></tr>
+                <tr><td class="res">Usuário</td><td>Usa o sistema no dia a dia e conhece o trabalho de perto</td></tr>
+                <tr><td class="res">Analista de sistemas</td><td>Faz a ponte entre o negócio e a tecnologia: levanta, analisa e documenta os requisitos e propõe a solução</td></tr>
+                <tr><td class="res">Gerente de projeto</td><td>Planeja e acompanha prazo, custo, escopo e riscos</td></tr>
+                <tr><td class="res">Projetista e arquiteto</td><td>Define a estrutura técnica da solução</td></tr>
+                <tr><td class="res">Programador</td><td>Escreve e revisa o código</td></tr>
+                <tr><td class="res">Testador</td><td>Planeja e executa os testes</td></tr>
+                <tr><td class="res">Administrador de dados (DBA)</td><td>Cuida do banco de dados, do desempenho e das cópias de segurança</td></tr>
+            </tbody>
+        </table></div>
+        <p>A apostila destaca também o <strong>analista de suporte</strong>, que cuida da infraestrutura (redes, servidores, banco de dados, segurança), e o <strong>operador</strong>, que acompanha o funcionamento diário. Quando algo falha, o caminho costuma ser:</p>
+        <div class="tut-formula">usuário → operador → analista de suporte → analista de sistemas (se o erro for do sistema)</div>
+        <p>O usuário tem três perfis, e o analista precisa ouvir os três:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Perfil</th><th>Como usa o sistema</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Operacional</td><td>Usa todo dia e de forma intensa: é quem mais conhece as telas</td></tr>
+                <tr><td class="res">Supervisor</td><td>Usa para controlar os processos de que é responsável; costuma administrar o sistema na sua área</td></tr>
+                <tr><td class="res">Executivo</td><td>É o “padrinho” do sistema: dá o apoio político e financeiro</td></tr>
+            </tbody>
+        </table></div>
+        <p>As habilidades esperadas do analista de sistemas são seis:</p>
+        <ul>
+            <li><strong>comunicação:</strong> ouvir, escrever e expor ideias com clareza;</li>
+            <li><strong>análise:</strong> abstração e visão sistêmica e crítica;</li>
+            <li><strong>conhecimento da área do usuário;</strong></li>
+            <li><strong>negociação:</strong> chegar a resultados e administrar conflitos;</li>
+            <li><strong>administração de projetos:</strong> tempo, pessoas e recursos;</li>
+            <li><strong>conhecimento técnico:</strong> modelagem, ferramentas, banco de dados.</li>
+        </ul>
+        <p>O analista gera a especificação <em>lógica</em>. O projetista traduz esse modelo para algo que dá para implementar, e o programador o transforma em código.</p>
+    </article>
+
+    <article class="tut" id="an-modelos">
+        <h3>4. Modelos de processo</h3>
+        <p>Um <strong>modelo de processo</strong> (ou ciclo de vida) define as atividades do desenvolvimento e a ordem entre elas. Todos passam, de algum jeito, por especificação, projeto e implementação, validação e evolução. O que muda é <em>como</em> essas atividades se encadeiam.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Atividade fundamental</th><th>O que se faz</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Especificação</td><td>Definir as funções do software e as restrições de operação</td></tr>
+                <tr><td class="res">Desenvolvimento (projeto e implementação)</td><td>Produzir o software conforme a especificação</td></tr>
+                <tr><td class="res">Validação</td><td>Garantir que ele faz o que o cliente quer</td></tr>
+                <tr><td class="res">Evolução</td><td>Mudar o software conforme as necessidades mudam</td></tr>
+            </tbody>
+        </table></div>
+        <p>Um modelo de processo é uma simplificação do processo real, e pode ser desenhado de três formas: como <strong>workflow</strong> (a sequência de atividades, com entradas, saídas e dependências), como <strong>fluxo de dados ou de atividades</strong> (como cada atividade transforma dados) ou como <strong>papel/ação</strong> (quem faz o quê).</p>
+        <h4>O ciclo de vida em oito fases</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Fase</th><th>O que acontece</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Levantamento de requisitos</td><td>Documentar as necessidades, estudar o sistema atual e as suas falhas, definir o escopo e os usuários responsáveis</td></tr>
+                <tr><td class="res">Análise</td><td>Modelar o sistema pedido, sem depender de tecnologia (análise estruturada, essencial ou orientada a objetos)</td></tr>
+                <tr><td class="res">Projeto</td><td>Transformar o modelo em algo implementável, agora considerando a tecnologia: arquitetura, interfaces, componentes, estruturas de dados e algoritmos</td></tr>
+                <tr><td class="res">Codificação</td><td>Escrever o código numa linguagem de programação</td></tr>
+                <tr><td class="res">Testes</td><td>Verificar se os requisitos foram atendidos e procurar erros</td></tr>
+                <tr><td class="res">Treinamento</td><td>Preparar os usuários para usar o sistema</td></tr>
+                <tr><td class="res">Implantação</td><td>Colocar o sistema em produção, muitas vezes convertendo dados do sistema antigo</td></tr>
+                <tr><td class="res">Manutenção</td><td>Corrigir, adaptar e melhorar o sistema em uso</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Cascata</h4>
+        <p>Cada fase começa quando a anterior termina e entrega a sua documentação:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 570 230" style="width:570px" role="img" aria-label="Modelo em cascata: Requisitos, Projeto, Implementação, Testes e Manutenção, em degraus, cada fase levando à seguinte"><defs><marker id="an-seta1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta1)"><path class="er-linha" d="M140 27H180V52"/><path class="er-linha" d="M245 71H285V96"/><path class="er-linha" d="M350 115H390V140"/><path class="er-linha" d="M455 159H495V184"/></g><rect class="er-ent" x="10" y="10" width="130" height="34" rx="3"/><text x="75" y="31">Requisitos</text><rect class="er-ent" x="115" y="54" width="130" height="34" rx="3"/><text x="180" y="75">Projeto</text><rect class="er-ent" x="220" y="98" width="130" height="34" rx="3"/><text x="285" y="119">Implementação</text><rect class="er-ent" x="325" y="142" width="130" height="34" rx="3"/><text x="390" y="163">Testes</text><rect class="er-ent" x="430" y="186" width="130" height="34" rx="3"/><text x="495" y="207">Manutenção</text></svg></div></figure>
+        <p class="tut-nota">Em 1970, Winston Royce apresentou esse desenho justamente para <strong>criticá-lo</strong>. Ele disse que fazer tudo em sequência, uma única vez, era arriscado e convidava ao fracasso, e recomendou voltar às fases anteriores e construir um protótipo antes. A versão rígida do modelo ficou famosa mesmo assim.</p>
+        <p>Nos nomes de Sommerville, os estágios são: análise e definição de requisitos; projeto de sistemas e de software; implementação e teste de unidade; integração e teste de sistema; operação e manutenção. Problemas encontrados numa fase fazem voltar à anterior. Como mudanças de requisitos custam caro, o modelo só deve ser usado quando os requisitos são bem compreendidos.</p>
+        <h4>Incremental e iterativo</h4>
+        <p>Sommerville chama o incremental e o espiral de modelos de <strong>iteração de processo</strong>: partes do processo se repetem à medida que os requisitos evoluem. O incremental junta o melhor da cascata e do evolutivo: os requisitos são priorizados e divididos em incrementos, cada incremento é especificado, desenvolvido, validado e integrado, e o cliente pode adiar decisões detalhadas até ter experiência com as primeiras partes.</p>
+        <ul>
+            <li><strong>Incremental:</strong> o sistema é entregue em <strong>partes</strong> (incrementos), e cada uma soma funcionalidades prontas para usar. As mais importantes vêm primeiro.</li>
+            <li><strong>Iterativo:</strong> o sistema inteiro passa por ciclos (iterações) de análise, projeto, código e teste, e a cada ciclo fica <strong>mais refinado</strong>.</li>
+        </ul>
+        <p>Uma comparação comum é pintar um quadro. No incremental, você termina um canto de cada vez. No iterativo, esboça o quadro inteiro e depois vai detalhando tudo. Na prática, a maioria dos processos modernos, como RUP e Scrum, é <strong>iterativa e incremental</strong> ao mesmo tempo.</p>
+        <h4>Evolutivo e prototipação</h4>
+        <p>Na <strong>prototipação</strong>, a equipe constrói rápido uma versão simples, muitas vezes só as telas, para o cliente ver e reagir. Isso ajuda quando nem ele sabe bem o que quer. O protótipo pode ser:</p>
+        <ul>
+            <li><strong>descartável:</strong> serve só para descobrir os requisitos e depois é jogado fora;</li>
+            <li><strong>evolutivo:</strong> é melhorado até virar o sistema.</li>
+        </ul>
+        <p>Sommerville chama isso de <strong>desenvolvimento evolucionário</strong> e separa dois tipos. No <strong>exploratório</strong>, a equipe começa pelas partes bem compreendidas e vai acrescentando o que o cliente pede até chegar ao sistema final. Com <strong>protótipos descartáveis</strong>, o objetivo é experimentar justamente as partes mal compreendidas, para escrever requisitos melhores. A vantagem é que a especificação pode ser feita aos poucos. Os problemas são três:</p>
+        <ul>
+            <li>o processo não é visível: com versões rápidas, não compensa documentar cada uma;</li>
+            <li>os sistemas tendem a ficar mal estruturados, e cada mudança fica mais difícil e cara;</li>
+            <li>podem ser exigidas ferramentas e técnicas especiais.</li>
+        </ul>
+        <p>O risco é o cliente achar que o protótipo “já está quase pronto”, ou a equipe manter nele atalhos feitos às pressas.</p>
+        <h4>Espiral</h4>
+        <p>Proposto por Barry Boehm (1986, publicado na revista <em>IEEE Computer</em> em 1988), junta a iteração com a <strong>análise de riscos</strong>. Cada volta da espiral passa por quatro quadrantes:</p>
+        <ol>
+            <li>definir os objetivos, as alternativas e as restrições;</li>
+            <li>avaliar as alternativas e <strong>identificar e reduzir os riscos</strong>, muitas vezes com protótipos;</li>
+            <li>desenvolver e testar a próxima versão;</li>
+            <li>planejar a próxima volta.</li>
+        </ol>
+        <p>Na espiral <strong>não há fases fixas</strong>, como “especificação” ou “projeto”: cada volta é escolhida conforme o que o projeto precisa naquele momento. Quanto mais para fora a volta, maior o custo acumulado e mais completo o produto. Combina com projetos grandes e arriscados, mas exige experiência em avaliar riscos.</p>
+        <h4>Orientado a reúso</h4>
+        <p>Em vez de escrever tudo do zero, a equipe procura componentes, bibliotecas, serviços ou sistemas prontos e os integra. As etapas próprias do modelo são:</p>
+        <ul>
+            <li>analisar os componentes disponíveis;</li>
+            <li>ajustar os requisitos ao que existe;</li>
+            <li>projetar pensando no reúso;</li>
+            <li>integrar.</li>
+        </ul>
+        <p>O ganho é de prazo e custo. A perda é de controle, porque os requisitos às vezes cedem ao que o componente faz e a evolução dele depende de terceiros.</p>
+        <h4>Comparando</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Modelo</th><th>Vantagem</th><th>Desvantagem</th><th>Combina com</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Cascata</td><td>Simples de entender e de controlar; bem documentado</td><td>O cliente só vê o software no fim; mudanças custam caro</td><td>Requisitos estáveis e bem conhecidos; sistemas regulados</td></tr>
+                <tr><td class="res">Incremental</td><td>Entrega valor cedo; o risco fica dividido</td><td>Exige uma boa arquitetura desde o início</td><td>Quando o cliente precisa de parte do sistema logo</td></tr>
+                <tr><td class="res">Prototipação</td><td>Esclarece os requisitos com o cliente</td><td>O protótipo pode virar produto sem qualidade</td><td>Requisitos confusos; sistemas com muita interface</td></tr>
+                <tr><td class="res">Espiral</td><td>Trata os riscos de forma explícita</td><td>Complexo; depende de quem sabe avaliar riscos</td><td>Projetos grandes, caros e arriscados</td></tr>
+                <tr><td class="res">Reúso</td><td>Menos código novo, entrega mais rápida</td><td>Requisitos cedem; dependência de fornecedores</td><td>Quando há componentes maduros para o domínio</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="an-rup">
+        <h3>5. RUP e métodos ágeis</h3>
+        <p>O <strong>RUP</strong> (<em>Rational Unified Process</em>) foi criado pela Rational Software, a mesma empresa de onde saiu a UML. A IBM comprou a Rational em 2003. O RUP é <strong>iterativo e incremental</strong>, <strong>guiado por casos de uso</strong> e <strong>centrado na arquitetura</strong>.</p>
+        <h4>As quatro fases</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Fase</th><th>Objetivo</th><th>Marco no fim</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Concepção</td><td>Entender o negócio, o escopo e a viabilidade</td><td>Objetivos do ciclo de vida acordados</td></tr>
+                <tr><td class="res">Elaboração</td><td>Detalhar os requisitos e estabilizar a arquitetura; atacar os maiores riscos</td><td>Arquitetura do ciclo de vida</td></tr>
+                <tr><td class="res">Construção</td><td>Desenvolver e testar o sistema, em várias iterações</td><td>Capacidade operacional inicial</td></tr>
+                <tr><td class="res">Transição</td><td>Entregar ao usuário, treinar, corrigir e ajustar</td><td>Versão do produto liberada</td></tr>
+            </tbody>
+        </table></div>
+        <p>Cada fase tem uma ou mais iterações. Em todas elas correm as <strong>disciplinas</strong>: modelagem de negócio, requisitos, análise e projeto, implementação, teste, implantação e, como apoio, configuração e mudança, gerência de projeto e ambiente. O que muda de fase para fase é o peso de cada disciplina.</p>
+        <h4>As seis boas práticas</h4>
+        <ol>
+            <li>Desenvolver de forma iterativa.</li>
+            <li>Gerenciar os requisitos.</li>
+            <li>Usar arquiteturas baseadas em componentes.</li>
+            <li>Modelar visualmente, com a UML.</li>
+            <li>Verificar a qualidade de forma contínua.</li>
+            <li>Controlar as mudanças.</li>
+        </ol>
+        <h4>E os métodos ágeis?</h4>
+        <p>O Manifesto Ágil (2001) valoriza pessoas, software funcionando, colaboração com o cliente e resposta às mudanças. Scrum, XP, Kanban, FDD (<em>Feature-Driven Development</em>) e a família Crystal entregam em ciclos curtos, com menos documentação formal e muito retorno do cliente. Processos pesados como o RUP e métodos ágeis não se excluem: o RUP pode ser enxugado, e times ágeis também modelam e escrevem casos de uso quando isso ajuda.</p>
+        <p>O Scrum tem um tutorial só dele: <a href="#tutorial-agil">Tutorial de Metodologia Ágil</a>.</p>
+    </article>
+
+    <article class="tut" id="an-escolha">
+        <h3>6. Escolher o modelo</h3>
+        <p>Não existe um modelo melhor para tudo. Antes de escolher, responda:</p>
+        <ul>
+            <li>Os requisitos estão <strong>claros e estáveis</strong>, ou vão mudar?</li>
+            <li>O sistema é <strong>crítico</strong> (vidas, dinheiro, lei) e precisa de documentação e auditoria?</li>
+            <li>Qual é o <strong>tamanho</strong> do sistema e da equipe? A equipe conhece o domínio e a tecnologia?</li>
+            <li>O cliente está <strong>disponível</strong> para participar o tempo todo?</li>
+            <li>Há <strong>riscos</strong> técnicos grandes, como uma tecnologia nova ou uma integração difícil?</li>
+            <li>É preciso entregar <strong>algo logo</strong>?</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Situação</th><th>Tende a combinar com</th></tr></thead>
+            <tbody>
+                <tr><td>Requisitos fixos, contrato fechado, sistema regulado</td><td>Cascata ou modelo em V</td></tr>
+                <tr><td>Cliente precisa de uma parte do sistema em poucos meses</td><td>Incremental</td></tr>
+                <tr><td>Cliente não sabe explicar o que quer</td><td>Prototipação</td></tr>
+                <tr><td>Projeto grande, caro e com tecnologia nova</td><td>Espiral ou RUP</td></tr>
+                <tr><td>Produto que muda toda semana, time pequeno e cliente por perto</td><td>Ágil (Scrum, XP, Kanban)</td></tr>
+            </tbody>
+        </table></div>
+        <h4>O custo da mudança</h4>
+        <p>Quanto mais tarde uma mudança ou um erro aparece, mais caro fica corrigir, porque mais coisas já foram feitas em cima do erro. Pressman resume assim:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Quando a mudança acontece</th><th>Custo relativo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Na definição (requisitos)</td><td>1×</td></tr>
+                <tr><td class="res">No desenvolvimento</td><td>1,5× a 6×</td></tr>
+                <tr><td class="res">Depois da entrega</td><td>60× a 100×</td></tr>
+            </tbody>
+        </table></div>
+        <p>Os valores exatos variam de estudo para estudo, mas a ideia não muda: <strong>investir nos requisitos e revisar cedo sai barato</strong>. Os métodos ágeis tentam achatar essa curva com entregas curtas, testes automatizados e refatoração contínua.</p>
+    </article>
+
+    <article class="tut" id="an-requisitos">
+        <h3>7. Requisitos</h3>
+        <p>Um <strong>requisito</strong> descreve algo que o sistema deve fazer ou uma qualidade que ele deve ter. Os requisitos são a base do projeto, dos testes e do contrato.</p>
+        <p>Eles descrevem as <strong>necessidades</strong> do usuário e as <strong>restrições</strong> do negócio. Exemplo: a necessidade é abrir uma conta corrente; as restrições são ter mais de 18 anos e depositar no mínimo R$ 50,00.</p>
+        <h4>Por que os requisitos importam</h4>
+        <p>Nas pesquisas do Standish Group (o <em>CHAOS Report</em>), as causas mais citadas para projetos de TI darem errado são ligadas a requisitos. O gráfico da apostila traz estes números:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Causa</th><th>% das citações</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Pouca informação vinda do usuário</td><td>12,8</td></tr>
+                <tr><td class="res">Requisitos incompletos</td><td>12,3</td></tr>
+                <tr><td class="res">Mudança de requisitos</td><td>11,8</td></tr>
+                <tr><td class="res">Falta de apoio da direção</td><td>7,5</td></tr>
+                <tr><td class="res">Pouca competência técnica</td><td>7,0</td></tr>
+                <tr><td class="res">Falta de recursos</td><td>6,4</td></tr>
+                <tr><td class="res">Expectativas irreais</td><td>5,9</td></tr>
+                <tr><td class="res">Objetivos pouco claros</td><td>5,3</td></tr>
+                <tr><td class="res">Prazo irreal</td><td>4,3</td></tr>
+                <tr><td class="res">Tecnologia nova</td><td>3,7</td></tr>
+                <tr><td class="res">Outras</td><td>23,0</td></tr>
+            </tbody>
+        </table></div>
+        <p class="tut-nota">As três primeiras, todas de requisitos, somam mais de um terço. Os números são do relatório de 1995 e se referem aos projetos <strong>com problemas</strong> (entregues com atraso, acima do orçamento ou com menos funções), não aos cancelados. Eles mudam de edição para edição; o que se mantém é que usuário e requisitos lideram a lista.</p>
+        <h4>Os três tipos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>O que descreve</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Funcional (RF)</td><td>Uma função, um serviço ou um comportamento do sistema: o <strong>quê</strong></td><td>O sistema deve emitir a nota fiscal da venda.</td></tr>
+                <tr><td class="res">Não funcional (RNF)</td><td>Uma qualidade ou restrição do sistema: o <strong>como</strong> e o <strong>quão bem</strong></td><td>A nota deve ser emitida em até 3 segundos.</td></tr>
+                <tr><td class="res">Regra de negócio (RN)</td><td>Uma política, lei ou cálculo do negócio, que existiria mesmo sem o sistema</td><td>Vendas acima de R$ 1.000,00 podem ser parceladas em até 10 vezes.</td></tr>
+            </tbody>
+        </table></div>
+        <p>Um jeito prático de separar: se dá para responder “o sistema deve…” com uma ação, é <strong>funcional</strong>. Se fala de tempo, segurança, plataforma, facilidade de uso ou uma lei que o sistema deve cumprir, é <strong>não funcional</strong>. Se é uma regra que o negócio seguiria até no papel, é <strong>regra de negócio</strong>.</p>
+        <h4>Características de cada tipo</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Características</th></tr></thead>
+            <tbody>
+                <tr><td class="res">RF</td><td>Diz o que o sistema deve fazer e como deve reagir. Um ou mais RFs formam uma <strong>funcionalidade</strong>: “Manter cliente” reúne RF001 incluir, RF002 alterar, RF003 consultar e RF004 excluir cliente</td></tr>
+                <tr><td class="res">RNF</td><td>Trata das qualidades do sistema; pode impor ferramenta, linguagem ou método; pode vir de fora, como a interoperabilidade com outro sistema; pode afetar vários RFs; costuma ser mais crítico que um RF isolado (um sistema lento ou inseguro pode ser inútil); é difícil de estimar; aparece em menor quantidade</td></tr>
+                <tr><td class="res">RN</td><td>Vem do domínio da aplicação, não da TI; restringe RFs; define fórmulas de cálculo. Exemplos: média final = (Nota1 × 2 + Nota2 × 3) / 5; só pode se matricular quem foi aprovado nos pré-requisitos</td></tr>
+            </tbody>
+        </table></div>
+        <p>Cada RF deve ter estes <strong>atributos de qualidade</strong>: <strong>unidade</strong> (uma coisa só), <strong>consistência</strong> (não contradiz outro), <strong>não ambiguidade</strong>, ser <strong>verificável</strong>, <strong>rastreável</strong> e ter uma <strong>prioridade</strong>.</p>
+        <h4>Classificação dos não funcionais (Sommerville)</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Grupo</th><th>Subtipos</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Do produto</td><td>Eficiência (desempenho e espaço), confiança, proteção, usabilidade</td><td>Responder em até 2 s; ficar disponível 99,5% do tempo</td></tr>
+                <tr><td class="res">Organizacionais</td><td>Ambientais, operacionais, de desenvolvimento</td><td>Ser feito em Java; usar o login único da empresa</td></tr>
+                <tr><td class="res">Externos</td><td>Regulatórios, éticos, legais (contábeis e de proteção)</td><td>Cumprir a LGPD (Lei 13.709/2018); seguir as regras do Banco Central</td></tr>
+            </tbody>
+        </table></div>
+        <p>Em edições anteriores do livro, a árvore de Sommerville é esta, e é a que aparece em muitas apostilas:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Grupo</th><th>Subtipos</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Do produto</td><td>Usabilidade, eficiência (desempenho e espaço), confiabilidade, portabilidade</td><td>Funcionar em Windows, Linux e macOS</td></tr>
+                <tr><td class="res">Organizacionais</td><td>Entrega, implementação, padrões</td><td>Seguir o processo e os documentos do padrão XYZ da empresa</td></tr>
+                <tr><td class="res">Externos</td><td>Interoperabilidade, éticos, legais (privacidade e segurança)</td><td>Não mostrar dados pessoais dos usuários ao pessoal da biblioteca, exceto nome e matrícula</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Categorias usadas na prática</h4>
+        <p>Nos documentos de requisitos, é comum classificar cada RNF numa destas categorias:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Categoria</th><th>Trata de</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Desempenho</td><td>Tempo de resposta, carga, velocidade das telas e dos processamentos</td><td>Emitir o recibo em até 8 segundos</td></tr>
+                <tr><td class="res">Disponibilidade</td><td>Tempo no ar, janelas de manutenção, o que fazer se faltar energia</td><td>Ficar disponível das 7h às 23h, todos os dias</td></tr>
+                <tr><td class="res">Segurança</td><td>Criptografia, regras de usuários e senhas, certificados, protocolos seguros, captcha</td><td>Guardar as senhas com hash</td></tr>
+                <tr><td class="res">Interoperabilidade</td><td>Integração com outros sistemas, APIs, componentes e bancos externos</td><td>Consultar o CEP num serviço externo</td></tr>
+                <tr><td class="res">Usabilidade</td><td>Número máximo de cliques, componentes de tela, acessibilidade, idiomas</td><td>Emprestar um livro em no máximo 3 cliques</td></tr>
+                <tr><td class="res">Compatibilidade</td><td>Navegadores, sistemas operacionais, protocolos e versões suportadas</td><td>Rodar no Linux e no Windows</td></tr>
+                <tr><td class="res">Confiabilidade</td><td>Backup, limite de erros, rollback, restauração depois de uma queda</td><td>Não perder dados de clientes; backup diário</td></tr>
+                <tr><td class="res">Padrões</td><td>Padrões de log, de mensagens, de projeto, de arquitetura e de metodologia</td><td>Seguir as normas do IEEE</td></tr>
+                <tr><td class="res">Legais</td><td>Conformidade com leis e normas do setor</td><td>Cumprir a LGPD; seguir as normas do Banco Central</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Atributos de qualidade (ISO/IEC 25010)</h4>
+        <p>A norma de qualidade de produto de software lista as características usadas para escrever e medir requisitos não funcionais:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Característica</th><th>Pergunta</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Adequação funcional</td><td>Faz o que precisa, de forma completa e correta?</td></tr>
+                <tr><td class="res">Eficiência de desempenho</td><td>Quanto tempo e quantos recursos consome?</td></tr>
+                <tr><td class="res">Compatibilidade</td><td>Convive e troca dados com outros sistemas?</td></tr>
+                <tr><td class="res">Usabilidade</td><td>É fácil de aprender, usar e acessar?</td></tr>
+                <tr><td class="res">Confiabilidade</td><td>Funciona sem falhar, está disponível e se recupera de falhas?</td></tr>
+                <tr><td class="res">Segurança</td><td>Protege os dados de acesso indevido?</td></tr>
+                <tr><td class="res">Manutenibilidade</td><td>É fácil de entender, mudar e testar?</td></tr>
+                <tr><td class="res">Portabilidade</td><td>Funciona em outro ambiente, e é fácil de instalar?</td></tr>
+            </tbody>
+        </table></div>
+        <p class="tut-nota">A revisão de 2023 da norma renomeou algumas características, como usabilidade para “capacidade de interação” e portabilidade para “flexibilidade”, e acrescentou a <em>safety</em>, a proteção contra danos. A ideia geral é a mesma.</p>
+        <h4>Como escrever um bom requisito</h4>
+        <ul>
+            <li><strong>Verificável:</strong> “rápido” não se testa, “em até 2 segundos” sim.</li>
+            <li><strong>Sem ambiguidade:</strong> só uma interpretação possível. Evite “fácil”, “amigável”, “etc.” e “e/ou”.</li>
+            <li><strong>Um requisito por frase:</strong> “cadastrar e imprimir” são dois.</li>
+            <li><strong>Completo e consistente:</strong> não falta informação e não contradiz outro requisito.</li>
+            <li><strong>Rastreável:</strong> tem um código (RF001, RNF003…) e uma origem: quem pediu e por quê.</li>
+            <li><strong>Priorizado:</strong> por exemplo, com o método MoSCoW (deve ter, deveria ter, poderia ter, não terá agora).</li>
+        </ul>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ruim</th><th>Melhor</th></tr></thead>
+            <tbody>
+                <tr><td>O sistema deve ser rápido.</td><td>RNF001: a consulta de produtos deve responder em até 2 s para 95% das buscas, com 500 usuários simultâneos.</td></tr>
+                <tr><td>O sistema deve ser fácil de usar.</td><td>RNF002: um usuário novo deve conseguir abrir uma ordem de serviço em até 3 minutos, sem treino.</td></tr>
+                <tr><td>O sistema deve cadastrar e imprimir clientes.</td><td>RF001: o sistema deve permitir cadastrar clientes. RF002: o sistema deve imprimir a ficha do cliente.</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Exemplo real: o Sistema de Matrícula</h4>
+        <p>Em 2025, uma equipe do curso de Análise e Desenvolvimento de Sistemas da Fundação Visconde de Cairu especificou um sistema de controle de matrículas no projeto integrador. O documento segue a estrutura clássica de uma especificação de requisitos:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Seção</th><th>O que traz</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1. Introdução</td><td>Propósito do documento, escopo do produto, definições, abreviações e acrônimos (RF, RN, RNF, LGPD, SGBD, UML…)</td></tr>
+                <tr><td class="res">2. Descrição geral</td><td>Perspectiva e funções do produto, características dos usuários, restrições gerais, suposições e dependências, requisitos não funcionais</td></tr>
+                <tr><td class="res">3. Casos de uso</td><td>Um modelo preenchido para cada requisito funcional, com as regras de negócio que ele aplica</td></tr>
+                <tr><td class="res">4. Diagramas</td><td>Casos de uso, classes, componentes, implantação, sequência e protótipos das telas</td></tr>
+                <tr><td class="res">5. Conclusão</td><td>O que o projeto entrega</td></tr>
+            </tbody>
+        </table></div>
+        <p>Alguns dos requisitos levantados:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Código</th><th>Requisito</th><th>Tipo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">RF01</td><td>Manter pré-matrícula</td><td>Funcional</td></tr>
+                <tr><td class="res">RF03</td><td>Manter matrícula</td><td>Funcional</td></tr>
+                <tr><td class="res">RF04</td><td>Emitir boleto</td><td>Funcional</td></tr>
+                <tr><td class="res">RF08</td><td>Exibir perfil do aluno</td><td>Funcional</td></tr>
+                <tr><td class="res">RN01</td><td>Apenas alunos com pendências financeiras quitadas podem se matricular</td><td>Regra de negócio</td></tr>
+                <tr><td class="res">RN03</td><td>Matrículas só dentro do período letivo definido</td><td>Regra de negócio</td></tr>
+                <tr><td class="res">RN06</td><td>No máximo 40 alunos por disciplina</td><td>Regra de negócio</td></tr>
+                <tr><td class="res">RNF02</td><td>Consultas de turmas em até 3 segundos</td><td>Não funcional (desempenho)</td></tr>
+                <tr><td class="res">RNF03</td><td>Até 800 acessos simultâneos</td><td>Não funcional (desempenho)</td></tr>
+                <tr><td class="res">RNF04</td><td>Senhas criptografadas e controle de acesso</td><td>Não funcional (segurança)</td></tr>
+                <tr><td class="res">RNF06</td><td>Compatível com Chrome, Firefox e Edge</td><td>Não funcional (portabilidade)</td></tr>
+                <tr><td class="res">RNF08</td><td>Seguir a LGPD</td><td>Não funcional (externo, legal)</td></tr>
+            </tbody>
+        </table></div>
+        <p>O documento também separa duas coisas que costumam se misturar. As <strong>suposições</strong> são o que se considera verdade sem garantia, por exemplo: “os usuários terão acesso à internet” e “o calendário acadêmico será informado antes”. As <strong>dependências</strong> são o que vem de fora e o sistema precisa, como o banco de dados institucional, o serviço de e-mail, o servidor web e a equipe de TI. Se uma suposição falhar ou uma dependência atrasar, o projeto corre risco, então as duas listas alimentam a gestão de riscos.</p>
+        <h4>Revisando o documento com os critérios acima</h4>
+        <ul>
+            <li><strong>RNF02 e RNF03 estão bem escritos:</strong> têm número e dá para testá-los.</li>
+            <li><strong>RNF09</strong>, “a interface deve ser amigável e intuitiva, fácil de usar”, não é verificável. Uma versão testável seria: “uma atendente treinada conclui uma matrícula em até 5 minutos”.</li>
+            <li><strong>RN04b e RN05</strong>, “gerar o boleto ou o comprovante em PDF e enviar por e-mail”, descrevem <em>funções</em> do sistema, não políticas do negócio. Ficam melhor como requisitos funcionais, ou como passos do RF04 e do RF05.</li>
+            <li><strong>RN02 e RN06</strong> falam de limite de alunos, uma por turma e outra por disciplina. Vale deixar claro que são limites diferentes e qual vale quando os dois existem.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="an-elicitacao">
+        <h3>8. Levantar requisitos</h3>
+        <h4>As etapas da engenharia de requisitos</h4>
+        <p>Antes de tudo vem o <strong>estudo de viabilidade</strong>: vale a pena fazer o sistema? Ele confere se o sistema contribui para os objetivos da empresa, se dá para fazê-lo com a tecnologia e o orçamento disponíveis e se ele se integra aos sistemas que já existem. Depois:</p>
+        <ol>
+            <li><strong>Elicitação e análise:</strong> descobrir os requisitos com os interessados, depois organizá-los, priorizá-los e negociar os conflitos.</li>
+            <li><strong>Especificação:</strong> escrever os requisitos num documento, como um documento de requisitos, casos de uso ou histórias.</li>
+            <li><strong>Validação:</strong> conferir com o cliente se os requisitos estão certos, completos e realistas. Revisões, protótipos e casos de teste ajudam.</li>
+            <li><strong>Gestão:</strong> controlar as mudanças e manter a rastreabilidade ao longo do projeto.</li>
+        </ol>
+        <p>Elicitar é difícil porque os interessados muitas vezes não sabem o que querem, usam termos próprios, têm interesses em conflito e mudam de ideia. Além disso, o negócio muda durante o projeto.</p>
+        <p>Para extrair os requisitos, o analista pode:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Procedimento</th><th>Quando usar</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Perguntar</td><td>Identificar a pessoa certa e perguntar</td></tr>
+                <tr><td class="res">Observar e inferir</td><td>Ver o usuário trabalhando e deduzir o que ele precisa</td></tr>
+                <tr><td class="res">Discutir e formular</td><td>Conversar com os usuários e chegar juntos a um entendimento</td></tr>
+                <tr><td class="res">Negociar</td><td>Partir de um conjunto padrão e combinar o que entra, sai ou muda</td></tr>
+                <tr><td class="res">Estudar e identificar problemas</td><td>Achar requisitos que melhorem o produto</td></tr>
+                <tr><td class="res">Supor</td><td>Quando não há usuário, como num produto novo: usar a intuição e validar depois</td></tr>
+            </tbody>
+        </table></div>
+        <p>Nenhuma técnica sozinha basta num projeto real: elas se combinam.</p>
+        <h4>Entrevista</h4>
+        <p>É a técnica mais usada. Bem feita, segue cinco passos:</p>
+        <ol>
+            <li>ler sobre a empresa e a área antes;</li>
+            <li>definir os objetivos da entrevista;</li>
+            <li>escolher os entrevistados, de níveis e setores diferentes;</li>
+            <li>preparar o entrevistado, combinando horário, duração e assunto;</li>
+            <li>preparar as perguntas e a estrutura da conversa.</li>
+        </ol>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pergunta</th><th>Como é</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Aberta</td><td>Deixa a pessoa responder livremente; traz detalhes e surpresas</td><td>“Como vocês controlam o estoque hoje?”</td></tr>
+                <tr><td class="res">Fechada</td><td>Limita as respostas; é rápida e fácil de comparar</td><td>“Quantos pedidos chegam por dia?”</td></tr>
+                <tr><td class="res">De sondagem</td><td>Aprofunda uma resposta anterior</td><td>“Pode dar um exemplo disso?”</td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Estrutura</th><th>Ordem das perguntas</th><th>Quando usar</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Pirâmide</td><td>Das fechadas, específicas, para as abertas, gerais</td><td>Entrevistado reservado, que precisa de aquecimento</td></tr>
+                <tr><td class="res">Funil</td><td>Das abertas, gerais, para as fechadas, específicas</td><td>Entrevistado que gosta de falar do assunto</td></tr>
+                <tr><td class="res">Diamante</td><td>Fechadas, depois abertas, depois fechadas de novo</td><td>Conversas mais longas; combina as duas anteriores</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Erros comuns:</strong></p>
+        <ul>
+            <li>ir sem preparo;</li>
+            <li>fazer perguntas que sugerem a resposta (“O senhor concorda que o sistema atual é ruim?”);</li>
+            <li>usar jargão técnico;</li>
+            <li>interromper;</li>
+            <li>propor a solução antes de entender o problema;</li>
+            <li>não registrar a conversa e não devolver um resumo para o entrevistado confirmar.</li>
+        </ul>
+        <p>A entrevista tem três fases: <strong>planejamento</strong>, <strong>condução</strong> e <strong>finalização</strong>. No planejamento, leia o material disponível, defina o objetivo, escolha uma pessoa-chave de cada nível afetado e avise data, duração e assunto. Na finalização, reserve de 5 a 10 minutos para resumir o que ouviu, deixe o entrevistado corrigir e agradeça. Depois, mande um agradecimento e o resumo por escrito.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Pergunta</th><th>Exemplo</th><th>Vantagem</th><th>Desvantagem</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Aberta (dirigida)</td><td>“Explique como esse relatório é produzido.”</td><td>Revela detalhes e o vocabulário do usuário</td><td>Perde objetividade e gasta tempo</td></tr>
+                <tr><td class="res">Fechada</td><td>“Quantos relatórios desse tipo saem por mês?”</td><td>Fácil de compilar</td><td>Poucos detalhes; fica monótona</td></tr>
+            </tbody>
+        </table></div>
+        <p>Mesmo bem feita, a entrevista está sujeita a <strong>erros</strong>:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Erro</th><th>O que acontece</th></tr></thead>
+            <tbody>
+                <tr><td class="res">De observação</td><td>Pessoas diferentes reparam em coisas diferentes</td></tr>
+                <tr><td class="res">De memória</td><td>O entrevistado confia demais na lembrança, que falha</td></tr>
+                <tr><td class="res">De interpretação</td><td>Os dois entendem de forma diferente palavras como “poucos dados”</td></tr>
+                <tr><td class="res">De foco</td><td>Um pensa no geral e o outro num detalhe</td></tr>
+                <tr><td class="res">Ambiguidade</td><td>A língua natural tem duplo sentido</td></tr>
+                <tr><td class="res">Conflito</td><td>Opiniões diferentes, e a tendência de registrar a do entrevistador</td></tr>
+                <tr><td class="res">Fatos que não são fatos</td><td>O entrevistado apresenta a sua opinião como verdade</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Questionário</h4>
+        <p>Alcança muitas pessoas, inclusive distantes, a baixo custo, e permite tratar as respostas com estatística. Em troca, não deixa aprofundar e muitas vezes tem poucas respostas. É indicado quando as pessoas estão espalhadas (filiais), são muitas, quando se quer conhecer várias opiniões ou preparar melhor as entrevistas. Como não dá para explicar a pergunta na hora, ela precisa ser clara, as respostas possíveis devem ser previstas e a compilação, planejada antes.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Perguntas abertas</th><th>Perguntas fechadas</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Velocidade de resposta</td><td>Lenta</td><td>Rápida</td></tr>
+                <tr><td class="res">Natureza</td><td>Exploratória</td><td>Confirma o que já se suspeita</td></tr>
+                <tr><td class="res">Alcance</td><td>Profundidade</td><td>Largura</td></tr>
+                <tr><td class="res">Preparação</td><td>Fácil</td><td>Trabalhosa</td></tr>
+                <tr><td class="res">Análise</td><td>Difícil</td><td>Fácil</td></tr>
+            </tbody>
+        </table></div>
+        <p>Escalas comuns:</p>
+        <ul>
+            <li><strong>Nominal:</strong> classifica, sem ordem (“Qual setor?”: Vendas, Compras, RH).</li>
+            <li><strong>Ordinal:</strong> ordena, mas a distância entre as opções não é a mesma (“ruim, regular, bom, ótimo”).</li>
+            <li><strong>Intervalar:</strong> as distâncias são iguais, mas não há zero absoluto. A mais conhecida é a <strong>escala de Likert</strong>, de “discordo totalmente” (1) a “concordo totalmente” (5), que costuma ser tratada como intervalar.</li>
+            <li><strong>De razão (proporção):</strong> há um zero verdadeiro, e dá para dizer “o dobro”. Exemplo: “Quantas horas por semana você usa o sistema?”</li>
+        </ul>
+        <p>Teste o questionário com poucas pessoas antes de enviar, e mantenha as perguntas curtas, claras e de uma ideia só.</p>
+        <h4>Brainstorming</h4>
+        <p>Um grupo gera muitas ideias em pouco tempo. Há duas fases:</p>
+        <ol>
+            <li><strong>Geração:</strong> segue quatro regras: é proibido criticar; ideias estranhas são bem-vindas; quanto mais ideias, melhor; e cada um pode combinar ou enriquecer as ideias dos outros, que ficam à vista de todos. Termina quando o líder vê que as ideias pararam de surgir ou que já há ideias suficientes.</li>
+            <li><strong>Consolidação (redução):</strong> as ideias são discutidas, reescritas, combinadas quando iguais e descartadas quando inviáveis. As que sobram são priorizadas em três grupos: <strong>essenciais</strong>, <strong>boas mas não essenciais</strong> e <strong>para uma versão futura</strong>.</li>
+        </ol>
+        <p>Um moderador garante que todos falem.</p>
+        <h4>JAD (<em>Joint Application Design</em>)</h4>
+        <p>Criada na IBM no fim dos anos 1970, junta usuários e equipe técnica em <strong>sessões estruturadas e intensivas</strong>, com um facilitador, para decidir os requisitos juntos e de uma vez.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Papel</th><th>Função</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Patrocinador</td><td>Autoriza, garante recursos e dá a palavra final</td></tr>
+                <tr><td class="res">Líder da sessão (facilitador)</td><td>Conduz, mantém o foco e resolve conflitos; é neutro</td></tr>
+                <tr><td class="res">Usuários e gerentes</td><td>Trazem o conhecimento do negócio e decidem</td></tr>
+                <tr><td class="res">Analistas</td><td>Observam, esclarecem dúvidas técnicas e modelam</td></tr>
+                <tr><td class="res">Documentador (escriba)</td><td>Registra as decisões e as pendências</td></tr>
+                <tr><td class="res">Observadores</td><td>Acompanham sem interferir</td></tr>
+            </tbody>
+        </table></div>
+        <p>As fases são:</p>
+        <ol>
+            <li><strong>adaptação</strong>, que prepara o escopo, os participantes e o material;</li>
+            <li><strong>sessão</strong>, em que o grupo trabalha junto durante um ou mais dias;</li>
+            <li><strong>finalização</strong>, que produz o documento com as decisões e o faz ser aprovado.</li>
+        </ol>
+        <p>A JAD reduz muito o tempo de levantamento, mas exige tirar pessoas-chave do trabalho por dias inteiros.</p>
+        <p>Na apostila, os participantes da JAD aparecem com outros nomes, em seis papéis:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Papel</th><th>Função</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Líder da sessão</td><td>Facilita os encontros e responde pelo sucesso; precisa conhecer a JAD, conduzir grupos e manter o foco</td></tr>
+                <tr><td class="res">Engenheiro de requisitos</td><td>Registra e organiza os requisitos; faz o papel do escriba</td></tr>
+                <tr><td class="res">Executor</td><td>Quem patrocina e aprova o resultado</td></tr>
+                <tr><td class="res">Representantes dos usuários</td><td>Quem vai usar o sistema</td></tr>
+                <tr><td class="res">Representantes de produtos de software</td><td>Quem conhece os sistemas e ferramentas envolvidos</td></tr>
+                <tr><td class="res">Especialista</td><td>Quem domina um ponto específico, do lado do negócio ou da tecnologia</td></tr>
+            </tbody>
+        </table></div>
+        <p>Na sessão, o grupo trata dos requisitos de alto nível: objetivos, benefícios esperados, estratégias, restrições e suposições, e segurança, auditoria e controle. Depois define o escopo. A finalização tem três etapas: completar o documento, revisá-lo com todos e obter a aprovação do executor.</p>
+        <h4>PIECES: um roteiro para achar problemas</h4>
+        <p>Proposto por James Wetherbe, ajuda a examinar o sistema atual e a não esquecer nenhum tipo de problema:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Letra</th><th>Categoria</th><th>Pergunta</th></tr></thead>
+            <tbody>
+                <tr><td class="res">P</td><td>Performance (desempenho)</td><td>O sistema é lento? Dá conta do volume de trabalho? Mede-se pela vazão (<em>throughput</em>: tarefas por unidade de tempo, como pedidos por dia) e pelo tempo de resposta de uma tarefa</td></tr>
+                <tr><td class="res">I</td><td>Informação</td><td>Falta informação, sobra, chega atrasada ou errada?</td></tr>
+                <tr><td class="res">E</td><td>Economia</td><td>Os custos são altos? Há oportunidade de ganho?</td></tr>
+                <tr><td class="res">C</td><td>Controle (segurança)</td><td>Há fraudes, erros, acessos indevidos ou controle demais?</td></tr>
+                <tr><td class="res">E</td><td>Eficiência</td><td>Há retrabalho, dados digitados duas vezes, desperdício?</td></tr>
+                <tr><td class="res">S</td><td>Serviço</td><td>O sistema é difícil de usar, inflexível, não atende o cliente?</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Outras técnicas</h4>
+        <ul>
+            <li><strong>Observação</strong> (etnografia): ver o trabalho acontecendo revela o que as pessoas não contam, porque fazem sem pensar.</li>
+            <li><strong>Análise de documentos:</strong> formulários, relatórios, manuais e leis.</li>
+            <li><strong>Prototipação:</strong> mostrar telas para o usuário reagir.</li>
+            <li><strong>Cenários, casos de uso e histórias de usuário:</strong> descrever o uso por meio de exemplos concretos.</li>
+        </ul>
+        <p>Em geral, combinam-se várias técnicas. A entrevista, por exemplo, vem muitas vezes depois de um questionário e antes de um protótipo.</p>
+    </article>
+
+    <article class="tut" id="an-essencial">
+        <h3>9. Análise essencial</h3>
+        <p>Um <strong>modelo</strong> é uma representação simplificada da realidade, que destaca o que importa para um objetivo. Os modelos de sistema costumam mostrar três visões:</p>
+        <ul>
+            <li>as <strong>funções</strong>: o que o sistema faz;</li>
+            <li>os <strong>dados</strong>: o que ele guarda;</li>
+            <li>o <strong>comportamento</strong>: como reage aos eventos ao longo do tempo.</li>
+        </ul>
+        <p>A <strong>análise essencial</strong> (McMenamin e Palmer, 1984) é uma evolução da análise estruturada. Ela modela o sistema como se a tecnologia fosse perfeita, sem limite de memória, velocidade ou falhas. Assim, separa a <strong>essência</strong> (o que o negócio precisa) da <strong>implementação</strong> (como será feito).</p>
+        <h4>De onde veio: a análise estruturada</h4>
+        <p>A análise estruturada clássica (DeMarco, 1978) passava por quatro modelos:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Modelo</th><th>O que descreve</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Físico atual</td><td>O sistema de hoje, com as suas pessoas, formulários e máquinas</td></tr>
+                <tr><td class="res">Lógico atual</td><td>O que o sistema de hoje faz, sem a tecnologia</td></tr>
+                <tr><td class="res">Lógico proposto</td><td>O que o novo sistema vai fazer</td></tr>
+                <tr><td class="res">Físico proposto</td><td>Como o novo sistema vai ser implementado</td></tr>
+            </tbody>
+        </table></div>
+        <p>O problema: modelar o sistema atual em detalhe demorava muito, desanimava o usuário e muitas vezes era jogado fora, porque o sistema novo era bem diferente. A análise essencial vai direto a dois modelos: o <strong>modelo essencial</strong> (o que o sistema deve fazer) e, depois, o <strong>modelo de implementação</strong>.</p>
+        <p>A <strong>tecnologia perfeita</strong> supõe que os equipamentos não custam nem se desgastam, que o armazenamento é infinito, que o processador é infinitamente rápido, que o acesso aos dados é instantâneo e que nada falha. O modelo essencial tem duas partes: o <strong>modelo ambiental</strong> e o <strong>modelo comportamental</strong>.</p>
+        <h4>O modelo ambiental: o sistema por fora</h4>
+        <p>Ele define o que é interno e o que é externo ao sistema, e com isso o <strong>domínio de modificação</strong>: o analista pode mudar o que está dentro da fronteira, mas não o que está fora.</p>
+        <ol>
+            <li><strong>Declaração de objetivos:</strong> um parágrafo curto dizendo para que o sistema existe, voltado à alta direção e aos “padrinhos” do projeto. Pode citar benefícios mensuráveis. Exemplo: “O objetivo do Sistema de Processamento de Livros ABC é tratar os pedidos de compra de livros dos clientes, a remessa, o faturamento e a cobrança dos atrasados. As informações dos pedidos devem ficar disponíveis para Marketing, Vendas e Contabilidade.”</li>
+            <li><strong>Diagrama de contexto:</strong> o sistema como um único processo, cercado pelas entidades externas com quem troca dados.</li>
+            <li><strong>Lista de eventos:</strong> tudo o que acontece lá fora e exige uma resposta do sistema.</li>
+        </ol>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 640 220" style="width:640px" role="img" aria-label="Diagrama de contexto: o Leitor envia pedido de empréstimo ao Sistema de Biblioteca e recebe um comprovante; o Bibliotecário envia o cadastro de livro e recebe o relatório de atrasos"><defs><marker id="an-seta2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta2)"><line x1="106" y1="100" x2="259" y2="100"/><line x1="261" y1="124" x2="106" y2="124"/><line x1="530" y1="100" x2="381" y2="100"/><line x1="379" y1="124" x2="530" y2="124"/></g><text class="er-card" x="183" y="93">pedido de empréstimo</text><text class="er-card" x="183" y="141">comprovante</text><text class="er-card" x="455" y="93">cadastro de livro</text><text class="er-card" x="455" y="141">relatório de atrasos</text><rect class="er-ent" x="10" y="92" width="96" height="40" rx="3"/><text x="58" y="116">Leitor</text><rect class="er-ent" x="530" y="92" width="100" height="40" rx="3"/><text x="580" y="116">Bibliotecário</text><circle class="er-ent" cx="320" cy="112" r="60"/><text x="320" y="108">Sistema de</text><text x="320" y="124">Biblioteca</text></svg></div></figure>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nº</th><th>Evento</th><th>Tipo</th><th>Estímulo</th><th>Resposta</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1</td><td>Leitor pede um empréstimo</td><td>F (de fluxo)</td><td>Pedido de empréstimo</td><td>Comprovante</td></tr>
+                <tr><td class="res">2</td><td>Bibliotecário cadastra um livro</td><td>F (de fluxo)</td><td>Cadastro de livro</td><td>Livro registrado</td></tr>
+                <tr><td class="res">3</td><td>É hora de emitir o relatório diário de atrasos</td><td>T (temporal)</td><td>Horário (18h)</td><td>Relatório de atrasos</td></tr>
+            </tbody>
+        </table></div>
+        <p>Os tipos de evento são três:</p>
+        <ul>
+            <li><strong>de fluxo (F):</strong> chega um dado de fora;</li>
+            <li><strong>temporal (T):</strong> chegou uma data ou hora;</li>
+            <li><strong>de controle (C):</strong> o sistema atinge uma condição que dispara o evento, sem dados e sem relógio. Pode chegar por um <strong>fluxo de controle</strong>, que traz um comando em vez de dados. É comum em sistemas de tempo real.</li>
+        </ul>
+        <p>Escreva cada evento como <em>sujeito + verbo transitivo + complemento</em>: “Cliente efetua pedido”, “Setor financeiro informa pagamento”.</p>
+        <p>Na apostila, a lista de eventos tem sete colunas: <strong>Nº, Evento, Descrição, Estímulo, Tipo, Ação e Resposta</strong>. A <em>ação</em> é o que o sistema faz por dentro (por exemplo, “registrar empréstimo”), e a <em>resposta</em> é o que sai para fora.</p>
+        <p>O diagrama de contexto e a lista de eventos precisam bater:</p>
+        <ul>
+            <li>cada fluxo de entrada é um estímulo da lista ou um dado que o sistema pede para poder responder;</li>
+            <li>cada fluxo de saída é uma resposta da lista;</li>
+            <li>um evento temporal não tem estímulo vindo de fora, porque o “relógio” é interno;</li>
+            <li>nem todo evento gera resposta: alguns só atualizam dados internos;</li>
+            <li>não se desenha comunicação entre duas entidades externas, porque está fora do sistema.</li>
+        </ul>
+        <h4>O modelo comportamental: o sistema por dentro</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ferramenta</th><th>Mostra</th></tr></thead>
+            <tbody>
+                <tr><td class="res">DFD (diagrama de fluxo de dados)</td><td>Os processos, os dados que circulam e onde são guardados</td></tr>
+                <tr><td class="res">DER (diagrama entidade-relacionamento)</td><td>Os dados guardados e as relações entre eles (veja o <a href="#tutorial-modelagem">Tutorial de Modelagem de Dados</a>)</td></tr>
+                <tr><td class="res">DTE (diagrama de transição de estados)</td><td>Os estados do sistema e os eventos que o fazem mudar de um para outro</td></tr>
+                <tr><td class="res">Dicionário de dados</td><td>A definição exata de cada fluxo, depósito e dado elementar</td></tr>
+                <tr><td class="res">Especificação de processos</td><td>A lógica de cada processo em português estruturado, tabela ou árvore de decisão</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Os símbolos do DFD</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Símbolo</th><th>Elemento</th><th>Nome</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Círculo (ou retângulo de cantos arredondados, na notação de Gane e Sarson)</td><td>Processo: transforma dados</td><td>Verbo + objeto: “Emprestar livro”</td></tr>
+                <tr><td class="res">Seta</td><td>Fluxo de dados</td><td>Substantivo: “pedido”</td></tr>
+                <tr><td class="res">Duas linhas paralelas</td><td>Depósito de dados: dados guardados</td><td>Plural: “Empréstimos”</td></tr>
+                <tr><td class="res">Retângulo</td><td>Entidade externa: quem fornece ou recebe dados</td><td>“Leitor”</td></tr>
+            </tbody>
+        </table></div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 600 160" style="width:600px" role="img" aria-label="DFD: o Leitor manda o pedido ao processo 1, Emprestar livro, que lê a situação do livro no depósito D2 Livros e grava os dados do empréstimo no depósito D1 Empréstimos"><defs><marker id="an-seta3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta3)"><line x1="100" y1="80" x2="200" y2="80"/><line x1="292" y1="58" x2="428" y2="46"/><line x1="428" y1="117" x2="295" y2="101"/></g><text class="er-card" x="150" y="72">pedido</text><text class="er-card" x="360" y="40">dados do empréstimo</text><text class="er-card" x="360" y="130">situação do livro</text><rect class="er-ent" x="10" y="60" width="90" height="40" rx="3"/><text x="55" y="84">Leitor</text><circle class="er-ent" cx="248" cy="80" r="48"/><text x="248" y="72">1</text><text x="248" y="88">Emprestar</text><text x="248" y="102">livro</text><line x1="430" y1="33" x2="590" y2="33"/><line x1="430" y1="59" x2="590" y2="59"/><text x="510" y="50">D1 Empréstimos</text><line x1="430" y1="104" x2="590" y2="104"/><line x1="430" y1="130" x2="590" y2="130"/><text x="510" y="121">D2 Livros</text></svg></div></figure>
+        <p>O DFD é feito em <strong>níveis</strong>. O diagrama de contexto é o nível 0. O DFD nível 1 abre o sistema em um processo por evento, e cada processo pode ser detalhado de novo (1.1, 1.2, …) até ficar simples. Nesse caminho, vale o <strong>balanceamento</strong>: os fluxos que entram e saem de um processo precisam ser os mesmos no nível de baixo.</p>
+        <h4>Do DFD preliminar ao final</h4>
+        <p>O <strong>DFD preliminar</strong> é construído pela partição por eventos, em quatro etapas:</p>
+        <ol>
+            <li>desenhe uma bolha por evento, com o mesmo número do evento na lista;</li>
+            <li>dê a cada bolha o nome da <strong>resposta</strong> do sistema, o mais específico possível: para “Cliente efetua pagamento”, “Atualizar contas a receber” é melhor que o vago “Processar pagamento”;</li>
+            <li>desenhe as entradas, as saídas e os depósitos de que cada bolha precisa;</li>
+            <li>valide: todo fluxo de entrada do contexto chega a alguma bolha, e toda saída de bolha vai para um depósito ou é uma saída do contexto.</li>
+        </ol>
+        <p>Dois processos <strong>não se comunicam diretamente</strong>, porque não se sabe quando cada um vai rodar. Eles se comunicam por um depósito:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 520 170" style="width:520px" role="img" aria-label="Errado: o processo Registrar venda manda um fluxo direto ao processo Atualizar estoque. Certo: Registrar venda grava no depósito Vendas, e Atualizar estoque lê desse depósito."><defs><marker id="an-seta11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs>
+<text x="20" y="42" class="er-card uml-esq">Errado</text><ellipse cx="160" cy="38" rx="62" ry="24" class="er-ent"/><text x="160" y="42">Registrar venda</text><ellipse cx="400" cy="38" rx="62" ry="24" class="er-ent"/><text x="400" y="42">Atualizar estoque</text><path class="er-linha" d="M222 38H336" marker-end="url(#an-seta11)"/>
+<text x="20" y="132" class="er-card uml-esq">Certo</text><ellipse cx="120" cy="128" rx="62" ry="24" class="er-ent"/><text x="120" y="132">Registrar venda</text><ellipse cx="440" cy="128" rx="62" ry="24" class="er-ent"/><text x="440" y="132">Atualizar estoque</text><path class="er-linha" d="M230 112H330M230 144H330"/><text x="280" y="132">Vendas</text><path class="er-linha" d="M182 128H226" marker-end="url(#an-seta11)"/><path class="er-linha" d="M334 128H376" marker-end="url(#an-seta11)"/></svg></div><figcaption>Processos trocam dados por meio de um depósito.</figcaption></figure>
+        <p>Há dois casos especiais: um evento que gera várias respostas e vários eventos que geram a mesma resposta. Como o DER é feito junto, os depósitos do DFD devem bater com as entidades do DER, e os substantivos da lista de eventos sugerem entidades: em “Cliente introduz pedido”, provavelmente Cliente e Pedido são entidades.</p>
+        <p>O modelo preliminar <strong>não é mostrado ao usuário</strong>, porque ainda é confuso. Para finalizar:</p>
+        <ul>
+            <li><strong>nível ascendente:</strong> agrupe bolhas relacionadas, para ficar com cerca de 7 ± 2 por diagrama, e esconda os depósitos usados só dentro do grupo;</li>
+            <li><strong>nível descendente:</strong> detalhe a bolha cuja especificação passaria de uma página;</li>
+            <li>finalize o DER e o dicionário de dados;</li>
+            <li>escreva as especificações de processo só quando o DFD estiver estável, conferindo-as com o dicionário e o DER;</li>
+            <li>faça o DTE quando o sistema depender de estados.</li>
+        </ul>
+        <p>Com isso o modelo essencial está pronto, e começa o modelo de implementação.</p>
+        <h4>Dicionário de dados</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Símbolo</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>=</code></td><td>é composto de</td></tr>
+                <tr><td class="res"><code>+</code></td><td>e</td></tr>
+                <tr><td class="res"><code>[ | ]</code></td><td>um ou outro (escolha)</td></tr>
+                <tr><td class="res"><code>{ }</code></td><td>repetição</td></tr>
+                <tr><td class="res"><code>( )</code></td><td>opcional</td></tr>
+                <tr><td class="res"><code>@</code></td><td>identificador (chave)</td></tr>
+                <tr><td class="res"><code>* *</code></td><td>comentário</td></tr>
+            </tbody>
+        </table></div>
+        <pre class="pgl-tela" data-rotulo="Exemplo">Empréstimo = @número + data + leitor + 1{livro}3 + (observação)
+leitor     = @matrícula + nome + [email | telefone]
+livro      = @código + título + 1{autor}
+* Um leitor leva de 1 a 3 livros por empréstimo. *</pre>
+    </article>
+
+    <article class="tut" id="an-uml">
+        <h3>10. UML</h3>
+        <p>A <strong>UML</strong> (<em>Unified Modeling Language</em>) é uma linguagem visual padronizada para especificar, visualizar, construir e documentar sistemas, sobretudo os orientados a objetos. É uma <strong>linguagem</strong>, não um método: diz como desenhar, não em que ordem trabalhar.</p>
+        <h4>Um pouco de história</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ano</th><th>Fato</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Anos 1990</td><td>Dezenas de métodos orientados a objetos concorrem. Os mais usados são o de Grady Booch, a OMT de James Rumbaugh e a OOSE de Ivar Jacobson, que criou os casos de uso.</td></tr>
+                <tr><td class="res">1994–1995</td><td>Os três, conhecidos como “os três amigos”, se juntam na Rational e unificam as notações.</td></tr>
+                <tr><td class="res">1997</td><td>O OMG (<em>Object Management Group</em>) adota a UML 1.1 como padrão.</td></tr>
+                <tr><td class="res">2005</td><td>Sai a UML 2.0, com mais diagramas e mais precisão.</td></tr>
+                <tr><td class="res">2017</td><td>UML 2.5.1, a versão atual. A UML também é norma ISO (ISO/IEC 19505).</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Os 14 diagramas da UML 2.5</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Categoria</th><th>Diagrama</th><th>Mostra</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Estrutural</td><td>Classes</td><td>Classes, atributos, métodos e relações; é o mais usado</td></tr>
+                <tr><td class="res">Estrutural</td><td>Objetos</td><td>Uma “foto” dos objetos num instante</td></tr>
+                <tr><td class="res">Estrutural</td><td>Pacotes</td><td>Como o modelo se divide em grupos</td></tr>
+                <tr><td class="res">Estrutural</td><td>Componentes</td><td>As partes substituíveis do software e as suas interfaces</td></tr>
+                <tr><td class="res">Estrutural</td><td>Implantação</td><td>Os servidores e dispositivos e o que roda em cada um</td></tr>
+                <tr><td class="res">Estrutural</td><td>Estrutura composta</td><td>A estrutura interna de uma classe ou componente</td></tr>
+                <tr><td class="res">Estrutural</td><td>Perfil</td><td>Extensões da UML (estereótipos) para um domínio</td></tr>
+                <tr><td class="res">Comportamental</td><td>Casos de uso</td><td>O que o sistema oferece a cada ator</td></tr>
+                <tr><td class="res">Comportamental</td><td>Atividades</td><td>Um fluxo de trabalho, como um fluxograma com paralelismo</td></tr>
+                <tr><td class="res">Comportamental</td><td>Máquina de estados</td><td>Os estados de um objeto e as transições entre eles</td></tr>
+                <tr><td class="res">Interação</td><td>Sequência</td><td>As mensagens trocadas entre objetos, na ordem do tempo</td></tr>
+                <tr><td class="res">Interação</td><td>Comunicação</td><td>As mesmas mensagens, com foco em quem fala com quem</td></tr>
+                <tr><td class="res">Interação</td><td>Visão geral da interação</td><td>Um diagrama de atividades feito de interações</td></tr>
+                <tr><td class="res">Interação</td><td>Temporização</td><td>Mudanças de estado ao longo de um tempo medido</td></tr>
+            </tbody>
+        </table></div>
+        <p>Os diagramas de interação também são comportamentais, então a divisão oficial tem só duas categorias: <strong>estruturais</strong> (o que o sistema é) e <strong>comportamentais</strong> (o que ele faz). Ninguém usa os 14 em todo projeto: escolha os que respondem às dúvidas do time. Os diagramas de classes, de casos de uso, de sequência e de atividades resolvem a maioria dos casos.</p>
+        <p class="tut-nota">Os capítulos 11 a 16 mostram os diagramas mais usados, cada um com a sua notação e um exemplo. O exemplo principal é o <strong>Sistema de Matrícula</strong>, o mesmo projeto integrador do capítulo 7.</p>
+        <h4>Elementos que aparecem em vários diagramas</h4>
+        <ul>
+            <li><strong>Estereótipo:</strong> um rótulo entre aspas angulares que dá um sentido especial a um elemento, como <code>«include»</code> ou <code>«interface»</code>.</li>
+            <li><strong>Nota:</strong> um retângulo com o canto dobrado, ligado por linha tracejada, para comentários.</li>
+            <li><strong>Restrição:</strong> uma condição entre chaves, como <code>{saldo &gt;= 0}</code>.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="an-casos">
+        <h3>11. Diagrama de casos de uso</h3>
+        <p>Mostra <strong>o que</strong> o sistema oferece e <strong>para quem</strong>, sem dizer como é feito. É um dos primeiros diagramas do projeto e serve para conversar com o cliente.</p>
+        <h4>Os elementos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Elemento</th><th>Desenho</th><th>O que é</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Ator</td><td>Bonequinho</td><td>Um <strong>papel</strong> que interage com o sistema: pessoa, outro sistema ou dispositivo. É um papel, não uma pessoa: a mesma pessoa pode ser “Cliente” e “Vendedor”.</td></tr>
+                <tr><td class="res">Caso de uso</td><td>Elipse</td><td>Uma funcionalidade que entrega um resultado de valor ao ator. O nome começa com um verbo no infinitivo: “Fazer pedido”.</td></tr>
+                <tr><td class="res">Fronteira</td><td>Retângulo com o nome do sistema</td><td>Separa o que está dentro do sistema (casos de uso) do que está fora (atores).</td></tr>
+                <tr><td class="res">Associação</td><td>Linha contínua</td><td>Liga o ator aos casos de uso de que participa.</td></tr>
+            </tbody>
+        </table></div>
+        <p>Um <strong>ator principal</strong> inicia o caso de uso para atingir um objetivo. Um <strong>ator secundário</strong> participa para apoiar, como a operadora do cartão num pagamento.</p>
+        <h4>Os relacionamentos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Relacionamento</th><th>Desenho</th><th>Quando usar</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Inclusão <code>«include»</code></td><td>Seta tracejada do caso base para o incluído</td><td>Um comportamento <strong>obrigatório</strong>, repetido em vários casos, é posto à parte</td><td>“Fazer pedido” sempre inclui “Fazer login”</td></tr>
+                <tr><td class="res">Extensão <code>«extend»</code></td><td>Seta tracejada do caso que estende para o base</td><td>Um comportamento <strong>opcional</strong> ou condicional, que só acontece em certos casos (no ponto de extensão)</td><td>“Aplicar cupom” estende “Fazer pedido”, só se o cliente tiver um cupom</td></tr>
+                <tr><td class="res">Generalização</td><td>Linha contínua com triângulo vazio, apontando para o geral</td><td>Um ator ou caso de uso é uma versão especial de outro e herda o que ele tem</td><td>“Cliente VIP” é um “Cliente”; “Pagar com Pix” é um “Pagar”</td></tr>
+            </tbody>
+        </table></div>
+        <p>Para não confundir: no <code>«include»</code>, a seta sai de quem <strong>precisa</strong>. No <code>«extend»</code>, sai de quem é <strong>opcional</strong>. Em ambos, ela aponta para o caso que é usado ou estendido.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 500 250" style="width:500px" role="img" aria-label="Diagrama de casos de uso da Loja virtual: o ator Cliente se associa a Consultar produtos e a Fazer pedido; Fazer pedido inclui Fazer login; Aplicar cupom estende Fazer pedido"><defs><marker id="an-seta4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><rect class="er-linha" x="145" y="15" width="340" height="225" rx="4"/><text x="430" y="36">Loja virtual</text><circle class="er-linha" cx="55" cy="95" r="11"/><line x1="55" y1="106" x2="55" y2="140"/><line x1="35" y1="118" x2="75" y2="118"/><line x1="55" y1="140" x2="39" y2="168"/><line x1="55" y1="140" x2="71" y2="168"/><text x="55" y="186">Cliente</text><line x1="78" y1="110" x2="168" y2="68"/><line x1="78" y1="126" x2="168" y2="138"/><g marker-end="url(#an-seta4)"><line class="er-agr" x1="296" y1="128" x2="348" y2="106"/><line class="er-agr" x1="352" y1="186" x2="292" y2="153"/></g><text class="er-card" x="342" y="132">«include»</text><text class="er-card" x="296" y="188">«extend»</text><ellipse class="er-ent" cx="235" cy="60" rx="68" ry="22"/><text x="235" y="64">Consultar produtos</text><ellipse class="er-ent" cx="235" cy="140" rx="62" ry="22"/><text x="235" y="144">Fazer pedido</text><ellipse class="er-ent" cx="410" cy="95" rx="62" ry="22"/><text x="410" y="99">Fazer login</text><ellipse class="er-ent" cx="410" cy="195" rx="64" ry="22"/><text x="410" y="199">Aplicar cupom</text></svg></div></figure>
+        <h4>No Sistema de Matrícula</h4>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 660 420" style="width:660px" role="img" aria-label="Diagrama de casos de uso do Sistema de Matrículas. A Atendente da Secretaria se associa a Manter pré-matrícula, Emitir relatório de turmas disponíveis, Manter matrícula e Manter disciplinas. Emitir boleto e Emitir comprovante estendem Manter matrícula. O Professor se associa a Manter disciplinas e a Exibir grade de disciplinas. O Aluno se associa a Exibir perfil do aluno."><defs><marker id="an-seta5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><rect class="er-linha" x="150" y="10" width="400" height="400" rx="4"/><text x="350" y="32">Sistema de Matrículas</text><line x1="90" y1="98" x2="186" y2="70"/><line x1="90" y1="98" x2="186" y2="135"/><line x1="90" y1="98" x2="186" y2="205"/><line x1="90" y1="98" x2="188" y2="296"/><line x1="90" y1="308" x2="186" y2="300"/><line x1="90" y1="316" x2="190" y2="362"/><line x1="590" y1="190" x2="537" y2="365"/><g marker-end="url(#an-seta5)"><line class="er-agr" x1="395" y1="148" x2="345" y2="196"/><line class="er-agr" x1="395" y1="262" x2="343" y2="214"/></g><text class="er-card uml-esq" x="382" y="184">«extend»</text><text class="er-card uml-esq" x="380" y="246">«extend»</text><circle class="er-linha" cx="70" cy="80" r="8"/><line x1="70" y1="88" x2="70" y2="112"/><line x1="56" y1="97" x2="84" y2="97"/><line x1="70" y1="112" x2="59" y2="130"/><line x1="70" y1="112" x2="81" y2="130"/><text x="70" y="146">Atendente da</text><text x="70" y="160">Secretaria</text><circle class="er-linha" cx="70" cy="290" r="8"/><line x1="70" y1="298" x2="70" y2="322"/><line x1="56" y1="307" x2="84" y2="307"/><line x1="70" y1="322" x2="59" y2="340"/><line x1="70" y1="322" x2="81" y2="340"/><text x="70" y="356">Professor</text><circle class="er-linha" cx="605" cy="170" r="8"/><line x1="605" y1="178" x2="605" y2="202"/><line x1="591" y1="187" x2="619" y2="187"/><line x1="605" y1="202" x2="594" y2="220"/><line x1="605" y1="202" x2="616" y2="220"/><text x="605" y="236">Aluno</text><ellipse class="er-ent" cx="270" cy="70" rx="84" ry="20"/><text x="270" y="74">Manter pré-matrícula</text><ellipse class="er-ent" cx="270" cy="135" rx="84" ry="26"/><text x="270" y="131.5">Emitir relatório de</text><text x="270" y="146.5">turmas disponíveis</text><ellipse class="er-ent" cx="270" cy="205" rx="84" ry="20"/><text x="270" y="209">Manter matrícula</text><ellipse class="er-ent" cx="270" cy="300" rx="84" ry="20"/><text x="270" y="304">Manter disciplinas</text><ellipse class="er-ent" cx="270" cy="365" rx="84" ry="26"/><text x="270" y="361.5">Exibir grade</text><text x="270" y="376.5">de disciplinas</text><ellipse class="er-ent" cx="455" cy="135" rx="80" ry="20"/><text x="455" y="139">Emitir boleto</text><ellipse class="er-ent" cx="455" cy="275" rx="80" ry="20"/><text x="455" y="279">Emitir comprovante</text><ellipse class="er-ent" cx="455" cy="365" rx="82" ry="20"/><text x="455" y="369">Exibir perfil do aluno</text></svg></div></figure>
+        <p>A Atendente da Secretaria é o ator principal da maior parte dos casos. O Professor consulta as disciplinas, e o Aluno vê o próprio perfil. Emitir boleto e Emitir comprovante <strong>estendem</strong> Manter matrícula: acontecem em certo ponto da matrícula, depois da aprovação e do acerto financeiro.</p>
+        <p>Uma alternativa também correta é ligar a Atendente direto a Emitir boleto e a Emitir comprovante, como casos próprios, porque ela também pode emitir uma segunda via sem fazer uma matrícula nova. O trabalho usa as duas ligações. O que não pode é a mesma relação ser desenhada de um jeito e descrita de outro no documento.</p>
+        <h4>Como encontrar os atores</h4>
+        <p>Procure as <strong>fontes e os destinos</strong> da informação. Pergunte:</p>
+        <ul>
+            <li>Que órgãos, empresas ou pessoas vão usar o sistema?</li>
+            <li>Que outros sistemas vão se comunicar com ele?</li>
+            <li>Alguém precisa ser avisado quando algo acontece no sistema?</li>
+            <li>Quem se interessa por cada requisito funcional?</li>
+        </ul>
+        <h4>Como encontrar os casos de uso</h4>
+        <p>Procure os <strong>processos que serão automatizados</strong>. Pergunte:</p>
+        <ul>
+            <li>Quais são as necessidades e os objetivos de cada ator?</li>
+            <li>Que informações o sistema deve produzir?</li>
+            <li>O sistema deve fazer algo que se repete no tempo, como um relatório mensal?</li>
+        </ul>
+        <p>Quando o sistema é grande, divida o diagrama de um destes jeitos:</p>
+        <ul>
+            <li>um caso de uso e os relacionamentos dele;</li>
+            <li>todos os casos de uso de um ator;</li>
+            <li>todos os casos de uso de um módulo.</li>
+        </ul>
+        <h4>Boas práticas</h4>
+        <ul>
+            <li>Cada caso de uso é um <strong>objetivo completo</strong> do ator. “Digitar a senha” é um passo, não um caso de uso.</li>
+            <li>Não use o diagrama como fluxograma: ele não tem ordem nem setas entre atores e casos.</li>
+            <li>Use <code>«include»</code> e <code>«extend»</code> com moderação. Um diagrama cheio de setas tracejadas é difícil de ler.</li>
+            <li>“Manter cliente”, no sentido de incluir, consultar, alterar e excluir, é um atalho aceito para os cadastros (o CRUD).</li>
+            <li>O desenho é só o índice. O conteúdo de verdade fica na descrição de cada caso de uso, no próximo capítulo.</li>
+        </ul>
+    </article>
+
+    <article class="tut" id="an-documento">
+        <h3>12. Documentar um caso de uso</h3>
+        <p>Cada elipse do diagrama ganha uma <strong>descrição textual</strong>. Não há um modelo oficial na UML, mas quase todos os modelos têm os mesmos campos:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Campo</th><th>O que escrever</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Código e nome</td><td>UC001 – Fazer pedido</td></tr>
+                <tr><td class="res">Atores</td><td>O principal, que inicia, e os secundários</td></tr>
+                <tr><td class="res">Descrição</td><td>Uma ou duas frases com o objetivo</td></tr>
+                <tr><td class="res">Pré-condições</td><td>O que precisa ser verdade antes de começar</td></tr>
+                <tr><td class="res">Fluxo principal</td><td>O caminho feliz, em passos numerados, alternando ator e sistema</td></tr>
+                <tr><td class="res">Fluxos alternativos</td><td>Outros caminhos válidos que partem de um passo (3a, 3b…)</td></tr>
+                <tr><td class="res">Fluxos de exceção</td><td>O que acontece quando algo dá errado</td></tr>
+                <tr><td class="res">Pós-condições</td><td>Como o sistema fica ao terminar com sucesso</td></tr>
+                <tr><td class="res">Regras de negócio</td><td>As RNs que o caso aplica (RN001…)</td></tr>
+                <tr><td class="res">Dados e telas</td><td>Os campos envolvidos e um rascunho da tela, se ajudar</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Exemplo</h4>
+        <pre class="pgl-tela" data-rotulo="UC001">UC001 – Fazer pedido
+Ator principal: Cliente.  Ator secundário: Operadora de cartão.
+Descrição: o cliente escolhe produtos e fecha a compra.
+Pré-condição: o cliente está identificado (UC002 – Fazer login).
+
+Fluxo principal
+ 1. O cliente adiciona produtos ao carrinho.
+ 2. O sistema mostra os itens, o subtotal e o frete.
+ 3. O cliente confirma o endereço de entrega.
+ 4. O cliente escolhe a forma de pagamento.
+ 5. O sistema pede a autorização à operadora de cartão.
+ 6. A operadora autoriza o pagamento.
+ 7. O sistema registra o pedido e mostra o número dele.
+
+Fluxos alternativos
+ 3a. O cliente cadastra um endereço novo e volta ao passo 3.
+ 4a. O cliente tem um cupom: executa UC005 – Aplicar cupom.
+
+Fluxos de exceção
+ 6a. A operadora recusa o pagamento: o sistema avisa e volta ao passo 4.
+
+Pós-condição: o pedido fica registrado com a situação “pago”.
+Regras de negócio: RN001 – pedidos acima de R$ 500,00 têm frete grátis.</pre>
+        <h4>Dicas de escrita</h4>
+        <ul>
+            <li>Um passo, uma ação, com sujeito claro: “O cliente…”, “O sistema…”.</li>
+            <li>Descreva a <strong>intenção</strong>, não a interface. “O cliente confirma o endereço” resiste a uma tela nova; “o cliente clica no botão verde” não.</li>
+            <li>De 3 a 10 passos no fluxo principal costuma ser bom. Bem mais que isso pode indicar dois casos de uso num só.</li>
+            <li>Cada fluxo alternativo diz de que passo parte e para onde volta ou como termina.</li>
+        </ul>
+        <h4>Outro formato: ações do ator e ações do sistema</h4>
+        <p>Muitos modelos, como o usado no Sistema de Matrícula, dividem o fluxo em duas colunas. Assim, cada ação do ator fica ao lado da resposta do sistema:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Campo</th><th>RF03 – Manter matrícula</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Ator principal</td><td>Atendente da Secretaria</td></tr>
+                <tr><td class="res">Resumo</td><td>Cadastrar um aluno novo pelo preenchimento da ficha de matrícula</td></tr>
+                <tr><td class="res">Pré-condições</td><td>O aluno tem os documentos, que são digitalizados e anexados; a ficha e os documentos são validados</td></tr>
+                <tr><td class="res">Restrições</td><td>RN03 – matrículas apenas dentro do período letivo definido</td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ações do ator</th><th>Ações do sistema</th></tr></thead>
+            <tbody>
+                <tr><td class="res">1. A atendente preenche a ficha cadastral e anexa os documentos digitalizados.</td><td>2. O sistema cadastra o aluno novo pelo CPF.</td></tr>
+                <tr><td class="res">3. O secretário analisa e aprova os documentos e os dados.</td><td>4. O sistema informa as condições de pagamento.</td></tr>
+                <tr><td class="res">5. Com tudo validado e o acerto financeiro feito, a atendente pede o comprovante.</td><td>6. O sistema emite o comprovante e gera o número da matrícula.</td></tr>
+            </tbody>
+        </table></div>
+        <p>Para a próxima versão desse documento, o que dá para melhorar:</p>
+        <ul>
+            <li><strong>Código próprio para o caso de uso:</strong> “RF03 – Manter matrícula” mistura requisito e caso de uso. Use UC03 e anote que ele atende o RF03. Isso é a <strong>rastreabilidade</strong>.</li>
+            <li><strong>Pós-condições:</strong> no RF03 o campo ficou vazio. Poderia ser “o aluno está matriculado e tem número de matrícula”. No RF05, a pós-condição “efetuar o pagamento” é, na verdade, uma das pré-condições.</li>
+            <li><strong>Atores:</strong> o passo 3 é feito pelo <em>secretário</em>, que não aparece entre os atores. Ele deveria entrar como ator secundário, e também no diagrama.</li>
+            <li><strong>Fluxos de exceção:</strong> faltam os caminhos de erro, que as próprias regras sugerem. Por exemplo: fora do período letivo (RN03), turma cheia (RN02), documentação incompleta ou débito em aberto (RN01).</li>
+            <li><strong>Linhas vazias</strong>, como “3.”, “4.” e “5.”, podem sair do modelo quando não são usadas.</li>
+        </ul>
+        <p>O trabalho também desenhou <strong>protótipos das telas</strong>: menu, login, pré-matrícula, cadastro de disciplina e consulta da grade. Eles ajudam a validar o caso de uso com o cliente. Mesmo assim, o texto do caso de uso deve continuar descrevendo a intenção (“a atendente anexa os documentos”), e não a tela (“clica no ícone do clipe”).</p>
+        <p>O <a href="#tutorial-analise" data-ir="an-gerador">gerador de caso de uso</a>, no fim da página, monta esse documento a partir dos campos e o revisa por essas dicas.</p>
+    </article>
+
+    <article class="tut" id="an-classes">
+        <h3>13. Diagrama de classes</h3>
+        <p>Mostra a <strong>estrutura</strong> do sistema: as classes, os atributos, as operações e os relacionamentos entre elas. É o diagrama mais usado da UML e a base para escrever o código e, muitas vezes, o banco de dados. Os conceitos de classe, herança e encapsulamento estão no <a href="#tutorial-poo">Tutorial de Programação Orientada a Objetos</a>.</p>
+        <h4>A classe</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Parte</th><th>Forma</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Nome</td><td>No alto, em negrito. Classe abstrata em <em>itálico</em>; interface com <code>«interface»</code></td><td>Aluno</td></tr>
+                <tr><td class="res">Atributos</td><td><code>visibilidade nome: tipo = valor inicial</code></td><td><code>- cpf: String</code></td></tr>
+                <tr><td class="res">Operações</td><td><code>visibilidade nome(parâmetros): retorno</code></td><td><code>+ calcularValor(): double</code></td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Símbolo</th><th>Visibilidade</th><th>Quem enxerga</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>+</code></td><td>Pública</td><td>Qualquer classe</td></tr>
+                <tr><td class="res"><code>-</code></td><td>Privada</td><td>Só a própria classe</td></tr>
+                <tr><td class="res"><code>#</code></td><td>Protegida</td><td>A classe e as subclasses</td></tr>
+                <tr><td class="res"><code>~</code></td><td>De pacote</td><td>As classes do mesmo pacote</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Relacionamentos</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Relacionamento</th><th>Desenho</th><th>Significa</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Associação</td><td>Linha contínua, com nome e multiplicidade</td><td>Uma classe conhece a outra</td><td>Aluno faz Matrícula</td></tr>
+                <tr><td class="res">Agregação</td><td>Linha com losango <strong>vazio</strong> do lado do todo</td><td>Todo e parte; a parte existe sozinha</td><td>Turma e Aluno: a turma acaba, o aluno continua</td></tr>
+                <tr><td class="res">Composição</td><td>Linha com losango <strong>cheio</strong> do lado do todo</td><td>Todo e parte; a parte morre com o todo</td><td>Pedido e ItemPedido</td></tr>
+                <tr><td class="res">Generalização</td><td>Linha com triângulo vazio apontando para a classe geral</td><td>Herança: “é um”</td><td>Aluno é um Usuario</td></tr>
+                <tr><td class="res">Dependência</td><td>Seta tracejada</td><td>Uma classe usa a outra de passagem (parâmetro, variável)</td><td>Matrícula usa o CalendarioAcademico</td></tr>
+                <tr><td class="res">Realização</td><td>Seta tracejada com triângulo vazio</td><td>A classe implementa uma interface</td><td>BoletoBancario realiza «interface» Pagavel</td></tr>
+            </tbody>
+        </table></div>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Multiplicidade</th><th>Lê-se</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>1</code></td><td>exatamente um</td></tr>
+                <tr><td class="res"><code>0..1</code></td><td>zero ou um (opcional)</td></tr>
+                <tr><td class="res"><code>*</code> ou <code>0..*</code></td><td>zero ou mais</td></tr>
+                <tr><td class="res"><code>1..*</code></td><td>um ou mais</td></tr>
+                <tr><td class="res"><code>2..40</code></td><td>de 2 a 40</td></tr>
+            </tbody>
+        </table></div>
+        <h4>O Sistema de Matrícula</h4>
+        <p>Uma versão resumida do diagrama de classes do trabalho:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 770 440" style="width:770px" role="img" aria-label="Diagrama de classes do Sistema de Matrículas. Usuario é abstrata, com nome, senha e autenticar; Atendente, Aluno e Professor herdam de Usuario. Um Aluno faz zero ou mais Matrículas; um Atendente gerencia zero ou mais Matrículas. Uma Matrícula gera zero ou mais Boletos e pertence a uma Turma. Uma Turma contém uma ou mais Disciplinas. Professores e Disciplinas se ligam por leciona, de um ou mais para um ou mais."><path class="er-linha" d="M95 140V120H680V140M310 120V140M380 120V112"/><polygon class="uml-vazio" points="380,98 372,112 388,112"/><line x1="300" y1="228" x2="300" y2="300"/><text class="er-card uml-esq" x="306" y="244">1</text><text class="er-card uml-esq" x="306" y="294">0..*</text><text class="er-card uml-fim" x="294" y="268">faz</text><line x1="140" y1="212" x2="230" y2="300"/><text class="er-card uml-fim" x="136" y="226">1</text><text class="er-card uml-fim" x="212" y="294">0..*</text><text class="er-card uml-fim" x="178" y="262">gerencia</text><line x1="160" y1="350" x2="210" y2="350"/><text class="er-card uml-esq" x="165" y="344">0..*</text><text class="er-card uml-fim" x="205" y="344">1</text><text class="er-card" x="185" y="366">gera</text><line x1="370" y1="340" x2="420" y2="340"/><text class="er-card uml-esq" x="375" y="334">0..*</text><text class="er-card uml-fim" x="415" y="334">1</text><line x1="560" y1="340" x2="610" y2="340"/><text class="er-card uml-esq" x="565" y="334">0..*</text><text class="er-card uml-fim" x="605" y="334">1..*</text><text class="er-card" x="585" y="356">contém</text><line x1="680" y1="212" x2="680" y2="300"/><text class="er-card uml-esq" x="686" y="228">1..*</text><text class="er-card uml-esq" x="686" y="294">1..*</text><text class="er-card uml-fim" x="674" y="262">leciona</text><rect class="er-ent" x="300" y="10" width="160" height="88"/><text class="uml-abs" x="380" y="27">Usuario</text><line x1="300" y1="34" x2="460" y2="34"/><text class="uml-esq" x="308" y="48"># nome: String</text><text class="uml-esq" x="308" y="64"># senha: String</text><line x1="300" y1="74" x2="460" y2="74"/><text class="uml-esq" x="308" y="88">+ autenticar(): boolean</text><rect class="er-ent" x="20" y="140" width="150" height="72"/><text x="95" y="157">Atendente</text><line x1="20" y1="164" x2="170" y2="164"/><text class="uml-esq" x="28" y="178">- setor: String</text><line x1="20" y1="188" x2="170" y2="188"/><text class="uml-esq" x="28" y="202">+ manterMatricula()</text><rect class="er-ent" x="230" y="140" width="160" height="88"/><text x="310" y="157">Aluno</text><line x1="230" y1="164" x2="390" y2="164"/><text class="uml-esq" x="238" y="178">- cpf: String</text><text class="uml-esq" x="238" y="194">- quitado: boolean</text><line x1="230" y1="204" x2="390" y2="204"/><text class="uml-esq" x="238" y="218">+ consultarPerfil()</text><rect class="er-ent" x="610" y="140" width="140" height="72"/><text x="680" y="157">Professor</text><line x1="610" y1="164" x2="750" y2="164"/><text class="uml-esq" x="618" y="178">- cpf: String</text><line x1="610" y1="188" x2="750" y2="188"/><text class="uml-esq" x="618" y="202">+ lancarNota()</text><rect class="er-ent" x="20" y="300" width="140" height="104"/><text x="90" y="317">Boleto</text><line x1="20" y1="324" x2="160" y2="324"/><text class="uml-esq" x="28" y="338">- vencimento: Date</text><text class="uml-esq" x="28" y="354">- valor: double</text><line x1="20" y1="364" x2="160" y2="364"/><text class="uml-esq" x="28" y="378">+ gerarPDF()</text><text class="uml-esq" x="28" y="394">+ enviarPorEmail()</text><rect class="er-ent" x="210" y="300" width="160" height="120"/><text x="290" y="317">Matricula</text><line x1="210" y1="324" x2="370" y2="324"/><text class="uml-esq" x="218" y="338">- numero: int</text><text class="uml-esq" x="218" y="354">- data: Date</text><text class="uml-esq" x="218" y="370">- valor: double</text><line x1="210" y1="380" x2="370" y2="380"/><text class="uml-esq" x="218" y="394">+ calcularValor(): double</text><text class="uml-esq" x="218" y="410">+ gerarBoleto(): Boleto</text><rect class="er-ent" x="420" y="300" width="140" height="88"/><text x="490" y="317">Turma</text><line x1="420" y1="324" x2="560" y2="324"/><text class="uml-esq" x="428" y="338">- curso: String</text><text class="uml-esq" x="428" y="354">- vagas: int</text><line x1="420" y1="364" x2="560" y2="364"/><text class="uml-esq" x="428" y="378">+ temVaga(): boolean</text><rect class="er-ent" x="610" y="300" width="140" height="104"/><text x="680" y="317">Disciplina</text><line x1="610" y1="324" x2="750" y2="324"/><text class="uml-esq" x="618" y="338">- nome: String</text><text class="uml-esq" x="618" y="354">- cargaHoraria: int</text><text class="uml-esq" x="618" y="370">- maxAlunos: int</text><line x1="610" y1="380" x2="750" y2="380"/><text class="uml-esq" x="618" y="394">+ exibirGrade()</text></svg></div></figure>
+        <p>Leia as linhas assim, nos dois sentidos:</p>
+        <ul>
+            <li>Um aluno faz <strong>zero ou mais</strong> matrículas, e cada matrícula é de <strong>um</strong> aluno.</li>
+            <li>Uma matrícula gera zero ou mais boletos, como a matrícula e as mensalidades.</li>
+            <li>Uma turma contém uma ou mais disciplinas.</li>
+            <li>Professor e disciplina têm uma relação de muitos para muitos.</li>
+        </ul>
+        <p>No trabalho original, Atendente, Aluno e Professor repetem os atributos de login, como nome e senha, e a operação de autenticar. Aqui eles foram juntados na classe abstrata <em>Usuario</em>, e as três herdam dela. É um exemplo típico de <strong>generalização</strong> que surge ao revisar um diagrama.</p>
+        <p class="tut-nota">No trabalho, a classe Matricula tem o atributo <code>IdAluno</code> e também uma linha até Aluno. No modelo orientado a objetos, a <strong>associação já faz essa ligação</strong>, e o <code>IdAluno</code> é um detalhe do banco de dados (a chave estrangeira). Deixe os identificadores para o modelo de dados, no <a href="#tutorial-modelagem">Tutorial de Modelagem de Dados</a>.</p>
+        <h4>Do texto para as classes</h4>
+        <ul>
+            <li>Os <strong>substantivos</strong> dos requisitos e dos casos de uso viram classes ou atributos: aluno, matrícula, turma, boleto, CPF, vencimento.</li>
+            <li>Os <strong>verbos</strong> viram operações ou associações: emitir boleto, calcular valor, leciona.</li>
+            <li>Os <strong>estados</strong>, como “pendente”, “aprovada” e “quitado”, viram um atributo de situação e, se tiverem regras, um diagrama de máquina de estados (capítulo 16).</li>
+        </ul>
+        <pre class="pgl-tela" data-rotulo="A classe Matricula em Java">public class Matricula {
+    private int numero;
+    private LocalDate data;
+    private double valor;
+    private Aluno aluno;                 // associação: 1 aluno
+    private Turma turma;                 // associação: 1 turma
+    private List&lt;Boleto&gt; boletos = new ArrayList&lt;&gt;();   // 0..* boletos
+
+    public double calcularValor() { … }
+    public Boleto gerarBoleto() { … }
+}</pre>
+    </article>
+
+    <article class="tut" id="an-estruturais">
+        <h3>14. Objetos, pacotes, componentes e implantação</h3>
+        <h4>Diagrama de objetos</h4>
+        <p>É uma “foto” do sistema num instante. Mostra <strong>objetos</strong>, que são instâncias das classes, com os valores dos atributos naquele momento. O nome vem sublinhado, no formato <code>objeto : Classe</code>. Serve para conferir o diagrama de classes com um exemplo concreto.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 640 95" style="width:640px" role="img" aria-label="Diagrama de objetos: o objeto a1, da classe Aluno, com nome Ana Souza e quitado verdadeiro, ligado ao objeto m1, da classe Matricula, número 20251234 e valor 850, que está ligado ao objeto t1, da classe Turma, curso ADS e 40 vagas."><line x1="190" y1="47" x2="240" y2="47"/><line x1="420" y1="47" x2="470" y2="47"/><rect class="er-ent" x="10" y="15" width="180" height="64"/><text class="er-chave" x="100" y="32">a1 : Aluno</text><line x1="10" y1="39" x2="190" y2="39"/><text class="uml-esq" x="18" y="53">nome = &quot;Ana Souza&quot;</text><text class="uml-esq" x="18" y="69">quitado = true</text><rect class="er-ent" x="240" y="15" width="180" height="64"/><text class="er-chave" x="330" y="32">m1 : Matricula</text><line x1="240" y1="39" x2="420" y2="39"/><text class="uml-esq" x="248" y="53">numero = 20251234</text><text class="uml-esq" x="248" y="69">valor = 850.0</text><rect class="er-ent" x="470" y="15" width="160" height="64"/><text class="er-chave" x="550" y="32">t1 : Turma</text><line x1="470" y1="39" x2="630" y2="39"/><text class="uml-esq" x="478" y="53">curso = &quot;ADS&quot;</text><text class="uml-esq" x="478" y="69">vagas = 40</text></svg></div></figure>
+        <h4>Diagrama de pacotes</h4>
+        <p>Agrupa os elementos do modelo em <strong>pacotes</strong>, desenhados como pastas com aba, e mostra as dependências entre eles com setas tracejadas. Ajuda a dividir um sistema grande em módulos e a evitar ciclos, como A depender de B e B depender de A.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 630 115" style="width:630px" role="img" aria-label="Diagrama de pacotes: o pacote Financeiro, com Boleto e Comprovante, depende do pacote Acadêmico, com Pré-matrícula, Matrícula, Turma e Disciplina, que depende do pacote Acesso, com Usuario, Atendente, Aluno e Professor."><defs><marker id="an-seta6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta6)"><line class="er-agr" x1="190" y1="65" x2="228" y2="65"/><line class="er-agr" x1="400" y1="65" x2="438" y2="65"/></g><rect class="er-ent" x="20" y="16" width="60" height="12"/><rect class="er-ent" x="20" y="28" width="170" height="80"/><text x="105" y="52">Financeiro</text><text class="er-card" x="105" y="72">Boleto</text><text class="er-card" x="105" y="86">Comprovante</text><rect class="er-ent" x="230" y="16" width="60" height="12"/><rect class="er-ent" x="230" y="28" width="170" height="80"/><text x="315" y="52">Acadêmico</text><text class="er-card" x="315" y="72">Pré-matrícula, Matrícula,</text><text class="er-card" x="315" y="86">Turma, Disciplina</text><rect class="er-ent" x="440" y="16" width="60" height="12"/><rect class="er-ent" x="440" y="28" width="170" height="80"/><text x="525" y="52">Acesso</text><text class="er-card" x="525" y="72">Usuario, Atendente,</text><text class="er-card" x="525" y="86">Aluno, Professor</text></svg></div></figure>
+        <h4>Diagrama de componentes</h4>
+        <p>Mostra as <strong>partes substituíveis</strong> do software, como módulos, bibliotecas e serviços, e como elas se conectam por interfaces:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Símbolo</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Retângulo com o ícone de componente</td><td>Um componente</td></tr>
+                <tr><td class="res">Bola (pirulito)</td><td>Interface <strong>fornecida</strong>: o serviço que o componente oferece</td></tr>
+                <tr><td class="res">Meia-lua (soquete)</td><td>Interface <strong>requerida</strong>: o serviço de que o componente precisa</td></tr>
+                <tr><td class="res">Bola encaixada no soquete</td><td>Conector de montagem: quem precisa está ligado a quem oferece</td></tr>
+            </tbody>
+        </table></div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 680 250" style="width:680px" role="img" aria-label="Diagrama de componentes do Sistema de Matrículas: o webserver hospeda o frontend e encaminha as requisições ao backend; o frontend utiliza o backend; o backend acessa o database, envia notificações pelo email_service e registra eventos no log_service. Cada ligação é um conector de bola e soquete: a bola é a interface fornecida e o soquete, a requerida."><line x1="150" y1="70" x2="205.3" y2="82.8"/><path class="er-linha" d="M212.8 94.7A10 10 0 0 1 217.2 75.3"/><circle class="uml-vazio" cx="215" cy="85" r="6"/><line x1="220.8" y1="86.3" x2="280" y2="100"/><line x1="530" y1="70" x2="474.7" y2="82.8"/><path class="er-linha" d="M462.8 75.3A10 10 0 0 1 467.2 94.7"/><circle class="uml-vazio" cx="465" cy="85" r="6"/><line x1="459.2" y1="86.3" x2="400" y2="100"/><line x1="490" y1="45" x2="350" y2="45"/><path class="er-linha" d="M340 35A10 10 0 0 1 340 55"/><circle class="uml-vazio" cx="340" cy="45" r="6"/><line x1="334" y1="45" x2="190" y2="45"/><line x1="290" y1="150" x2="207.3" y2="167.9"/><path class="er-linha" d="M195.4 160.2A10 10 0 0 1 199.6 179.8"/><circle class="uml-vazio" cx="197.5" cy="170" r="6"/><line x1="191.6" y1="171.3" x2="105" y2="190"/><line x1="340" y1="150" x2="340" y2="160"/><path class="er-linha" d="M330 170A10 10 0 0 1 350 170"/><circle class="uml-vazio" cx="340" cy="170" r="6"/><line x1="340" y1="176" x2="340" y2="190"/><line x1="390" y1="150" x2="472.7" y2="167.9"/><path class="er-linha" d="M480.4 179.8A10 10 0 0 1 484.6 160.2"/><circle class="uml-vazio" cx="482.5" cy="170" r="6"/><line x1="488.4" y1="171.3" x2="575" y2="190"/><text class="er-card uml-esq" x="240" y="80">utiliza</text><text class="er-card uml-esq" x="478" y="100">encaminha requisições</text><text class="er-card" x="340" y="33">hospeda</text><text class="er-card uml-fim" x="185" y="162">acessa</text><text class="er-card uml-esq" x="352" y="176">envia notificações</text><text class="er-card uml-esq" x="496" y="162">registra eventos</text><rect class="er-ent" x="20" y="20" width="170" height="50" rx="2"/><rect class="er-linha" x="168" y="27" width="14" height="16"/><rect class="uml-vazio" x="164" y="30" width="8" height="4"/><rect class="uml-vazio" x="164" y="36" width="8" height="4"/><text x="97" y="41">frontend</text><text class="er-card" x="105" y="58">HTML, CSS e JavaScript</text><rect class="er-ent" x="490" y="20" width="170" height="50" rx="2"/><rect class="er-linha" x="638" y="27" width="14" height="16"/><rect class="uml-vazio" x="634" y="30" width="8" height="4"/><rect class="uml-vazio" x="634" y="36" width="8" height="4"/><text x="567" y="41">webserver</text><text class="er-card" x="575" y="58">Apache ou Nginx</text><rect class="er-ent" x="255" y="100" width="170" height="50" rx="2"/><rect class="er-linha" x="403" y="107" width="14" height="16"/><rect class="uml-vazio" x="399" y="110" width="8" height="4"/><rect class="uml-vazio" x="399" y="116" width="8" height="4"/><text x="332" y="121">backend</text><text class="er-card" x="340" y="138">Java ou Node.js</text><rect class="er-ent" x="20" y="190" width="170" height="50" rx="2"/><rect class="er-linha" x="168" y="197" width="14" height="16"/><rect class="uml-vazio" x="164" y="200" width="8" height="4"/><rect class="uml-vazio" x="164" y="206" width="8" height="4"/><text x="97" y="211">database</text><text class="er-card" x="105" y="228">MySQL</text><rect class="er-ent" x="255" y="190" width="170" height="50" rx="2"/><rect class="er-linha" x="403" y="197" width="14" height="16"/><rect class="uml-vazio" x="399" y="200" width="8" height="4"/><rect class="uml-vazio" x="399" y="206" width="8" height="4"/><text x="332" y="211">email_service</text><text class="er-card" x="340" y="228">API de e-mail</text><rect class="er-ent" x="490" y="190" width="170" height="50" rx="2"/><rect class="er-linha" x="638" y="197" width="14" height="16"/><rect class="uml-vazio" x="634" y="200" width="8" height="4"/><rect class="uml-vazio" x="634" y="206" width="8" height="4"/><text x="567" y="211">log_service</text><text class="er-card" x="575" y="228">operações críticas</text></svg></div></figure>
+        <p>É o diagrama de componentes do trabalho, redesenhado. O <strong>backend</strong> concentra a lógica de negócio, e o resto são serviços à volta dele. No original, a descrição do webserver repete a do backend. O webserver é o servidor HTTP, como o Apache ou o Nginx, que recebe as requisições e as entrega ao backend.</p>
+        <h4>Diagrama de implantação</h4>
+        <p>Mostra a <strong>arquitetura física</strong>: os <strong>nós</strong> (cubos), que são máquinas ou ambientes de execução; o que roda em cada um; e as ligações de rede, com o protocolo usado.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 700 235" style="width:700px" role="img" aria-label="Diagrama de implantação do Sistema de Matrículas: o PC, com o navegador, fala por HTTPS com o Servidor de aplicação e web, que tem o Servidor web, o Serviço de backend e o Serviço de log. Esse servidor se liga por TCP/IP ao Servidor de banco de dados, com o MySQL, e por HTTPS à Nuvem de e-mail, com a API de e-mail."><defs><marker id="an-seta7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><line x1="200" y1="75" x2="260" y2="75"/><text class="er-card" x="230" y="68">HTTPS</text><line x1="460" y1="70" x2="520" y2="70"/><text class="er-card" x="490" y="63">TCP/IP</text><line x1="460" y1="180" x2="520" y2="180"/><text class="er-card" x="490" y="173">HTTPS</text><polygon class="er-ent" points="20,30 30,20 200,20 190,30"/><polygon class="er-ent" points="190,30 200,20 200,110 190,120"/><rect class="er-ent" x="20" y="30" width="170" height="90"/><text class="uml-esq er-chave" x="28" y="46">PC</text><rect class="er-ent" x="40" y="62" width="130" height="34" rx="2"/><rect class="uml-vazio" x="35" y="69" width="10" height="6"/><rect class="uml-vazio" x="35" y="82" width="10" height="6"/><text x="108" y="83">Navegador</text><polygon class="er-ent" points="260,30 270,20 460,20 450,30"/><polygon class="er-ent" points="450,30 460,20 460,210 450,220"/><rect class="er-ent" x="260" y="30" width="190" height="190"/><text class="uml-esq er-chave" x="268" y="46">Servidor de aplicação / web</text><rect class="er-ent" x="280" y="62" width="155" height="34" rx="2"/><rect class="uml-vazio" x="275" y="69" width="10" height="6"/><rect class="uml-vazio" x="275" y="82" width="10" height="6"/><text x="360.5" y="83">Servidor web</text><rect class="er-ent" x="280" y="112" width="155" height="34" rx="2"/><rect class="uml-vazio" x="275" y="119" width="10" height="6"/><rect class="uml-vazio" x="275" y="132" width="10" height="6"/><text x="360.5" y="133">Serviço de backend</text><rect class="er-ent" x="280" y="162" width="155" height="34" rx="2"/><rect class="uml-vazio" x="275" y="169" width="10" height="6"/><rect class="uml-vazio" x="275" y="182" width="10" height="6"/><text x="360.5" y="183">Serviço de log</text><g marker-end="url(#an-seta7)"><line class="er-agr" x1="357" y1="96" x2="357" y2="111"/><line class="er-agr" x1="357" y1="146" x2="357" y2="161"/></g><polygon class="er-ent" points="520,30 530,20 690,20 680,30"/><polygon class="er-ent" points="680,30 690,20 690,100 680,110"/><rect class="er-ent" x="520" y="30" width="160" height="80"/><text class="uml-esq er-chave" x="528" y="46">Servidor de banco</text><rect class="er-ent" x="540" y="60" width="125" height="34" rx="2"/><rect class="uml-vazio" x="535" y="67" width="10" height="6"/><rect class="uml-vazio" x="535" y="80" width="10" height="6"/><text x="605.5" y="81">MySQL</text><polygon class="er-ent" points="520,140 530,130 690,130 680,140"/><polygon class="er-ent" points="680,140 690,130 690,210 680,220"/><rect class="er-ent" x="520" y="140" width="160" height="80"/><text class="uml-esq er-chave" x="528" y="156">Nuvem de e-mail</text><rect class="er-ent" x="540" y="170" width="125" height="34" rx="2"/><rect class="uml-vazio" x="535" y="177" width="10" height="6"/><rect class="uml-vazio" x="535" y="190" width="10" height="6"/><text x="605.5" y="191">API de e-mail</text></svg></div></figure>
+        <p>No trabalho, cada nó também traz as suas características, como memória, disco e velocidade. Esses dados viram requisitos de infraestrutura e ajudam a cumprir os requisitos não funcionais de desempenho, como os 800 acessos simultâneos do RNF03.</p>
+        <h4>Estrutura composta e perfil</h4>
+        <p>Esses dois são menos usados. O de <strong>estrutura composta</strong> mostra as partes internas de uma classe ou componente e como elas se ligam. O de <strong>perfil</strong> cria estereótipos para adaptar a UML a um domínio, como <code>«tabela»</code> ou <code>«controlador»</code>.</p>
+    </article>
+
+    <article class="tut" id="an-interacao">
+        <h3>15. Diagramas de sequência e de comunicação</h3>
+        <p>Os diagramas de interação mostram <strong>como os objetos colaboram</strong> para realizar um cenário, normalmente um fluxo de um caso de uso.</p>
+        <h4>Diagrama de sequência</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Elemento</th><th>Desenho</th><th>Significa</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Participante</td><td>Retângulo no alto (ou boneco, para um ator)</td><td>Quem troca mensagens: <code>:Sistema</code> é um objeto da classe Sistema</td></tr>
+                <tr><td class="res">Linha de vida</td><td>Linha tracejada vertical</td><td>O participante existindo ao longo do tempo, que corre de cima para baixo</td></tr>
+                <tr><td class="res">Mensagem</td><td>Seta contínua</td><td>Uma chamada: vira uma operação da classe de destino</td></tr>
+                <tr><td class="res">Retorno</td><td>Seta tracejada</td><td>A resposta a uma mensagem</td></tr>
+                <tr><td class="res">Ativação</td><td>Retângulo fino sobre a linha de vida</td><td>O período em que o participante está trabalhando</td></tr>
+                <tr><td class="res">Automensagem</td><td>Seta que sai e volta ao mesmo participante</td><td>O objeto chama uma operação dele mesmo</td></tr>
+                <tr><td class="res">Fragmento</td><td>Moldura com <code>alt</code>, <code>opt</code> ou <code>loop</code></td><td>Alternativa (se… senão), opcional ou repetição</td></tr>
+            </tbody>
+        </table></div>
+        <p>Este é o cenário <strong>Emitir boleto</strong> do Sistema de Matrícula, resumido do diagrama do trabalho:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 640 400" style="width:640px" role="img" aria-label="Diagrama de sequência Emitir boleto, com a Atendente, o Sistema, o Aluno e o Boleto. 1: a Atendente pede para emitir o boleto. 2: o Sistema pede o número da matrícula. 3: a Atendente informa a matrícula. 4: o Sistema consulta os dados do Aluno. 5: volta a mensalidade com os descontos. 6: o Sistema cria o Boleto com valor e vencimento. 7: o Boleto devolve a linha digitável e o PDF. 8: o Sistema confirma a emissão. 9: a Atendente pede o envio por e-mail. 10: o Sistema envia o PDF ao Aluno. 11: o Sistema registra a emissão no histórico."><defs><marker id="an-seta8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><line class="er-agr" x1="60" y1="86" x2="60" y2="390"/><line class="er-agr" x1="230" y1="52" x2="230" y2="390"/><line class="er-agr" x1="400" y1="52" x2="400" y2="390"/><line class="er-agr" x1="560" y1="52" x2="560" y2="390"/><circle class="er-linha" cx="60" cy="14" r="8"/><line x1="60" y1="22" x2="60" y2="46"/><line x1="46" y1="31" x2="74" y2="31"/><line x1="60" y1="46" x2="49" y2="64"/><line x1="60" y1="46" x2="71" y2="64"/><text x="60" y="80">Atendente</text><rect class="er-ent" x="180" y="20" width="100" height="32" rx="2"/><text x="230" y="40">:Sistema</text><rect class="er-ent" x="350" y="20" width="100" height="32" rx="2"/><text x="400" y="40">:Aluno</text><rect class="er-ent" x="510" y="20" width="100" height="32" rx="2"/><text x="560" y="40">:Boleto</text><g marker-end="url(#an-seta8)"><line x1="60" y1="100" x2="229" y2="100"/><text class="er-card" x="145" y="94">1: emitirBoleto()</text><line class="er-agr" x1="230" y1="125" x2="61" y2="125"/><text class="er-card" x="145" y="119">2: pede o nº da matrícula</text><line x1="60" y1="150" x2="229" y2="150"/><text class="er-card" x="145" y="144">3: informa a matrícula</text><line x1="230" y1="180" x2="399" y2="180"/><text class="er-card" x="315" y="174">4: consultarDados()</text><line class="er-agr" x1="400" y1="205" x2="231" y2="205"/><text class="er-card" x="315" y="199">5: mensalidade e descontos</text><line x1="230" y1="235" x2="559" y2="235"/><text class="er-card" x="480" y="229">6: criar(valor, vencimento)</text><line class="er-agr" x1="560" y1="260" x2="231" y2="260"/><text class="er-card" x="480" y="254">7: linha digitável e PDF</text><line class="er-agr" x1="230" y1="290" x2="61" y2="290"/><text class="er-card" x="145" y="284">8: confirma a emissão</text><line x1="60" y1="315" x2="229" y2="315"/><text class="er-card" x="145" y="309">9: enviarPorEmail()</text><line x1="230" y1="345" x2="399" y2="345"/><text class="er-card" x="315" y="339">10: envia o PDF por e-mail</text><path class="er-linha" d="M230 362H262V380H232"/></g><text class="er-card uml-esq" x="270" y="375">11: registrarHistorico()</text></svg></div></figure>
+        <p>A ordem é lida de cima para baixo. Cada seta contínua que chega a um participante indica uma operação que a classe dele precisa ter: <code>consultarDados()</code> em Aluno, <code>criar()</code> em Boleto. Por isso o diagrama de sequência ajuda a <strong>descobrir as operações</strong> do diagrama de classes.</p>
+        <p class="tut-nota">O trabalho também tem o diagrama de sequência <em>Realizar pré-matrícula</em>, com dois atores, o Aluno e a Atendente. Nele, a numeração das mensagens ajuda a seguir a conversa: o aluno envia o formulário, o sistema cria a pré-matrícula, a atendente analisa e o sistema avisa o aluno por e-mail.</p>
+        <h4>Diagrama de comunicação</h4>
+        <p>Tem as mesmas mensagens, mas desenhadas sobre as <strong>ligações</strong> entre os objetos, numeradas para mostrar a ordem. Destaca <em>quem fala com quem</em>, enquanto o de sequência destaca <em>quando</em>.</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 560 160" style="width:560px" role="img" aria-label="Diagrama de comunicação do mesmo cenário: a Atendente liga-se ao Sistema pelas mensagens 1, emitirBoleto, e 9, enviarPorEmail; o Sistema liga-se ao Aluno pelas mensagens 4, consultarDados, e 10, enviarPDF, e ao Boleto pela mensagem 6, criar; a mensagem 11, registrarHistorico, o Sistema manda a si mesmo."><line x1="80" y1="45" x2="220" y2="58"/><line x1="320" y1="55" x2="420" y2="32"/><line x1="320" y1="68" x2="420" y2="128"/><text class="er-card" x="150" y="40">1: emitirBoleto() →</text><text class="er-card" x="150" y="72">9: enviarPorEmail() →</text><text class="er-card uml-fim" x="372" y="22">4: consultarDados() →</text><text class="er-card uml-fim" x="372" y="10">10: enviarPDF() →</text><text class="er-card uml-fim" x="368" y="114">6: criar(valor) →</text><text class="er-card uml-fim" x="222" y="100">11: registrarHistorico() ↺</text><circle class="er-linha" cx="60" cy="20" r="8"/><line x1="60" y1="28" x2="60" y2="52"/><line x1="46" y1="37" x2="74" y2="37"/><line x1="60" y1="52" x2="49" y2="70"/><line x1="60" y1="52" x2="71" y2="70"/><text x="60" y="86">Atendente</text><rect class="er-ent" x="220" y="45" width="100" height="30" rx="2"/><text x="270" y="64">:Sistema</text><rect class="er-ent" x="420" y="15" width="100" height="30" rx="2"/><text x="470" y="34">:Aluno</text><rect class="er-ent" x="420" y="115" width="100" height="30" rx="2"/><text x="470" y="134">:Boleto</text></svg></div></figure>
+        <p>Os outros dois diagramas de interação são mais raros. A <strong>visão geral da interação</strong> é um diagrama de atividades cujos passos são interações. O de <strong>temporização</strong> mostra mudanças de estado ao longo de um tempo medido e é comum em sistemas embarcados.</p>
+    </article>
+
+    <article class="tut" id="an-atividades">
+        <h3>16. Diagramas de atividades e de máquina de estados</h3>
+        <h4>Diagrama de atividades</h4>
+        <p>Descreve os <strong>passos de um processo</strong>, como um fluxograma que também mostra trabalho em paralelo. Serve para processos de negócio e para a lógica de um caso de uso.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Elemento</th><th>Desenho</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Nó inicial</td><td>Círculo cheio</td></tr>
+                <tr><td class="res">Ação</td><td>Retângulo de cantos arredondados</td></tr>
+                <tr><td class="res">Decisão e junção</td><td>Losango; cada saída tem uma condição entre colchetes, como <code>[quitado]</code></td></tr>
+                <tr><td class="res">Bifurcação e união (<em>fork</em> e <em>join</em>)</td><td>Barra grossa: abre ou fecha caminhos em paralelo</td></tr>
+                <tr><td class="res">Nó final</td><td>Círculo cheio dentro de outro círculo</td></tr>
+                <tr><td class="res">Raias (<em>swimlanes</em>)</td><td>Faixas que mostram quem faz cada ação: atendente, sistema, aluno</td></tr>
+            </tbody>
+        </table></div>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 460 445" style="width:460px" role="img" aria-label="Diagrama de atividades Realizar matrícula: início; consultar a situação financeira; decisão: com débito, informar o débito e terminar; quitado, preencher a ficha e anexar os documentos; analisar e aprovar os documentos; bifurcação em paralelo: emitir boleto e gerar o número da matrícula; união; emitir comprovante; fim."><defs><marker id="an-seta9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta9)"><line x1="230" y1="28" x2="230" y2="44"/><line x1="230" y1="75" x2="230" y2="87"/><line x1="230" y1="132" x2="230" y2="149"/><line x1="230" y1="180" x2="230" y2="204"/><line x1="230" y1="235" x2="230" y2="259"/><line x1="208" y1="110" x2="161" y2="110"/><line x1="60" y1="125" x2="60" y2="154"/><line x1="180" y1="265" x2="116" y2="284"/><line x1="280" y1="265" x2="354" y2="284"/><line x1="115" y1="315" x2="179" y2="339"/><line x1="355" y1="315" x2="281" y2="339"/><line x1="230" y1="345" x2="230" y2="364"/><line x1="230" y1="395" x2="230" y2="414"/></g><text class="er-card" x="184" y="102">[débito]</text><text class="er-card uml-esq" x="240" y="146">[quitado]</text><circle class="uml-cheio" cx="230" cy="20" r="8"/><rect class="er-ent" x="115" y="45" width="230" height="30" rx="15"/><text x="230" y="64">Consultar situação financeira</text><polygon class="er-rel" points="230,88 252,110 230,132 208,110"/><rect class="er-ent" x="10" y="95" width="150" height="30" rx="15"/><text x="85" y="114">Informar o débito</text><circle class="uml-vazio" cx="60" cy="165" r="10"/><circle class="uml-cheio" cx="60" cy="165" r="6"/><rect class="er-ent" x="100" y="150" width="260" height="30" rx="15"/><text x="230" y="169">Preencher ficha e anexar documentos</text><rect class="er-ent" x="115" y="205" width="230" height="30" rx="15"/><text x="230" y="224">Analisar e aprovar documentos</text><rect class="uml-cheio" x="130" y="260" width="200" height="5"/><rect class="er-ent" x="40" y="285" width="150" height="30" rx="15"/><text x="115" y="304">Emitir boleto</text><rect class="er-ent" x="260" y="285" width="190" height="30" rx="15"/><text x="355" y="304">Gerar número da matrícula</text><rect class="uml-cheio" x="130" y="340" width="200" height="5"/><rect class="er-ent" x="130" y="365" width="200" height="30" rx="15"/><text x="230" y="384">Emitir comprovante</text><circle class="uml-vazio" cx="230" cy="425" r="10"/><circle class="uml-cheio" cx="230" cy="425" r="6"/></svg></div></figure>
+        <p>O diagrama junta o que estava espalhado pelos casos de uso RF01, RF03 e RF04 do trabalho. A decisão aplica a RN01: só alunos sem débito se matriculam. O boleto e o número da matrícula podem ser feitos ao mesmo tempo, por isso ficam entre a bifurcação e a união.</p>
+        <h4>Diagrama de máquina de estados</h4>
+        <p>Acompanha os <strong>estados de um objeto</strong> ao longo da vida dele e o que o faz mudar de um estado para outro. Cada transição é escrita assim:</p>
+        <div class="tut-formula">evento [condição] / ação</div>
+        <p>A classe PreMatricula do trabalho tem um atributo <em>Status</em>, e o diagrama de sequência fala em “definir o status da pré-matrícula”. Os valores possíveis e as regras para passar de um a outro ficam assim:</p>
+        <figure class="er-fig"><div class="mat-wrap"><svg viewBox="0 0 640 190" style="width:640px" role="img" aria-label="Máquina de estados da Pré-matrícula: do início vai para Solicitada; com abrir análise vai para Em análise; com documentos ok vai para Aprovada, que termina gerando a matrícula; com pendência vai para Recusada, que volta para Solicitada quando o aluno corrige e reenvia."><defs><marker id="an-seta10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="pgl-ponta"/></marker></defs><g marker-end="url(#an-seta10)"><line x1="28" y1="50" x2="44" y2="50"/><line x1="145" y1="50" x2="244" y2="50"/><line x1="355" y1="50" x2="469" y2="50"/><line x1="520" y1="65" x2="520" y2="119"/><line x1="300" y1="65" x2="300" y2="129"/><path class="er-linha" d="M245 145H95V66"/></g><text class="er-card" x="195" y="42">abrir análise</text><text class="er-card" x="412" y="42">[documentos ok]</text><text class="er-card uml-esq" x="528" y="96">/ gerar matrícula</text><text class="er-card uml-esq" x="308" y="100">[pendência]</text><text class="er-card" x="170" y="162">aluno corrige e reenvia</text><circle class="uml-cheio" cx="20" cy="50" r="8"/><rect class="er-ent" x="45" y="35" width="100" height="30" rx="10"/><text x="95" y="54">Solicitada</text><rect class="er-ent" x="245" y="35" width="110" height="30" rx="10"/><text x="300" y="54">Em análise</text><rect class="er-ent" x="470" y="35" width="100" height="30" rx="10"/><text x="520" y="54">Aprovada</text><rect class="er-ent" x="245" y="130" width="110" height="30" rx="10"/><text x="300" y="149">Recusada</text><circle class="uml-vazio" cx="520" cy="130" r="10"/><circle class="uml-cheio" cx="520" cy="130" r="6"/></svg></div></figure>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Atividades</th><th>Máquina de estados</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Foco</td><td>O processo: o que se faz e em que ordem</td><td>O objeto: em que situação ele está</td></tr>
+                <tr><td class="res">Caixas</td><td>Ações (verbos): “Emitir boleto”</td><td>Estados (adjetivos): “Aprovada”</td></tr>
+                <tr><td class="res">Setas</td><td>Fluxo de uma ação para a próxima</td><td>Transição disparada por um evento</td></tr>
+                <tr><td class="res">Use quando</td><td>O processo tem decisões ou paralelismo</td><td>O objeto tem situações com regras (pedido, chamado, matrícula)</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="an-testes">
+        <h3>17. Testes e manutenção</h3>
+        <p>Testar é executar o programa para <strong>encontrar defeitos</strong>. Como disse Dijkstra, o teste mostra a presença de defeitos, nunca a ausência. Por isso, um teste <strong>bem-sucedido</strong> é o que encontra um erro, e é recomendado que o programador não seja o único a testar o próprio código: sem querer, ele tende a evitar os casos que o fariam falhar. Como não dá para testar tudo, escolhem-se <strong>casos de teste</strong>, cada um com uma entrada e a saída esperada. Os testes devem acompanhar a codificação, e não é raro tomarem até 40% do tempo do projeto. Há três termos que se confundem:</p>
+        <ul>
+            <li>o <strong>erro</strong> é o engano humano;</li>
+            <li>o <strong>defeito</strong> é o resultado do erro no código;</li>
+            <li>a <strong>falha</strong> é o defeito aparecendo na execução.</li>
+        </ul>
+        <h4>Caixa-preta e caixa-branca</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Caixa-preta (funcional)</th><th>Caixa-branca (estrutural)</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Olha para</td><td>As entradas e saídas, pela especificação</td><td>O código por dentro</td></tr>
+                <tr><td class="res">Quem costuma fazer</td><td>Testador ou usuário</td><td>Desenvolvedor, em geral em unidades pequenas de código</td></tr>
+                <tr><td class="res">Técnicas</td><td>Classes de equivalência, valores-limite, tabela de decisão</td><td>Cobertura de comandos, de decisões (ramos) e de caminhos</td></tr>
+                <tr><td class="res">Encontra</td><td>Funções que faltam ou estão erradas</td><td>Trechos nunca executados e lógica errada</td></tr>
+            </tbody>
+        </table></div>
+        <p><strong>Exemplo de caixa-preta:</strong> um campo aceita idades de 18 a 60. As classes de equivalência são três: menor que 18 (inválida), de 18 a 60 (válida) e maior que 60 (inválida). Os valores-limite são 17, 18, 60 e 61, exatamente onde os erros de <code>&lt;</code> e <code>&lt;=</code> costumam se esconder.</p>
+        <h4>Níveis e tipos de teste</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Teste</th><th>O que verifica</th></tr></thead>
+            <tbody>
+                <tr><td class="res">De unidade</td><td>Uma função ou classe isolada</td></tr>
+                <tr><td class="res">De integração</td><td>As partes trabalhando juntas. Sommerville detalha o caminho: unidade (componente), módulo (componentes relacionados), subsistema (foco nas interfaces), sistema e aceitação</td></tr>
+                <tr><td class="res">De sistema</td><td>O sistema inteiro contra os requisitos, incluindo os não funcionais</td></tr>
+                <tr><td class="res">De aceitação</td><td>Se o cliente aceita o sistema. O teste <strong>alfa</strong> é feito no ambiente do desenvolvedor; o <strong>beta</strong>, pelos usuários, no ambiente deles.</td></tr>
+                <tr><td class="res">De regressão</td><td>Se uma mudança quebrou o que já funcionava</td></tr>
+                <tr><td class="res">De desempenho e carga</td><td>Tempo de resposta e comportamento com muitos usuários</td></tr>
+                <tr><td class="res">De segurança</td><td>Se resiste a ataques e protege os dados</td></tr>
+                <tr><td class="res">De usabilidade</td><td>Se as pessoas conseguem usar sem se perder</td></tr>
+                <tr><td class="res">De recuperação</td><td>Força o sistema a falhar de vários jeitos e confere se ele se recupera</td></tr>
+                <tr><td class="res">De estresse</td><td>Leva o sistema além do limite previsto de carga, para ver como e onde ele cede</td></tr>
+                <tr><td class="res">De instalação</td><td>Se o sistema instala e configura direito nos ambientes previstos</td></tr>
+            </tbody>
+        </table></div>
+        <p>No <strong>modelo em V</strong>, cada fase de definição tem o seu teste:</p>
+        <ul>
+            <li>os requisitos são conferidos pelo teste de aceitação;</li>
+            <li>o projeto do sistema, pelo teste de sistema;</li>
+            <li>o projeto detalhado, pelo teste de integração;</li>
+            <li>o código, pelo teste de unidade.</li>
+        </ul>
+        <p>Os testes podem ser planejados desde o começo.</p>
+        <p class="tut-nota">A apostila diz que o teste de unidade é sempre caixa-branca. Ele costuma usar caixa-branca, mas também se testa uma função só pela especificação, com classes de equivalência e valores-limite. As duas abordagens aparecem em todos os níveis.</p>
+        <h4>Os quatro tipos de manutenção</h4>
+        <p><strong>Manutenção</strong> é toda mudança feita no software depois que ele foi entregue.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Tipo</th><th>Motivo</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Corretiva</td><td>Corrigir defeitos encontrados no uso</td><td>O total do pedido soma o frete duas vezes</td></tr>
+                <tr><td class="res">Adaptativa</td><td>Acompanhar mudanças no ambiente</td><td>Nova versão do sistema operacional, nova lei de impostos</td></tr>
+                <tr><td class="res">Perfectiva (evolutiva)</td><td>Atender pedidos novos ou melhorar o que existe</td><td>Novo relatório, pagamento por Pix</td></tr>
+                <tr><td class="res">Preventiva</td><td>Facilitar a manutenção futura e evitar problemas</td><td>Refatorar um módulo confuso, atualizar bibliotecas vulneráveis</td></tr>
+            </tbody>
+        </table></div>
+        <p>A manutenção consome a maior parte do custo total de um sistema ao longo da sua vida, e a maior fatia dela é evolutiva, não correção de erros. É por isso que a manutenibilidade aparece entre os atributos de um bom software.</p>
+    </article>
+
+    <article class="tut" id="an-resumo">
+        <h3>Quadro-resumo</h3>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Assunto</th><th>Lembre</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Software</td><td>Programas + dados + documentação; não se desgasta, se deteriora</td></tr>
+                <tr><td class="res">Engenharia de software</td><td>Qualidade → processo → métodos → ferramentas</td></tr>
+                <tr><td class="res">Fases genéricas</td><td>Definição (o quê), desenvolvimento (como), manutenção (mudanças)</td></tr>
+                <tr><td class="res">Cascata</td><td>Fases em sequência; bom com requisitos estáveis</td></tr>
+                <tr><td class="res">Incremental × iterativo</td><td>Entrega em partes × refina o todo a cada ciclo</td></tr>
+                <tr><td class="res">Espiral</td><td>Iterações guiadas pela análise de riscos</td></tr>
+                <tr><td class="res">RUP</td><td>Concepção, elaboração, construção, transição</td></tr>
+                <tr><td class="res">Custo da mudança</td><td>1× nos requisitos; até 100× depois da entrega</td></tr>
+                <tr><td class="res">RF, RNF e RN</td><td>O que faz; quão bem faz; a regra do negócio</td></tr>
+                <tr><td class="res">Elicitação</td><td>Entrevista, questionário, brainstorming, JAD, observação, protótipo</td></tr>
+                <tr><td class="res">Análise essencial</td><td>Modelo ambiental (objetivo, contexto, eventos) + comportamental (DFD, DER, DTE, DD)</td></tr>
+                <tr><td class="res">UML</td><td>14 diagramas: estruturais e comportamentais</td></tr>
+                <tr><td class="res">Casos de uso</td><td>Ator, caso de uso, fronteira; «include» é obrigatório, «extend» é opcional</td></tr>
+                <tr><td class="res">Diagrama de classes</td><td>Classe (nome, atributos, operações); associação, agregação (◇), composição (◆), generalização (△); multiplicidade</td></tr>
+                <tr><td class="res">Objetos, pacotes, componentes, implantação</td><td>Foto dos objetos; módulos; partes com interfaces (bola e soquete); máquinas e o que roda nelas</td></tr>
+                <tr><td class="res">Sequência e comunicação</td><td>Mensagens na ordem do tempo × mensagens sobre as ligações</td></tr>
+                <tr><td class="res">Atividades e estados</td><td>Passos do processo (decisão, paralelismo) × situações de um objeto (evento [condição] / ação)</td></tr>
+                <tr><td class="res">Testes</td><td>Caixa-preta × caixa-branca; unidade, integração, sistema, aceitação</td></tr>
+                <tr><td class="res">Manutenção</td><td>Corretiva, adaptativa, perfectiva, preventiva</td></tr>
+            </tbody>
+        </table></div>
+    </article>
+
+    <article class="tut" id="an-exercicios">
+        <h3>Exercícios resolvidos</h3>
+        <details><summary>1. Por que dizemos que o software se deteriora, mas não se desgasta?</summary><p>Porque ele não sofre desgaste físico. Cada mudança, porém, pode introduzir defeitos e deixar o código mais confuso. A taxa de falhas ganha picos a cada alteração, e a média sobe com o tempo.</p></details>
+        <details><summary>2. Uma prefeitura vai trocar o sistema de IPTU. A lei que define o cálculo não muda, e o contrato exige toda a documentação aprovada antes do código. Qual modelo combina?</summary><p>O <strong>cascata</strong>, ou o modelo em V. Os requisitos são estáveis e conhecidos, e o contrato pede fases aprovadas em sequência.</p></details>
+        <details><summary>3. Uma startup não sabe ainda quais funções o aplicativo terá e quer testar a ideia com usuários em poucas semanas. E agora?</summary><p><strong>Prototipação</strong>, para descobrir o que os usuários querem, seguida de um método <strong>ágil e incremental</strong>, que entrega pouco, mede e ajusta.</p></details>
+        <details><summary>4. Classifique: “O sistema deve permitir exportar o relatório em PDF”, “O relatório deve ser gerado em até 5 s” e “Só o gerente pode ver o relatório de salários”.</summary><p>O primeiro é <strong>funcional</strong>. O segundo é <strong>não funcional</strong>, de desempenho. O terceiro é uma <strong>regra de negócio</strong>: é uma política da empresa. Ele também gera um requisito de controle de acesso, que é não funcional, de segurança.</p></details>
+        <details><summary>5. Reescreva de forma verificável: “O site deve carregar rápido no celular.”</summary><p>Por exemplo: “A página inicial deve ficar utilizável em até 3 segundos numa conexão 4G, em 95% dos acessos.”</p></details>
+        <details><summary>6. Um entrevistado é tímido e responde com monossílabos. Que estrutura de entrevista usar?</summary><p>A <strong>pirâmide</strong>. Comece com perguntas fechadas e fáceis, para a pessoa ganhar confiança, e abra aos poucos para perguntas gerais.</p></details>
+        <details><summary>7. Em que o evento “o cliente paga a fatura” difere de “vence o prazo da fatura”?</summary><p>O primeiro é <strong>de fluxo</strong>: chega um dado de fora, o pagamento. O segundo é <strong>temporal</strong>: só a chegada de uma data dispara a resposta, como uma cobrança ou uma multa.</p></details>
+        <details><summary>8. “Sacar dinheiro” e “Transferir” sempre pedem a senha. Alguns saques pedem também o token, quando o valor é alto. Como fica o diagrama?</summary><p>“Sacar dinheiro” e “Transferir” <strong>incluem</strong> «include» “Validar senha”, porque é obrigatório e repetido. “Validar token” <strong>estende</strong> «extend» “Sacar dinheiro”, porque é condicional: só vale para valores altos.</p></details>
+        <details><summary>9. Um aluno desenhou o caso de uso “Clicar em Salvar”. O que está errado?</summary><p>É um passo de interface, não um objetivo do ator. O caso de uso deveria ser, por exemplo, “Cadastrar cliente”. Clicar em Salvar, quando muito, é um passo do fluxo, melhor escrito como “O atendente confirma o cadastro”.</p></details>
+        <details><summary>10. Um campo aceita quantidades de 1 a 99. Quais valores testar pela análise de valores-limite?</summary><p><strong>0, 1, 99 e 100</strong>: os dois limites e os vizinhos de fora. Muitos acrescentam também 2 e 98, os vizinhos de dentro.</p></details>
+        <details><summary>11. Classifique a manutenção: (a) o governo mudou a alíquota de um imposto; (b) corrigir um relatório que soma errado; (c) reescrever um módulo confuso sem mudar o que ele faz.</summary><p>(a) <strong>Adaptativa</strong>; (b) <strong>corretiva</strong>; (c) <strong>preventiva</strong>.</p></details>
+        <details><summary>12. Por que “adicionar mais programadores” raramente salva um projeto atrasado?</summary><p>Os novatos precisam aprender o sistema e tomam tempo de quem já está no projeto. Além disso, a comunicação cresce com o número de pares de pessoas: <em>n</em>(<em>n</em> − 1)/2. Esse é o argumento da lei de Brooks.</p></details>
+        <details><summary>13. Agregação ou composição: (a) Casa e Cômodo; (b) Time e Jogador; (c) Nota fiscal e Item da nota?</summary><p>(a) <strong>Composição</strong>: o cômodo não existe sem a casa. (b) <strong>Agregação</strong>: o jogador continua existindo se o time acabar. (c) <strong>Composição</strong>: o item só existe dentro da nota.</p></details>
+        <details><summary>14. Como se escreve, no diagrama de classes, “uma turma tem de 2 a 40 alunos, e um aluno está em uma ou mais turmas”?</summary><p>Na ponta de Aluno, <strong>2..40</strong>. Na ponta de Turma, <strong>1..*</strong>. Cada número fica do lado da classe que ele conta.</p></details>
+        <details><summary>15. Qual diagrama usar para mostrar: (a) a ordem das mensagens ao emitir um boleto; (b) as situações de uma pré-matrícula; (c) em que servidores o sistema roda; (d) o processo de matrícula com decisões?</summary><p>(a) <strong>Sequência</strong>; (b) <strong>máquina de estados</strong>; (c) <strong>implantação</strong>; (d) <strong>atividades</strong>.</p></details>
+        <details><summary>16. No Sistema de Matrícula, a classe Matricula tinha o atributo IdAluno e também uma associação com Aluno. O que sobra?</summary><p>O <strong>IdAluno</strong>. A associação já liga a matrícula ao aluno (em Java, um atributo <code>Aluno aluno</code>). O identificador é a chave estrangeira do banco e pertence ao modelo de dados.</p></details>
+        <details><summary>17. Por que “o sistema gera o boleto em PDF e envia por e-mail” fica melhor como requisito funcional do que como regra de negócio?</summary><p>Porque descreve uma <strong>função do sistema</strong>, não uma política que o negócio seguiria sem ele. Uma regra de negócio seria, por exemplo, “o vencimento do boleto é 5 dias após a matrícula”.</p></details>
+        <details><summary>18. Classifique os requisitos de um sistema de locadora de vídeo: (a) cadastrar o cliente; (b) emitir um recibo para o cliente; (c) transformar uma fita disponível em fita emprestada quando for alugada; (d) cadastrar o cliente em menos de 2 minutos; (e) emitir o recibo em até 8 segundos após a transação; (f) atender às normas do padrão IEEE; (g) não perder dados do cliente. Depois, acrescente dois RNFs.</summary><p>(a), (b) e (c) são <strong>funcionais</strong>. Em (c), o sistema muda a situação da fita, o que também pede um diagrama de estados: disponível → emprestada → disponível. (d) é <strong>não funcional</strong> de <strong>desempenho</strong>, ou de usabilidade, porque mede o tempo da tarefa do atendente. (e) é de <strong>desempenho</strong>, (f) de <strong>padrões</strong> e (g) de <strong>confiabilidade</strong>. Dois RNFs a mais: “as senhas devem ser guardadas com criptografia” (<strong>segurança</strong>) e “o sistema deve aceitar 20 usuários simultâneos sem passar de 3 s de resposta” (<strong>desempenho</strong>).</p></details>
+        <details><summary>19. Agora uma biblioteca: (a) cadastrar bibliotecários e usuários; (b) achar qual usuário está com um livro; (c) registrar um livro como emprestado; (d) dependendo do tipo de usuário, revogar a multa por completo; (e) cadastrar os usuários de maneira amigável, com uma interface fácil de usar; (f) cadastrar em menos de 3 minutos; (g) ser portável para Linux; (h) não cobrar multa de professores em tempo integral.</summary><p>(a), (b) e (c) são <strong>funcionais</strong>. (d) é <strong>funcional</strong>, porque revogar a multa é uma função, e a regra de quem tem direito fica em (h). (h) é <strong>regra de negócio</strong>: é uma política da biblioteca, e não uma função, mesmo começando com “o sistema”. (e) é <strong>não funcional</strong> de usabilidade, mas, do jeito que está, <strong>não dá para testar</strong>. Melhor: “um bibliotecário novo cadastra um usuário sem ajuda na primeira tentativa”. (f) é de desempenho (ou usabilidade) e (g), de <strong>compatibilidade</strong> (portabilidade). Dois RNFs a mais: “backup automático diário” (<strong>confiabilidade</strong>) e “seguir a LGPD no tratamento dos dados dos usuários” (<strong>legal</strong>).</p></details>
+        <details><summary>20. Dê três requisitos funcionais e três não funcionais para: (a) uma padaria de pequeno porte; (b) um sistema inteligente de preenchimento do IRPF; (c) a alocação de professores nas turmas.</summary><p>Uma resposta possível.</p><p>(a) <strong>Padaria.</strong></p><ul><li><strong>RF:</strong> registrar a venda no caixa; controlar o estoque de insumos; emitir o relatório de vendas do dia.</li><li><strong>RNF:</strong> fechar uma venda em até 5 s (<em>desempenho</em>); funcionar sem internet e sincronizar depois (<em>disponibilidade</em>); emitir a nota fiscal eletrônica conforme a Sefaz (<em>legal</em>).</li></ul><p>(b) <strong>IRPF.</strong></p><ul><li><strong>RF:</strong> importar os informes de rendimentos; sugerir as deduções possíveis; gerar o arquivo da declaração.</li><li><strong>RNF:</strong> seguir as regras da Receita Federal do ano (<em>legal</em>); criptografar o CPF e os dados financeiros (<em>segurança</em>); explicar cada sugestão em linguagem simples (<em>usabilidade</em>).</li></ul><p>(c) <strong>Alocação docente.</strong></p><ul><li><strong>RF:</strong> cadastrar a disponibilidade de cada professor; montar a grade sem choque de horários; permitir a troca manual com aviso de conflito.</li><li><strong>RNF:</strong> gerar a grade de um semestre em até 1 minuto (<em>desempenho</em>); integrar com o sistema acadêmico (<em>interoperabilidade</em>); registrar quem alterou cada alocação (<em>padrões</em>: log de auditoria).</li></ul></details>
+        <details><summary>21. Pelas três perguntas da apostila, um carrinho de mão é um sistema? E um sistema de informação? E o caixa de uma feira, anotado num caderno?</summary><p>O carrinho de mão é um sistema: tem partes (roda, caçamba, cabos), que interagem (os cabos apoiam a caçamba sobre a roda), com uma finalidade comum (carregar peso). Mas não é um sistema de informação, porque nenhuma parte é um dado ou informação. O caixa da feira é um sistema de informação (os valores anotados são informação), mas não é informatizado, porque não usa computador.</p></details>
+        <details><summary>22. Na lista de eventos de uma loja, o evento 4 é “Cliente efetua pagamento”. Que nome dar à bolha 4 do DFD preliminar? E se ela precisar avisar o processo de entrega, como fazer?</summary><p>A bolha leva o número 4 e o nome da resposta do sistema, o mais específico possível: “Atualizar contas a receber”, e não “Processar pagamento”. Ela não manda um fluxo direto ao processo de entrega: grava o pagamento num depósito (por exemplo, D3 Pagamentos), e o processo de entrega lê esse depósito quando rodar.</p></details>
+
+    </article>
+
+    <article class="tut" id="an-classificador">
+        <h3>✔ Classifique os requisitos</h3>
+        <p>Para cada frase, escolha se é um requisito funcional, um requisito não funcional ou uma regra de negócio. A explicação aparece logo depois da resposta.</p>
+        <p class="calc-out" id="an-placar" aria-live="polite"></p>
+        <div id="an-quiz"></div>
+        <div class="red-acoes">
+            <button type="button" class="btn-ghost" id="an-recomecar">Recomeçar</button>
+        </div>
+    </article>
+
+    <article class="tut red-esquema" id="an-gerador">
+        <h3>✎ Gerador de caso de uso</h3>
+        <p>Preencha os campos. O documento é montado embaixo e revisado pelas dicas do capítulo 12. O texto fica guardado neste aparelho.</p>
+        <div class="calc-grid red-plano">
+            <label>Código <input type="text" id="uc-cod" placeholder="UC001"></label>
+            <label>Nome (verbo + objeto) <input type="text" id="uc-nome" placeholder="Fazer pedido"></label>
+            <label>Ator principal <input type="text" id="uc-ator" placeholder="Cliente"></label>
+            <label>Atores secundários <input type="text" id="uc-sec" placeholder="Operadora de cartão"></label>
+            <label class="red-plano-tema">Descrição <input type="text" id="uc-desc" placeholder="Objetivo em uma ou duas frases"></label>
+            <label class="red-plano-tema">Pré-condições (uma por linha) <textarea id="uc-pre" rows="2"></textarea></label>
+            <label class="red-plano-tema">Fluxo principal (um passo por linha) <textarea id="uc-fluxo" rows="6"></textarea></label>
+            <label class="red-plano-tema">Fluxos alternativos (um por linha, começando pelo passo: 3a. …) <textarea id="uc-alt" rows="3"></textarea></label>
+            <label class="red-plano-tema">Fluxos de exceção (um por linha: 6a. …) <textarea id="uc-exc" rows="2"></textarea></label>
+            <label class="red-plano-tema">Pós-condições (uma por linha) <textarea id="uc-pos" rows="2"></textarea></label>
+            <label class="red-plano-tema">Regras de negócio (uma por linha) <textarea id="uc-regras" rows="2"></textarea></label>
+        </div>
+        <div class="agil-cartao" id="uc-doc"></div>
+        <h4>Revisão</h4>
+        <div id="uc-revisao" aria-live="polite"></div>
+        <div class="red-acoes">
+            <button type="button" class="btn-primary" id="uc-copiar">Copiar o caso de uso</button>
+            <button type="button" class="btn-ghost" id="uc-exemplo">Ver exemplo</button>
+            <button type="button" class="btn-ghost" id="uc-limpar">Limpar</button>
+        </div>
+    </article>
+
+    <p class="red-ref"><strong>Referências:</strong> SILVA, Antonino Costa da; TRINDADE, Luan; DANTAS, Vitor. <em>Especificação do Sistema de Matrícula</em>. Projeto integrador (Análise e Desenvolvimento de Sistemas). Salvador: Fundação Visconde de Cairu, 2025. GONZALEZ, Leandro. <em>TAAS1</em>: introdução à engenharia de software, modelos de desenvolvimento, requisitos, UML e casos de uso. Centro Universitário Cairu (slides de aula). <em>Lista de exercício de requisitos</em>. Centro Universitário Cairu, 2024 (material de aula). PORTUGAL, André. <em>Análise de Sistemas</em>: material 1, 2023 (apostila). PRESSMAN, Roger S.; MAXIM, Bruce R. <em>Engenharia de software</em>: uma abordagem profissional. 9. ed. Porto Alegre: AMGH, 2021. SOMMERVILLE, Ian. <em>Engenharia de software</em>. 10. ed. São Paulo: Pearson, 2018. KENDALL, Kenneth E.; KENDALL, Julie E. <em>Análise e projeto de sistemas</em>. Pearson. McMENAMIN, Stephen M.; PALMER, John F. <em>Análise essencial de sistemas</em>. São Paulo: McGraw-Hill, 1991. BOOCH, Grady; RUMBAUGH, James; JACOBSON, Ivar. <em>UML</em>: guia do usuário. 2. ed. Rio de Janeiro: Elsevier, 2006. BOEHM, Barry W. A spiral model of software development and enhancement. <em>IEEE Computer</em>, v. 21, n. 5, 1988. ROYCE, Winston W. Managing the development of large software systems. <em>Proceedings of IEEE WESCON</em>, 1970. OBJECT MANAGEMENT GROUP. <em>Unified Modeling Language</em>, versão 2.5.1, 2017. Disponível em: <a href="https://www.omg.org/spec/UML/" target="_blank" rel="noopener">omg.org/spec/UML</a>. ISO/IEC 25010: <em>Systems and software quality models</em>.</p>
+</div>
+<!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
+<script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

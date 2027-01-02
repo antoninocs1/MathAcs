@@ -205,6 +205,18 @@ Recusada: 100
                 <tr><td class="res">Anos 2010</td><td>Kotlin</td><td>Classes mais curtas, junto com ideias da programação funcional</td></tr>
             </tbody>
         </table></div>
+        <h4>E na análise de sistemas</h4>
+        <p>A forma de <em>analisar</em> um sistema mudou junto com a forma de programar:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Técnica</th><th>Época</th><th>Olha para</th><th>Ferramentas</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Análise tradicional</td><td>Anos 1960</td><td>Funções</td><td>Textos e fluxogramas</td></tr>
+                <tr><td class="res">Análise estruturada</td><td>Anos 1970</td><td>Funções e dados</td><td>DFD, diagrama de estrutura de dados, miniespecificações, normalização, dicionário de dados</td></tr>
+                <tr><td class="res">Análise essencial (estruturada moderna)</td><td>Anos 1980</td><td>Funções, dados e controle</td><td>Tabela de eventos, DFD, DER, diagrama de transição de estados, normalização, miniespecificações, dicionário de dados</td></tr>
+                <tr><td class="res">Análise orientada a objetos</td><td>Anos 1990</td><td>Objetos: dados e comportamento juntos</td><td>Casos de uso e os diagramas da UML (classes, sequência, estados…)</td></tr>
+            </tbody>
+        </table></div>
+        <p>As três primeiras separam os dados das funções, como a programação estruturada. A análise orientada a objetos junta as duas coisas desde o começo e, por isso, chega ao código quase sem tradução. Um diagrama de classes vira classes. As vantagens costumam ser resumidas em três: representar a realidade com mais fidelidade, reusar código e facilitar a manutenção. A análise essencial e a UML estão no <a href="#tutorial-analise">Tutorial de Análise e Projeto de Sistemas</a>.</p>
     </article>
 
     <article class="tut" id="oo-teatro">
@@ -1171,6 +1183,26 @@ Bruno: 6500</pre></details>
             <li>Toda classe tem uma raiz: <code>Object</code> em Java e <code>Any</code> em Kotlin. É dela que vêm <code>equals</code> e <code>toString</code>.</li>
             <li><strong>Herança múltipla</strong> é ter duas classes mães. Python e C++ aceitam; Java e Kotlin, não, mas permitem várias interfaces.</li>
         </ul>
+        <h4>Os nomes da árvore</h4>
+        <p>Na árvore do começo do capítulo (Animal, Mamífero, Ave, Cachorro, Gato e Pinguim):</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Nome</th><th>O que é</th><th>Na árvore</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Superclasse</td><td>Está logo acima de outra</td><td>Mamífero é superclasse de Cachorro</td></tr>
+                <tr><td class="res">Subclasse</td><td>Está logo abaixo de outra</td><td>Cachorro é subclasse de Mamífero</td></tr>
+                <tr><td class="res">Raiz</td><td>A classe do topo da hierarquia</td><td>Animal</td></tr>
+                <tr><td class="res">Folha</td><td>A classe que não tem subclasses</td><td>Cachorro, Gato e Pinguim</td></tr>
+                <tr><td class="res">Ascendente</td><td>Está acima, de forma indireta (mãe da mãe…)</td><td>Animal é ascendente de Cachorro</td></tr>
+                <tr><td class="res">Descendente</td><td>Está abaixo, de forma indireta</td><td>Pinguim é descendente de Animal</td></tr>
+            </tbody>
+        </table></div>
+        <h4>Herança simples e múltipla</h4>
+        <ul>
+            <li><strong>Simples:</strong> a classe tem uma só mãe. É o caso de Funcionário, que herda de Pessoa.</li>
+            <li><strong>Múltipla:</strong> a classe tem duas ou mais mães. Um <em>Funcionário-Cliente</em>, o funcionário que também compra na loja, herdaria de Funcionário (salário, matrícula) e de Cliente (limite de crédito, preferências), e acrescentaria o seu <em>desconto especial</em>.</li>
+        </ul>
+        <p>A herança múltipla tem um problema famoso, o <strong>losango</strong> (<em>diamond problem</em>). Se Funcionário e Cliente herdam de Pessoa e os dois sobrepõem o mesmo método, qual versão o Funcionário-Cliente recebe? Python resolve por uma ordem fixa de busca, a MRO. C++ exige que o programador diga. Java e Kotlin evitam o problema: a classe tem uma só mãe e implementa quantas <strong>interfaces</strong> quiser, como no capítulo 11. Na prática, muitas vezes a melhor saída nem é herança. A pessoa pode <em>ter</em> um papel de funcionário e um de cliente (“tem um”, capítulo 13).</p>
+        <p class="tut-nota">Em apostilas e slides antigos, a herança aparece com um <strong>semicírculo</strong> na linha, que é a notação de Coad e Yourdon, anterior à UML. Na UML, o símbolo é um <strong>triângulo vazio</strong> apontando para a mãe. Em alguns desses desenhos, a filha também repete os atributos da mãe (nome, RG, CPF). No diagrama não se repete: o que foi herdado fica só na superclasse.</p>
         <h4>Classificar antes de programar</h4>
         <p>A Biologia faz isso há séculos. Quanto mais alto, mais <strong>geral</strong>; quanto mais baixo, mais <strong>específico</strong>. O poodle é um cachorro, que é um mamífero, que é um animal, e tem tudo o que os de cima têm.</p>
         <p>Cuidado com a classificação que mente: se <code>Ave</code> tem <code>voar()</code>, o pinguim não cabe ali. A saída é tirar <code>voar()</code> de <code>Ave</code> e criar a interface <code>Voador</code>, só para quem voa.</p>
@@ -1400,7 +1432,7 @@ Pagou 45, restam 8</pre></details>
             <tbody>
                 <tr><td class="res">Nome do método</td><td>Igual</td><td>Igual</td></tr>
                 <tr><td class="res">Parâmetros</td><td>Iguais</td><td>Diferentes, na quantidade ou no tipo</td></tr>
-                <tr><td class="res">Precisa de herança?</td><td>Sim, ou de uma interface</td><td>Não</td></tr>
+                <tr><td class="res">Precisa de herança?</td><td>Sim, ou de uma interface</td><td>Não (em geral fica na mesma classe, mas a filha também pode acrescentar uma versão com outros parâmetros)</td></tr>
                 <tr><td class="res">Quem escolhe a versão</td><td>O objeto, durante a execução</td><td>O compilador, pelos argumentos</td></tr>
                 <tr><td class="res">Para lembrar</td><td>Põe uma versão <strong>por cima</strong> da outra</td><td><strong>Carrega</strong> o mesmo nome com mais versões</td></tr>
             </tbody>
@@ -1652,7 +1684,7 @@ guarda o apito</pre></details>
                 <tr><td class="res">Interface</td><td>Não</td><td>Lista do que a classe se compromete a fazer: <code>Desenhavel</code></td></tr>
             </tbody>
         </table></div>
-        <p>Não existe “uma forma” qualquer desenhada no papel: existe um retângulo, um triângulo. Por isso <code>Forma</code> é abstrata. O <strong>método abstrato</strong> não tem corpo, e a filha concreta é obrigada a escrevê-lo.</p>
+        <p>Não existe “uma forma” qualquer desenhada no papel: existe um retângulo, um triângulo. Por isso <code>Forma</code> é abstrata. O <strong>método abstrato</strong> não tem corpo, e a filha concreta é obrigada a escrevê-lo. O <strong>método concreto</strong> já vem com código. Uma classe abstrata pode ter os dois: as filhas herdam os concretos prontos e completam os abstratos.</p>
         <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
 
 interface Desenhavel {
@@ -2925,8 +2957,9 @@ print(f"{conta.titular}: {conta.saldo}")</pre></details>
         <details><summary>13. Você escreveu Aluno(String nome) em Java, e new Aluno() parou de compilar. Por quê?</summary><p>O construtor padrão, sem parâmetros, só existe quando não há nenhum outro. Se precisar dele, escreva-o.</p></details>
         <details><summary>14. Qual padrão? a) avisar todos os inscritos; b) trocar o cálculo do imposto conforme o país; c) somar cobertura e granola ao açaí, com o preço de cada um.</summary><p>a) <strong>Observer</strong>; b) <strong>Strategy</strong>; c) <strong>Decorator</strong>.</p></details>
         <details><summary>15. Verdadeiro ou falso? a) Toda herança permite polimorfismo; b) sem herança de classes não há polimorfismo; c) uma classe abstrata pode ter métodos prontos.</summary><p>a) <strong>Verdadeiro</strong>, desde que a filha possa sobrepor o método; b) <strong>falso</strong>: interfaces também permitem; c) <strong>verdadeiro</strong>.</p></details>
+        <details><summary>16. Numa hierarquia, Funcionário e Cliente herdam de Pessoa, e Gerente e Técnico herdam de Funcionário. Qual é a raiz? Quais são as folhas? Pessoa é o quê de Gerente?</summary><p>A raiz é <strong>Pessoa</strong>. As folhas são <strong>Cliente, Gerente e Técnico</strong>, que não têm filhas. Pessoa é <strong>ascendente</strong> de Gerente, porque fica acima dele de forma indireta, passando por Funcionário.</p></details>
         <h4>Programas</h4>
-        <details><summary>16. Crie a classe Termometro, que guarda a temperatura em Celsius, recusa valores abaixo do zero absoluto e informa o valor em Fahrenheit.</summary>
+        <details><summary>17. Crie a classe Termometro, que guarda a temperatura em Celsius, recusa valores abaixo do zero absoluto e informa o valor em Fahrenheit.</summary>
         <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Termometro {
     private double celsius;
 
@@ -3018,7 +3051,7 @@ print(t.fahrenheit)</pre></details>
         <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">77
 212</pre></details>
             <p>Em Kotlin, o <code>set</code> não roda no valor inicial; por isso o <code>init</code> também confere. Em Java, o construtor chama o próprio <code>setCelsius</code>.</p></details>
-        <details><summary>17. Troque por polimorfismo: se o tipo é “comum”, o frete é 10; se é “expresso”, é 25; se é “retirada”, é 0.</summary>
+        <details><summary>18. Troque por polimorfismo: se o tipo é “comum”, o frete é 10; se é “expresso”, é 25; se é “retirada”, é 0.</summary>
         <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>import java.util.List;
 
 interface Frete {
@@ -3108,7 +3141,7 @@ print([f.valor() for f in fretes])</pre></details>
         <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[10, 25, 0]</pre></details>
         <details class="cod-caixa" open><summary>Saída em JavaScript</summary><pre class="pgl-tela" data-rotulo="Saída em JavaScript">[ 10, 25, 0 ]</pre></details>
             <p>Um frete novo entra como classe nova. Se cada tipo tivesse só um número fixo, um <code>enum</code> com o valor já bastaria.</p></details>
-        <details><summary>18. Uma maternidade atende famílias de vários países. Escreva as mensagens sobre o bebê de modo que incluir um idioma não mude o resto do programa.</summary>
+        <details><summary>19. Uma maternidade atende famílias de vários países. Escreva as mensagens sobre o bebê de modo que incluir um idioma não mude o resto do programa.</summary>
         <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>record Bebe(String nome, int gramas) {}
 
 interface Mensagens {
@@ -3231,7 +3264,7 @@ O peso é 3140 gramas
 The baby's name is Davi
 The weight is 3140 grams</pre></details>
             <p>Para o espanhol, basta a classe <code>Espanhol</code>. <code>imprimir</code> não muda: é o princípio aberto e fechado.</p></details>
-        <details><summary>19. Modele uma biblioteca em que o livro só pode ser emprestado se estiver livre, e em que a regra fique no próprio livro.</summary>
+        <details><summary>20. Modele uma biblioteca em que o livro só pode ser emprestado se estiver livre, e em que a regra fique no próprio livro.</summary>
         <details class="cod-caixa" open><summary>Java</summary><pre class="sql-code" data-ling="java" data-rotulo="Java" data-copiar>class Livro {
     private final String titulo;
     private String leitor = null;
@@ -3342,7 +3375,7 @@ Vidas Secas: livre</pre></details>
     </article>
 
     <p><strong>Continue estudando:</strong> aprofunde a linguagem no <a href="#tutorial-java">Tutorial de Java</a>, no de <a href="#tutorial-javascript">JavaScript</a> ou no de <a href="#tutorial-python">Python</a>, use as classes num sistema de verdade no <a href="#tutorial-api">Tutorial de API REST com Kotlin</a> e veja como elas viram tabelas em <a href="#tutorial-modelagem">Modelagem e Normalização</a>.</p>
-    <p class="red-ref"><strong>Referências:</strong> PORTUGAL, André. <em>Análise e Projeto de Sistemas I</em> e <em>Desenvolvimento de Sistemas I</em> (slides de aula). Faculdade Visconde de Cairu, 2021. GOLDMAN, A.; KON, F.; SILVA, P. J. S. <em>Introdução à Ciência da Computação com Java e Orientação a Objetos</em>. IME-USP, 2006. RICARTE, I. L. M. <em>Programação Orientada a Objetos: uma abordagem com Java</em>. Unicamp, 2001. CAELUM. <em>Java e Orientação a Objetos</em> (apostila FJ-11). GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. <em>Padrões de Projeto</em>. Bookman, 2000. MARTIN, R. C. <em>Arquitetura Limpa</em>. Alta Books, 2019. Documentação do <a href="https://kotlinlang.org/docs/classes.html" target="_blank" rel="noopener">Kotlin</a> e do <a href="https://dev.java/learn/" target="_blank" rel="noopener">Java</a>.</p>
+    <p class="red-ref"><strong>Referências:</strong> GONZALEZ, Leandro. <em>TAAS1</em>: orientação a objetos. Centro Universitário Cairu (slides de aula). PORTUGAL, André. <em>Análise e Projeto de Sistemas I</em> e <em>Desenvolvimento de Sistemas I</em> (slides de aula). Faculdade Visconde de Cairu, 2021. GOLDMAN, A.; KON, F.; SILVA, P. J. S. <em>Introdução à Ciência da Computação com Java e Orientação a Objetos</em>. IME-USP, 2006. RICARTE, I. L. M. <em>Programação Orientada a Objetos: uma abordagem com Java</em>. Unicamp, 2001. CAELUM. <em>Java e Orientação a Objetos</em> (apostila FJ-11). GAMMA, E.; HELM, R.; JOHNSON, R.; VLISSIDES, J. <em>Padrões de Projeto</em>. Bookman, 2000. MARTIN, R. C. <em>Arquitetura Limpa</em>. Alta Books, 2019. Documentação do <a href="https://kotlinlang.org/docs/classes.html" target="_blank" rel="noopener">Kotlin</a> e do <a href="https://dev.java/learn/" target="_blank" rel="noopener">Java</a>.</p>
 </div>
 <!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
 <script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

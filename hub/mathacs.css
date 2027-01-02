@@ -2552,6 +2552,32 @@ pre[data-rotulo]::before {
     text-decoration: underline;
 }
 
+/* Diagramas UML do tutorial de Análise: texto alinhado, classe abstrata e símbolos cheios ou vazios */
+.er-fig .uml-esq {
+    text-anchor: start;
+    font-weight: 400;
+    font-size: 11px;
+}
+
+.er-fig .uml-fim {
+    text-anchor: end;
+}
+
+.er-fig .uml-abs {
+    font-style: italic;
+}
+
+.er-fig .uml-cheio {
+    fill: var(--text-dim);
+    stroke: none;
+}
+
+.er-fig .uml-vazio {
+    fill: var(--bg-elev);
+    stroke: var(--text-dim);
+    stroke-width: 1.4;
+}
+
 .tx-ex {
     display: flex;
     flex-wrap: wrap;
@@ -2905,4 +2931,89 @@ pre[data-rotulo]::before {
 .tut-seguir .tut-prox {
     margin-left: auto;
     text-align: right;
+}
+
+/* Busca dentro de cada tutorial (hub/recolher.js). O top negativo desconta o padding da .page (hub.css):
+   assim, ao rolar, a caixa encosta no cabeçalho, sem uma faixa de texto passando por cima dela. */
+.tut-busca {
+    position: sticky;
+    top: -40px;
+    z-index: 5;
+    margin: 0 0 18px;
+    padding: 10px 12px 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-elev);
+}
+
+.tut-busca label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tut-busca-linha {
+    display: flex;
+    gap: 6px;
+}
+
+.tut-busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+.tut-busca input:focus {
+    outline: none;
+    border-color: var(--accent, var(--brand));
+}
+
+.tut-busca .btn-ghost {
+    min-width: 40px;
+    padding: 6px 10px;
+}
+
+.tut-busca p {
+    min-height: 1.3em;
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+mark.tut-achado {
+    scroll-margin: 150px 0 60px;
+    padding: 0 1px;
+    border-radius: 3px;
+    background: color-mix(in srgb, #facc15 55%, transparent);
+    color: inherit;
+}
+
+mark.tut-achado.atual {
+    background: #f97316;
+    color: #fff;
+    outline: 2px solid #f97316;
+}
+
+@media (max-width: 860px) {
+    .tut-busca {
+        top: -28px;
+    }
+}
+
+@media print {
+    .tut-busca {
+        display: none;
+    }
+
+    mark.tut-achado {
+        background: none;
+        outline: none;
+        color: inherit;
+    }
 }

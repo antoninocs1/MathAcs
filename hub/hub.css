@@ -1450,3 +1450,62 @@ kbd {
     .inicio-label { display: none; }
     .btn-inicio { padding: 0 9px; }
 }
+
+/* Grupos do menu e da tela inicial que abrem e fecham (hub/recolher.js) */
+.grupo-botao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.grupo-botao:hover {
+    color: var(--text);
+}
+
+.grupo-botao:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.grupo-seta {
+    display: inline-flex;
+    flex: none;
+    transition: transform 0.15s;
+    transform: rotate(90deg);
+}
+
+.grupo-seta svg {
+    width: 0.8em;
+    height: 0.8em;
+    fill: currentColor;
+}
+
+.recolhido .grupo-seta {
+    transform: rotate(0deg);
+}
+
+.app:not(.collapsed) .game-list.recolhida,
+.home:not(.buscando) .recolhida {
+    display: none;
+}
+
+.app.collapsed .sidebar-label .grupo-botao {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .grupo-seta {
+        transition: none;
+    }
+}

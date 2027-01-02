@@ -58,6 +58,19 @@
                 <tr><td class="res">Computador</td><td>Programas com janela</td><td>Electron, usado no VS Code</td></tr>
             </tbody>
         </table></div>
+        <h4>Compilada ou interpretada?</h4>
+        <p>Numa linguagem <strong>compilada</strong>, como C, um programa traduz o código todo antes, e você entrega o arquivo já traduzido. Numa linguagem de <strong>script</strong>, você entrega o próprio texto, e quem o recebe lê e executa. É a diferença entre vender o bolo pronto e mandar a receita.</p>
+        <p>O JavaScript chega ao navegador como texto: mudou o arquivo, recarregou a página, está valendo. Por dentro, os navegadores atuais traduzem para código de máquina os trechos mais usados, enquanto o programa roda. Por isso ele é bem mais rápido do que a fama de “linguagem interpretada” sugere.</p>
+        <h4>O que o navegador não deixa fazer</h4>
+        <p>O código de um site roda no computador de quem visita. Para proteger essa pessoa, ele fica numa área cercada. Uma página <strong>não pode</strong>:</p>
+        <ul>
+            <li>abrir arquivos do computador por conta própria: só lê os que a pessoa escolher;</li>
+            <li>iniciar outros programas nem ler as configurações do sistema;</li>
+            <li>usar câmera, microfone ou localização sem pedir permissão;</li>
+            <li>ler os dados de outro site aberto em outra aba;</li>
+            <li>escolher sozinha o arquivo de um campo <code>&lt;input type="file"&gt;</code>. Os outros campos ela pode preencher.</li>
+        </ul>
+        <p>No Node.js essa cerca não existe por padrão: o programa lê e grava arquivos como qualquer outro. Rode só código em que você confia.</p>
         <h4>Uma história curta</h4>
         <ul>
             <li><strong>1995:</strong> Brendan Eich cria a primeira versão em cerca de dez dias, na Netscape. Ela se chamou Mocha, depois LiveScript e, por fim, JavaScript.</li>
@@ -374,6 +387,33 @@ false
 true
 0.3</pre></details>
         <p>O computador guarda decimais em binário, e 0,1 não cabe exato. O motivo está na ferramenta <a href="#bases">Bases numéricas</a>.</p>
+        <h4>Operadores de bits</h4>
+        <p>Eles trabalham com os zeros e uns do número, em 32 bits. Aparecem pouco em páginas, mas são comuns em permissões, cores e jogos.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Operador</th><th>Nome</th><th>O que faz</th><th>Exemplo</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>&amp;</code></td><td>E</td><td>1 só onde os dois têm 1</td><td><code>6 &amp; 3</code> dá 2</td></tr>
+                <tr><td class="res"><code>|</code></td><td>OU</td><td>1 onde ao menos um tem 1</td><td><code>6 | 3</code> dá 7</td></tr>
+                <tr><td class="res"><code>^</code></td><td>OU exclusivo</td><td>1 onde são diferentes</td><td><code>6 ^ 3</code> dá 5</td></tr>
+                <tr><td class="res"><code>~</code></td><td>NÃO</td><td>Inverte todos os bits</td><td><code>~6</code> dá −7</td></tr>
+                <tr><td class="res"><code>&lt;&lt;</code></td><td>Desloca à esquerda</td><td>Cada casa multiplica por 2</td><td><code>5 &lt;&lt; 1</code> dá 10</td></tr>
+                <tr><td class="res"><code>&gt;&gt;</code></td><td>Desloca à direita</td><td>Mantém o sinal</td><td><code>-8 &gt;&gt; 1</code> dá −4</td></tr>
+                <tr><td class="res"><code>&gt;&gt;&gt;</code></td><td>Desloca à direita com zeros</td><td>Ignora o sinal</td><td><code>-8 &gt;&gt;&gt; 28</code> dá 15</td></tr>
+            </tbody>
+        </table></div>
+        <p>Um uso clássico: guardar várias respostas de sim ou não num número só, como um painel de interruptores.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const LER = 0b100, GRAVAR = 0b010, APAGAR = 0b001;   // 0b: número em binário
+
+let permissao = LER | GRAVAR;                // liga dois interruptores
+console.log(permissao, permissao.toString(2));
+console.log((permissao &amp; APAGAR) !== 0);     // o de apagar está ligado?
+
+permissao ^= GRAVAR;                         // inverte o de gravar
+console.log(permissao.toString(2));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">6 110
+false
+100</pre></details>
+        <p>Não confunda <code>&amp;</code> com <code>&amp;&amp;</code>, nem <code>|</code> com <code>||</code>: um sinal trabalha com bits; dois, com verdadeiro e falso. Para ver os bits um a um, use a ferramenta <a href="#bases">Bases numéricas</a>.</p>
     </article>
 
     <article class="tut" id="jsc-decisoes">
@@ -538,6 +578,33 @@ a+b+c
 2025/03/01
 007 ==========</pre></details>
         <p>Um texto nunca muda. Os métodos devolvem <strong>outro texto</strong>: chamar <code>nome.toUpperCase()</code> sem guardar o resultado não tem efeito.</p>
+        <h4>Procurar, cortar e trocar com mais controle</h4>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const fala = "Vou chamar isso de cauda, cauda é um bom nome!";
+console.log(fala.indexOf("cauda"));          // a primeira
+console.log(fala.indexOf("cauda", 20));      // a partir da posição 20
+console.log(fala.lastIndexOf("cauda"));      // a última
+
+const t = "JavaScript";
+console.log(t.charAt(0), t[0]);              // o mesmo
+console.log(t.slice(-6), "|", t.substring(-6));   // substring troca o negativo por zero
+console.log("Terra, Marte, Júpiter".split(", ", 2));   // no máximo 2 partes</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">19
+26
+26
+J J
+Script | JavaScript
+[ 'Terra', 'Marte' ]</pre></details>
+        <p>O <code>slice</code> aceita negativos, que contam a partir do fim; o <code>substring</code>, não. Fique com o <code>slice</code>, que funciona igual nos arrays.</p>
+        <p>No <code>replace</code>, o segundo valor pode ser uma <strong>função</strong>. Ela recebe o trecho achado e devolve o que entra no lugar. Com a expressão regular marcada com <code>g</code>, é chamada para cada trecho:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const aviso = "Leve a toalha. Não esqueça a toalha!";
+console.log(aviso.replace("toalha", (achado) =&gt; achado.toUpperCase()));    // só a primeira
+console.log(aviso.replace(/toalha/g, (achado) =&gt; achado.toUpperCase()));   // todas
+
+const precos = "pão 2, café 10";
+console.log(precos.replace(/\d+/g, (n) =&gt; (n * 1.5).toFixed(2)));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Leve a TOALHA. Não esqueça a toalha!
+Leve a TOALHA. Não esqueça a TOALHA!
+pão 3.00, café 15.00</pre></details>
         <h4>Ordenar e comparar com acentos</h4>
         <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const nomes = ["Zeca", "Érica", "ana", "Bruno"];
 console.log(nomes.toSorted());                                  // pelo código da letra
@@ -589,6 +656,18 @@ true
 Infinity NaN
 9007199254740991
 1267650600228229401496703205376n</pre></details>
+        <h4>Binário, octal e hexadecimal</h4>
+        <p>O prefixo diz a base. Por dentro, o número é o mesmo; só muda o jeito de escrever.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>console.log(0b1010, 0o17, 0xFF);         // binário, octal, hexadecimal
+console.log(4.238e2);                    // 4,238 × 10²
+
+console.log((191).toString(16), (191).toString(2));   // número → texto na base
+console.log(parseInt("BF", 16), parseInt("1010", 2)); // texto na base → número</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">10 15 255
+423.8
+bf 10111111
+191 10</pre></details>
+        <p>Livros antigos escrevem octal só com um zero na frente, como <code>0543</code>, que vale 355. No modo estrito isso é erro: use <code>0o543</code>. E o decimal leva sempre <strong>ponto</strong>: <code>let x = 12,3;</code> nem roda.</p>
         <h4>Mostrar do jeito brasileiro</h4>
         <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const reais = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 console.log(reais.format(1234.5));
@@ -802,6 +881,32 @@ console.log(Array.from({ length: 5 }, (_, i) =&gt; i * i));</pre></details>
 [ 1, 2, 3 ]
 [ 0, 1, 4, 9, 16 ]</pre></details>
         <p><code>slice</code> tira foto; <code>splice</code> passa a tesoura. Só um <code>p</code> separa os dois.</p>
+        <h4>splice: tirar, pôr e trocar</h4>
+        <p>O <code>splice</code> recebe a posição, quantos itens tirar e, se quiser, os que entram no lugar. Ele muda o array e devolve o que tirou.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const v = [1, 2, 5, 6];
+v.splice(2, 0, 3, 4);              // tira 0 e põe dois: só insere
+console.log(v);
+
+const tirados = v.splice(0, 2, "a", "b");   // tira dois e põe dois: troca
+console.log(tirados, v);
+
+const letras = ["x", "y"];
+console.log(letras.concat(["z"]), letras);       // junta em outro array
+console.log(letras.toReversed(), letras.join(" e "));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 1, 2, 3, 4, 5, 6 ]
+[ 1, 2 ] [ 'a', 'b', 3, 4, 5, 6 ]
+[ 'x', 'y', 'z' ] [ 'x', 'y' ]
+[ 'y', 'x' ] x e y</pre></details>
+        <p>Vale saber quem mexe no original e quem devolve uma cópia:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Altera o original</th><th>Devolve outro array</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code></td><td><code>concat</code>, <code>[...v]</code></td></tr>
+                <tr><td class="res"><code>splice</code></td><td><code>slice</code>, <code>toSpliced</code></td></tr>
+                <tr><td class="res"><code>sort</code></td><td><code>toSorted</code></td></tr>
+                <tr><td class="res"><code>reverse</code></td><td><code>toReversed</code></td></tr>
+            </tbody>
+        </table></div>
         <h4>Ordenar números tem pegadinha</h4>
         <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const v = [10, 9, 1, 100];
 console.log(v.toSorted());                  // compara como texto!
@@ -1201,6 +1306,25 @@ TypeError | Valor deve ser número</pre></details>
         </table></div>
         <p>A mensagem traz também o arquivo e a linha. Comece por ela. No <kbd>F12</kbd>, a aba <strong>Sources</strong> (Fontes) permite parar o programa numa linha e ver os valores, um passo de cada vez.</p>
         <p>Não deixe um <code>catch</code> vazio: ele esconde o problema de você mesmo.</p>
+        <h4>Depurar: parar o programa e olhar</h4>
+        <p>Quando a mensagem não basta, acompanhe o programa por dentro. Os navegadores já trazem tudo no <kbd>F12</kbd>:</p>
+        <ol>
+            <li>Na aba <strong>Sources</strong> (no Firefox, <strong>Depurador</strong>), clique no número da linha. Isso cria um <strong>breakpoint</strong>, um ponto de parada. Escrever <code>debugger;</code> no código tem o mesmo efeito.</li>
+            <li>Use a página até o programa parar ali e passe o mouse sobre as variáveis para ver os valores.</li>
+            <li>Avance uma linha por vez, com <kbd>F10</kbd>, ou entre na função chamada, com <kbd>F11</kbd>.</li>
+            <li>Compare cada valor com o que você esperava. O erro está onde os dois deixam de bater.</li>
+        </ol>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Aba</th><th>Mostra</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Console</td><td>Mensagens e erros; aceita comandos</td></tr>
+                <tr><td class="res">Elements (Inspetor)</td><td>O HTML e o CSS de agora, que você pode alterar para testar</td></tr>
+                <tr><td class="res">Sources (Depurador)</td><td>O código, com os pontos de parada</td></tr>
+                <tr><td class="res">Network (Rede)</td><td>Cada pedido ao servidor, com a resposta e o tempo</td></tr>
+                <tr><td class="res">Application (Armazenamento)</td><td>O que o site guardou, como o <code>localStorage</code></td></tr>
+            </tbody>
+        </table></div>
+        <p>No console, <code>console.table(lista)</code> mostra uma lista de objetos como tabela, e <code>console.error</code> destaca a mensagem em vermelho. Apague o <code>debugger</code> antes de publicar.</p>
     </article>
 
     <article class="tut" id="jsc-modulos">
@@ -1350,6 +1474,77 @@ todos juntos
     body: JSON.stringify({ texto: "Estudar", feita: false }),
 });</pre></details>
         <p>Os métodos, os códigos de resposta e o outro lado da conversa, o servidor, estão no <a href="#tutorial-api">Tutorial de API REST</a>. Um detalhe de segurança: o navegador só deixa ler a resposta de <em>outro</em> site se ele permitir. É a regra chamada <strong>CORS</strong>.</p>
+        <h4>De onde veio: o Ajax</h4>
+        <p>Antes, cada clique trazia uma página inteira do servidor. Em 2005, Jesse James Garrett deu o nome de <strong>Ajax</strong> à ideia de buscar só os dados, em segundo plano, e trocar apenas um pedaço da tela. Foi o que tornou possíveis o Gmail e o Google Maps.</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Página clássica</th><th>Com Ajax</th></tr></thead>
+            <tbody>
+                <tr><td class="res">O que vem do servidor</td><td>A página toda, com o visual</td><td>Só os dados</td></tr>
+                <tr><td class="res">Enquanto espera</td><td>A tela fica parada</td><td>A pessoa continua usando</td></tr>
+                <tr><td class="res">Quem monta a tela</td><td>O servidor</td><td>O JavaScript, pelo DOM</td></tr>
+            </tbody>
+        </table></div>
+        <p>O X de Ajax é de XML, o formato da época; hoje se usa JSON. E o pedido era feito com o <code>XMLHttpRequest</code>, que você ainda verá em código antigo. Compare:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar>// Antes: um objeto, avisos de mudança de estado e números para conferir
+const req = new XMLHttpRequest();
+req.onreadystatechange = function () {
+    if (req.readyState === 4 &amp;&amp; req.status === 200) {   // 4: terminou
+        console.log(JSON.parse(req.responseText));
+    }
+};
+req.open("GET", "noticias.json", true);                 // true: assíncrono
+req.send();
+
+// Hoje
+const resposta = await fetch("noticias.json");
+if (resposta.ok) console.log(await resposta.json());</pre></details>
+        <h4>Exemplo: notícias que se atualizam sozinhas</h4>
+        <p>A página pergunta ao servidor de tempos em tempos e acrescenta só o que é novo. Aqui o servidor é de mentira, para o exemplo funcionar sem internet:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;h3&gt;Últimas notícias&lt;/h3&gt;
+&lt;p id=&quot;estado&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;ul id=&quot;noticias&quot;&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+    // Faz o papel do servidor: a cada pedido, há uma notícia a mais.
+    // De verdade, seria: const r = await fetch(&quot;noticias.json&quot;); return r.json();
+    const noServidor = [
+        { id: 1, titulo: &quot;Biblioteca abre aos sábados&quot; },
+        { id: 2, titulo: &quot;Feira de ciências recebe inscrições&quot; },
+        { id: 3, titulo: &quot;Time da escola vence a final&quot; },
+    ];
+    let pedidos = 0;
+    async function buscarNoticias() {
+        await new Promise((r) =&gt; setTimeout(r, 500));
+        return noServidor.slice(0, ++pedidos);
+    }
+
+    const estado = document.querySelector(&quot;#estado&quot;);
+    const vistas = new Set();                     // os ids que já estão na tela
+
+    async function atualizar() {
+        estado.textContent = &quot;Buscando…&quot;;
+        try {
+            for (const { id, titulo } of await buscarNoticias()) {
+                if (vistas.has(id)) continue;     // não repete
+                vistas.add(id);
+                const li = document.createElement(&quot;li&quot;);
+                li.textContent = titulo;
+                document.querySelector(&quot;#noticias&quot;).prepend(li);   // a mais nova em cima
+            }
+            estado.textContent = `Notícias: ${vistas.size}`;
+        } catch (erro) {
+            estado.textContent = `Não deu certo: ${erro.message}`;
+        } finally {
+            setTimeout(atualizar, 3000);          // marca a próxima busca
+        }
+    }
+    atualizar();
+&lt;/script&gt;</pre></details>
+        <ul>
+            <li>O <code>setTimeout</code> fica no <code>finally</code>: a próxima busca só é marcada quando a atual termina, com ou sem erro. Com <code>setInterval</code>, pedidos lentos se acumulariam.</li>
+            <li>O título entra com <code>textContent</code>, porque veio de fora.</li>
+            <li>Perguntar de tempos em tempos se chama <strong>polling</strong>. Num site de verdade, use um intervalo maior, para não sobrecarregar o servidor.</li>
+        </ul>
     </article>
 
     <article class="tut" id="jsc-dom">
@@ -1400,6 +1595,33 @@ todos juntos
                 <tr><td>Subir até o ancestral que combina</td><td><code>el.closest("li")</code></td></tr>
             </tbody>
         </table></div>
+        <h4>Trocar um atributo: a lâmpada</h4>
+        <p>Os atributos do HTML viram propriedades do elemento. Mudar o <code>src</code> de uma imagem troca a figura na hora:</p>
+        <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;button id=&quot;lampada&quot;&gt;&lt;img src=&quot;&quot; alt=&quot;&quot; width=&quot;80&quot; height=&quot;80&quot;&gt;&lt;/button&gt;
+&lt;p&gt;Clique na lâmpada.&lt;/p&gt;
+
+&lt;script&gt;
+    // Desenha a imagem aqui mesmo. Com arquivos, seria img.src = &quot;acesa.png&quot;
+    const desenhar = (cor) =&gt; &quot;data:image/svg+xml,&quot; + encodeURIComponent(
+        `&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 40 40&quot;&gt;
+            &lt;circle cx=&quot;20&quot; cy=&quot;16&quot; r=&quot;13&quot; fill=&quot;${cor}&quot; stroke=&quot;gray&quot;/&gt;
+            &lt;rect x=&quot;15&quot; y=&quot;29&quot; width=&quot;10&quot; height=&quot;8&quot; fill=&quot;gray&quot;/&gt;
+        &lt;/svg&gt;`);
+
+    const img = document.querySelector(&quot;#lampada img&quot;);
+    let acesa = false;
+
+    function mostrar() {
+        img.src = desenhar(acesa ? &quot;gold&quot; : &quot;white&quot;);
+        img.alt = acesa ? &quot;Lâmpada acesa&quot; : &quot;Lâmpada apagada&quot;;
+    }
+    document.querySelector(&quot;#lampada&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+        acesa = !acesa;
+        mostrar();
+    });
+    mostrar();
+&lt;/script&gt;</pre></details>
+        <p>Material antigo costuma olhar o nome do arquivo no <code>src</code> para saber se a luz está acesa. Guardar o estado numa variável, como aqui, é mais seguro: a tela mostra o dado, e não o contrário.</p>
         <h4>textContent ou innerHTML?</h4>
         <p>O <code>innerHTML</code> interpreta o texto como HTML. Se o texto veio de uma pessoa, ela pode escrever código que rodará na página de outras. O ataque se chama <strong>XSS</strong>. Para mostrar texto, use sempre <code>textContent</code>.</p>
         <details class="cod-caixa" open><summary>HTML</summary><pre class="sql-code" data-ling="html" data-rotulo="HTML" data-copiar data-pagina>&lt;p id=&quot;perigo&quot;&gt;&lt;/p&gt;
@@ -1508,6 +1730,23 @@ todos juntos
 &lt;/script&gt;</pre></details>
         <p>Repare que <code>validar</code> não mexe na página. Ela só recebe dados e devolve erros, então pode ser testada sozinha.</p>
         <p>O HTML já sabe validar o básico, com atributos como <code>required</code>, <code>type="email"</code> e <code>min</code>. Aqui, o <code>novalidate</code> desliga isso para o exemplo usar as próprias mensagens. E lembre-se: a validação na página ajuda a pessoa, mas não protege o sistema. <strong>O servidor precisa validar de novo.</strong></p>
+        <h4>Conferir e-mail e data</h4>
+        <p>Duas verificações que aparecem em quase todo cadastro:</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const pareceEmail = (t) =&gt; /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t.trim());
+console.log(pareceEmail("ana@escola.com.br"), pareceEmail("ana@escola"), pareceEmail("@x.com"));
+
+function dataValida(texto) {
+    const partes = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(texto);
+    if (!partes) return false;
+    const [, dia, mes, ano] = partes.map(Number);
+    const data = new Date(ano, mes - 1, dia);
+    return data.getDate() === dia &amp;&amp; data.getMonth() === mes - 1;
+}
+console.log(dataValida("29/02/2024"), dataValida("29/02/2025"), dataValida("31/04/2025"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">true false false
+true false false</pre></details>
+        <p>O e-mail só é conferido no <strong>formato</strong>: para saber se ele existe, envie uma mensagem de confirmação. Na data, o truque é montá-la e ver se ela continua a mesma: 29/02/2025 vira 1º de março, e aí se descobre que não existe.</p>
+        <p>No HTML, <code>type="email"</code> e <code>type="date"</code> já ajudam a preencher certo.</p>
     </article>
 
     <article class="tut" id="jsc-guardar">
@@ -1534,6 +1773,31 @@ localStorage.removeItem("nome");</pre></details>
             </tbody>
         </table></div>
         <p>Não guarde senhas nem dados sigilosos no <code>localStorage</code>: qualquer script da página consegue ler.</p>
+        <h4>Cookies na prática</h4>
+        <p>O cookie é um texto pequeno que o navegador guarda e <strong>manda ao servidor em cada pedido</strong>. Pelo JavaScript, tudo passa por <code>document.cookie</code>, que tem um jeito estranho: atribuir acrescenta ou altera um cookie, sem apagar os outros; ler devolve todos juntos, num texto só.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar>function gravarCookie(nome, valor, dias) {
+    const segundos = dias * 24 * 60 * 60;
+    document.cookie = `${nome}=${encodeURIComponent(valor)}; max-age=${segundos}; path=/; SameSite=Lax`;
+}
+
+function lerCookie(nome) {
+    for (const par of document.cookie.split("; ")) {
+        const i = par.indexOf("=");
+        if (par.slice(0, i) === nome) return decodeURIComponent(par.slice(i + 1));
+    }
+    return null;
+}
+
+gravarCookie("usuario", "João; o 1º", 30);    // vale por 30 dias
+console.log(lerCookie("usuario"));            // João; o 1º
+gravarCookie("usuario", "", 0);               // prazo zero: apaga
+console.log(lerCookie("usuario"));            // null</pre></details>
+        <ul>
+            <li>O <code>encodeURIComponent</code> protege acentos e o ponto e vírgula, que separa as partes do cookie.</li>
+            <li>Teste numa página aberta por um servidor: aberta com dois cliques, ela pode não guardar cookies.</li>
+            <li>Se só a página usa o dado, prefira o <code>localStorage</code>. O cookie serve ao que o servidor precisa saber.</li>
+            <li><strong>Nunca guarde senha em cookie.</strong> No login, o servidor cria um código de sessão num cookie <code>HttpOnly</code>, que o JavaScript não consegue ler.</li>
+        </ul>
     </article>
 
     <article class="tut" id="jsc-projeto">
@@ -1720,6 +1984,45 @@ let 2</pre></details>
             <li>Use um <strong>formatador</strong> (Prettier) e um <strong>verificador</strong> (ESLint).</li>
             <li>Não use <code>eval</code> com texto de fora, nem <code>innerHTML</code> com texto de pessoas.</li>
         </ul>
+        <h4>Documentar com JSDoc</h4>
+        <p>Um comentário que começa com <code>/**</code>, logo antes da função, explica como usá-la. O formato é o <strong>JSDoc</strong>, e o VS Code mostra esse texto quando você passa o mouse ou digita o nome da função.</p>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>/**
+ * Calcula o consumo de combustível de uma viagem.
+ * @param {number} km Distância, em quilômetros.
+ * @param {number} [kmPorLitro=12] Rendimento do carro. Opcional.
+ * @returns {number} Litros gastos.
+ * @throws {RangeError} Se o rendimento não for positivo.
+ */
+function consumo(km, kmPorLitro = 12) {
+    if (kmPorLitro &lt;= 0) throw new RangeError("Rendimento deve ser positivo");
+    return km / kmPorLitro;
+}
+console.log(consumo(180), consumo(180, 10));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">15 18</pre></details>
+        <p>Escreva o que o nome não diz: a unidade, o que é opcional, quando dá erro. Repetir o nome em outras palavras não ajuda ninguém.</p>
+        <h4>Ler livros e códigos antigos</h4>
+        <p>Muito material bom é de antes de 2015. A lógica continua valendo; o que mudou foi o jeito de escrever:</p>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>No material antigo</th><th>Hoje</th><th>Por quê</th></tr></thead>
+            <tbody>
+                <tr><td class="res"><code>var x = 1;</code></td><td><code>const</code> ou <code>let</code></td><td>Valem só no bloco</td></tr>
+                <tr><td class="res"><code>new Array(1, 2)</code></td><td><code>[1, 2]</code></td><td><code>new Array(4)</code> cria quatro vagas, e não um array com o 4</td></tr>
+                <tr><td class="res"><code>new String("oi")</code></td><td><code>"oi"</code></td><td>O primeiro é um objeto: <code>new String("oi") === "oi"</code> dá <code>false</code></td></tr>
+                <tr><td class="res"><code>new Function("a", "return a")</code></td><td><code>(a) =&gt; a</code></td><td>Monta código a partir de texto, como o <code>eval</code></td></tr>
+                <tr><td class="res"><code>for (i in lista)</code></td><td><code>for (const x of lista)</code></td><td>O <code>in</code> dá os índices, como texto</td></tr>
+                <tr><td class="res"><code>if (!indice) throw Error;</code></td><td><code>if (indice === undefined) throw new Error("…")</code></td><td>O primeiro recusa também o índice zero e não traz mensagem</td></tr>
+                <tr><td class="res">Função construtora e <code>prototype</code></td><td><code>class</code></td><td>Mesmo efeito, mais claro</td></tr>
+                <tr><td class="res"><code>arr["nome"]</code> como lista associativa</td><td>Objeto ou <code>Map</code></td><td>Array é para posições numeradas</td></tr>
+                <tr><td class="res"><code>document.write(…)</code></td><td><code>textContent</code>, <code>append</code></td><td>Depois que a página carrega, ele apaga tudo</td></tr>
+                <tr><td class="res"><code>onclick="salvar()"</code></td><td><code>addEventListener("click", salvar)</code></td><td>Separa o HTML do código</td></tr>
+                <tr><td class="res"><code>setTimeout("f()", 100)</code></td><td><code>setTimeout(f, 100)</code></td><td>O texto passa pelo <code>eval</code></td></tr>
+                <tr><td class="res"><code>throw "Campo vazio"</code></td><td><code>throw new Error("Campo vazio")</code></td><td>O texto solto não traz a linha do erro nem o tipo</td></tr>
+                <tr><td class="res"><code>pai.removeChild(filho)</code></td><td><code>filho.remove()</code></td><td>Não precisa conhecer o pai</td></tr>
+                <tr><td class="res"><code>escape(t)</code></td><td><code>encodeURIComponent(t)</code></td><td>O antigo erra com acentos em endereços</td></tr>
+                <tr><td class="res"><code>XMLHttpRequest</code></td><td><code>fetch</code></td><td>Promessas, no lugar de estados</td></tr>
+                <tr><td class="res"><code>ActiveXObject</code>, Firebug</td><td><code>fetch</code>, <kbd>F12</kbd></td><td>Eram do Internet Explorer e do Firefox antigo</td></tr>
+            </tbody>
+        </table></div>
         <h4>Por onde seguir</h4>
         <ol>
             <li>Refaça os exemplos sem olhar e mude algo em cada um.</li>
@@ -1754,6 +2057,7 @@ let 2</pre></details>
                 <tr><td class="res">Erros</td><td>Tenta e trata a falha</td><td>Rede do trapezista</td><td><code>try { … } catch (e) { … }</code></td></tr>
                 <tr><td class="res">Módulo</td><td>Arquivo que escolhe o que mostra</td><td>Vitrine</td><td><code>export</code>, <code>import</code></td></tr>
                 <tr><td class="res">Promessa</td><td>Resposta que ainda vai chegar</td><td>Senha da lanchonete</td><td><code>await buscar()</code></td></tr>
+                <tr><td class="res">Ajax e fetch</td><td>Busca dados sem recarregar a página</td><td>Pedir só o que falta</td><td><code>await fetch(url)</code></td></tr>
                 <tr><td class="res">DOM</td><td>A página como objetos</td><td>Casa construída</td><td><code>document.querySelector("#id")</code></td></tr>
                 <tr><td class="res">Evento</td><td>Aviso de que algo aconteceu</td><td>Campainha</td><td><code>el.addEventListener("click", f)</code></td></tr>
             </tbody>
@@ -1789,12 +2093,14 @@ Total: 19.5</pre></details>
             <li>Quando usar <code>??</code> em vez de <code>||</code>? <em>Quando zero ou texto vazio são respostas válidas.</em></li>
             <li>O que uma closure guarda? <em>As variáveis do lugar onde a função nasceu.</em></li>
             <li>Por que <code>setTimeout(f, 0)</code> não roda na hora? <em>Porque o código atual e as promessas passam na frente.</em></li>
+            <li>Qual a diferença entre <code>slice</code> e <code>splice</code>? <em>O primeiro copia um pedaço; o segundo altera o array, tirando, pondo ou trocando itens.</em></li>
+            <li>O que o Ajax mudou? <em>A página passou a buscar só os dados, sem recarregar inteira.</em></li>
         </ol>
     </article>
 
     <article class="tut" id="jsc-exercicios">
         <h3>Exercícios resolvidos</h3>
-        <p>Tente no <a href="#tutorial-javascript" data-ir="jsc-lab">laboratório</a> antes de abrir a resposta. Eles vão do mais simples ao mais difícil.</p>
+        <p>Tente no <a href="#tutorial-javascript" data-ir="jsc-lab">laboratório</a> antes de abrir a resposta. Do 1 ao 20, vão do mais simples ao mais difícil; os dois últimos treinam textos e bases numéricas.</p>
         <details><summary>1. Converta 25 °C para Fahrenheit.</summary>
         <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const paraF = (c) =&gt; c * 9 / 5 + 32;
 console.log(paraF(25));</pre></details>
@@ -2041,6 +2347,25 @@ false</pre></details>
     });
 &lt;/script&gt;</pre></details>
             <p>Dica para jogar: chute sempre o meio do que resta. Com 50 números, seis palpites bastam. É a busca binária.</p></details>
+        <details><summary>21. Escreva um nome com iniciais maiúsculas, menos em palavras como “da”, “de” e “dos”.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const MINUSCULAS = new Set(["da", "de", "do", "das", "dos", "e"]);
+const arrumarNome = (nome) =&gt; nome.trim().toLowerCase().replace(/\p{L}+/gu, (p) =&gt;
+    (MINUSCULAS.has(p) ? p : p[0].toUpperCase() + p.slice(1)));
+console.log(arrumarNome("MARIA DAS DORES DE ÁVILA"));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">Maria das Dores de Ávila</pre></details>
+            <p>A função dentro do <code>replace</code> decide palavra por palavra. O <code>\p{L}</code> vale por qualquer letra, com ou sem acento.</p></details>
+        <details><summary>22. Converta uma cor como <code>#ff8000</code> em vermelho, verde e azul, e faça o caminho de volta.</summary>
+        <details class="cod-caixa" open><summary>JavaScript</summary><pre class="sql-code" data-ling="javascript" data-rotulo="JavaScript" data-copiar data-rodar>const paraRgb = (cor) =&gt; {
+    const n = parseInt(cor.slice(1), 16);
+    return [n &gt;&gt; 16, (n &gt;&gt; 8) &amp; 255, n &amp; 255];    // dois algarismos para cada cor
+};
+const paraHex = (rgb) =&gt; "#" + rgb.map((c) =&gt; c.toString(16).padStart(2, "0")).join("");
+
+console.log(paraRgb("#ff8000"));
+console.log(paraHex([255, 128, 0]));</pre></details>
+        <details class="cod-caixa" open><summary>Saída</summary><pre class="pgl-tela" data-rotulo="Saída">[ 255, 128, 0 ]
+#ff8000</pre></details>
+            <p>Cada cor ocupa 8 bits. O <code>&gt;&gt;</code> empurra a cor desejada para o fim, e o <code>&amp; 255</code> descarta o que sobrou à esquerda.</p></details>
     </article>
 
     <article class="tut" id="jsc-lab">
@@ -2061,7 +2386,7 @@ for (const nome of nomes) {
     </article>
 
     <p><strong>Continue estudando:</strong> aprofunde os objetos no <a href="#tutorial-poo">Tutorial de POO</a>, compare com o <a href="#tutorial-java">Tutorial de Java</a> e veja o servidor no <a href="#tutorial-api">Tutorial de API REST</a>.</p>
-    <p class="red-ref"><strong>Referências:</strong> FLANAGAN, David. <em>JavaScript: o guia definitivo</em>. 6. ed. Porto Alegre: Bookman, 2013. MADEIRA, Afonso. <em>Desenvolvimento de Website (TADEW): introdução a JavaScript</em> (slides de aula). BIFFI, Kelvin Baumhardt. <em>JavaScript: básico ao avançado</em>. MDN Web Docs. <em>JavaScript</em>. Mozilla. ECMA INTERNATIONAL. <em>ECMA-262: ECMAScript Language Specification</em>.</p>
+    <p class="red-ref"><strong>Referências:</strong> FLANAGAN, David. <em>JavaScript: o guia definitivo</em>. 6. ed. Porto Alegre: Bookman, 2013. MADEIRA, Afonso. <em>Desenvolvimento de Website (TADEW): introdução a JavaScript</em> (slides de aula). GRILLO, Filipe Del Nero; FORTES, Renata Pontin de Mattos. <em>Aprendendo JavaScript</em>. São Carlos, 2008. HECK JUNIOR, Vilson. <em>Introdução ao JavaScript</em>. Instituto Federal de Santa Catarina (slides de aula). BIFFI, Kelvin Baumhardt. <em>JavaScript: básico ao avançado</em>. MDN Web Docs. <em>JavaScript</em>. Mozilla. ECMA INTERNATIONAL. <em>ECMA-262: ECMAScript Language Specification</em>.</p>
 </div>
 <!-- Aberto como arquivo (sem servidor), manda o texto para o app -->
 <script>if (parent !== window) parent.postMessage(document.documentElement.outerHTML, "*");</script>

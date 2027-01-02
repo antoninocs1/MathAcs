@@ -50,7 +50,7 @@ test("busca: esconde grupos vazios, avisa quando não acha e volta ao normal ao 
 
 test("busca: Enter abre o tutorial com a palavra no título", () => {
     const p = abrir();
-    for (const [texto, href] of [["java", "#tutorial-java"], ["javascript", "#tutorial-javascript"], ["orientada objetos", "#tutorial-poo"], ["scrum", "#tutorial-agil"]]) {
+    for (const [texto, href] of [["java", "#tutorial-java"], ["javascript", "#tutorial-javascript"], ["orientada objetos", "#tutorial-poo"], ["scrum", "#tutorial-agil"], ["caso de uso", "#tutorial-analise"]]) {
         let aberto = null;
         p.document.querySelectorAll("#home .card").forEach((c) => (c.click = () => { aberto ??= c.getAttribute("href"); }));
         p.buscar(texto);

@@ -24,9 +24,9 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.017">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.017">
-    <link rel="stylesheet" href="hub/impressao.css?v=1.017" media="print">
+    <link rel="stylesheet" href="hub/hub.css?v=1.018">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.018">
+    <link rel="stylesheet" href="hub/impressao.css?v=1.018" media="print">
 </head>
 <body>
     <div class="app">
@@ -103,6 +103,10 @@
                 <a class="game-link nav-link" href="#tutorial-agil" data-page="tutorial-agil" title="Tutorial de Metodologia Ágil com Scrum">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Metodologia Ágil<small>com Scrum</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-analise" data-page="tutorial-analise" title="Tutorial de Análise e Projeto de Sistemas">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Análise de Sistemas<small>requisitos, UML e casos de uso</small></span>
                 </a>
             </nav>
 
@@ -318,6 +322,12 @@
                         <span class="card-desc">Scrum do começo ao fim: valores, papéis, fases, artefatos, cerimônias, histórias de usuário, Planning Poker e métricas, com planejador de Sprint e gerador de histórias.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                    <a class="card" href="#tutorial-analise" data-busca="engenharia de software requisitos uml caso de uso diagrama de classes sequencia atividades estados componentes implantacao cascata espiral rup dfd analise essencial elicitacao entrevista jad testes manutencao projeto de sistemas" style="--accent:#0ea5e9">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Análise e Projeto de Sistemas</span>
+                        <span class="card-desc">Engenharia de software, modelos de processo, requisitos e entrevistas, análise essencial, UML (casos de uso, classes, componentes, implantação, sequência, atividades e estados), testes e manutenção, com um exercício de requisitos e um gerador de caso de uso.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
                 </div>
                 <h3 class="home-grupo">Banco de Dados</h3>
                 <div class="cards cards-extra">
@@ -500,6 +510,9 @@
             <!-- ==================== Tutorial de Metodologia Ágil ==================== -->
             <section class="page tutorial" id="page-tutorial-agil" style="--accent:#10b981" data-arquivo="tutoriais/agil.html" hidden></section>
 
+            <!-- ==================== Tutorial de Análise e Projeto de Sistemas ==================== -->
+            <section class="page tutorial" id="page-tutorial-analise" style="--accent:#0ea5e9" data-arquivo="tutoriais/analise.html" hidden></section>
+
             <!-- ==================== Tutorial de Banco de Dados e SQL ==================== -->
             <section class="page tutorial" id="page-tutorial-banco" style="--accent:#a855f7" data-arquivo="tutoriais/banco.html" hidden></section>
 
@@ -665,41 +678,43 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.017"></script>
-    <script src="hub/numeros.js?v=1.017"></script>
-    <script src="hub/carregador.js?v=1.017"></script>
-    <script src="hub/hub.js?v=1.017"></script>
-    <script src="hub/busca.js?v=1.017"></script>
-    <script src="hub/calculadora.js?v=1.017"></script>
-    <script src="hub/operacoes.js?v=1.017"></script>
-    <script src="hub/regra3.js?v=1.017"></script>
-    <script src="hub/equacao.js?v=1.017"></script>
-    <script src="hub/sistemas.js?v=1.017"></script>
-    <script src="hub/interpolacao.js?v=1.017"></script>
-    <script src="hub/estatistica.js?v=1.017"></script>
-    <script src="hub/correlacao.js?v=1.017"></script>
-    <script src="hub/probabilidade.js?v=1.017"></script>
-    <script src="hub/financeira.js?v=1.017"></script>
-    <script src="hub/eletricidade.js?v=1.017"></script>
-    <script src="hub/bases.js?v=1.017"></script>
-    <script src="hub/pontoflutuante.js?v=1.017"></script>
-    <script src="hub/logica.js?v=1.017"></script>
-    <script src="hub/conversoes.js?v=1.017"></script>
-    <script src="hub/redacao.js?v=1.017"></script>
-    <script src="hub/agil.js?v=1.017"></script>
-    <script src="hub/sqlmini.js?v=1.017"></script>
-    <script src="hub/banco.js?v=1.017"></script>
-    <script src="hub/casos.js?v=1.017"></script>
-    <script src="hub/algebra.js?v=1.017"></script>
-    <script src="hub/modelagem.js?v=1.017"></script>
-    <script src="hub/transacoes.js?v=1.017"></script>
-    <script src="hub/arquitetura.js?v=1.017"></script>
-    <script src="hub/portugol.js?v=1.017"></script>
-    <script src="hub/listas.js?v=1.017"></script>
-    <script src="hub/algoritmos.js?v=1.017"></script>
-    <script src="hub/jslab.js?v=1.017"></script>
-    <script src="hub/tutoriais.js?v=1.017"></script>
-    <script src="hub/pdf.js?v=1.017"></script>
-    <script src="hub/markdown.js?v=1.017"></script>
+    <script src="hub/icons.js?v=1.018"></script>
+    <script src="hub/numeros.js?v=1.018"></script>
+    <script src="hub/carregador.js?v=1.018"></script>
+    <script src="hub/hub.js?v=1.018"></script>
+    <script src="hub/busca.js?v=1.018"></script>
+    <script src="hub/calculadora.js?v=1.018"></script>
+    <script src="hub/operacoes.js?v=1.018"></script>
+    <script src="hub/regra3.js?v=1.018"></script>
+    <script src="hub/equacao.js?v=1.018"></script>
+    <script src="hub/sistemas.js?v=1.018"></script>
+    <script src="hub/interpolacao.js?v=1.018"></script>
+    <script src="hub/estatistica.js?v=1.018"></script>
+    <script src="hub/correlacao.js?v=1.018"></script>
+    <script src="hub/probabilidade.js?v=1.018"></script>
+    <script src="hub/financeira.js?v=1.018"></script>
+    <script src="hub/eletricidade.js?v=1.018"></script>
+    <script src="hub/bases.js?v=1.018"></script>
+    <script src="hub/pontoflutuante.js?v=1.018"></script>
+    <script src="hub/logica.js?v=1.018"></script>
+    <script src="hub/conversoes.js?v=1.018"></script>
+    <script src="hub/redacao.js?v=1.018"></script>
+    <script src="hub/agil.js?v=1.018"></script>
+    <script src="hub/analise.js?v=1.018"></script>
+    <script src="hub/sqlmini.js?v=1.018"></script>
+    <script src="hub/banco.js?v=1.018"></script>
+    <script src="hub/casos.js?v=1.018"></script>
+    <script src="hub/algebra.js?v=1.018"></script>
+    <script src="hub/modelagem.js?v=1.018"></script>
+    <script src="hub/transacoes.js?v=1.018"></script>
+    <script src="hub/arquitetura.js?v=1.018"></script>
+    <script src="hub/portugol.js?v=1.018"></script>
+    <script src="hub/listas.js?v=1.018"></script>
+    <script src="hub/algoritmos.js?v=1.018"></script>
+    <script src="hub/jslab.js?v=1.018"></script>
+    <script src="hub/tutoriais.js?v=1.018"></script>
+    <script src="hub/pdf.js?v=1.018"></script>
+    <script src="hub/markdown.js?v=1.018"></script>
+    <script src="hub/recolher.js?v=1.018"></script>
 </body>
 </html>

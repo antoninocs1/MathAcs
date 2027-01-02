@@ -56,6 +56,7 @@
         "tutorial-logica": { el: $("page-tutorial-logica"), title: "Tutorial de Lógica" },
         "tutorial-redacao": { el: $("page-tutorial-redacao"), title: "Tutorial de Redação" },
         "tutorial-agil": { el: $("page-tutorial-agil"), title: "Tutorial de Metodologia Ágil" },
+        "tutorial-analise": { el: $("page-tutorial-analise"), title: "Tutorial de Análise e Projeto de Sistemas" },
         "tutorial-banco": { el: $("page-tutorial-banco"), title: "Tutorial de Banco de Dados e SQL" },
         "tutorial-modelagem": { el: $("page-tutorial-modelagem"), title: "Tutorial de Modelagem de Dados e Normalização" },
         "tutorial-algebra": { el: $("page-tutorial-algebra"), title: "Tutorial de Álgebra Relacional e Processamento de Consultas" },
@@ -75,7 +76,7 @@
 
     // Versão do app (mostrada no rodapé do menu). Para publicar uma nova versão rode
     // "npm run versao": ele atualiza este número, o cache do sw.js e os ?v= dos arquivos.
-    const APP_VERSION = "1.017";
+    const APP_VERSION = "1.018";
     $("app-version").innerHTML = `<span class="app-version-label">Versão </span>${APP_VERSION}`;
 
     const COLLAPSED_KEY = "mathacs-sidebar-collapsed";
