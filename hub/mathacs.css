@@ -3017,3 +3017,103 @@ mark.tut-achado.atual {
         color: inherit;
     }
 }
+
+/* Tutorial de Desenvolvimento Web: conversor de cores e laboratório de páginas */
+.web-amostra {
+    margin: 12px 0;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.05rem;
+}
+
+.web-harmonias {
+    display: grid;
+    gap: 8px;
+}
+
+.web-harmonia {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.web-harmonia > span {
+    flex: 0 0 12em;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+}
+
+.web-cor-campo {
+    display: flex;
+    gap: 8px;
+}
+
+.calc-grid .web-cor-campo input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.calc-grid .web-cor-campo input[type="color"] {
+    flex: 0 0 52px;
+    width: 52px;
+    height: auto;
+    min-height: 40px;
+    padding: 3px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .web-harmonia > span {
+        flex-basis: 100%;
+    }
+}
+
+.web-cor {
+    min-width: 84px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: 600 0.8rem ui-monospace, Consolas, monospace;
+    cursor: pointer;
+}
+
+.web-cor:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.web-largura {
+    display: inline-flex;
+    white-space: nowrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dim);
+}
+
+.web-largura select {
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-elev);
+    color: var(--text);
+    font: inherit;
+}
+
+.web-previa-caixa {
+    overflow-x: auto;
+}
+
+.web-previa {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 440px;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color-scheme: light;
+    resize: vertical;
+}

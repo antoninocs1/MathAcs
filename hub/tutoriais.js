@@ -18,19 +18,27 @@
     const colorirJs = (texto) => texto.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|<!--[\s\S]*?-->)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(<\/?[a-zA-Z][\w-]*|<!DOCTYPE)|([\p{L}_$][\p{L}\p{N}_$]*)|([\s\S])/gu, (t, com, txt, marca, id) =>
         (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>`
             : marca || (id && JAVASCRIPT.has(t)) ? `<b class="sql-pal">${M.esc(t)}</b>` : M.esc(t)));
+    /** CSS e SCSS: comentários, textos, regras com @ e cores em hexadecimal (aqui # não é comentário). */
+    const colorirCss = (texto) => texto.replace(/(\/\*[\s\S]*?\*\/|(?<![:\w])\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(@[\w-]+|![a-z]+)|(#[0-9a-fA-F]{3,8}\b)|([\s\S])/gu, (t, com, txt, regra, cor) =>
+        (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>`
+            : regra ? `<b class="sql-pal">${M.esc(t)}</b>` : cor ? `<span class="sql-num">${M.esc(t)}</span>` : M.esc(t)));
     // Grupos: comentário, texto (ou um caractere entre aspas simples), anotação e palavra.
     const colorir = (texto, lista = KOTLIN) => texto.replace(/(\/\*[\s\S]*?\*\/|\/\/[^\n]*|(?<=^|\s)#[^\n]*)|("""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(@[\w:]+)|([\p{L}_][\p{L}\p{N}_]*)|([\s\S])/gu, (t, com, txt, nota, id) =>
         (com ? `<i class="sql-com">${M.esc(t)}</i>` : txt ? `<span class="sql-str">${M.esc(t)}</span>` : nota ? `<span class="sql-num">${M.esc(t)}</span>`
             : id && lista.has(t) ? `<b class="sql-pal">${t}</b>` : M.esc(t)));
-    ["tutorial-api", "tutorial-poo", "tutorial-java", "tutorial-javascript", "tutorial-python"].forEach((id) => M.aoCarregar(id, (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
+    ["tutorial-api", "tutorial-poo", "tutorial-java", "tutorial-javascript", "tutorial-python", "tutorial-web"].forEach((id) => M.aoCarregar(id, (pagina) => pagina.querySelectorAll("pre.sql-code").forEach((pre) => {
         const texto = pre.textContent;
-        pre.innerHTML = /^CREATE /.test(texto) ? UI.colorir(texto) : /^(javascript|html)$/.test(pre.dataset.ling) ? colorirJs(texto) : colorir(texto, PALAVRAS[pre.dataset.ling]);
+        pre.innerHTML = /^CREATE /.test(texto) ? UI.colorir(texto) : /^(javascript|html)$/.test(pre.dataset.ling) ? colorirJs(texto) : /^(css|scss)$/.test(pre.dataset.ling) || pre.dataset.rotulo === "SCSS" ? colorirCss(texto) : colorir(texto, PALAVRAS[pre.dataset.ling] ?? PALAVRAS.text);
         if (!pre.hasAttribute("data-copiar")) return;
         const barra = document.createElement("div");
         barra.className = "sql-barra";
         barra.append(UI.botao("⧉ Copiar", "btn-ghost", (b) => M.copiar(texto, b)));
         if (pre.hasAttribute("data-rodar")) barra.append(UI.botao("▶ Rodar no laboratório", "btn-ghost", () => M.jslab.noLaboratorio(texto)));
         if (pre.hasAttribute("data-pagina")) barra.append(UI.botao("▶ Ver a página", "btn-ghost", (b) => M.jslab.verPagina(texto, b)));
+        if (id === "tutorial-web" && /^(html|css)$/.test(pre.dataset.ling) && M.web) {
+            const paraLab = pre.dataset.ling === "css" ? `<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="UTF-8">\n<style>\n${texto}\n</style>\n</head>\n<body>\n    <p>Escreva aqui o HTML que este CSS vai estilizar.</p>\n</body>\n</html>` : texto;
+            barra.append(UI.botao("✎ Editar no laboratório", "btn-ghost", () => M.web.noLaboratorio(paraLab)));
+        }
         pre.after(barra);
     })));
 

@@ -33,7 +33,7 @@ const comPagina = (pagina, ...modulos) => {
 
     const naJanela = {};
     const ctx = vm.createContext({
-        document, Event: Evento, setTimeout, location: { hash: "" }, confirm: () => true,
+        document, Event: Evento, setTimeout, clearTimeout, location: { hash: "" }, confirm: () => true,
         matchMedia: () => ({ matches: false }),
         addEventListener: (tipo, fn) => (naJanela[tipo] ??= []).push(fn),
     });

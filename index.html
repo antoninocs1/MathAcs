@@ -24,9 +24,9 @@
             document.documentElement.setAttribute("data-theme", theme);
         })();
     </script>
-    <link rel="stylesheet" href="hub/hub.css?v=1.018">
-    <link rel="stylesheet" href="hub/mathacs.css?v=1.018">
-    <link rel="stylesheet" href="hub/impressao.css?v=1.018" media="print">
+    <link rel="stylesheet" href="hub/hub.css?v=1.019">
+    <link rel="stylesheet" href="hub/mathacs.css?v=1.019">
+    <link rel="stylesheet" href="hub/impressao.css?v=1.019" media="print">
 </head>
 <body>
     <div class="app">
@@ -83,6 +83,10 @@
                 <a class="game-link nav-link" href="#tutorial-java" data-page="tutorial-java" title="Tutorial de Java">
                     <span class="game-link-icon" data-icon="book"></span>
                     <span class="game-link-title">Java<small>do zero ao projeto</small></span>
+                </a>
+                <a class="game-link nav-link" href="#tutorial-web" data-page="tutorial-web" title="Tutorial de Desenvolvimento Web: HTML, CSS e JavaScript">
+                    <span class="game-link-icon" data-icon="book"></span>
+                    <span class="game-link-title">Desenvolvimento Web<small>HTML, CSS e JavaScript</small></span>
                 </a>
                 <a class="game-link nav-link" href="#tutorial-javascript" data-page="tutorial-javascript" title="Tutorial de JavaScript">
                     <span class="game-link-icon" data-icon="book"></span>
@@ -292,6 +296,12 @@
                         <span class="card-desc">Do primeiro programa ao Jogo da Vida: tipos, laços, textos, classes, coleções, exceções, arquivos, datas e threads, com quadro-resumo e exercícios resolvidos.</span>
                         <span class="card-play">Estudar ▶</span>
                     </a>
+                    <a class="card" href="#tutorial-web" data-busca="html css site página web front-end frontend desenvolvimento website tag semântica formulário tabela seletor cor hexadecimal rgb hsl contraste fonte box model caixa flexbox flex grid responsivo media query mobile first bootstrap sass scss dom acessibilidade tadew" style="--accent:#0891b2">
+                        <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
+                        <span class="card-title">Tutorial de Desenvolvimento Web</span>
+                        <span class="card-desc">HTML semântico, formulários, CSS com seletores, cores, caixa, Flexbox e Grid, design responsivo, Bootstrap e JavaScript na página, com laboratório de páginas, conversor de cores, projeto e exercícios resolvidos.</span>
+                        <span class="card-play">Estudar ▶</span>
+                    </a>
                     <a class="card" href="#tutorial-javascript" data-busca="js ecmascript html css dom node web site página front-end frontend json fetch ajax array closure assíncrono typescript programar" style="--accent:#ca8a04">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de JavaScript</span>
@@ -331,7 +341,7 @@
                 </div>
                 <h3 class="home-grupo">Banco de Dados</h3>
                 <div class="cards cards-extra">
-                    <a class="card" href="#tutorial-banco" data-busca="sql bd select join tabela consulta mysql oracle postgres sqlite" style="--accent:#a855f7">
+                    <a class="card" href="#tutorial-banco" data-busca="sql bd select join tabela consulta mysql oracle postgres sqlite trigger gatilho procedure procedimento stored function função plsql pl/sql t-sql" style="--accent:#a855f7">
                         <span class="card-icon game-icon" data-icon="book" aria-hidden="true"></span>
                         <span class="card-title">Tutorial de Banco de Dados e SQL</span>
                         <span class="card-desc">Modelo relacional, normalização, álgebra relacional e SQL completo, com exemplos que rodam na página, exercícios corrigidos na hora e um laboratório offline.</span>
@@ -538,6 +548,7 @@
             <section class="page tutorial" id="page-tutorial-java" style="--accent:#f59e0b" data-arquivo="tutoriais/java.html" hidden></section>
 
             <!-- ==================== Tutorial de JavaScript ==================== -->
+            <section class="page tutorial" id="page-tutorial-web" style="--accent:#0891b2" data-arquivo="tutoriais/web.html" hidden></section>
             <section class="page tutorial" id="page-tutorial-javascript" style="--accent:#ca8a04" data-arquivo="tutoriais/javascript.html" hidden></section>
 
             <!-- ==================== Tutorial de Python ==================== -->
@@ -678,43 +689,44 @@
         <button class="btn-primary" id="btn-update" type="button">Atualizar</button>
     </div>
 
-    <script src="hub/icons.js?v=1.018"></script>
-    <script src="hub/numeros.js?v=1.018"></script>
-    <script src="hub/carregador.js?v=1.018"></script>
-    <script src="hub/hub.js?v=1.018"></script>
-    <script src="hub/busca.js?v=1.018"></script>
-    <script src="hub/calculadora.js?v=1.018"></script>
-    <script src="hub/operacoes.js?v=1.018"></script>
-    <script src="hub/regra3.js?v=1.018"></script>
-    <script src="hub/equacao.js?v=1.018"></script>
-    <script src="hub/sistemas.js?v=1.018"></script>
-    <script src="hub/interpolacao.js?v=1.018"></script>
-    <script src="hub/estatistica.js?v=1.018"></script>
-    <script src="hub/correlacao.js?v=1.018"></script>
-    <script src="hub/probabilidade.js?v=1.018"></script>
-    <script src="hub/financeira.js?v=1.018"></script>
-    <script src="hub/eletricidade.js?v=1.018"></script>
-    <script src="hub/bases.js?v=1.018"></script>
-    <script src="hub/pontoflutuante.js?v=1.018"></script>
-    <script src="hub/logica.js?v=1.018"></script>
-    <script src="hub/conversoes.js?v=1.018"></script>
-    <script src="hub/redacao.js?v=1.018"></script>
-    <script src="hub/agil.js?v=1.018"></script>
-    <script src="hub/analise.js?v=1.018"></script>
-    <script src="hub/sqlmini.js?v=1.018"></script>
-    <script src="hub/banco.js?v=1.018"></script>
-    <script src="hub/casos.js?v=1.018"></script>
-    <script src="hub/algebra.js?v=1.018"></script>
-    <script src="hub/modelagem.js?v=1.018"></script>
-    <script src="hub/transacoes.js?v=1.018"></script>
-    <script src="hub/arquitetura.js?v=1.018"></script>
-    <script src="hub/portugol.js?v=1.018"></script>
-    <script src="hub/listas.js?v=1.018"></script>
-    <script src="hub/algoritmos.js?v=1.018"></script>
-    <script src="hub/jslab.js?v=1.018"></script>
-    <script src="hub/tutoriais.js?v=1.018"></script>
-    <script src="hub/pdf.js?v=1.018"></script>
-    <script src="hub/markdown.js?v=1.018"></script>
-    <script src="hub/recolher.js?v=1.018"></script>
+    <script src="hub/icons.js?v=1.019"></script>
+    <script src="hub/numeros.js?v=1.019"></script>
+    <script src="hub/carregador.js?v=1.019"></script>
+    <script src="hub/hub.js?v=1.019"></script>
+    <script src="hub/busca.js?v=1.019"></script>
+    <script src="hub/calculadora.js?v=1.019"></script>
+    <script src="hub/operacoes.js?v=1.019"></script>
+    <script src="hub/regra3.js?v=1.019"></script>
+    <script src="hub/equacao.js?v=1.019"></script>
+    <script src="hub/sistemas.js?v=1.019"></script>
+    <script src="hub/interpolacao.js?v=1.019"></script>
+    <script src="hub/estatistica.js?v=1.019"></script>
+    <script src="hub/correlacao.js?v=1.019"></script>
+    <script src="hub/probabilidade.js?v=1.019"></script>
+    <script src="hub/financeira.js?v=1.019"></script>
+    <script src="hub/eletricidade.js?v=1.019"></script>
+    <script src="hub/bases.js?v=1.019"></script>
+    <script src="hub/pontoflutuante.js?v=1.019"></script>
+    <script src="hub/logica.js?v=1.019"></script>
+    <script src="hub/conversoes.js?v=1.019"></script>
+    <script src="hub/redacao.js?v=1.019"></script>
+    <script src="hub/agil.js?v=1.019"></script>
+    <script src="hub/analise.js?v=1.019"></script>
+    <script src="hub/sqlmini.js?v=1.019"></script>
+    <script src="hub/banco.js?v=1.019"></script>
+    <script src="hub/casos.js?v=1.019"></script>
+    <script src="hub/algebra.js?v=1.019"></script>
+    <script src="hub/modelagem.js?v=1.019"></script>
+    <script src="hub/transacoes.js?v=1.019"></script>
+    <script src="hub/arquitetura.js?v=1.019"></script>
+    <script src="hub/portugol.js?v=1.019"></script>
+    <script src="hub/listas.js?v=1.019"></script>
+    <script src="hub/algoritmos.js?v=1.019"></script>
+    <script src="hub/jslab.js?v=1.019"></script>
+    <script src="hub/web.js?v=1.019"></script>
+    <script src="hub/tutoriais.js?v=1.019"></script>
+    <script src="hub/pdf.js?v=1.019"></script>
+    <script src="hub/markdown.js?v=1.019"></script>
+    <script src="hub/recolher.js?v=1.019"></script>
 </body>
 </html>

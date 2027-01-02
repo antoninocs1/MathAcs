@@ -6,7 +6,7 @@ matemática do programa **n7** (Delphi, versão 1.50, 21/03/2006, Salvador-BA) e
 diferenças divididas e os exercícios de estatística (planilhas de 2013), com o mesmo visual de menu do [SSena](https://github.com/antoninocs1/SSena):
 menu lateral, tema claro/escuro, PWA e modo offline.
 
-**Versão 1.018**
+**Versão 1.019**
 
 ## Ferramentas
 
@@ -33,7 +33,7 @@ Todos os tutoriais têm o botão **Salvar em PDF** e o botão **Salvar em Markdo
 
 Mais: **Tutoriais** de Matemática, de Estatística e Probabilidade, de Matemática Financeira, de Razão, Proporção e Regra de Três, de Eletricidade Básica e de Lógica (teoria, fórmulas, exemplos e exercícios resolvidos), **Tutorial de Redação** para Enem e concursos (método em 8 passos, conectivos, proposta de intervenção, redação comentada e esquema-resumo interativo), **Tutorial de Metodologia Ágil** com Scrum (valores, papéis, fases, artefatos, cerimônias, histórias, Planning Poker e métricas, com planejador de Sprint e gerador de histórias), **Tutorial de Análise e Projeto de Sistemas** (engenharia de software, modelos de processo, RUP, requisitos, técnicas de levantamento, análise essencial, UML e os diagramas de casos de uso, classes, objetos, pacotes, componentes, implantação, sequência, comunicação, atividades e estados, com um sistema de matrícula real como exemplo, testes e manutenção, com exercício de classificar requisitos e gerador de caso de uso), **Tutorial de Banco de Dados e SQL** (modelo relacional, normalização, álgebra relacional, DDL, DML, consultas, junções, subconsultas, visões, permissões, gatilhos e procedimentos, com exercícios corrigidos e laboratório SQL offline), **Sobre**, **Nos apoie** (PIX)
 
-Trilha de computação: **Algoritmos e Lógica de Programação** (Portugol no estilo VisuAlg, com interpretador passo a passo, teste de mesa automático, 22 exercícios, mais 85 das listas do curso, com correção, e laboratório), **Programação Orientada a Objetos** (quatro pilares, interfaces, composição, SOLID, padrões, testes, projeto, quadro-resumo e exercícios, com cada exemplo em Java, Kotlin, JavaScript e Python), **Java** (da sintaxe a coleções, exceções, arquivos e threads, com dois projetos e exercícios), **JavaScript** (da sintaxe a promessas, DOM e eventos, com laboratório que roda os exemplos, projeto e exercícios), **Python** (da sintaxe a arquivos, classes, geradores, testes e SQLite, com projeto e exercícios), **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
+Trilha de computação: **Algoritmos e Lógica de Programação** (Portugol no estilo VisuAlg, com interpretador passo a passo, teste de mesa automático, 22 exercícios, mais 85 das listas do curso, com correção, e laboratório), **Programação Orientada a Objetos** (quatro pilares, interfaces, composição, SOLID, padrões, testes, projeto, quadro-resumo e exercícios, com cada exemplo em Java, Kotlin, JavaScript e Python), **Java** (da sintaxe a coleções, exceções, arquivos e threads, com dois projetos e exercícios), **Desenvolvimento Web** (HTML semântico, formulários, CSS, cores e contraste, caixa, Flexbox, Grid, responsivo, Bootstrap e JavaScript na página, com laboratório de páginas, conversor de cores, calculadora de especificidade, projeto e exercícios), **JavaScript** (da sintaxe a promessas, DOM e eventos, com laboratório que roda os exemplos, projeto e exercícios), **Python** (da sintaxe a arquivos, classes, geradores, testes e SQLite, com projeto e exercícios), **Banco de Dados e SQL**, **Modelagem e Normalização** (oito casos resolvidos e analisador de formas normais), **Álgebra Relacional** (calculadora com passo a passo e otimização de consultas), **Transações e Concorrência** (analisador de escalonamentos), **Estudos de Caso em SQL** (sete bancos e 43 exercícios corrigidos), **Arquitetura de Computadores** (portas lógicas e simulador de CPU) e **API REST com Kotlin** (Spring Boot).
 e **Outros apps** (SSena, PCF, DinoGames e EvangLar).
 
 ## Do n7 em Delphi para a web
@@ -88,7 +88,7 @@ ponha o servidor e o código do novo em `FLAG_COUNTER`, no `hub/hub.js` (`"s05/Y
 ```
 index.html             # app: menu, início, sobre, nos apoie
 ferramentas/           # campos e botões das 16 ferramentas, um arquivo por página, carregado só ao abrir
-tutoriais/             # texto dos 21 tutoriais, um arquivo por página, carregado só ao abrir
+tutoriais/             # texto dos 22 tutoriais, um arquivo por página, carregado só ao abrir
 hub/hub.css            # estilos do menu (modelo SSena/DinoGames)
 hub/mathacs.css        # estilos das ferramentas (calculadora, matrizes, gráficos, bits…)
 hub/impressao.css      # folha impressa e PDF
@@ -110,6 +110,7 @@ hub/eletricidade.js    # eletricidade básica
 hub/redacao.js         # esquema-resumo interativo do tutorial de redação
 hub/agil.js            # planejador de Sprint e gerador de histórias do tutorial de metodologia ágil
 hub/analise.js         # exercício de requisitos e gerador de caso de uso do tutorial de análise de sistemas
+hub/web.js             # calculadora de especificidade, conversor de cores e laboratório de páginas do tutorial de desenvolvimento web
 hub/recolher.js        # grupos do menu e da tela inicial que abrem e fecham; busca dentro de cada tutorial
 hub/sqlmini.js         # mini-interpretador SQL em memória e banco de exemplo
 hub/banco.js           # exemplos executáveis, exercícios corrigidos e laboratório do tutorial de banco de dados

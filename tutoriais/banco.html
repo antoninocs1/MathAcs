@@ -4,7 +4,7 @@
 <div class="page-inner wide">
     <span class="badge">Tutorial</span>
     <h2>Tutorial de Banco de Dados e SQL</h2>
-    <p class="lead">Do conceito de dado às consultas com junções e subconsultas, passando pelo modelo relacional, normalização, transações, permissões, gatilhos e procedimentos. Os exemplos com <strong>▶ Executar</strong> rodam aqui mesmo, sem instalar nada e sem internet.</p>
+    <p class="lead">Do conceito de dado às consultas com junções e subconsultas, passando pelo modelo relacional, normalização, transações, permissões, gatilhos, procedimentos e funções. Os exemplos com <strong>▶ Executar</strong> rodam aqui mesmo, sem instalar nada e sem internet.</p>
 
     <nav class="tut-toc" aria-label="Capítulos">
         <a href="#tutorial-banco" data-ir="tb-conceitos">1. Dado, informação e SGBD</a>
@@ -24,7 +24,7 @@
         <a href="#tutorial-banco" data-ir="tb-sub">15. Subconsultas</a>
         <a href="#tutorial-banco" data-ir="tb-visoes">16. Visões (VIEW)</a>
         <a href="#tutorial-banco" data-ir="tb-dcl">17. Permissões</a>
-        <a href="#tutorial-banco" data-ir="tb-triggers">18. Gatilhos e procedimentos</a>
+        <a href="#tutorial-banco" data-ir="tb-triggers">18. Gatilhos, procedimentos e funções</a>
         <a href="#tutorial-banco" data-ir="tb-praticas">19. SGBDs e boas práticas</a>
         <a href="#tutorial-banco" data-ir="tb-exercicios" class="tut-toc-destaque">✎ Exercícios com correção</a>
         <a href="#tutorial-banco" data-ir="tb-lab" class="tut-toc-destaque">▶ Laboratório SQL</a>
@@ -535,17 +535,40 @@ REVOKE ALL ON empregado FROM PUBLIC;                    -- PUBLIC = todos</pre>
     </article>
 
     <article class="tut" id="tb-triggers">
-        <h3>18. Gatilhos e procedimentos</h3>
-        <p>São programas guardados no banco. A linguagem muda: PL/SQL no Oracle, T-SQL no SQL Server, PL/pgSQL no PostgreSQL. Os exemplos abaixo são do <strong>Oracle</strong>.</p>
+        <h3>18. Gatilhos, procedimentos e funções</h3>
+        <p>São programas guardados dentro do banco de dados (<em>stored programs</em>). Eles são escritos numa linguagem procedural que cada SGBD tem: PL/SQL no Oracle, T-SQL no SQL Server, PL/pgSQL no PostgreSQL e a linguagem de rotinas do MySQL. Os exemplos principais são do <strong>Oracle</strong>; as versões para os outros bancos estão nas caixas “Nos outros SGBDs”.</p>
+        <h4>Qual é a diferença</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th></th><th>Gatilho (TRIGGER)</th><th>Procedimento (PROCEDURE)</th><th>Função (FUNCTION)</th></tr></thead>
+            <tbody>
+                <tr><td class="res">Quem faz rodar</td><td>O próprio banco, sozinho, num INSERT, UPDATE ou DELETE</td><td>Alguém chama: um programa, outro procedimento, um agendador</td><td>Alguém usa dentro de uma expressão, como numa coluna do SELECT</td></tr>
+                <tr><td class="res">Devolve valor</td><td>Não</td><td>Não (mas pode ter parâmetros de saída, OUT)</td><td>Sim, sempre um</td></tr>
+                <tr><td class="res">Vai dentro de um SELECT</td><td>Não</td><td>Não</td><td>Sim</td></tr>
+                <tr><td class="res">Altera dados</td><td>Sim</td><td>Sim, é para isso que existe</td><td>Evite: quem usa uma função num SELECT não espera que ela grave nada (o Oracle nem deixa)</td></tr>
+                <tr><td class="res">Lembra</td><td>Um alarme: dispara quando a porta abre</td><td>Uma receita: faz várias etapas quando você manda</td><td>Uma fórmula: recebe valores e devolve um resultado</td></tr>
+                <tr><td class="res">Exemplo</td><td><code>audit_sal</code> grava cada mudança de salário</td><td><code>reajusta_salario(3, 1.2)</code></td><td><code>anos_de_casa(dataadm)</code></td></tr>
+            </tbody>
+        </table></div>
+
         <h4>Gatilho (trigger): roda sozinho quando algo acontece</h4>
         <div class="mat-wrap"><table class="prob-table">
             <thead><tr><th>Tipo</th><th>Quando roda</th><th>Uso típico</th></tr></thead>
             <tbody>
-                <tr><td class="res">BEFORE</td><td>Antes da operação</td><td>Validar ou completar valores</td></tr>
-                <tr><td class="res">AFTER</td><td>Depois da operação</td><td>Auditoria</td></tr>
+                <tr><td class="res">BEFORE</td><td>Antes da operação; pode mudar os valores que vão ser gravados</td><td>Validar, completar ou padronizar valores</td></tr>
+                <tr><td class="res">AFTER</td><td>Depois da operação</td><td>Auditoria, histórico, avisar outra tabela</td></tr>
                 <tr><td class="res">INSTEAD OF</td><td>No lugar da operação</td><td>Permitir gravar por uma visão</td></tr>
+                <tr><td class="res">FOR EACH ROW</td><td>Uma vez para cada linha afetada</td><td>Quando precisa dos valores de cada linha</td></tr>
+                <tr><td class="res">Por comando</td><td>Uma vez por INSERT, UPDATE ou DELETE, não importa quantas linhas</td><td>Registrar que “alguém rodou um UPDATE em empregado”</td></tr>
             </tbody>
         </table></div>
+        <p><strong>Onde os gatilhos são usados:</strong></p>
+        <ul>
+            <li><strong>Auditoria:</strong> guardar quem mudou o quê e quando, como o salário, o preço de um produto ou o status de um pedido. É o uso mais comum, e um dos mais seguros, porque registra a mudança venha ela do sistema, de um script ou de alguém direto no banco.</li>
+            <li><strong>Histórico:</strong> copiar a linha antiga para uma tabela de histórico antes de um UPDATE ou DELETE.</li>
+            <li><strong>Preencher colunas automáticas:</strong> data da última alteração, usuário que alterou, texto padronizado em maiúsculas.</li>
+            <li><strong>Regras que um CHECK não consegue:</strong> regras que comparam o valor novo com o antigo (“o salário não pode diminuir”) ou que olham outras linhas.</li>
+            <li><strong>Gravar por uma visão:</strong> com INSTEAD OF.</li>
+        </ul>
         <p>Auditoria: registra cada mudança de salário.</p>
         <pre class="sql-code">CREATE TABLE audit_salario (
     matricula NUMBER(6),
@@ -561,7 +584,54 @@ BEGIN
     INSERT INTO audit_salario (matricula, data, sal_novo, sal_velho)
     VALUES (:OLD.matricula, SYSDATE, :NEW.salario, :OLD.salario);
 END;</pre>
-        <p><code>:OLD</code> é a linha antes da mudança e <code>:NEW</code>, depois. No INSERT só existe <code>:NEW</code>; no DELETE, só <code>:OLD</code>.</p>
+        <p><code>:OLD</code> é a linha antes da mudança e <code>:NEW</code>, depois. No INSERT só existe <code>:NEW</code>; no DELETE, só <code>:OLD</code>. Agora um <code>UPDATE empregado SET salario = salario * 1.1 WHERE coddepart = 3</code> grava uma linha em <code>audit_salario</code> para cada empregado do departamento 3, sem que o programa precise lembrar disso.</p>
+        <p>Impedir uma operação: o gatilho BEFORE levanta um erro, e o comando inteiro é cancelado.</p>
+        <pre class="sql-code">CREATE OR REPLACE TRIGGER impede_reducao
+BEFORE UPDATE OF salario ON empregado
+FOR EACH ROW
+WHEN (NEW.salario &lt; OLD.salario)   -- no WHEN, NEW e OLD vão sem os dois-pontos
+BEGIN
+    RAISE_APPLICATION_ERROR(-20001, 'O salário de ' || :OLD.nome || ' não pode diminuir.');
+END;</pre>
+        <p>Antes de escrever um gatilho de validação, veja se uma restrição resolve: “salário maior que zero” é um <code>CHECK (salario &gt; 0)</code>; “data de admissão é hoje se vier vazia” é um <code>DEFAULT</code>. Restrição é mais simples, mais rápida e aparece na estrutura da tabela. O gatilho fica para o que ela não consegue fazer.</p>
+        <details><summary>Nos outros SGBDs: o mesmo gatilho de auditoria</summary>
+        <p><strong>PostgreSQL:</strong> o corpo do gatilho é uma função que devolve <code>trigger</code>; <code>NEW</code> e <code>OLD</code> vão sem dois-pontos.</p>
+        <pre class="sql-code">CREATE OR REPLACE FUNCTION fn_audit_sal() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+    INSERT INTO audit_salario (matricula, data, sal_novo, sal_velho)
+    VALUES (OLD.matricula, now(), NEW.salario, OLD.salario);
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER audit_sal
+AFTER UPDATE OF salario ON empregado
+FOR EACH ROW EXECUTE FUNCTION fn_audit_sal();   -- antes da versão 11: EXECUTE PROCEDURE</pre>
+        <p><strong>MySQL:</strong> o <code>DELIMITER</code> troca o fim de comando para <code>//</code>, senão o primeiro <code>;</code> do corpo encerraria o CREATE. Para impedir uma operação, use <code>SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = '…'</code>.</p>
+        <pre class="sql-code">DELIMITER //
+CREATE TRIGGER audit_sal
+AFTER UPDATE ON empregado
+FOR EACH ROW
+BEGIN
+    IF NEW.salario &lt;&gt; OLD.salario THEN
+        INSERT INTO audit_salario (matricula, data, sal_novo, sal_velho)
+        VALUES (OLD.matricula, NOW(), NEW.salario, OLD.salario);
+    END IF;
+END //
+DELIMITER ;</pre>
+        <p><strong>SQL Server:</strong> o gatilho roda <strong>uma vez por comando</strong>, não por linha. As linhas ficam em duas tabelas temporárias: <code>inserted</code> (como ficaram) e <code>deleted</code> (como eram). Por isso o INSERT usa um SELECT com junção: um UPDATE de 50 linhas grava as 50.</p>
+        <pre class="sql-code">CREATE TRIGGER audit_sal ON empregado
+AFTER UPDATE
+AS
+BEGIN
+    IF UPDATE(salario)
+        INSERT INTO audit_salario (matricula, data, sal_novo, sal_velho)
+        SELECT d.matricula, GETDATE(), i.salario, d.salario
+        FROM inserted i
+        JOIN deleted d ON d.matricula = i.matricula;
+END;</pre>
+        </details>
         <details><summary>Gravar por uma visão com INSTEAD OF</summary>
         <pre class="sql-code">CREATE VIEW emp_dep AS
 SELECT e.matricula, e.nome, e.salario, d.nome AS departamento
@@ -578,6 +648,15 @@ BEGIN
 END;</pre>
         </details>
         <details><summary>Cuidado com totais mantidos por gatilho</summary><p>Um gatilho <code>AFTER INSERT</code> que soma o salário em <code>departamento.totalsal</code> parece funcionar, mas o total fica errado: começa em 0 mesmo com empregados já cadastrados e ignora UPDATE, DELETE e mudança de departamento. Quase sempre é melhor calcular com uma visão, como a <code>infodepart</code> do <a href="#tutorial-banco" data-ir="tb-visoes">capítulo 16</a>.</p></details>
+        <p><strong>Cuidados com gatilhos:</strong></p>
+        <ul>
+            <li><strong>São invisíveis:</strong> quem roda um UPDATE não vê que um gatilho também gravou em outra tabela. Dê nomes claros e documente.</li>
+            <li><strong>Um chama o outro:</strong> um gatilho que altera outra tabela pode disparar o gatilho dela, numa cadeia difícil de acompanhar.</li>
+            <li><strong>Custam em cada linha:</strong> numa carga de um milhão de linhas, um gatilho FOR EACH ROW roda um milhão de vezes.</li>
+            <li><strong>Tabela mutante (Oracle):</strong> um gatilho FOR EACH ROW não pode consultar a própria tabela que está sendo alterada; dá o erro ORA-04091.</li>
+            <li><strong>Regra de negócio escondida:</strong> regras que mudam com frequência (descontos, prazos) ficam melhor no programa, onde são testadas e versionadas.</li>
+        </ul>
+
         <h4>Procedimento (stored procedure): roda quando é chamado</h4>
         <pre class="sql-code">CREATE OR REPLACE PROCEDURE reajusta_salario (
     p_depart IN NUMBER,
@@ -595,11 +674,51 @@ BEGIN
     COMMIT;                    -- quem chama decide se confirma
 END;
 /</pre>
+        <p>Os parâmetros podem ser <code>IN</code> (entrada, o padrão), <code>OUT</code> (saída: o procedimento devolve um valor por ele) ou <code>IN OUT</code> (os dois). No SQL*Plus e no SQL Developer, a chamada curta é <code>EXEC reajusta_salario(3, 1.2);</code>.</p>
+        <p><strong>Onde os procedimentos são usados:</strong></p>
         <ul>
-            <li><strong>Vantagens:</strong> reúso, menos tráfego na rede e controle de acesso (dá-se permissão para executar, não para alterar a tabela).</li>
+            <li><strong>Rotinas em lote:</strong> fechar a folha de pagamento, calcular juros de todas as contas à meia-noite, gerar os pedidos de reposição do estoque. Um agendador (o cron do servidor, o DBMS_SCHEDULER do Oracle, o SQL Server Agent) chama o procedimento na hora marcada.</li>
+            <li><strong>Operações com várias etapas:</strong> uma transferência bancária debita uma conta, credita outra e grava o extrato. Juntas no procedimento, as etapas ficam num lugar só e podem ir numa única transação.</li>
+            <li><strong>Segurança:</strong> o usuário recebe permissão para executar o procedimento (<code>GRANT EXECUTE</code>), e não para alterar a tabela. Ele só consegue mexer nos dados do jeito que o procedimento permite.</li>
+            <li><strong>Menos idas e vindas na rede:</strong> em vez de o programa mandar dez comandos, manda uma chamada.</li>
+            <li><strong>Vários sistemas, uma regra:</strong> o site, o aplicativo e o sistema interno chamam o mesmo procedimento.</li>
+        </ul>
+        <ul>
             <li><strong>Cuidados:</strong> a regra fica escondida no banco, é mais difícil de testar e não funciona igual em outro SGBD.</li>
             <li>Evite <code>COMMIT</code> dentro do procedimento: ele confirmaria também o que o chamador ainda pode querer desfazer.</li>
         </ul>
+        <details><summary>Nos outros SGBDs: o mesmo procedimento e como chamar</summary>
+        <p><strong>MySQL</strong> (chama com <code>CALL</code>):</p>
+        <pre class="sql-code">DELIMITER //
+CREATE PROCEDURE reajusta_salario(IN p_depart INT, IN p_fator DECIMAL(5,2))
+BEGIN
+    UPDATE empregado
+    SET salario = salario * p_fator
+    WHERE coddepart = p_depart;
+END //
+DELIMITER ;
+
+CALL reajusta_salario(3, 1.20);</pre>
+        <p><strong>PostgreSQL</strong> (desde a versão 11; antes, tudo era função):</p>
+        <pre class="sql-code">CREATE OR REPLACE PROCEDURE reajusta_salario(p_depart int, p_fator numeric)
+LANGUAGE sql AS $$
+    UPDATE empregado
+    SET salario = salario * p_fator
+    WHERE coddepart = p_depart;
+$$;
+
+CALL reajusta_salario(3, 1.2);</pre>
+        <p><strong>SQL Server</strong> (parâmetros com <code>@</code>, chama com <code>EXEC</code>):</p>
+        <pre class="sql-code">CREATE PROCEDURE reajusta_salario @depart INT, @fator DECIMAL(5,2)
+AS
+BEGIN
+    UPDATE empregado
+    SET salario = salario * @fator
+    WHERE coddepart = @depart;
+END;
+
+EXEC reajusta_salario 3, 1.2;</pre>
+        </details>
         <details><summary>Mostrar a data atual</summary>
         <pre class="sql-code">SET SERVEROUTPUT ON   -- no SQL*Plus e no SQL Developer, para ver a saída
 
@@ -620,6 +739,169 @@ BEGIN
 END processa_pedido;
 /</pre>
         <p>Chamado duas vezes, ele repete os pedidos: num sistema real, verifique antes se já há um pedido aberto.</p></details>
+
+        <h4>Função (function): calcula e devolve um valor</h4>
+        <p>Você já usa funções prontas do SQL: <code>COUNT</code>, <code>UPPER</code>, <code>ROUND</code>, <code>COALESCE</code>. Com <code>CREATE FUNCTION</code>, você cria as suas, e elas são usadas do mesmo jeito: dentro do SELECT, do WHERE, do ORDER BY.</p>
+        <pre class="sql-code">CREATE OR REPLACE FUNCTION anos_de_casa (p_dataadm IN DATE)
+RETURN NUMBER
+IS
+BEGIN
+    RETURN TRUNC(MONTHS_BETWEEN(SYSDATE, p_dataadm) / 12);   -- anos completos
+END anos_de_casa;
+/
+
+SELECT nome, dataadm, anos_de_casa(dataadm) AS anos
+FROM empregado
+WHERE anos_de_casa(dataadm) &gt;= 5
+ORDER BY anos DESC;</pre>
+        <p>A regra “anos de casa” fica escrita uma vez só. Sem a função, a mesma conta apareceria copiada em cada relatório, e um erro nela teria de ser corrigido em todos.</p>
+        <p><strong>Onde as funções são usadas:</strong></p>
+        <ul>
+            <li><strong>Cálculos que se repetem:</strong> idade, tempo de casa, imposto, desconto, juros, dias úteis entre duas datas.</li>
+            <li><strong>Formatar e limpar dados:</strong> mostrar o CPF com pontos e traço, tirar acentos para uma busca, padronizar nomes.</li>
+            <li><strong>Consultas prontas que devolvem um número:</strong> quantos dependentes um empregado tem, o saldo de uma conta (exercício 2 abaixo).</li>
+            <li><strong>Dentro de visões, índices e restrições:</strong> uma visão com a coluna <code>anos_de_casa(dataadm)</code>; no PostgreSQL e no Oracle, um índice sobre <code>UPPER(nome)</code> para buscas sem diferença de maiúsculas.</li>
+        </ul>
+        <p><strong>Cuidados com funções:</strong></p>
+        <ul>
+            <li><strong>Uma consulta por linha:</strong> uma função que faz um SELECT por dentro roda esse SELECT para cada linha do resultado. Com muitas linhas, uma junção com GROUP BY costuma ser bem mais rápida.</li>
+            <li><strong>Função na coluna do WHERE atrapalha o índice:</strong> <code>WHERE anos_de_casa(dataadm) &gt;= 5</code> obriga o banco a calcular para todas as linhas. Se a consulta for frequente, <code>WHERE dataadm &lt;= ADD_MONTHS(SYSDATE, -60)</code> usa o índice de <code>dataadm</code>.</li>
+            <li><strong>Sem efeitos colaterais:</strong> função calcula; quem grava é procedimento ou gatilho.</li>
+        </ul>
+        <details><summary>Nos outros SGBDs: a mesma função</summary>
+        <p><strong>PostgreSQL:</strong></p>
+        <pre class="sql-code">CREATE OR REPLACE FUNCTION anos_de_casa(p_dataadm date)
+RETURNS integer
+LANGUAGE sql STABLE AS $$
+    SELECT EXTRACT(YEAR FROM age(current_date, p_dataadm))::int;
+$$;
+
+SELECT nome, anos_de_casa(dataadm) FROM empregado;</pre>
+        <p><strong>MySQL</strong> (com o log binário ligado, o MySQL exige dizer se a função lê dados: aqui, <code>NO SQL</code>):</p>
+        <pre class="sql-code">DELIMITER //
+CREATE FUNCTION anos_de_casa(p_dataadm DATE)
+RETURNS INT
+NOT DETERMINISTIC NO SQL
+BEGIN
+    RETURN TIMESTAMPDIFF(YEAR, p_dataadm, CURDATE());
+END //
+DELIMITER ;
+
+SELECT nome, anos_de_casa(dataadm) FROM empregado;</pre>
+        <p><strong>SQL Server</strong> (a chamada precisa do esquema, <code>dbo.</code>; o <code>DATEDIFF(YEAR, …)</code> conta viradas de ano, então é preciso descontar quem ainda não fez aniversário de casa):</p>
+        <pre class="sql-code">CREATE FUNCTION dbo.anos_de_casa (@dataadm DATE)
+RETURNS INT
+AS
+BEGIN
+    DECLARE @anos INT = DATEDIFF(YEAR, @dataadm, GETDATE());
+    IF DATEADD(YEAR, @anos, @dataadm) &gt; GETDATE()
+        SET @anos = @anos - 1;
+    RETURN @anos;
+END;
+
+SELECT nome, dbo.anos_de_casa(dataadm) FROM empregado;</pre>
+        </details>
+
+        <h4>No banco ou no programa?</h4>
+        <div class="mat-wrap"><table class="prob-table">
+            <thead><tr><th>Ponha no banco quando</th><th>Ponha no programa quando</th></tr></thead>
+            <tbody>
+                <tr><td>A regra vale para qualquer um que mexa nos dados, inclusive scripts e outros sistemas (auditoria, integridade)</td><td>A regra muda com frequência e precisa de testes automáticos (preços, promoções, prazos)</td></tr>
+                <tr><td>Muitos dados são processados de uma vez, sem precisar sair do banco (rotinas em lote)</td><td>A regra depende de coisas fora do banco: e-mail, pagamento, outra API</td></tr>
+                <tr><td>Vários sistemas em linguagens diferentes usam o mesmo banco</td><td>O sistema pode trocar de SGBD, ou a equipe não conhece PL/SQL ou T-SQL</td></tr>
+            </tbody>
+        </table></div>
+        <p>Na prática, as empresas misturam: restrições e auditoria no banco; a maior parte das regras de negócio no programa; procedimentos para rotinas pesadas e relatórios.</p>
+
+        <h4>Exercícios</h4>
+        <details><summary>1. Gatilho, procedimento, função ou restrição? a) registrar quem apagou um projeto; b) calcular o INSS de cada empregado num relatório; c) fechar a folha do mês, reajustando salários e gravando o histórico; d) impedir salário negativo.</summary>
+            <p>a) <strong>Gatilho</strong> AFTER DELETE, que grava a linha antiga num log (exercício 3). b) <strong>Função</strong>, usada no SELECT: <code>inss(salario)</code>. c) <strong>Procedimento</strong>, chamado uma vez por mês, com as etapas numa transação. d) <strong>Restrição</strong>: <code>CHECK (salario &gt;= 0)</code>. Um gatilho também faria, mas a restrição é mais simples e mais rápida.</p>
+        </details>
+        <details><summary>2. Crie uma função que devolva quantos dependentes um empregado tem, e use numa consulta.</summary>
+        <pre class="sql-code">CREATE OR REPLACE FUNCTION num_dependentes (p_matricula IN NUMBER)
+RETURN NUMBER
+IS
+    v_total NUMBER;
+BEGIN
+    SELECT COUNT(*) INTO v_total
+    FROM dependente
+    WHERE matricula = p_matricula;
+    RETURN v_total;
+END num_dependentes;
+/
+
+SELECT nome, num_dependentes(matricula) AS dependentes
+FROM empregado
+ORDER BY dependentes DESC;</pre>
+            <p>O <code>SELECT … INTO</code> guarda o resultado numa variável. A mesma resposta sai de uma junção, sem função e mais rápida com muitas linhas:</p>
+        <pre class="sql-code">SELECT e.nome, COUNT(d.num) AS dependentes
+FROM empregado e
+LEFT JOIN dependente d ON d.matricula = e.matricula
+GROUP BY e.matricula, e.nome
+ORDER BY dependentes DESC;</pre>
+        </details>
+        <details><summary>3. Crie um gatilho que registre numa tabela de log cada projeto apagado, com a data e o usuário.</summary>
+        <pre class="sql-code">CREATE TABLE log_projeto (
+    cod        NUMBER(6),
+    nome       VARCHAR2(60),
+    apagado_em DATE,
+    usuario    VARCHAR2(30)
+);
+
+CREATE OR REPLACE TRIGGER log_exclusao_projeto
+AFTER DELETE ON projeto
+FOR EACH ROW
+BEGIN
+    INSERT INTO log_projeto (cod, nome, apagado_em, usuario)
+    VALUES (:OLD.cod, :OLD.nome, SYSDATE, USER);   -- USER: quem está conectado
+END;</pre>
+            <p>No DELETE só existe <code>:OLD</code>: a linha que deixou de existir.</p>
+        </details>
+        <details><summary>4. Crie um procedimento que transfira um empregado de departamento, grave o histórico e devolva uma mensagem por um parâmetro OUT.</summary>
+        <pre class="sql-code">CREATE TABLE historico_depart (
+    matricula     NUMBER(6),
+    depart_antigo NUMBER(4),
+    depart_novo   NUMBER(4),
+    data          DATE
+);
+
+CREATE OR REPLACE PROCEDURE transfere_empregado (
+    p_matricula   IN  NUMBER,
+    p_novo_depart IN  NUMBER,
+    p_msg         OUT VARCHAR2
+) AS
+    v_antigo empregado.coddepart%TYPE;   -- o mesmo tipo da coluna
+BEGIN
+    SELECT coddepart INTO v_antigo
+    FROM empregado
+    WHERE matricula = p_matricula;
+
+    UPDATE empregado
+    SET coddepart = p_novo_depart
+    WHERE matricula = p_matricula;
+
+    INSERT INTO historico_depart (matricula, depart_antigo, depart_novo, data)
+    VALUES (p_matricula, v_antigo, p_novo_depart, SYSDATE);
+
+    p_msg := 'Transferido do departamento ' || NVL(TO_CHAR(v_antigo), 'nenhum')
+             || ' para o ' || p_novo_depart || '.';
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN                 -- o SELECT INTO não achou a matrícula
+        p_msg := 'A matrícula ' || p_matricula || ' não existe.';
+END transfere_empregado;
+/
+
+SET SERVEROUTPUT ON
+DECLARE
+    v_msg VARCHAR2(200);
+BEGIN
+    transfere_empregado(5, 3, v_msg);
+    DBMS_OUTPUT.PUT_LINE(v_msg);
+    COMMIT;
+END;
+/</pre>
+            <p>O <code>NVL</code> trata o empregado que não tinha departamento, como o Pedro Rocha do banco de exemplo. A chave estrangeira impede transferir para um departamento que não existe: o UPDATE dá erro e nada é gravado.</p>
+        </details>
     </article>
 
     <article class="tut" id="tb-praticas">
@@ -633,6 +915,9 @@ END processa_pedido;
                 <tr><td>Data e hora atuais</td><td>NOW()</td><td>NOW()</td><td>GETDATE()</td><td>SYSDATE</td></tr>
                 <tr><td>Diferença</td><td>EXCEPT (8.0.31+)</td><td>EXCEPT</td><td>EXCEPT</td><td>MINUS</td></tr>
                 <tr><td>Ver a tabela</td><td>SHOW CREATE TABLE t</td><td>\d t (no psql)</td><td>sp_help t</td><td>DESC t</td></tr>
+                <tr><td>Chamar procedimento</td><td>CALL p()</td><td>CALL p()</td><td>EXEC p</td><td>EXEC p ou BEGIN p; END;</td></tr>
+                <tr><td>Linha nova no gatilho</td><td>NEW.coluna</td><td>NEW.coluna</td><td>tabela inserted</td><td>:NEW.coluna</td></tr>
+                <tr><td>Linguagem das rotinas</td><td>SQL/PSM do MySQL</td><td>PL/pgSQL</td><td>T-SQL</td><td>PL/SQL</td></tr>
                 <tr><td>CREATE DOMAIN</td><td>Não</td><td>Sim</td><td>CREATE TYPE</td><td>Só no 23ai</td></tr>
             </tbody>
         </table></div>
